@@ -7,7 +7,9 @@ on:
       - 'engine/**'
       - '.github/workflows/cloud.yml'
   schedule:
-    - cron: '17 0-2,4-23 * * *'
+    # Staggered quarter-hour collection; retain one daily full cycle.
+    - cron: '2,17,32,47 0-2,4-23 * * *'
+    - cron: '2,32,47 3 * * *'
     - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:

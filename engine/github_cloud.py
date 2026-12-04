@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 STATE=ROOT/'github-state'/'strata.sqlite'
 MAX_DB=40*1024*1024
+MAX_BATCH=96
 
 def restore(state, data):
     data.mkdir(parents=True,exist_ok=True)
@@ -41,7 +42,7 @@ def legacy(env):
         run('engine/'+name+'.py',env=env)
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['build','collect','full','task','packet','import-analysis','import-knowledge']);p.add_argument('--entity',default='');p.add_argument('--question',default='');p.add_argument('--job',default='');p.add_argument('--file',default='');p.add_argument('--limit',type=int,default=48);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['build','collect','full','task','packet','import-analysis','import-knowledge']);p.add_argument('--entity',default='');p.add_argument('--question',default='');p.add_argument('--job',default='');p.add_argument('--file',default='');p.add_argument('--limit',type=int,default=MAX_BATCH);a=p.parse_args()
     env=os.environ.copy();env['OPENAI_API_KEY']='';env['STRATA_PRIORITY_ONLY']='1';data=Path(env['STRATA_DATA']);source=restore(STATE,data)
     def cli(*args,capture=False):return run('vps/strata.py',*args,env=env,capture=capture)
     if a.mode=='packet':
@@ -49,7 +50,7 @@ def main():
         obj=json.loads(cli('packet',a.job,capture=True).stdout)
         out=ROOT/'github-output';out.mkdir(exist_ok=True);(out/'packet.json').write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');return
     if a.mode in ('collect','full'):
-        cli('tick','--limit',str(max(1,min(48,a.limit))))
+        cli('tick','--limit',str(max(1,min(MAX_BATCH,a.limit))))
         if a.mode=='full':
             run('engine/actor_watch.py','--lane','scheduled','--budget-minutes','5',env=env)
             legacy(env)
