@@ -5,6 +5,8 @@ on:
     paths:
       - 'site/**'
       - 'engine/**'
+      - 'vps/**'
+      - 'tests/**'
       - '.github/workflows/cloud.yml'
   schedule:
     # Staggered quarter-hour collection; retain one daily full cycle.
@@ -74,6 +76,13 @@ jobs:
           JOB: ${{ inputs.job }}
           INPUT_FILE: ${{ inputs.file }}
         run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
+      - name: Validate application before publication
+        if: steps.mode.outputs.publish == 'true'
+        run: |
+          python -m unittest discover -s tests
+          node --check site/observatory.js
+          node --check site/intro.js
+          python engine/preflight.py
       - name: Persist checkpoint and site
         if: steps.mode.outputs.publish == 'true'
         run: |
@@ -83,6 +92,7 @@ jobs:
           if [ -f engine/treaty_online.json ]; then git add engine/treaty_online.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'STRATA: cloud checkpoint and snapshot'
+            git pull --rebase origin "${{ github.event.repository.default_branch }}"
             git push
           fi
       - name: Export requested analysis packet
