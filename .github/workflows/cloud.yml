@@ -49,6 +49,7 @@ jobs:
       contents: write
     outputs:
       publish: ${{ steps.mode.outputs.publish }}
+      manifest_hash: ${{ steps.revision.outputs.manifest_hash }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,9 +104,25 @@ jobs:
           path: github-output/packet.json
           retention-days: 3
       - name: Record published revision
+        id: revision
         if: steps.mode.outputs.publish == 'true'
         run: |
-          python -c 'import json,subprocess; from pathlib import Path; Path("site/revision.json").write_text(json.dumps({"revision":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()}))'
+          python - <<'PY'
+          import hashlib,json,subprocess,re
+          from pathlib import Path
+          site=Path("site")
+          names=["index.html","observatory.js","observatory.css","approved-home.png"]
+          html=(site/"index.html").read_text()
+          assets={}
+          for name in names:
+              match=re.search(r'(?:src|href)="('+re.escape(name)+r'(?:\?[^"]*)?)"',html)
+              url=match.group(1) if match else name
+              if name=="approved-home.png": url+="?v=45058ee5"
+              assets[url]=hashlib.sha256((site/name).read_bytes()).hexdigest()
+          manifest={"revision":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"assets":assets}
+          (site/"revision.json").write_text(json.dumps(manifest,separators=(",",":")))
+          PY
+          echo "manifest_hash=$(sha256sum site/revision.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Package website
         if: steps.mode.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
@@ -131,10 +148,29 @@ jobs:
       - name: Verify public website assets
         env:
           PAGE_URL: ${{ steps.dep.outputs.page_url }}
+          EXPECTED_MANIFEST: ${{ needs.engine.outputs.manifest_hash }}
         run: |
-          set -eu
-          base="${PAGE_URL%/}"
-          curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/revision.json?run=$GITHUB_RUN_ID" | python -m json.tool
-          curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/observatory.js?run=$GITHUB_RUN_ID" -o /tmp/strata-public.js
-          node --check /tmp/strata-public.js
-          grep -q 'strata-front' /tmp/strata-public.js
+          python3 - <<'PY'
+          import os,hashlib,json,time,urllib.request
+          base=os.environ["PAGE_URL"].rstrip("/")+"/"
+          digest=lambda b:hashlib.sha256(b).hexdigest()
+          def verify(url,expected,cache_bust=False):
+              for attempt in range(8):
+                  try:
+                      suffix=("&" if "?" in url else "?")+"check="+os.environ["GITHUB_RUN_ID"] if cache_bust else ""
+                      request=urllib.request.Request(base+url+suffix,headers={"Cache-Control":"no-cache","User-Agent":"STRATA-public-verifier"})
+                      with urllib.request.urlopen(request,timeout=20) as response:
+                          data=response.read()
+                      if digest(data)==expected:
+                          print("Verified",url)
+                          return data
+                      print("Asset mismatch",url,"attempt",attempt+1)
+                  except Exception as exc:
+                      print("Fetch failed",url,str(exc))
+                  if attempt<7: time.sleep(8)
+              raise SystemExit("Published content differs: "+url)
+          manifest=json.loads(verify("revision.json",os.environ["EXPECTED_MANIFEST"],True))
+          print("Published revision",manifest["revision"])
+          for url,expected in manifest["assets"].items():
+              verify(url,expected)
+          PY
