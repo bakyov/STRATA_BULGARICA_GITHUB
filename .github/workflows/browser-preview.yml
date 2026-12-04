@@ -57,6 +57,22 @@ jobs:
                 await page.locator('.approved-home :is(.approved-tools,.approved-bottom) [data-go="'+route+'"]').click();
                 await page.locator('main h1').waitFor();
                 assert.ok(!(await page.locator('.approved-home').count()),route+' did not navigate');
+                if(route==='risk'||route==='riskmatrix'){
+                  const mx=page.locator('.mx-refined');
+                  assert.equal(await mx.locator('.mx-legend > div').count(),3,'Three visible risk categories');
+                  assert.equal(await mx.locator('.mx-grid .mx-c').count(),25,'Five by five risk matrix');
+                  assert.equal(await mx.locator('.mx-dot').count(),await mx.locator('.mx-index-item').count(),'Every plotted risk has an explanatory entry');
+                  assert.ok(await mx.locator('.mx-dot').count()>0,'Matrix must contain risks');
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Risk page must not overflow horizontally');
+                  if(viewport.width===390){
+                    assert.equal(await mx.locator('.mx-legend').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'Mobile legend must be stacked');
+                    assert.equal(await mx.locator('.mx-name').first().evaluate(el=>getComputedStyle(el).display),'none','Mobile matrix must use numbered risks');
+                  }
+                  await mx.locator('.mx-index-item').first().click();
+                  await page.locator('.assessment-question').first().waitFor();
+                  await page.locator('[data-back]').click();
+                  await page.locator('.mx-refined').waitFor();
+                }
                 if(route==='risk'||route==='keyfindings'){
                   assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
                   assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
