@@ -71,6 +71,12 @@ const ichip = (n, t) => `<span class="obs-im i${n}">въздействие: ${E(
 const tchip = t => `<span class="obs-tr ${E(t)}">${E(TREND[t]?.[0] || '')} ${E(TREND[t]?.[1] || '')}</span>`;
 const lkScale = l => `<span class="obs-scale" aria-label="${E(lterm(l))}">${[1,2,3,4,5,6,7].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
 
+const assessmentValue = (label, value, note = '') => `<div><dt>${E(label)}</dt><dd>${E(value || 'Не е посочено')}</dd>${note ? `<dd class="assessment-note">${E(note)}</dd>` : ''}</div>`;
+function assessmentContext(m, detailed = false) {
+  const scale = ar(A().scales?.impact).find(x => x.level === m.impact);
+  const confidenceNote = obj(A().scales?.confidence)[m.confidence];
+  return `<div class="assessment-context"><p class="assessment-question"><strong>Какво се оценява?</strong> ${E(m.question || 'Не е формулиран конкретен въпрос.')}</p><p class="assessment-date">Прогнозен хоризонт: ${E(m.horizon || 'не е посочен')} · Оценка към ${fmt(m.updated)}</p><dl class="assessment-grid">${assessmentValue('Вероятност за посоченото развитие', lterm(m.likelihood), m.likelihood_range || lrange(m.likelihood))}${assessmentValue('Въздействие върху България', m.impact_term, detailed ? scale?.text : '')}${assessmentValue('Тенденция на риска', TREND[m.trend]?.[1])}${assessmentValue('Аналитична увереност', m.confidence, detailed ? confidenceNote : '')}</dl>${m.id === 'fiscal' ? '<p class="assessment-caution">Въпросът и изводът са формулирани в противоположни посоки. Вероятността изисква уточняване при следващия аналитичен преглед.</p>' : ''}</div>`;
+}
 const BAND = {1: 1, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 5};
 function matrix(highlight, over) {
   const ms = mons().map(m => over?.[m.id] ? {...m, band: BAND[over[m.id].l], impact: over[m.id].i, moved: over[m.id].changed} : m);
@@ -82,11 +88,11 @@ function matrix(highlight, over) {
     rows += `<div class="mx-y">${E(L[b])}</div>` + [1, 2, 3, 4, 5].map(im => { const sc = b * im, here = cell(b, im);
       return `<div class="mx-c s${sc >= 15 ? 'h' : sc >= 8 ? 'm' : 'l'}">${here.map(m => `<button class="mx-dot ${highlight === m.id ? 'on' : ''} ${m.moved ? 'moved' : ''}" data-mon="${E(m.id)}" title="${E(m.title)}">${E(m.short || m.title)}</button>`).join('')}</div>`; }).join('');
   }
-  return `<div class="mx" role="group" aria-label="Матрица на риска"><div class="mx-ylab">Вероятност</div><div class="mx-grid">${rows}<div></div>${[1, 2, 3, 4, 5].map(i => `<div class="mx-x">${E(I[i])}</div>`).join('')}</div><div class="mx-xlab">Въздействие върху Република България</div></div>`;
+  return `<div class="mx" role="group" aria-label="Матрица на риска"><div class="mx-ylab">Вероятност</div><div class="mx-grid">${rows}<div></div>${[1, 2, 3, 4, 5].map(i => `<div class="mx-x">${E(I[i])}</div>`).join('')}</div><div class="mx-xlab">Въздействие върху Република България</div><p class="assessment-matrix-note">Цветът отразява съчетанието от вероятност и тежест на последиците: от по-нисък (зелени полета) до по-висок риск (червени полета). Изберете тема, за да видите конкретното прогнозирано развитие.</p></div>`;
 }
 
 function monCard(m, big = false) {
-  return `<article class="obs-mon ${big ? 'big' : ''}"><div class="obs-mon-top"><span class="eyebrow">${E(m.area)}</span>${m.stale ? '<span class="label draft">изисква актуализация</span>' : ''}</div><h3>${E(m.title)}</h3><div class="obs-chips">${lchip(m.likelihood)}${ichip(m.impact, m.impact_term)}${tchip(m.trend)}</div><p>${E(m.judgment)}</p>${link(`data-mon="${E(m.id)}"`, 'Пълен анализ →', big ? 'primary' : '')}</article>`;
+  return `<article class="obs-mon ${big ? 'big' : ''}"><div class="obs-mon-top"><span class="eyebrow">${E(m.area)}</span>${m.stale ? '<span class="label draft">изисква актуализация</span>' : ''}</div><h3>${E(m.title)}</h3>${assessmentContext(m)}<p class="assessment-judgment"><strong>Ключов извод:</strong> ${E(m.judgment)}</p>${m.implications ? `<p class="assessment-implications"><strong>Значение за България:</strong> ${E(m.implications)}</p>` : ''}${link(`data-mon="${E(m.id)}"`, 'Пълен анализ →', big ? 'primary' : '')}</article>`;
 }
 
 /* ---------- Оперативна картина ---------- */
@@ -115,7 +121,7 @@ function riskPage() {
   return `${title('Наблюдение', 'Риск монитор', 'Рискове за Република България: оценка на вероятността и въздействието, тенденция, индикатори и автоматични сигнали.')}${statusStrip()}
   <div class="obs-areas">${['all', ...areas].map(a => btn(`data-area="${E(a)}"`, a === 'all' ? 'Всички направления' : a, areaF === a ? 'active' : '')).join('')}</div>
   <div class="public-hero obs-hero2"><section class="panel"><h2>Матрица на риска</h2>${matrix()}</section><section class="panel"><h2>Как да се чете</h2><p>Всеки монитор формулира неблагоприятно развитие за посочен срок. Вертикалната ос показва вероятността му по калибрираната словесна скала, хоризонталната показва въздействието върху Република България.</p><p class="muted">Оценките се преразглеждат при нови факти; оценка, по-стара от 30 дни, се отбелязва за актуализация. Автоматичните сигнали подсказват нови документи по темата.</p>${link('data-go="about"', 'Скали и методика →')}</section></div>
-  <section class="panel"><div class="tablewrap"><table class="obs-table obs-risk"><thead><tr><th>Риск</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th><th>Увереност</th><th>Сигнали</th></tr></thead><tbody>${rows.map(m => `<tr><th scope="row"><button class="quiet obs-inst" data-mon="${E(m.id)}">${E(m.title)}</button><small>${E(m.area)} · ${E(m.horizon)}</small></th><td>${lchip(m.likelihood)}</td><td>${E(m.impact_term)}</td><td>${tchip(m.trend)}</td><td>${E(m.confidence)}</td><td>${ar(m.signals).length}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="panel"><div class="tablewrap"><table class="obs-table obs-risk"><thead><tr><th>Риск</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th><th>Увереност</th><th>Сигнали</th></tr></thead><tbody>${rows.map(m => `<tr><th scope="row"><button class="quiet obs-inst" data-mon="${E(m.id)}">${E(m.title)}</button><small>${E(m.area)} · ${E(m.horizon)}</small><p class="assessment-table-question">${E(m.question)}</p>${m.id === "fiscal" ? '<small class="assessment-caution">Оценката изисква уточняване.</small>' : ""}</th><td>${E(lterm(m.likelihood))}<small>${E(m.likelihood_range || lrange(m.likelihood))}</small></td><td>${E(m.impact_term)}</td><td>${E(TREND[m.trend]?.[1] || "Не е посочена")}</td><td>${E(m.confidence)}</td><td>${ar(m.signals).length}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="public-section"><div class="obs-top">${rows.map(m => monCard(m)).join('')}</div></section>`;
 }
 
@@ -124,14 +130,14 @@ function monitorPage(id) {
   const src = sid => m.sources.find(x => x.id === sid);
   return `${title(m.area + ' · ' + m.horizon, m.title, m.question)}${statusStrip()}
   <section class="panel public-feature obs-judgment"><div class="eyebrow">Ключов извод</div><p class="obs-judg">${E(m.judgment)}</p>
-   <div class="obs-chips">${lchip(m.likelihood)}<span class="muted">${E(m.likelihood_range)}</span>${ichip(m.impact, m.impact_term)}${tchip(m.trend)}<span class="obs-conf">аналитична увереност: ${E(m.confidence)}</span><span class="muted">актуализирано ${fmt(m.updated)}</span></div>
+   ${assessmentContext(m,true)}
    <div class="obs-chips obs-mon-actions">${m.warning ? wchip(warnLevel(m)) : ''}${btn(`data-print="${E(m.id)}"`, 'Аналитична оценка за печат')}${link(`data-go="intel" data-wselgo="${E(m.id)}"`, 'Индикатори и предупреждение →')}</div></section>
   <div class="public-hero obs-hero2">
    <section class="panel"><h2>Факти и развития</h2><ol class="obs-feed">${ar(m.facts).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map(f => `<li><span>${fmt(f.date)}</span><div><p>${E(f.text)}</p><small>${gchip(f.grade)} ${(f.sources || [f.source]).map(id => ext(src(id)?.url, src(id)?.title || 'Източник')).join(' · ')}</small></div></li>`).join('')}</ol></section>
    <section class="panel"><h2>Индикатори</h2><ul class="obs-ind">${ar(m.indicators).map((i, n) => `<li class="${E(indStatus(m, n))}"><i class="obs-idot ${E(indStatus(m, n))}" aria-hidden="true"></i><div><strong>${E(i.text)}</strong><small>${E(DIRT[i.direction] || '')} · ${E(IND[indStatus(m, n)]?.[1])}${i.note ? ' · ' + E(i.note) : ''}</small></div></li>`).join('')}</ul>
     <h3>Фактори</h3><ul>${ar(m.drivers).map(t => `<li>${E(t)}</li>`).join('')}</ul></section>
   </div>
-  <section class="panel"><h2>Сценарии</h2><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong>${lchip(sc.likelihood)}</div>${lkScale(sc.likelihood)}<p>${E(sc.text)}</p></article>`).join('')}</div></section>
+  <section class="panel"><h2>Сценарии</h2><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">Вероятност за сценария: ${E(lterm(sc.likelihood))} · ${E(lrange(sc.likelihood))}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></section>
   <div class="public-hero public-country-data">
    <section class="panel"><h2>Последици за Република България</h2><p>${E(m.implications)}</p>${ar(m.options).length ? `<h3>Възможни действия</h3><ul>${m.options.map(t => `<li>${E(t)}</li>`).join('')}</ul>` : ''}</section>
    <section class="panel"><h2>Международноправно измерение</h2><p>${E(m.law?.text)}</p><ul class="obs-provisions">${ar(m.law?.provisions).map(t => `<li>${E(t)}</li>`).join('')}</ul></section>
@@ -361,11 +367,11 @@ function horizonPage() {
   const watch = mons().flatMap(m => ar(m.indicators).filter(i => i.status !== 'observed').map(i => ({...i, m})));
   return `${title('Прогнозиране', 'Сценарии и хоризонт', 'Алтернативни развития по всеки монитор, ключови дати и признаците, които биха променили оценката.')}${statusStrip()}
   <section class="panel"><h2>Предстоящи дати</h2><ol class="obs-feed cal">${ar(A().calendar).map(c => `<li><span>${fmt(c.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(c.monitor)}">${E(mon(c.monitor)?.short || '')}</button><p>${E(c.text)}</p></div></li>`).join('')}</ol></section>
-  ${mons().map(m => `<section class="panel"><div class="heading"><div><div class="eyebrow">${E(m.area)} · ${E(m.horizon)}</div><h2>${E(m.title)}</h2></div>${link(`data-mon="${E(m.id)}"`, 'Монитор →')}</div><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong>${lchip(sc.likelihood)}</div>${lkScale(sc.likelihood)}<p>${E(sc.text)}</p></article>`).join('')}</div></section>`).join('')}
+  ${mons().map(m => `<section class="panel"><div class="heading"><div><div class="eyebrow">${E(m.area)} · ${E(m.horizon)}</div><h2>${E(m.title)}</h2></div>${link(`data-mon="${E(m.id)}"`, 'Монитор →')}</div><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">Вероятност за сценария: ${E(lterm(sc.likelihood))} · ${E(lrange(sc.likelihood))}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></section>`).join('')}
   <section class="panel"><h2>Какво би променило картината</h2><p class="muted">Индикатори, които още не се наблюдават или се наблюдават частично.</p><ul class="obs-ind">${watch.map(i => `<li class="${E(i.status)}"><i class="obs-idot ${E(i.status)}" aria-hidden="true"></i><div><strong>${E(i.text)}</strong><small><button class="quiet obs-feed-mon" data-mon="${E(i.m.id)}">${E(i.m.short)}</button>${i.note ? ' · ' + E(i.note) : ''}</small></div></li>`).join('')}</ul></section>`;
 }
 
-const storyCard = b => `<article class="public-story">${status(b)}<h3>${E(b.title)}</h3><p>${E(b.fact?.text)}</p>${link(`data-brief="${E(b.id)}"`, 'Прочети справката →')}</article>`;
+const storyCard = b => `<article class="public-story"><h3>${E(b.title)}</h3><p class="assessment-date">Към ${fmt(b.asof)} · ${status(b)}</p><p>${E(b.fact?.text)}</p>${b.significance ? `<p><strong>Значение за България:</strong> ${E(b.significance)}</p>` : ""}${link(`data-brief="${E(b.id)}"`, 'Прочети справката →')}</article>`;
 
 /* ---------- Държави ---------- */
 function entitiesPage() {
