@@ -96,9 +96,9 @@ function overview() {
  ${title('STRATA BULGARICA AI','Светът през перспективата на България','Стратегически анализ и интелигентно прогнозиране')}${statusStrip()}
  <section class="strata-front" aria-label="Стратегически инструменти">
  <button class="lead" data-go="briefs"><strong>Стратегическа картина</strong><small>Какво се променя и защо е важно за България?</small></button>
- <button class="risk" data-go="risk"><strong>Risk Monitor</strong><small>Вероятност, въздействие и тенденции</small></button>
- <button class="warn" data-go="intel"><strong>Early Warning</strong><small>Сигнали за предстоящи промени</small></button>
- <button class="scenario" data-go="decide"><strong>Scenario Lab</strong><small>Алтернативни развития и решения</small></button>
+ <button class="risk" data-go="risk"><strong>Риск монитор</strong><small>Вероятност, въздействие и тенденции</small></button>
+ <button class="warn" data-go="intel"><strong>Ранно предупреждение</strong><small>Сигнали за предстоящи промени</small></button>
+ <button class="scenario" data-go="decide"><strong>Сценарии и решения</strong><small>Алтернативни развития и решения</small></button>
  <button class="law" data-go="treaties"><strong>Международно право</strong><small>Правни основания и държавна практика</small></button>
  </section>
  <section class="public-section"><h2 class="obs-sec">Ключови изводи</h2><div class="obs-top">${top.map((m,i)=>monCard(m,i===0)).join('') || empty('Няма публикувани оценки.')}</div></section>
