@@ -37,6 +37,9 @@ jobs:
               await page.locator('.strata-editorial').waitFor();
               assert.ok(await page.locator('.strata-art img').evaluate(async img=>{await img.decode();return img.naturalWidth>0;}),'Artwork must load');
               assert.equal(await page.locator('.strata-tool-icon svg').count(),5,'All five tool pictograms must render');
+              assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
+              assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
+              assert.ok(await page.locator('.assessment-implications').count()>0,'Bulgaria implications must be visible');
               assert.equal(await page.locator('.strata-editorial').evaluate(el=>getComputedStyle(el).display),'grid');
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
