@@ -34,7 +34,7 @@ jobs:
           import assert from 'node:assert/strict';
           const browser = await chromium.launch({headless:true});
           try {
-            for (const viewport of [{width:1672,height:941},{width:390,height:844}]) {
+            for (const viewport of [{width:1672,height:941},{width:390,height:844},{width:320,height:740}]) {
               const page = await browser.newPage({viewport});
               const errors = [];
               page.on('pageerror', e => errors.push(e.message));
@@ -60,6 +60,16 @@ jobs:
                 if(route==='risk'||route==='keyfindings'){
                   assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
                   assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
+                }
+                if(route==='riskmatrix'){
+                  assert.equal(await page.locator('.mx-c').count(),25);
+                  assert.ok(await page.locator('.mx-risk-key').isVisible());
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Matrix horizontal overflow');
+                  if(viewport.width<=700){
+                    assert.ok(await page.locator('.mx-legend').isVisible());
+                    assert.equal(await page.locator('.mx-legend li').count(),10);
+                    assert.equal(await page.locator('.mx-topic-key button').count(),await page.locator('.mx-dot').count());
+                  }
                 }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
                 await page.locator('#brand').click();

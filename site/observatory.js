@@ -80,15 +80,16 @@ function assessmentContext(m, detailed = false) {
 const BAND = {1: 1, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 5};
 function matrix(highlight, over) {
   const ms = mons().map(m => over?.[m.id] ? {...m, band: BAND[over[m.id].l], impact: over[m.id].i, moved: over[m.id].changed} : m);
+  const numbered = new Map(ms.map((m,i)=>[m.id,i+1]));
   const cell = (b, im) => ms.filter(m => m.band === b && m.impact === im);
   const L = ['', 'много малко вероятно', 'малко вероятно', 'равни шансове', 'вероятно', 'много вероятно'];
   const I = ['', 'незначително', 'ограничено', 'умерено', 'значително', 'тежко'];
   let rows = '';
   for (let b = 5; b >= 1; b--) {
-    rows += `<div class="mx-y">${E(L[b])}</div>` + [1, 2, 3, 4, 5].map(im => { const sc = b * im, here = cell(b, im);
-      return `<div class="mx-c s${sc >= 15 ? 'h' : sc >= 8 ? 'm' : 'l'}">${here.map(m => `<button class="mx-dot ${highlight === m.id ? 'on' : ''} ${m.moved ? 'moved' : ''}" data-mon="${E(m.id)}" title="${E(m.title)}">${E(m.short || m.title)}</button>`).join('')}</div>`; }).join('');
+    rows += `<div class="mx-y"><span class="mx-full">${E(L[b])}</span><span class="mx-num" aria-hidden="true">${b}</span></div>` + [1, 2, 3, 4, 5].map(im => { const sc = b * im, here = cell(b, im);
+      return `<div class="mx-c s${sc >= 15 ? 'h' : sc >= 8 ? 'm' : 'l'}">${here.map(m => `<button class="mx-dot ${highlight === m.id ? 'on' : ''} ${m.moved ? 'moved' : ''}" data-mon="${E(m.id)}" title="${E(m.title)}" aria-label="${E(m.title)}"><span class="mx-full">${E(m.short || m.title)}</span><span class="mx-num" aria-hidden="true">${numbered.get(m.id)}</span></button>`).join('')}</div>`; }).join('');
   }
-  return `<div class="mx" role="group" aria-label="Матрица на риска"><div class="mx-ylab">Вероятност</div><div class="mx-grid">${rows}<div></div>${[1, 2, 3, 4, 5].map(i => `<div class="mx-x">${E(I[i])}</div>`).join('')}</div><div class="mx-xlab">Въздействие върху Република България</div><p class="assessment-matrix-note">Цветът отразява съчетанието от вероятност и тежест на последиците: от по-нисък (зелени полета) до по-висок риск (червени полета). Изберете тема, за да видите конкретното прогнозирано развитие.</p></div>`;
+  return `<div class="mx" role="group" aria-label="Матрица на риска"><div class="mx-ylab">Вероятност</div><div class="mx-grid">${rows}<div></div>${[1, 2, 3, 4, 5].map(i => `<div class="mx-x"><span class="mx-full">${E(I[i])}</span><span class="mx-num" aria-hidden="true">${i}</span></div>`).join('')}</div><div class="mx-xlab">Въздействие върху Република България</div><div class="mx-legend"><div><strong>Вероятност (1–5)</strong><ol>${L.slice(1).map(x=>`<li>${E(x)}</li>`).join('')}</ol></div><div><strong>Въздействие (1–5)</strong><ol>${I.slice(1).map(x=>`<li>${E(x)}</li>`).join('')}</ol></div></div><div class="mx-risk-key"><span class="sl">По-нисък риск</span><span class="sm">Среден риск</span><span class="sh">По-висок риск</span></div><ol class="mx-topic-key">${ms.map(m=>`<li><button data-mon="${E(m.id)}">${E(m.title)}</button></li>`).join('')}</ol><p class="assessment-matrix-note">Цветът отразява съчетанието от вероятност и тежест на последиците: от по-нисък (зелени полета) до по-висок риск (червени полета). Изберете тема, за да видите конкретното прогнозирано развитие.</p></div>`;
 }
 
 function monCard(m, big = false) {

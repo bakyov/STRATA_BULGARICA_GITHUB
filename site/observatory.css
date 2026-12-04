@@ -316,3 +316,26 @@ main{max-width:1320px;padding-top:30px}.public-heading h1{font-family:Georgia,se
 
 .approved-fallback-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.approved-fallback-tools .approved-action{position:static!important;width:auto!important;height:auto!important;display:flex;align-items:center;gap:12px;padding:14px!important;background:#fffaf0!important;border:1px solid #d6c6ab!important;min-height:70px;color:#102b33}.approved-fallback-tools .approved-action>span{position:static!important;clip-path:none!important;width:auto;height:auto;white-space:normal}.approved-fallback-tools .approved-symbol svg{width:26px;height:26px}.approved-fallback-tools .approved-copy{flex:1;text-align:left}.approved-fallback-tools .approved-copy strong,.approved-fallback-tools .approved-copy small{display:block}
 @media(max-width:999px){.approved-mobile-art{order:0;display:block;aspect-ratio:1.75;background-image:url('approved-home.png?v=45058ee5');background-size:169% auto;background-position:0 56%}.approved-mobile-heading{order:-1}.approved-tools{order:1}.approved-bottom{order:2}.approved-home{gap:9px}.approved-tools .approved-action{min-height:60px}}
+
+/* Compact matrix: preserve the existing risk classification, expose the scale. */
+.mx{grid-template-columns:22px minmax(0,1fr);min-width:0}
+.mx-num,.mx-legend,.mx-topic-key{display:none}
+.mx-risk-key{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px}
+.mx-risk-key span{padding:5px 9px;border-radius:4px;color:#40382f}
+.mx-risk-key .sl{background:#eef0e6}.mx-risk-key .sm{background:#f6e9d6}.mx-risk-key .sh{background:#f0d2c4}
+.mx .assessment-matrix-note{grid-column:1/-1;font-size:13px;line-height:1.55}
+@media(max-width:700px){
+.mx{grid-template-columns: minmax(0,1fr);gap:8px}
+.mx-ylab{writing-mode:horizontal-tb;transform:none;text-align:left;font-size:13px;font-weight:650}
+.mx-grid{grid-template-columns:20px repeat(5,minmax(0,1fr));gap:3px;min-width:0}
+.mx-xlab{grid-column:1;font-size:13px}
+.mx-full{display:none}.mx-num{display:inline}
+.mx-y,.mx-x{font-size:13px;justify-content:center}
+.mx-c{min-height:44px;padding:3px;gap:3px}
+.mx-dot{min-height:32px;min-width:0;padding:4px 0;font-size:13px;line-height:1.2}
+.mx-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px;line-height:1.5;color:var(--ink);grid-column:1}
+.mx-legend ol{padding-left:20px;margin:6px 0}
+.mx-topic-key{display:block;grid-column:1;padding-left:24px;margin:4px 0;font-size:14px}
+.mx-topic-key li{padding:3px 0}
+.mx-topic-key button{font:inherit;text-align:left;white-space:normal;color:var(--ink);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:36px}
+}
