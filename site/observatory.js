@@ -96,7 +96,54 @@ function monCard(m, big = false) {
 }
 
 /* ---------- Оперативна картина ---------- */
+const renderNav = [
+ ['overview','Начало','',53.6,1.8,5.2,7.3],['briefs','Анализи','',60.6,1.8,6.6,7.3],['decide','Сценарии','',68.4,1.8,7.4,7.3],['resources','Ресурси','',77.0,1.8,6.6,7.3],['about','За проекта','',85.0,1.8,7.6,7.3],['resources','Търсене','',94.0,1.8,4.0,7.3]
+];
+const renderTools = [
+ ['risk','Риск монитор','Ключови заплахи и тенденции',60.1,15.2,32.8,8.9,'radar'],
+ ['intel','Ранно предупреждение','Сигнали за нарастващ риск',60.1,25.1,32.8,8.9,'alert'],
+ ['decide','Сценарии и решения','Възможни развития и стратегически опции',60.1,34.9,32.8,8.9,'clock'],
+ ['treaties','Международно право','Правни основания, прецеденти и последици',60.1,44.7,32.8,8.9,'scale'],
+ ['briefs','Стратегическа картина','Обобщен анализ и изводи за България',60.1,54.4,32.8,8.9,'brief']
+];
+const renderBottom = [
+ ['keyfindings','Ключови изводи','Най-важните тенденции, зависимости и стратегически последици',3.6,78.8,30.3,12.0,'radar'],
+ ['developments','Последни развития','Актуални събития с значение за България и региона',35.7,78.8,30.0,12.0,'brief'],
+ ['riskmatrix','Матрица на риска','Оценка на основните рискове и тяхното въздействие',67.5,78.8,29.3,12.0,'overview']
+];
+let approvedArtReady = false;
+function approvedButton(a, cls) {
+ const [route,label,desc,x,y,w,h,ico] = a;
+ return `<button type="button" class="approved-action ${cls}" data-go="${E(route)}" ${label==='Търсене'?'data-search-focus="1"':''} style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%"><span class="approved-symbol" aria-hidden="true">${ico?icon(ico):''}</span><span class="approved-copy"><strong>${E(label)}</strong>${desc?`<small>${E(desc)}</small>`:''}</span><span class="approved-arrow" aria-hidden="true">›</span></button>`;
+}
 function overview() {
+ if (!approvedArtReady) return fallbackOverview();
+ return `<section class="approved-home" aria-label="STRATA BULGARICA AI">
+ <img class="approved-render" src="approved-home.png" width="1672" height="941" alt="" aria-hidden="true">
+ <div class="approved-mobile-heading"><h1>Светът през перспективата на България</h1></div>
+ <div class="approved-desktop-heading"><h1>Светът през перспективата на България</h1></div>
+ <nav class="approved-nav" aria-label="Основно меню">${renderNav.map(a=>approvedButton(a,'approved-nav-item')).join('')}</nav>
+ <div class="approved-tools" aria-label="Стратегически инструменти">${renderTools.map(a=>approvedButton(a,'approved-tool')).join('')}</div>
+ <div class="approved-mobile-art" aria-hidden="true"></div>
+ <div class="approved-bottom" aria-label="Аналитични прегледи">${renderBottom.map(a=>approvedButton(a,'approved-bottom-item')).join('')}</div>
+ <div class="approved-credit">д-р Г. Бакьов</div>
+ </section>`;
+}
+function keyfindingsPage() {
+ return `${title('','Ключови изводи','Най-важните тенденции, зависимости и стратегически последици за България.')}${statusStrip()}<div class="obs-top">${mons().map(m=>monCard(m)).join('') || empty('Няма публикувани оценки.')}</div>`;
+}
+function developmentsPage() {
+ const tl=ar(A().timeline);
+ return `${title('','Последни развития','Събития с значение за България и региона.')}${statusStrip()}<section class="panel"><ol class="obs-feed">${tl.map(t=>`<li><span>${fmt(t.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(t.monitor)}">${E(mon(t.monitor)?.short || t.monitor_title)}</button><p>${E(t.text)}</p></div></li>`).join('')}</ol>${tl.length?'':empty('Няма публикувани развития.')}</section>`;
+}
+function riskmatrixPage() {
+ return `${title('','Матрица на риска','Вероятност за конкретно развитие и въздействие върху България.')}${statusStrip()}<section class="panel">${matrix()}</section>${link('data-go="risk"','Към всички оценки на риска')}`;
+}
+function resourcesPage() {
+ return `${title('','Ресурси','Официални документи, профили и текущо наблюдение.')}<div class="public-stories"><article class="public-story"><h3>Държави и организации</h3>${link('data-go="entities"','Отвори профилите')}</article><article class="public-story"><h3>Официални документи</h3>${link('data-go="documents"','Отвори документите')}</article><article class="public-story"><h3>Наблюдение на живо</h3><a href="live.html">Отвори наблюдението</a></article></div>`;
+}
+
+function fallbackOverview() {
  const ms=mons(), top=ms.slice(0,3), tl=ar(A().timeline).slice(0,5);
  return `
  ${title('','Светът през перспективата на България','')}
@@ -581,8 +628,9 @@ function render() {
   const active = page === 'entity' ? 'entities' : page === 'brief' ? 'briefs' : page === 'monitor' ? 'risk' : page === 'horizon' ? 'decide' : page;
   $('nav').innerHTML = NAV.filter(([k]) => !['entities','documents','briefs'].includes(k)).map(([k, t, i]) => `<button data-go="${k}" class="${active === k ? 'active' : ''}" ${active === k ? 'aria-current="page"' : ''}>${icon(i)}${E(t)}</button>`).join('');
   const back = history.length && !['overview'].includes(page) ? `<div class="public-breadcrumb"><button data-back="1">← Назад</button></div>` : '';
-  const view = {overview, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
+  const view = {overview, keyfindings:keyfindingsPage, developments:developmentsPage, riskmatrix:riskmatrixPage, resources:resourcesPage, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
   document.body.classList.toggle('strata-home', page === 'overview');
+  document.body.classList.toggle('approved-home-active', page === 'overview' && approvedArtReady);
   $('main').innerHTML = back + view();
   document.title = `STRATA BULGARICA · ${({overview: 'Оперативна картина', risk: 'Риск монитор', monitor: mon(monId)?.title || 'Монитор', horizon: 'Сценарии и хоризонт', decide: 'Решения и сценарии', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
@@ -597,7 +645,7 @@ function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('search').focus(); }
     else if (intelClick(d)) {}
     else if (d.entity) { $('search').value = ''; go('entity', {ent: d.entity}); }
     else if (d.brief) { $('search').value = ''; go('brief', {brief: d.brief}); }
@@ -642,7 +690,13 @@ async function init() {
     return;
   }
   const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
-  try { wsLoad(); wire(); render(); } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
+  try {
+    const artwork = new Image(); artwork.src = 'approved-home.png';
+    await artwork.decode().then(()=>{approvedArtReady=true;},()=>{approvedArtReady=false;});
+    const route = new URLSearchParams(location.search).get('view');
+    if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents'].includes(route)) page=route;
+    wsLoad(); wire(); render();
+  } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }
 init();
 })();
