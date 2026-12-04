@@ -53,7 +53,7 @@ jobs:
                 for(let i=0;i<actual.data.length;i+=4) if(Math.max(Math.abs(actual.data[i]-expected.data[i]),Math.abs(actual.data[i+1]-expected.data[i+1]),Math.abs(actual.data[i+2]-expected.data[i+2]))>10)changed++;
                 assert.ok(changed/(expected.width*expected.height)<0.01,'Desktop must reproduce the approved artwork');
               }
-              for(const route of ['risk','intel','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
+              for(const route of ['risk','intel','decide','treaties','strategic','keyfindings','developments','riskmatrix']){
                 await page.locator('.approved-home :is(.approved-tools,.approved-bottom) [data-go="'+route+'"]').click();
                 await page.locator('main h1').waitFor();
                 assert.deepEqual(await page.locator('#nav button').allTextContents(),['Начало','Анализи','Сценарии','Ресурси','За проекта'],'One consistent navigation');
@@ -82,7 +82,55 @@ jobs:
                 await page.locator('#brand').click();
                 await page.locator('.approved-home').waitFor();
               }
-              await page.locator('.approved-nav [data-go="resources"]').count();
+              const homeMenu=viewport.width===1672?'.approved-nav':'#nav';
+              for(const [route,heading] of [['briefs','Анализи'],['decide','Сценарии и решения'],['resources','Ресурси'],['about','STRATA BULGARICA']]){
+                await page.locator(homeMenu+' [data-go="'+route+'"]').click();
+                await page.locator('main h1').waitFor();
+                assert.equal(await page.locator('main h1').innerText(),heading,'Menu destination '+route);
+                assert.equal(new URL(page.url()).searchParams.get('view'),route,'Shareable URL '+route);
+                await page.locator('#brand').click();
+                await page.locator('.approved-home').waitFor();
+              }
+              if(viewport.width===1672){
+                await page.locator('.approved-nav [data-go="search"]').click();
+                await page.locator('#pageSearch').fill('България');
+                await page.locator('#pageResults [data-entity="BGR"]').click();
+              }else{
+                await page.locator('#search').fill('България');
+                await page.locator('#results [data-entity="BGR"]').click();
+              }
+              await page.locator('main h1').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'entity');
+              assert.equal(new URL(page.url()).searchParams.get('id'),'BGR');
+              await page.reload({waitUntil:'networkidle'});
+              await page.locator('main h1').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('id'),'BGR','Deep link survives reload');
+              await page.locator('#nav [data-go="resources"]').click();
+              await page.locator('.editorial-resources [data-go="documents"]').click();
+              await page.locator('main h1').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'documents');
+              await page.goBack();
+              await page.locator('.editorial-resources').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'resources','Browser Back works');
+              await page.locator('.editorial-resources [data-go="entities"]').click();
+              await page.locator('main [data-entity="BGR"]').first().click();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'entity');
+              await page.locator('#nav [data-go="decide"]').click();
+              await page.locator('main [data-tool="whatif"]').click();
+              assert.equal(new URL(page.url()).searchParams.get('tab'),'whatif');
+              await page.reload({waitUntil:'networkidle'});
+              await page.locator('main [data-tool="whatif"].active').waitFor();
+              await page.locator('#brand').click();
+              await page.locator('.approved-home').waitFor();
+              await page.locator('.approved-home .approved-tools [data-go="intel"]').click();
+              await page.locator('main [data-intel="ach"]').click();
+              assert.equal(new URL(page.url()).searchParams.get('tab'),'ach');
+              await page.locator('main [data-intel="warn"]').click();
+              await page.locator('main [data-wsel]').first().click();
+              await page.locator('#indEditor').waitFor();
+              assert.ok(!(await page.locator('body').innerText()).includes('Оперативна картина'),'No legacy menu name');
+              await page.locator('#brand').click();
+              await page.locator('.approved-home').waitFor();
               await page.goto('http://127.0.0.1:8765/live.html',{waitUntil:'networkidle'});
               await page.locator('#entity option').first().waitFor({state:'attached'});
               assert.deepEqual(await page.locator('#nav a').allTextContents(),['Начало','Анализи','Сценарии','Ресурси','За проекта']);
