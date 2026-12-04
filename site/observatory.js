@@ -92,7 +92,7 @@ function monCard(m, big = false) {
 /* ---------- Оперативна картина ---------- */
 function overview() {
  const ms=mons(), top=ms.slice(0,3), tl=ar(A().timeline).slice(0,5);
- return `<style>.strata-front{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:18px 0}.strata-front button{border:0;text-align:left;padding:22px;min-height:110px;border-radius:2px;white-space:normal;font:inherit;cursor:pointer}.strata-front strong{display:block;font-size:1.5rem;margin-bottom:8px}.strata-front small{font-size:.95rem}.strata-front .lead{grid-row:span 2;background:#263c46;color:#fff;position:relative;overflow:hidden}.strata-front .lead:after{content:'';position:absolute;right:0;bottom:0;width:40%;height:45%;background:#c5ad84;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}.strata-front .risk{background:#963f35;color:#fff}.strata-front .warn{background:#d7c3a0;color:#263c46}.strata-front .scenario{background:#71877a;color:#fff}.strata-front .law{background:#e5ded0;color:#263c46}@media(max-width:600px){.strata-front{grid-template-columns:1fr 1fr}.strata-front .lead{grid-column:span 2;grid-row:auto}.strata-front button{padding:14px}.strata-front strong{font-size:1.15rem}}</style>
+ return `
  ${title('STRATA BULGARICA AI','Светът през перспективата на България','Стратегически анализ и интелигентно прогнозиране')}${statusStrip()}
  <section class="strata-front strata-editorial" aria-label="Стратегически инструменти">
  <div class="strata-art"><svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#e9dcc3"/><g opacity=".85"><path fill="#355c60" d="M0 260L160 90 280 360H0Z"/><path fill="#a34c35" d="M640 0L420 130 640 300Z"/><path fill="#c69a55" d="M0 0L260 0 110 190Z"/><path fill="#78918a" d="M210 360L400 100 640 360Z"/><path fill="#263c46" d="M0 360L190 235 390 360Z"/></g><g fill="none" stroke="#fff9e9" stroke-width="2"><circle cx="330" cy="170" r="65"/><circle cx="330" cy="170" r="110"/><circle cx="330" cy="170" r="150"/><path d="M330 10V330M150 170H510"/></g><circle cx="330" cy="170" r="12" fill="#963f35" stroke="#fff9e9" stroke-width="4"/><text x="350" y="158" fill="#20343b" font-size="21" font-weight="700">България</text></svg><p>Международната среда · България · Стратегически перспективи</p></div>
@@ -633,7 +633,8 @@ async function init() {
     $('main').innerHTML = empty('Данните не могат да бъдат заредени. При локален преглед стартирайте HTTP сървър в папката site.');
     return;
   }
-  document.querySelector('footer span').textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка'; wsLoad(); wire(); render();
+  const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
+  try { wsLoad(); wire(); render(); } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }
 init();
 })();
