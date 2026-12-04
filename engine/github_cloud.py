@@ -41,6 +41,19 @@ def legacy(env):
     for name in ('command_snapshot','pro','doctrine','focus','bulk_corpus','practice','memory','verify','tools_snapshot','release','validate_positions','observatory'):
         run('engine/'+name+'.py',env=env)
 
+def analytical_progress(c, live):
+    """Count durable records, not the bounded public snapshot lists."""
+    count=lambda sql: c.execute(sql).fetchone()[0]
+    totals={
+        'analyses':count("SELECT count(*) FROM jobs WHERE status='completed'"),
+        'pending_questions':count("SELECT count(*) FROM jobs WHERE status='pending'"),
+        'claims':count("SELECT count(*) FROM evidence_notes"),
+        'changes':count("SELECT count(*) FROM changes JOIN sources ON sources.id=changes.source WHERE previous IS NOT NULL"),
+    }
+    entities=live.get('knowledge',{}).get('entities',{})
+    visible={'analyses':len(live.get('analyses',[])), 'pending_questions':len(live.get('pending',[])), 'claims':sum(len(e.get('claims',[])) for e in entities.values()), 'changes':len(live.get('changes',[]))}
+    return totals,visible
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['build','collect','full','task','packet','import-analysis','import-knowledge']);p.add_argument('--entity',default='');p.add_argument('--question',default='');p.add_argument('--job',default='');p.add_argument('--file',default='');p.add_argument('--limit',type=int,default=MAX_BATCH);a=p.parse_args()
     env=os.environ.copy();env['OPENAI_API_KEY']='';env['STRATA_PRIORITY_ONLY']='1';data=Path(env['STRATA_DATA']);source=restore(STATE,data)
@@ -64,12 +77,11 @@ def main():
         run('engine/observatory.py',env=env)
     run('engine/preflight.py',env=env)
     checkpoint(source,STATE)
+    live=json.loads((ROOT/'site/data/vps-live.json').read_text(encoding='utf-8'))
     with sqlite3.connect(STATE) as c:
         stats=dict(c.execute('SELECT status,count(*) FROM sources GROUP BY status'));items=c.execute('SELECT count(*) FROM items').fetchone()[0]
-    live=json.loads((ROOT/'site/data/vps-live.json').read_text(encoding='utf-8'))
-    entities=live.get('knowledge',{}).get('entities',{})
-    progress={'analyses':len(live.get('analyses',[])), 'pending_questions':len(live.get('pending',[])), 'claims':sum(len(e.get('claims',[])) for e in entities.values()), 'changes':len(live.get('changes',[]))}
-    info={'analytical_progress':progress,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Snapshot timestamp, not proof of complete or successful network collection.'}
+        progress,visible=analytical_progress(c,live)
+    info={'analytical_progress':progress,'snapshot_visible_progress':visible,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review.'}
     (ROOT/'site/data/github-status.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
     print(info)
 if __name__=='__main__':main()
