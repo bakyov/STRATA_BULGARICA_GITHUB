@@ -58,7 +58,7 @@ class TestSnapshot(unittest.TestCase):
         def half_review(root):
             b = json.loads((root / 'engine/briefs.json').read_text())
             b['briefs'][0]['status'] = 'reviewed'  # no reviewer or date
-            b['briefs'][1].update(status='reviewed', reviewed_by='Бакьов', reviewed_on='2026-12-04')
+            b['briefs'][1].update(status='reviewed', reviewed_by='Г. Бакьов', reviewed_on='2026-12-04')
             (root / 'engine/briefs.json').write_text(json.dumps(b, ensure_ascii=False))
         o = self.build(half_review)
         self.assertEqual([b['reviewed'] for b in o['briefs']][:2], [False, True])
