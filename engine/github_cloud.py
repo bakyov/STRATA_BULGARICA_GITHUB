@@ -66,7 +66,10 @@ def main():
     checkpoint(source,STATE)
     with sqlite3.connect(STATE) as c:
         stats=dict(c.execute('SELECT status,count(*) FROM sources GROUP BY status'));items=c.execute('SELECT count(*) FROM items').fetchone()[0]
-    info={'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Snapshot timestamp, not proof of complete or successful network collection.'}
+    live=json.loads((ROOT/'site/data/vps-live.json').read_text(encoding='utf-8'))
+    entities=live.get('knowledge',{}).get('entities',{})
+    progress={'analyses':len(live.get('analyses',[])), 'pending_questions':len(live.get('pending',[])), 'claims':sum(len(e.get('claims',[])) for e in entities.values()), 'changes':len(live.get('changes',[]))}
+    info={'analytical_progress':progress,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Snapshot timestamp, not proof of complete or successful network collection.'}
     (ROOT/'site/data/github-status.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
     print(info)
 if __name__=='__main__':main()
