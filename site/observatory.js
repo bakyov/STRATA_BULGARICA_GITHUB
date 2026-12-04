@@ -66,7 +66,7 @@ const TREND = {up: ['↗', 'нараства'], flat: ['→', 'без промя
 const IND = {observed: ['●', 'наблюдава се'], partial: ['◐', 'частично'], not_observed: ['○', 'не се наблюдава']};
 const lterm = l => ar(A().scales?.likelihood).find(x => x.level === l)?.term || '';
 const lrange = l => ar(A().scales?.likelihood).find(x => x.level === l)?.range || '';
-const lchip = l => `<span class="obs-lk l${l}" title="${E(lrange(l))}">${E(lterm(l))}</span>`;
+const lchip = l => `<span class="obs-lk l${l}">Вероятност: ${E(lterm(l))} (${E(lrange(l))})</span>`;
 const ichip = (n, t) => `<span class="obs-im i${n}">въздействие: ${E(t)}</span>`;
 const tchip = t => `<span class="obs-tr ${E(t)}">${E(TREND[t]?.[0] || '')} ${E(TREND[t]?.[1] || '')}</span>`;
 const lkScale = l => `<span class="obs-scale" aria-label="${E(lterm(l))}">${[1,2,3,4,5,6,7].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
@@ -119,7 +119,7 @@ function approvedButton(a, cls) {
 function overview() {
  if (!approvedArtReady) return fallbackOverview();
  return `<section class="approved-home" aria-label="STRATA BULGARICA AI">
- <img class="approved-render" src="approved-home.png" width="1672" height="941" alt="" aria-hidden="true">
+ <img class="approved-render" src="approved-home.png?v=45058ee5" width="1672" height="941" alt="" aria-hidden="true">
  <div class="approved-mobile-heading"><h1>Светът през перспективата на България</h1></div>
  <div class="approved-desktop-heading"><h1>Светът през перспективата на България</h1></div>
  <nav class="approved-nav" aria-label="Основно меню">${renderNav.map(a=>approvedButton(a,'approved-nav-item')).join('')}</nav>
@@ -144,21 +144,7 @@ function resourcesPage() {
 }
 
 function fallbackOverview() {
- const ms=mons(), top=ms.slice(0,3), tl=ar(A().timeline).slice(0,5);
- return `
- ${title('','Светът през перспективата на България','')}
- <section class="strata-front strata-editorial" aria-label="Стратегически инструменти">
- <div class="strata-art"><img src="strategic-art.svg" width="1000" height="540" alt="Художествена композиция на света с България в центъра"><p>България и международната среда</p></div>
- <div class="strata-tools"><button class="risk" data-go="risk"><span class="strata-tool-icon" aria-hidden="true">${icon('radar')}</span><strong>Риск монитор</strong><small>Ключови заплахи и тенденции</small></button>
- <button class="warn" data-go="intel"><span class="strata-tool-icon" aria-hidden="true">${icon('alert')}</span><strong>Ранно предупреждение</strong><small>Сигнали за предстоящи промени</small></button>
- <button class="scenario" data-go="decide"><span class="strata-tool-icon" aria-hidden="true">${icon('clock')}</span><strong>Сценарии и решения</strong><small>Алтернативни развития</small></button>
- <button class="law" data-go="treaties"><span class="strata-tool-icon" aria-hidden="true">${icon('scale')}</span><strong>Международно право</strong><small>Правни основания и практика</small></button>
- <button class="lead" data-go="briefs"><span class="strata-tool-icon" aria-hidden="true">${icon('brief')}</span><strong>Стратегическа картина</strong><small>Изводи за България</small></button></div>
- </section>
- ${statusStrip()}
- <section class="public-section"><h2 class="obs-sec">Ключови изводи</h2><div class="obs-top">${top.map((m,i)=>monCard(m,i===0)).join('') || empty('Няма публикувани оценки.')}</div></section>
- <div class="public-hero obs-hero2"><section class="panel"><h2>Матрица на риска</h2>${matrix()}</section><section class="panel"><h2>Последни развития</h2><ol class="obs-feed">${tl.map(t=>`<li><span>${fmt(t.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(t.monitor)}">${E(mon(t.monitor)?.short || t.monitor_title)}</button><p>${E(t.text)}</p></div></li>`).join('')}</ol></section></div>
- <section class="public-section"><h2>Стратегически анализи</h2><div class="public-stories">${briefs().slice(0,3).map(storyCard).join('')}</div></section><div class="row">${link('data-go="entities"','Държави и организации')}${link('data-go="documents"','Официални източници')}</div>`;
+ return `${title('','Светът през перспективата на България','')}<p role="status">Художествената панорама временно не може да се зареди. Аналитичните инструменти са достъпни.</p><div class="approved-fallback-tools">${renderTools.concat(renderBottom).map(a=>approvedButton(a,'approved-tool')).join('')}</div>`;
 }
 
 /* ---------- Риск монитор ---------- */
@@ -691,8 +677,10 @@ async function init() {
   }
   const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
-    const artwork = new Image(); artwork.src = 'approved-home.png';
-    await artwork.decode().then(()=>{approvedArtReady=true;},()=>{approvedArtReady=false;});
+    for (const suffix of ['', '&retry=1']) {
+      const artwork = new Image(); artwork.src = 'approved-home.png?v=45058ee5'+suffix;
+      try { await artwork.decode(); approvedArtReady=true; break; } catch {}
+    }
     const route = new URLSearchParams(location.search).get('view');
     if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents'].includes(route)) page=route;
     wsLoad(); wire(); render();
