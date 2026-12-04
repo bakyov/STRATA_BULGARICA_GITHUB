@@ -25,7 +25,7 @@ const ICON = {
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.info}</svg>`;
 const NAV = [['overview','Начало','overview'],['briefs','Анализи','brief'],['decide','Сценарии','clock'],['resources','Ресурси','globe'],['about','За проекта','info']];
 
-let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'all', toolTab = 'decisions', decId = null, weights = null, events = new Set(), navId = null, checks = new Set(), docQ = '', docEnt = 'ALL', history = [], returnFocus = null;
+let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'all', toolTab = 'decisions', decId = null, weights = null, events = new Set(), navId = null, checks = new Set(), docQ = '', docEnt = 'ALL', navDepth = 0, returnFocus = null;
 
 const scope = () => obj(D.scope);
 const entities = () => obj(scope().entities);
@@ -105,16 +105,16 @@ function monCard(m, big = false) {
   return `<article class="obs-mon ${big ? 'big' : ''}"><div class="obs-mon-top"><span class="eyebrow">${E(m.area)}</span>${m.stale ? '<span class="label draft">изисква актуализация</span>' : ''}</div><h3>${E(m.title)}</h3>${assessmentContext(m)}<p class="assessment-judgment"><strong>Ключов извод:</strong> ${E(m.judgment)}</p>${m.implications ? `<p class="assessment-implications"><strong>Значение за България:</strong> ${E(m.implications)}</p>` : ''}${link(`data-mon="${E(m.id)}"`, 'Пълен анализ →', big ? 'primary' : '')}</article>`;
 }
 
-/* ---------- Оперативна картина ---------- */
+/* ---------- Начало ---------- */
 const renderNav = [
- ['overview','Начало','',53.6,1.8,5.2,7.3],['briefs','Анализи','',60.6,1.8,6.6,7.3],['decide','Сценарии','',68.4,1.8,7.4,7.3],['resources','Ресурси','',77.0,1.8,6.6,7.3],['about','За проекта','',85.0,1.8,7.6,7.3],['resources','Търсене','',94.0,1.8,4.0,7.3]
+ ['overview','Начало','',53.6,1.8,5.2,7.3],['briefs','Анализи','',60.6,1.8,6.6,7.3],['decide','Сценарии','',68.4,1.8,7.4,7.3],['resources','Ресурси','',77.0,1.8,6.6,7.3],['about','За проекта','',85.0,1.8,7.6,7.3],['search','Търсене','',94.0,1.8,4.0,7.3]
 ];
 const renderTools = [
  ['risk','Риск монитор','Ключови заплахи и тенденции',60.1,15.2,32.8,8.9,'radar'],
  ['intel','Ранно предупреждение','Сигнали за нарастващ риск',60.1,25.1,32.8,8.9,'alert'],
  ['decide','Сценарии и решения','Възможни развития и стратегически опции',60.1,34.9,32.8,8.9,'clock'],
  ['treaties','Международно право','Правни основания, прецеденти и последици',60.1,44.7,32.8,8.9,'scale'],
- ['briefs','Стратегическа картина','Обобщен анализ и изводи за България',60.1,54.4,32.8,8.9,'brief']
+ ['strategic','Стратегическа картина','Обобщен анализ и изводи за България',60.1,54.4,32.8,8.9,'brief']
 ];
 const renderBottom = [
  ['keyfindings','Ключови изводи','Най-важните тенденции, зависимости и стратегически последици',3.6,78.8,30.3,12.0,'radar'],
@@ -138,6 +138,13 @@ function overview() {
  <div class="approved-bottom" aria-label="Аналитични прегледи">${renderBottom.map(a=>approvedButton(a,'approved-bottom-item')).join('')}</div>
  <div class="approved-credit">д-р Г. Бакьов</div>
  </section>`;
+}
+function strategicPage() {
+ const ms=mons();
+ return `${title('','Стратегическа картина','Обобщени оценки на международната среда и значението ѝ за България.')}${statusStrip()}<section class="panel"><h2>Водещи рискове</h2><div class="obs-top">${ms.slice().sort((a,b)=>(b.band*b.impact)-(a.band*a.impact)).slice(0,3).map(m=>monCard(m)).join('') || empty('Няма публикувани оценки.')}</div>${link('data-go="keyfindings"','Всички ключови изводи')}</section><section class="public-section"><h2>Международноправни анализи</h2><div class="public-stories">${briefs().slice(0,3).map(storyCard).join('')}</div>${link('data-go="briefs"','Всички анализи')}</section>`;
+}
+function searchPage() {
+ return `${title('','Търсене','Намерете конкретен риск, държава, международен договор, анализ или документ.')}<section class="panel"><label class="editorial-search-label" for="pageSearch">Търсене в STRATA</label><input id="pageSearch" type="search" value="${E($('search').value)}" placeholder="Например: България, Черно море" autocomplete="off"><div id="pageResults" class="editorial-search-results" aria-live="polite"></div></section>`;
 }
 function keyfindingsPage() {
  return `${title('','Ключови изводи','Най-важните тенденции, зависимости и стратегически последици за България.')}${statusStrip()}<div class="obs-top">${mons().map(m=>monCard(m)).join('') || empty('Няма публикувани оценки.')}</div>`;
@@ -325,7 +332,7 @@ function wsImport(file) {
 }
 function intelClick(d) {
   const y = window.scrollY, keep = () => { render(); window.scrollTo(0, y); };
-  if (d.intel) { intelTab = d.intel; wsMsg = ''; render(); }
+  if (d.intel) { intelTab = d.intel; wsMsg = ''; window.history.replaceState(navState(),'',navUrl()); render(); }
   else if (d.wsel) { warnSel = d.wsel; render(); $('indEditor')?.scrollIntoView({block: 'start'}); }
   else if (d.print) printDoc(d.print === 'bulletin' ? bulletinHTML() : productHTML(mon(d.print)));
   else if (d.wsexport) wsExport();
@@ -422,7 +429,7 @@ function entitiesPage() {
   const pc = obj(D.party_counts);
   return `${title('Обхват', 'Държави и Европейски съюз', 'Дванадесет субекта с договорна таблица: Република България, съседните държави, постоянните членове на Съвета за сигурност на ООН и Европейският съюз.')}${statusStrip()}
   ${ar(scope().groups).map(g => `<section class="public-section"><h2>${E(g.name)}</h2><div class="public-actions">${ar(g.members).map(k => { const c = pc[k] || {}; return `<button class="public-action" data-entity="${E(k)}">${icon(k === 'EUR' ? 'scale' : 'flag')}<strong>${E(fullName(k))}</strong><small>Страна по ${c.party ?? 0} от ${c.of ?? 0} договора в извадката</small><span aria-hidden="true">→</span></button>`; }).join('')}</div></section>`).join('')}
-${registrySection()}`;
+${link('data-go="resources"','Към всички ресурси')}`;
 }
 
 function apiTable(R) {
@@ -452,7 +459,7 @@ function registrySection() {
   return `<section class="public-section"><div class="eyebrow">Разширен обхват на наблюдение</div><h2>Регистър на наблюдаваните субекти</h2>
   <p class="muted">${E(tot.actors)} субекта и ${E(tot.sources)} определени източника, от които ${E(tot.configured)} вече имат конфигурация в двигателя. ${E(R.note)}</p>
   <p class="muted">Проверени източници: ${E(obj(R.live).ok)} отговарят, ${E(obj(R.live).bad)} имат пречка, ${E(obj(R.live).unchecked)} още не са проверявани. Събрани материали: ${E(R.items_total || 0)}.${R.generated ? ' Последно обновяване: ' + fmt(R.generated.slice(0, 10)) : ' Автоматичното събиране още не е пускано в GitHub.'}</p>
-  ${R.generated && (Date.now() - Date.parse(R.generated)) > 12 * 3600e3 ? `<p class="obs-note"><strong>Внимание:</strong> автоматичното наблюдение не е обновявало данните повече от дванадесет часа (последно ${fmt(R.generated.slice(0, 10))}). Проверете раздела Actions в GitHub.</p>` : ''}
+  ${R.generated && (Date.now() - Date.parse(R.generated)) > 12 * 3600e3 ? `<p class="obs-note"><strong>Внимание:</strong> автоматичното наблюдение не е обновявало данните повече от дванадесет часа (последно ${fmt(R.generated.slice(0, 10))}). Някои записи може да не отразяват последните развития.</p>` : ''}
   ${ar(R.warnings).length ? `<details class="obs-details"><summary>Предупреждения за изправни източници: ${ar(R.warnings).length}</summary><ul>${ar(R.warnings).map(x => `<li><strong>${E(x.name)}</strong>: ${ext(x.url, x.url)}, ${x.warn.map(w => E(WN[w] || w)).join(', ')}</li>`).join('')}</ul></details>` : ''}
   ${ar(R.alerts).length ? `<details class="obs-details"><summary>Източници, които не отговарят: ${ar(R.alerts).length}</summary><ul>${ar(R.alerts).map(x => `<li><strong>${E(x.name)}</strong>: ${ext(x.url, x.url)}, ${E((HS[x.state] || [0, x.state])[1])}, ${E(x.fails)} проверки подред</li>`).join('')}</ul></details>` : ''}
   <div class="obs-legend">${Object.entries(obj(R.tiers)).map(([k, v]) => `<span><strong>Степен ${E(k)}</strong> ${E(v)}</span>`).join('')}</div>
@@ -603,49 +610,75 @@ function aboutPage() {
 }
 
 /* ---------- Търсене, навигация ---------- */
-function searchResults() {
-  const q = norm($('search').value.trim()); const box = $('results');
-  if (q.length < 2) { box.hidden = true; return; }
+function searchResults(full=false) {
+  const q = norm($('search').value.trim()); const box = $(full?'pageResults':'results'); if(!box)return;
+  if (q.length < 2) { if(full){box.innerHTML='<p class="muted">Въведете поне две букви.</p>';box.hidden=false;}else box.hidden=true;return; }
   const hits = [
     ...Object.keys(entities()).filter(k => norm(fullName(k) + ' ' + name(k) + ' ' + k).includes(q)).map(k => [`data-entity="${E(k)}"`, fullName(k), 'Държава или организация']),
     ...mons().filter(m => norm(m.title + ' ' + m.area + ' ' + m.question).includes(q)).map(m => [`data-mon="${E(m.id)}"`, m.title, 'Риск монитор · ' + m.area]),
     ...instruments().filter(i => norm(i.title + ' ' + i.ref).includes(q)).map(i => [`data-inst="${E(i.id)}"`, i.title, 'Международен договор']),
     ...briefs().filter(b => norm(b.title + ' ' + b.fact?.text).includes(q)).map(b => [`data-brief="${E(b.id)}"`, b.title, 'Аналитична справка']),
     ...docs().filter(d => norm(d.title + ' ' + d.issuer).includes(q)).slice(0, 8).map(d => [`data-doc="${E(d.id)}"`, d.title, d.issuer])];
-  box.innerHTML = hits.slice(0, 16).map(([a, t, s]) => `<button ${a}>${E(t)}<small>${E(s)}</small></button>`).join('') || '<p class="muted">Няма резултати.</p>';
+  box.innerHTML = hits.slice(0, full?50:16).map(([a, t, s]) => `<button ${a}>${E(t)}<small>${E(s)}</small></button>`).join('') || '<p class="muted">Няма резултати.</p>';
   box.hidden = false;
 }
 function drawer(t, html) { returnFocus = document.activeElement; $('drawerTitle').textContent = t; $('drawerBody').innerHTML = html; $('drawer').hidden = false; $('shade').hidden = false; $('close').focus(); }
 function closeDrawer() { if ($('drawer').hidden) return; $('drawer').hidden = true; $('shade').hidden = true; returnFocus?.focus?.(); }
 
 function render() {
-  const active = ['risk','monitor','intel','keyfindings','developments','riskmatrix','brief','briefs'].includes(page) ? 'briefs' : ['decide','horizon'].includes(page) ? 'decide' : ['entities','entity','documents','treaties','resources'].includes(page) ? 'resources' : page;
+  const active = ['risk','monitor','intel','keyfindings','developments','riskmatrix','brief','briefs','strategic'].includes(page) ? 'briefs' : ['decide','horizon'].includes(page) ? 'decide' : ['entities','entity','documents','treaties','resources'].includes(page) ? 'resources' : page;
   $('nav').innerHTML = NAV.map(([k,t,i]) => `<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${E(t)}</button>`).join('');
-  const back = page !== 'overview' ? `<div class="public-breadcrumb"><button data-go="overview">Начало</button>${history.length ? '<button data-back="1">← Назад</button>' : ''}</div>` : '';
-  const view = {overview, keyfindings:keyfindingsPage, developments:developmentsPage, riskmatrix:riskmatrixPage, resources:resourcesPage, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
+  const back = page !== 'overview' && navDepth > 0 ? '<div class="public-breadcrumb"><button data-back="1">← Назад</button></div>' : '';
+  const view = {overview, strategic:strategicPage, search:searchPage, keyfindings:keyfindingsPage, developments:developmentsPage, riskmatrix:riskmatrixPage, resources:resourcesPage, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
   document.body.classList.toggle('strata-home', page === 'overview');
   document.body.classList.toggle('approved-home-active', page === 'overview' && approvedArtReady);
   $('main').innerHTML = back + view();
-  document.title = `STRATA BULGARICA · ${({overview: 'Начало', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Риск монитор', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и решения', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
+  if(page==='search') searchResults(true);
+  document.title = `STRATA BULGARICA · ${({overview: 'Начало', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Риск монитор', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и решения', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта', strategic:'Стратегическа картина', search:'Търсене'})[page] || ''}`;
 }
-function go(p, opts = {}) {
-  history.push({page, ent, briefId, monId});
-  if (p.startsWith('entity:')) { ent = p.slice(7); p = 'entity'; }
-  if (opts.ent) ent = opts.ent; if (opts.brief) briefId = opts.brief; if (opts.mon) monId = opts.mon;
-  page = p; closeDrawer(); $('results').hidden = true; render(); window.scrollTo({top: 0, behavior: 'instant'});
+const ROUTES = new Set(['overview','strategic','search','keyfindings','developments','riskmatrix','resources','risk','monitor','horizon','decide','intel','entities','entity','treaties','briefs','brief','documents','about']);
+function navState(){return {strata:true,depth:navDepth,page,ent,briefId,monId,toolTab,intelTab,warnSel,docEnt};}
+function navUrl(){
+ const u=new URL(location.href);
+ ['view','id','tab','country'].forEach(k=>u.searchParams.delete(k));
+ if(page!=='overview')u.searchParams.set('view',page);
+ if(page==='monitor'&&monId)u.searchParams.set('id',monId);
+ if(page==='brief'&&briefId)u.searchParams.set('id',briefId);
+ if(page==='entity')u.searchParams.set('id',ent);
+ if(page==='decide'&&toolTab!=='decisions')u.searchParams.set('tab',toolTab);
+ if(page==='intel'&&intelTab!=='warn')u.searchParams.set('tab',intelTab);
+ if(page==='documents'&&docEnt!=='ALL')u.searchParams.set('country',docEnt);
+ return u.pathname+u.search+u.hash;
+}
+function restoreNav(state){
+ if(!state?.strata)return;
+ ({page,ent,briefId,monId,toolTab,intelTab,warnSel,docEnt}=state);
+ navDepth=state.depth||0;
+ closeDrawer();$('results').hidden=true;render();window.scrollTo(0,0);
+}
+function go(p,opts={}){
+ if(p.startsWith('entity:')){opts.ent=p.slice(7);p='entity';}
+ if(!ROUTES.has(p))return;
+ const prev=navState();
+ if(opts.ent)ent=opts.ent;if(opts.brief)briefId=opts.brief;if(opts.mon)monId=opts.mon;
+ page=p;closeDrawer();$('results').hidden=true;
+ if(prev.page!==page||prev.ent!==ent||prev.briefId!==briefId||prev.monId!==monId){navDepth++;window.history.pushState(navState(),'',navUrl());}
+ else window.history.replaceState(navState(),'',navUrl());
+ render();window.scrollTo(0,0);
+ if(page==='search')$('pageSearch')?.focus();
 }
 
 function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('search').focus(); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('pageSearch')?.focus(); }
     else if (intelClick(d)) {}
     else if (d.entity) { $('search').value = ''; go('entity', {ent: d.entity}); }
     else if (d.brief) { $('search').value = ''; go('brief', {brief: d.brief}); }
     else if (d.mon) { $('search').value = ''; go('monitor', {mon: d.mon}); }
     else if (d.area) { areaF = d.area; render(); }
-    else if (d.tool) { toolTab = d.tool; render(); }
+    else if (d.tool) { toolTab = d.tool; window.history.replaceState(navState(),'',navUrl()); render(); }
     else if (d.dec) { decId = d.dec; render(); }
     else if (d.wreset) { weights = null; render(); }
     else if (d.evreset) { events.clear(); render(); }
@@ -655,14 +688,16 @@ function wire() {
     else if (d.doc) { const x = docs().find(z => z.id === d.doc); $('results').hidden = true; if (x) drawer(x.title, docCard(x)); }
     else if (d.docsFor) { docEnt = d.docsFor; docQ = ''; go('documents'); }
     else if (d.export) exportBrief(d.export);
-    else if (d.back) { const p = history.pop(); if (p) ({page, ent, briefId, monId} = p); render(); window.scrollTo(0, 0); }
+    else if (d.back) { if(navDepth>0)window.history.back();else go('overview'); }
     else if (b.id === 'close') closeDrawer();
     else if (b.id === 'brand') go('overview');
     else if (b.id === 'info' || b.id === 'method') go('about');
   });
   $('shade').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('results').hidden = true; } });
-  $('search').addEventListener('input', searchResults);
+  $('search').addEventListener('input', ()=>searchResults(false));
+  document.addEventListener('input',e=>{if(e.target.id==='pageSearch'){$('search').value=e.target.value;searchResults(true);}});
+  window.addEventListener('popstate',e=>restoreNav(e.state));
   document.addEventListener('input', e => { if (e.target.id === 'docQ') { docQ = e.target.value; const pos = e.target.selectionStart; render(); const el = $('docQ'); el.focus(); el.setSelectionRange(pos, pos); } });
   document.addEventListener('submit', e => { if (e.target.dataset?.form) { e.preventDefault(); intelSubmit(e.target); } });
   document.addEventListener('change', e => { const t = e.target, y = window.scrollY;
@@ -689,8 +724,16 @@ async function init() {
       const artwork = new Image(); artwork.src = 'approved-home.png?v=45058ee5'+suffix;
       try { await artwork.decode(); approvedArtReady=true; break; } catch {}
     }
-    const route = new URLSearchParams(location.search).get('view');
-    if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents'].includes(route)) page=route;
+    const params=new URLSearchParams(location.search), route=params.get('view'), id=params.get('id'), tab=params.get('tab');
+    if(ROUTES.has(route))page=route;
+    if(page==='monitor'){if(mon(id))monId=id;else page='risk';}
+    if(page==='brief'){if(briefs().some(b=>b.id===id))briefId=id;else page='briefs';}
+    if(page==='entity'){if(entities()[id])ent=id;else page='entities';}
+    if(page==='decide'&&['decisions','whatif','horizon'].includes(tab))toolTab=tab;
+    if(page==='intel'&&['warn','ach','reports'].includes(tab))intelTab=tab;
+    if(page==='documents'&&entities()[params.get('country')])docEnt=params.get('country');
+    navDepth=window.history.state?.strata?window.history.state.depth||0:0;
+    window.history.replaceState(navState(),'',navUrl());
     wsLoad(); wire(); render();
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }
