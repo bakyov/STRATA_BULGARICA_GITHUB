@@ -306,3 +306,10 @@ main{max-width:1320px;padding-top:30px}.public-heading h1{font-family:Georgia,se
   .approved-bottom-item:nth-child(3){border-bottom-color:#5e6937}
 }
 @media(prefers-reduced-motion:reduce){.approved-action{transition:none}}
+
+@media(min-width:1000px){
+  .approved-home{overflow:hidden}
+  .approved-nav,.approved-tools,.approved-bottom{position:absolute;inset:0;display:block;background:transparent!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none}
+  .approved-action{pointer-events:auto}
+  body.approved-home-active>main{border:0!important;line-height:0}
+}
