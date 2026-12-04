@@ -56,6 +56,27 @@ def ingest(c,reg,data):
     a=string(x.get('actor') or e,500); ls=string(x.get('legal_status') or 'неустановен',500); bg=string(x.get('bg_relevance') or 'неоценено',3000)
     ident=key(e,k,i,p,loc,day,a,ls,bg)
     c.execute('INSERT OR IGNORE INTO evidence_notes VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(ident,e,k,i,p,day,a,ls,loc,bg,'unreviewed',utc()))
+   elif t=='analysis':
+    # Standalone scoped synthesis or completion of an existing pending question.
+    ids=evidence(c,reg,e,x['evidence_ids'])
+    q=string(x['question'],2000); body=string(x['analysis'],100000)
+    ident=x.get('job_id') or key('analysis',e,q,*sorted(ids))[:16]
+    old=c.execute('SELECT entity,question,status,result FROM jobs WHERE id=?',(ident,)).fetchone()
+    sources=[]
+    for i in ids:
+     row=c.execute('SELECT id,title,url FROM items WHERE id=?',(i,)).fetchone()
+     sources.append(dict(zip(('id','title','url'),row)))
+    result=json.dumps({'analysis':body,'evidence_ids':ids,'sources':sources,'status':'imported_unreviewed'},ensure_ascii=False)
+    if old:
+     if old[0]!=e or old[1]!=q: raise ValueError('analysis job identity mismatch')
+     if old[2]=='completed':
+      if json.loads(old[3])!=json.loads(result): raise ValueError('completed analysis cannot be overwritten')
+     elif old[2]=='pending':
+      c.execute("UPDATE jobs SET status='completed',result=?,completed=? WHERE id=?",(result,utc(),ident))
+     else: raise ValueError('invalid analysis job state')
+    elif x.get('job_id'): raise ValueError('unknown analysis job')
+    else:
+     c.execute('INSERT INTO jobs(id,entity,question,created,status,result,completed) VALUES(?,?,?,?,?,?,?)',(ident,e,q,utc(),'completed',result,utc()))
    elif t=='vote':
     res=string(x['resolution'],200); v=x['vote']; day=date(x['day']); src=url(x['source'])
     if v not in VOTES: raise ValueError('invalid vote')
