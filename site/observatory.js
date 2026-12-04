@@ -91,19 +91,19 @@ function monCard(m, big = false) {
 
 /* ---------- Оперативна картина ---------- */
 function overview() {
-  const ms = mons(), top = ms.slice(0, 3), tl = ar(A().timeline).slice(0, 8), cal = ar(A().calendar);
-  return `${title('STRATA BULGARICA · стратегически анализ', 'Оперативна картина', 'Рисковете за Република България, тяхното развитие и международноправните им измерения.')}${statusStrip()}
-  ${warnBanner(true)}
-  <section class="public-section"><h2 class="obs-sec">Ключови изводи</h2><div class="obs-top">${top.map((m, i) => monCard(m, i === 0)).join('')}</div></section>
-  <div class="public-hero obs-hero2">
-   <section class="panel"><div class="heading"><div><h2>Матрица на риска</h2><p class="muted">${ms.length} монитора. Позицията отразява вероятността на неблагоприятното развитие и въздействието му върху България.</p></div>${link('data-go="risk"', 'Риск монитор →')}</div>${matrix()}</section>
-   <section class="panel"><h2>Последни развития</h2><ol class="obs-feed">${tl.map(t => `<li><span>${fmt(t.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(t.monitor)}">${E(mon(t.monitor)?.short || t.monitor_title)}</button><p>${E(t.text)}</p></div></li>`).join('')}</ol></section>
-  </div>
-  <div class="public-hero public-country-data">
-   <section class="panel"><h2>Всички монитори</h2><div class="obs-rank">${ms.map(m => `<button class="obs-rank-row" data-mon="${E(m.id)}"><span>${E(m.title)}</span>${lkScale(m.likelihood)}<small>${E(m.likelihood_term)} · ${E(m.impact_term)}</small><b class="${E(m.trend)}">${E(TREND[m.trend][0])}</b></button>`).join('')}</div></section>
-   <section class="panel"><h2>Предстоящи дати</h2>${cal.length ? `<ol class="obs-feed cal">${cal.map(c => `<li><span>${fmt(c.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(c.monitor)}">${E(mon(c.monitor)?.short || '')}</button><p>${E(c.text)}</p></div></li>`).join('')}</ol>` : empty('Няма въведени дати.')}${link('data-go="decide" data-tool="horizon"', 'Сценарии и хоризонт →')}</section>
-  </div>
-  <section class="public-section"><div class="heading"><h2>Анализи</h2>${link('data-go="briefs"', 'Всички анализи →')}</div><div class="public-stories">${briefs().slice(0, 3).map(storyCard).join('')}</div></section>`;
+ const ms=mons(), top=ms.slice(0,3), tl=ar(A().timeline).slice(0,5);
+ return `<style>.strata-front{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:18px 0}.strata-front button{border:0;text-align:left;padding:22px;min-height:110px;border-radius:2px;white-space:normal;font:inherit;cursor:pointer}.strata-front strong{display:block;font-size:1.5rem;margin-bottom:8px}.strata-front small{font-size:.95rem}.strata-front .lead{grid-row:span 2;background:#263c46;color:#fff;position:relative;overflow:hidden}.strata-front .lead:after{content:'';position:absolute;right:0;bottom:0;width:40%;height:45%;background:#c5ad84;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}.strata-front .risk{background:#963f35;color:#fff}.strata-front .warn{background:#d7c3a0;color:#263c46}.strata-front .scenario{background:#71877a;color:#fff}.strata-front .law{background:#e5ded0;color:#263c46}@media(max-width:600px){.strata-front{grid-template-columns:1fr 1fr}.strata-front .lead{grid-column:span 2;grid-row:auto}.strata-front button{padding:14px}.strata-front strong{font-size:1.15rem}}</style>
+ ${title('STRATA BULGARICA AI','Светът през перспективата на България','Стратегически анализ и интелигентно прогнозиране')}${statusStrip()}
+ <section class="strata-front" aria-label="Стратегически инструменти">
+ <button class="lead" data-go="briefs"><strong>Стратегическа картина</strong><small>Какво се променя и защо е важно за България?</small></button>
+ <button class="risk" data-go="risk"><strong>Risk Monitor</strong><small>Вероятност, въздействие и тенденции</small></button>
+ <button class="warn" data-go="intel"><strong>Early Warning</strong><small>Сигнали за предстоящи промени</small></button>
+ <button class="scenario" data-go="decide"><strong>Scenario Lab</strong><small>Алтернативни развития и решения</small></button>
+ <button class="law" data-go="treaties"><strong>Международно право</strong><small>Правни основания и държавна практика</small></button>
+ </section>
+ <section class="public-section"><h2 class="obs-sec">Ключови изводи</h2><div class="obs-top">${top.map((m,i)=>monCard(m,i===0)).join('') || empty('Няма публикувани оценки.')}</div></section>
+ <div class="public-hero obs-hero2"><section class="panel"><h2>Матрица на риска</h2>${matrix()}</section><section class="panel"><h2>Последни развития</h2><ol class="obs-feed">${tl.map(t=>`<li><span>${fmt(t.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(t.monitor)}">${E(mon(t.monitor)?.short || t.monitor_title)}</button><p>${E(t.text)}</p></div></li>`).join('')}</ol></section></div>
+ <section class="public-section"><h2>Стратегически анализи</h2><div class="public-stories">${briefs().slice(0,3).map(storyCard).join('')}</div></section><div class="row">${link('data-go="entities"','Държави и организации')}${link('data-go="documents"','Официални източници')}</div>`;
 }
 
 /* ---------- Риск монитор ---------- */
@@ -535,7 +535,7 @@ function aboutPage() {
   const a = obj(scope().author), r = obj(D.release);
   return `${title('За проекта', 'STRATA BULGARICA', scope().subtitle)}
   <section class="panel"><h2>Изкуствен интелект и алгоритмични методи</h2><p>Аналитичните оценки (ключов извод, вероятност, въздействие, сценарии и препоръки) са изготвени с помощта на изкуствен интелект въз основа на открити източници и подлежат на преглед от автора. Нивата на предупреждение, кодовете за оценка на източниците, подреждането на матрицата, сравнението на вариантите, правилата „какво ако“ и анализът на конкуриращи се хипотези се изчисляват по прозрачни и възпроизводими правила, посочени в раздела за методиката. Изкуственият интелект не взема решения вместо аналитика.</p></section>
-  <section class="panel obs-author"><div class="eyebrow">Автор и отговорност</div><h2>${E(a.name)}</h2>${a.affiliation ? `<p>${E(a.affiliation)}</p>` : ''}<p class="muted">${E(a.role)}</p>${a.disclaimer ? `<p>${E(a.disclaimer)}</p>` : ''}${a.contact ? `<p>Сигнали за грешки: <a href="mailto:${E(a.contact)}">${E(a.contact)}</a></p>` : ''}</section>
+  <section class="panel obs-author"><div class="eyebrow">Автор и отговорност</div><h2>д-р Г. Бакьов</h2>${a.affiliation ? `<p>${E(a.affiliation)}</p>` : ''}<p class="muted">${E(a.role)}</p>${a.disclaimer ? `<p>${E(a.disclaimer)}</p>` : ''}${a.contact ? `<p>Сигнали за грешки: <a href="mailto:${E(a.contact)}">${E(a.contact)}</a></p>` : ''}</section>
   <div class="public-hero public-country-data">
    <section class="panel"><h2>Какво съдържа</h2><ul><li><strong>Данни от депозитаря:</strong> подписи, ратификации, присъединявания, правоприемства, избрани резерви и декларации, с препратка към официалната справка.</li><li><strong>Поименни гласувания:</strong> пилотна извадка от три резолюции на Общото събрание; пълната серия и оценките на идеалните точки се добавят при зареждане.</li><li><strong>Официални документи:</strong> ${docs().length} подбрани документа с резюме и ограничения.</li><li><strong>Аналитични справки:</strong> авторски тълкувания по единен образец, с ясно отбелязан статус на преглед.</li></ul></section>
    <section class="panel"><h2>Какво не се показва</h2><ul>${Object.values(obj(D.excluded)).map(t => `<li>${E(t)}</li>`).join('')}<li>${D.positions_module?.visible ? 'Модулът за държавни позиции е валидиран.' : 'Модулът за автоматично разпознаване на държавни позиции не се показва до валидиране върху ръчно анотирана извадка.'}</li></ul></section>
@@ -549,7 +549,7 @@ function aboutPage() {
    <table class="obs-table"><thead><tr><th>Достоверност</th><th>Значение</th></tr></thead><tbody>${ar(IN().credibility).map(x => `<tr><td><strong>${E(x.code)}</strong></td><td>${E(x.term)}</td></tr>`).join('')}</tbody></table></div>
    <p><strong>Нива на предупреждение.</strong> ${E(IN().warning_rule)}</p><p class="muted">Анализът на конкуриращи се хипотези отчита за всяка хипотеза претеглените несъвместими доказателства; доказателства, еднакво съвместими с всички хипотези, не влияят на резултата.</p>
    <p><strong>Сигурност.</strong> Самостоятелният файл STRATA_BULGARICA.html работи без връзка с интернет и без сървър, не зарежда външни ресурси и не изпраща данни. Собствените донесения и промени се пазят само в браузъра на аналитика.</p></section>
-  <section class="panel"><h2>Готовност за публично представяне</h2><p class="muted">Изпълнени ${r.passed || 0} от ${r.total || 0} условия. STRATA BULGARICA не се представя като завършен аналитичен продукт, докато не са изпълнени всички.</p><ul class="obs-gates">${gates().map(g => `<li class="${g.passed ? 'ok' : ''}"><span aria-hidden="true">${g.passed ? '✓' : '○'}</span>${E(g.label)}</li>`).join('')}</ul></section>
+  
   <section class="panel"><h2>Поправки и условия</h2><p>${E(scope().corrections)}</p><p class="muted">${E(scope().licence)}</p><p class="muted">Последно изграждане на данните: ${fmt(D.built)}</p></section>`;
 }
 
@@ -571,7 +571,7 @@ function closeDrawer() { if ($('drawer').hidden) return; $('drawer').hidden = tr
 
 function render() {
   const active = page === 'entity' ? 'entities' : page === 'brief' ? 'briefs' : page === 'monitor' ? 'risk' : page === 'horizon' ? 'decide' : page;
-  $('nav').innerHTML = NAV.map(([k, t, i]) => `<button data-go="${k}" class="${active === k ? 'active' : ''}" ${active === k ? 'aria-current="page"' : ''}>${icon(i)}${E(t)}</button>`).join('');
+  $('nav').innerHTML = NAV.filter(([k]) => !['entities','documents','briefs'].includes(k)).map(([k, t, i]) => `<button data-go="${k}" class="${active === k ? 'active' : ''}" ${active === k ? 'aria-current="page"' : ''}>${icon(i)}${E(t)}</button>`).join('');
   const back = history.length && !['overview'].includes(page) ? `<div class="public-breadcrumb"><button data-back="1">← Назад</button></div>` : '';
   const view = {overview, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
   $('main').innerHTML = back + view();
@@ -632,7 +632,7 @@ async function init() {
     $('main').innerHTML = empty('Данните не могат да бъдат заредени. При локален преглед стартирайте HTTP сървър в папката site.');
     return;
   }
-  wsLoad(); wire(); render();
+  document.querySelector('footer span').textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка'; wsLoad(); wire(); render();
 }
 init();
 })();
