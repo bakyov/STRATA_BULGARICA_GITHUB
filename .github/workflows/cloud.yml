@@ -1,5 +1,11 @@
 name: STRATA Cloud
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'engine/**'
+      - '.github/workflows/cloud.yml'
   schedule:
     - cron: '17 0-2,4-23 * * *'
     - cron: '17 3 * * *'
@@ -54,7 +60,7 @@ jobs:
         run: |
           if [ "$EVENT" = schedule ]; then
             if [ "$CRON" = '17 3 * * *' ]; then MODE=full; else MODE=collect; fi
-          else MODE="$INPUT_MODE"; fi
+          else MODE="${INPUT_MODE:-build}"; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
       - name: Run cloud engine
@@ -89,6 +95,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: github-pages-${{ github.run_attempt }}
   deploy:
     needs: engine
     if: needs.engine.outputs.publish == 'true'
@@ -103,3 +110,5 @@ jobs:
     steps:
       - id: dep
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
