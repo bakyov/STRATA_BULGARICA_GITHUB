@@ -16,7 +16,12 @@ class CloudTests(unittest.TestCase):
         w=(ROOT/'.github/workflows/cloud.yml').read_text()
         for marker in ('STRATA_PUBLIC_OK', '!github.event.repository.private', 'cancel-in-progress: false', 'contents: write', 'actions/deploy-pages@v4'):
             self.assertIn(marker,w)
-        self.assertEqual({p.name for p in (ROOT/'.github/workflows').glob('*.yml')},{'cloud.yml','tests.yml'})
+        self.assertEqual({p.name for p in (ROOT/'.github/workflows').glob('*.yml')},{'cloud.yml','tests.yml','browser-preview.yml'})
+        preview=(ROOT/'.github/workflows/browser-preview.yml').read_text()
+        for forbidden in ('schedule:', 'contents: write', 'pages: write', 'id-token: write', 'actions/deploy-pages', 'git push'):
+            self.assertNotIn(forbidden,preview)
+        self.assertIn("branches: ['redesign/editorial-preview']",preview)
+        self.assertIn('contents: read',preview)
     def test_collection_schedule_and_batch_bound(self):
         w=(ROOT/'.github/workflows/cloud.yml').read_text()
         for cron in ('2,17,32,47 0-2,4-23 * * *', '2,32,47 3 * * *', '17 3 * * *'):
