@@ -1,0 +1,120 @@
+{
+  "start_year": 1945,
+  "crossref_topics": [
+    "international law",
+    "international relations",
+    "foreign policy",
+    "international organizations",
+    "law of treaties",
+    "international human rights law",
+    "Bulgaria foreign policy"
+  ],
+  "crossref_pages_per_run": 8,
+  "crossref_rows": 100,
+  "crossref_max_per_topic_year": 500,
+  "indicators_per_run": 2,
+  "indicators": {
+    "SP.POP.TOTL": "Население",
+    "NY.GDP.MKTP.CD": "БВП (текущи USD)",
+    "NY.GDP.PCAP.CD": "БВП на човек (текущи USD)",
+    "NY.GDP.MKTP.KD.ZG": "Ръст на БВП (%)",
+    "FP.CPI.TOTL.ZG": "Инфлация (%)",
+    "NE.TRD.GNFS.ZS": "Търговия (% от БВП)",
+    "BX.KLT.DINV.WD.GD.ZS": "ПЧИ, нетен приток (% от БВП)",
+    "MS.MIL.XPND.GD.ZS": "Военни разходи (% от БВП)",
+    "EG.IMP.CONS.ZS": "Нетен внос на енергия (% от потреблението)",
+    "SL.UEM.TOTL.ZS": "Безработица (%)",
+    "SP.DYN.LE00.IN": "Очаквана продължителност на живота (години)",
+    "IT.NET.USER.ZS": "Потребители на интернет (% от населението)",
+    "GOV_WGI_PV_EST": "Политическа стабилност · WGI (възприятия, не прогноза)"
+  },
+  "feeds": [
+    {
+      "id": "eu-council",
+      "name": "Съвет на ЕС",
+      "country": "Европейски съюз",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx"
+    },
+    {
+      "id": "un-geneva",
+      "name": "ООН – Женева",
+      "country": "ООН",
+      "url": "https://www.ungeneva.org/news-media/press-releases-list/rss.xml"
+    },
+    {
+      "id": "un-news",
+      "name": "UN News",
+      "country": "ООН",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml"
+    },
+    {
+      "id": "ec-press",
+      "name": "Европейска комисия",
+      "country": "Европейски съюз",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en"
+    }
+  ],
+  "archives": [
+    {
+      "id": "bg-mfa",
+      "name": "МВнР",
+      "country": "България",
+      "url": "https://www.mfa.bg/bg/news/",
+      "pattern": "^/bg/news/[0-9]+/?$"
+    },
+    {
+      "id": "bg-government",
+      "name": "Министерски съвет",
+      "country": "България",
+      "url": "https://www.government.bg/bg/prestsentar/novini",
+      "pattern": "^/bg/prestsentar/novini/[^/]+/?$",
+      "page_param": "page"
+    },
+    {
+      "id": "bg-decisions",
+      "name": "Министерски съвет – заседания",
+      "country": "България",
+      "url": "https://www.government.bg/bg/prestsentar/zasedaniya-na-ms",
+      "pattern": "^/bg/prestsentar/zasedaniya-na-ms/[^/]+/?$"
+    }
+  ],
+  "legal_sources": [
+    {
+      "id": "ilc",
+      "name": "Комисия по международно право",
+      "url": "https://legal.un.org/ilc/texts/texts.shtml",
+      "pattern": "/ilc/texts/\\d+_\\d+\\.shtml$",
+      "kind": "Кодификация · тематичен индекс"
+    },
+    {
+      "id": "icj",
+      "name": "Международен съд",
+      "url": "https://www.icj-cij.org/list-of-all-cases",
+      "pattern": "^/case/\\d+/?$",
+      "kind": "МС · регистър на дела"
+    },
+    {
+      "id": "icc",
+      "name": "Международен наказателен съд",
+      "url": "https://www.icc-cpi.int/cases",
+      "pattern": "^/(?:case/[^/]+|(?:car|drc|kenya|uganda|sudan|darfur|libya|mali|cdi|georgia|burundi|bangladesh-myanmar|afghanistan|palestine|philippines|venezuela-i|ukraine)/[^/]+)/?$",
+      "kind": "МНС · кандидат за дело"
+    },
+    {
+      "id": "untc",
+      "name": "UN Treaty Collection",
+      "url": "https://treaties.un.org/pages/ParticipationStatus.aspx",
+      "pattern": "/pages/Treaties\\.aspx$",
+      "query_required": "(?:^|&)id=\\d+",
+      "kind": "Договори · тематични глави"
+    }
+  ],
+  "media_queries": {
+    "bg": "(Bulgaria OR Bulgarian) (diplomacy OR \"foreign policy\" OR NATO OR \"European Union\")",
+    "balkans": "(\"Western Balkans\" OR \"Black Sea\") (diplomacy OR sanctions OR treaty)",
+    "law": "(\"international law\" OR \"International Court of Justice\" OR \"international treaty\")"
+  },
+  "cellar_start_year": 1952,
+  "un_auto": true,
+  "position_documents_per_run": 30
+}

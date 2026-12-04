@@ -1,0 +1,17 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[2]; site=root/'site'
+html=(site/'legacy-workspace.html').read_text().replace('<link rel="stylesheet" href="intelligence-workspace.css">','<style>'+(site/'intelligence-workspace.css').read_text()+'</style>').replace('<script src="intelligence-workspace.js"></script>','<script type="application/json" id="intelligenceData">'+(site/'data/command.json').read_text().replace('<','\\u003c')+'</script><script>'+(site/'intelligence-workspace.js').read_text()+'</script>')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(html,wait_until='domcontentloaded');page.locator('h1').wait_for();assert page.locator('.monitor').count()==12;assert page.locator('nav button').count()==4;assert page.locator('.brief [data-case]').count()==3
+ page.screenshot(path='/mnt/data/OBSERVA_INTELLIGENCE_preview.png')
+ page.locator('[data-case="0"]').first.click();assert page.locator('#drawer').is_visible();assert page.locator('#drawer .doc').count()==1;page.keyboard.press('Escape');assert not page.locator('#drawer').is_visible()
+ page.locator('#search').fill('Германия');page.locator('#results [data-country="DEU"]').click();assert page.locator('#iso').input_value()=='DEU';assert page.locator('h1').inner_text()=='Стратегически обзор'
+ page.locator('#iso').select_option('BGR');page.locator('nav [data-page="monitors"]').click();assert page.locator('.rail button').count()==12
+ for m in ['risk','security','economy','energy','relations','policy','eu','diplomacy','law','rights','media','future']:
+  page.locator(f'.rail [data-monitor="{m}"]').click();assert page.locator('h1').is_visible();assert page.locator('main input[type=range]').count()==0
+ page.locator('.rail [data-monitor="risk"]').click();page.screenshot(path='/mnt/data/OBSERVA_INTELLIGENCE_monitors.png')
+ page.locator('#period').select_option('30');assert page.locator('#period').input_value()=='30';page.locator('nav [data-page="compare"]').click();assert page.locator('#compareA option').count()==195;page.locator('#compareB').select_option('FRA');assert 'Франция' in page.locator('table').first.inner_text()
+ page.locator('nav [data-page="lab"]').click();page.locator('#hyp').fill('Изпитване');page.locator('#labP').fill('5');assert page.locator('#labScore').inner_text()=='15/25';page.locator('#labSearch').fill('');page.locator('[data-lab-record]').first.select_option('support');assert page.locator('[data-lab-record]').first.input_value()=='support';page.locator('nav [data-page="overview"]').click();assert 'Изпитване' not in page.locator('main').inner_text()
+ page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1');page.screenshot(path='/mnt/data/OBSERVA_INTELLIGENCE_mobile.png');page.locator('nav [data-page="monitors"]').click();page.locator('#monitorSelect').select_option('law');assert 'Международноправен' in page.locator('h1').inner_text();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1');assert not errors,errors;b.close()
+ print('PASS: 4 navigation tabs, 12 monitor routes, global country search, exact evidence, period filter, country comparison, isolated lab, mobile, no JS errors')

@@ -1,0 +1,21 @@
+[Unit]
+Description=STRATA public information collection
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=strata
+Group=strata
+Environment=STRATA_DATA=/var/lib/strata
+ExecStart=/usr/bin/flock -w 60 /var/lib/strata/engine.lock /usr/bin/python3 /opt/strata/vps/strata.py tick --limit 40
+TimeoutStartSec=12min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/strata /opt/strata/site/data
+UMask=0077
+# Block local and reserved networks, including cloud metadata services.
+IPAddressDeny=localhost link-local 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fc00::/7
+
+IPAddressAllow=127.0.0.53/32 127.0.0.54/32

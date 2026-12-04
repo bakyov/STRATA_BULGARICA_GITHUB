@@ -1,0 +1,69 @@
+"""GitHub runner bridge: durable SQLite checkpoints, no daemon or paid API."""
+import argparse, os, re, sqlite3, subprocess, sys, json, shutil, datetime as dt
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+STATE=ROOT/'github-state'/'strata.sqlite'
+MAX_DB=40*1024*1024
+
+def restore(state, data):
+    data.mkdir(parents=True,exist_ok=True)
+    target=data/'strata.sqlite'
+    if target.exists(): raise ValueError('runtime must be fresh')
+    if state.exists():
+        if state.stat().st_size>MAX_DB: raise ValueError('checkpoint over size limit')
+        shutil.copyfile(state,target)
+    return target
+
+def checkpoint(source,state):
+    state.parent.mkdir(parents=True,exist_ok=True)
+    tmp=state.with_suffix('.tmp')
+    try:
+        with sqlite3.connect(source) as a, sqlite3.connect(tmp) as b:
+            a.backup(b)
+            if b.execute('PRAGMA quick_check').fetchone()[0]!='ok': raise ValueError('database integrity check failed')
+        if tmp.stat().st_size>MAX_DB: raise ValueError('40 MiB checkpoint limit; migrate storage before continuing')
+        tmp.replace(state)
+    finally: tmp.unlink(missing_ok=True)
+
+def run(*args, env=None, capture=False):
+    return subprocess.run([sys.executable,*args],cwd=ROOT,env=env,check=True,text=True,capture_output=capture)
+
+def input_path(name):
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json',name): raise ValueError('use a JSON filename from github-inputs/')
+    p=ROOT/'github-inputs'/name
+    if not p.is_file() or p.is_symlink() or p.stat().st_size>2_000_000: raise ValueError('missing or oversized input')
+    return str(p)
+
+def legacy(env):
+    # Original research lanes, without paid AI or full-text capture.
+    run('engine/cycle.py','--mode','scheduled',env=env)
+    for name in ('command_snapshot','pro','doctrine','focus','bulk_corpus','practice','memory','verify','tools_snapshot','release','validate_positions','observatory'):
+        run('engine/'+name+'.py',env=env)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['build','collect','full','task','packet','import-analysis','import-knowledge']);p.add_argument('--entity',default='');p.add_argument('--question',default='');p.add_argument('--job',default='');p.add_argument('--file',default='');p.add_argument('--limit',type=int,default=48);a=p.parse_args()
+    env=os.environ.copy();env['OPENAI_API_KEY']='';env['STRATA_PRIORITY_ONLY']='1';data=Path(env['STRATA_DATA']);source=restore(STATE,data)
+    def cli(*args,capture=False):return run('vps/strata.py',*args,env=env,capture=capture)
+    if a.mode=='packet':
+        if not re.fullmatch(r'[a-f0-9]{16}',a.job):raise ValueError('invalid job id')
+        obj=json.loads(cli('packet',a.job,capture=True).stdout)
+        out=ROOT/'github-output';out.mkdir(exist_ok=True);(out/'packet.json').write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');return
+    if a.mode in ('collect','full'):
+        cli('tick','--limit',str(max(1,min(48,a.limit))))
+        if a.mode=='full':
+            run('engine/actor_watch.py','--lane','scheduled','--budget-minutes','5',env=env)
+            legacy(env)
+        else:run('engine/observatory.py',env=env)
+    elif a.mode=='task':
+        if not a.question.strip() or len(a.question)>2000:raise ValueError('question required, max 2000 chars')
+        cli('task',a.entity,a.question)
+    elif a.mode in ('import-analysis','import-knowledge'):cli(a.mode,input_path(a.file))
+    else:cli('init')
+    run('engine/preflight.py',env=env)
+    checkpoint(source,STATE)
+    with sqlite3.connect(STATE) as c:
+        stats=dict(c.execute('SELECT status,count(*) FROM sources GROUP BY status'));items=c.execute('SELECT count(*) FROM items').fetchone()[0]
+    info={'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Snapshot timestamp, not proof of complete or successful network collection.'}
+    (ROOT/'site/data/github-status.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(info)
+if __name__=='__main__':main()

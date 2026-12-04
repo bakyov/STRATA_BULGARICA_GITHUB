@@ -1,0 +1,90 @@
+name: STRATA Engine
+# Дневен цикъл на събиране и изграждане. Тестовете се изпълняват отделно (tests.yml) само при промяна на кода.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Collection lane or complete scheduled cycle
+        type: choice
+        options: [scheduled, all, news, national, positions, politics, votes, trade, legal, global, history, speeches, build]
+        default: scheduled
+      treaties_online:
+        description: Run the optional MTDSG XML adapter for the treaty watchlist
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: strata-engine
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded PDF text extractor (only for opted-in private text capture)
+        if: github.event.repository.private && vars.STRATA_CAPTURE_TEXT == 'true'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Run bounded priority collection lanes
+        env:
+          MODE: ${{ inputs.mode || 'scheduled' }}
+          STRATA_PRIORITY_ONLY: '1'
+        run: python engine/cycle.py --mode "$MODE"
+      - name: Build common snapshot
+        run: |
+          python engine/command_snapshot.py
+          python engine/pro.py
+          python engine/doctrine.py
+          python engine/focus.py
+          python engine/bulk_corpus.py --online
+          python engine/practice.py
+          python engine/memory.py
+      - name: Capture source text only in opted-in private repositories
+        if: github.event.repository.private && vars.STRATA_CAPTURE_TEXT == 'true'
+        run: python engine/memory.py --online --limit 12
+      - name: Optional treaty adapter (weekly on Mondays or on request)
+        if: inputs.treaties_online == true || github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          ON_REQUEST: ${{ inputs.treaties_online }}
+        run: |
+          if [ "$ON_REQUEST" = "true" ] || [ "$(date -u +%u)" = "1" ]; then python engine/treaties_online.py --online; fi
+      - name: Evidence gate, validation and public snapshot
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          STRATA_AI_MODEL: ${{ vars.STRATA_AI_MODEL }}
+          STRATA_REVIEW_MODEL: ${{ vars.STRATA_REVIEW_MODEL }}
+        run: |
+          python engine/verify.py
+          python engine/tools_snapshot.py
+          python engine/release.py
+          python engine/validate_positions.py
+          python engine/observatory.py
+          python engine/preflight.py
+      - name: Save research snapshot and checkpoints
+        env:
+          PRIVATE_CAPTURE: ${{ github.event.repository.private && vars.STRATA_CAPTURE_TEXT == 'true' }}
+        run: |
+          git config user.name 'STRATA Engine'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add site/data engine/state.json engine/treaty_online.json 2>/dev/null || git add site/data engine/state.json
+          if [ "$PRIVATE_CAPTURE" = true ] && [ -d engine/private_archive ]; then
+            git add -f engine/private_archive
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'STRATA: research snapshot and checkpoints'
+            git pull --rebase
+            git push
+          fi
+      - name: Upload research snapshot (not operational approval)
+        uses: actions/upload-artifact@v4
+        with:
+          name: strata-research-preview
+          path: site/
+          retention-days: 7

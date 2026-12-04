@@ -1,0 +1,14 @@
+{
+ "schema": "strata.actor_topics/1",
+ "note": "Ключови думи за предварително подреждане на материалите по рискови монитори. Съвпадението е предложение за анализатора, не оценка.",
+ "monitors": {
+  "black-sea": ["черно море", "black sea", "корабоплаване", "navigation", "минна", "mine clearance", "босфор", "bosphorus", "montreux", "монтрьо", "navarea", "морска сигурност", "maritime security"],
+  "ukraine-talks": ["украйна", "ukraine", "переговор", "negotiat", "примирие", "ceasefire", "украина", "україн", "kyiv", "киев"],
+  "bg-orientation": ["българия", "bulgaria", "кохези", "cohesion", "евроатлант", "евразия", "veto", "вето", "съвет на европейския съюз"],
+  "energy": ["газ", "gas", "lng", "енерги", "energy", "нефт", "oil", "газопровод", "pipeline", "турски поток", "turkstream", "ядрена", "nuclear", "електроенерг"],
+  "fiscal": ["бюджет", "budget", "дефицит", "deficit", "евро", "eurozone", "еврозон", "инфлация", "inflation", "дълг", "public debt", "fiscal"],
+  "north-macedonia": ["северна македония", "north macedonia", "разширяване", "enlargement", "скопие", "skopje", "преговорна рамка"],
+  "eu-us-trade": ["мита", "tariff", "търговско споразумение", "trade agreement", "section 232", "ustr", "търговски отношения"],
+  "migration": ["миграци", "migration", "бежанци", "refugee", "asylum", "убежище", "гранична", "frontex", "external border", "шенген", "schengen"]
+ }
+}

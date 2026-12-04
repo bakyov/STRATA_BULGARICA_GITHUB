@@ -1,0 +1,105 @@
+name: STRATA Cloud
+on:
+  schedule:
+    - cron: '17 0-2,4-23 * * *'
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Operation
+        type: choice
+        options: [build, collect, full, task, packet, import-analysis, import-knowledge]
+        default: build
+      entity:
+        description: ISO3 code for task (e.g. UKR)
+        type: string
+        required: false
+      question:
+        description: Public analytical question for task
+        type: string
+        required: false
+      job:
+        description: Job ID for packet
+        type: string
+        required: false
+      file:
+        description: JSON filename in github-inputs/ for import
+        type: string
+        required: false
+permissions: {}
+concurrency:
+  group: strata-cloud
+  cancel-in-progress: false
+jobs:
+  engine:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private && vars.STRATA_PUBLIC_OK == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.mode.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; else MODE=collect; fi
+          else MODE="$INPUT_MODE"; fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Run cloud engine
+        env:
+          STRATA_DATA: ${{ runner.temp }}/strata-runtime
+          MODE: ${{ steps.mode.outputs.mode }}
+          ENTITY: ${{ inputs.entity }}
+          QUESTION: ${{ inputs.question }}
+          JOB: ${{ inputs.job }}
+          INPUT_FILE: ${{ inputs.file }}
+        run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
+      - name: Persist checkpoint and site
+        if: steps.mode.outputs.publish == 'true'
+        run: |
+          git config user.name 'STRATA Engine'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add github-state/strata.sqlite site/data engine/state.json
+          if [ -f engine/treaty_online.json ]; then git add engine/treaty_online.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'STRATA: cloud checkpoint and snapshot'
+            git push
+          fi
+      - name: Export requested analysis packet
+        if: steps.mode.outputs.publish == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: strata-analysis-packet
+          path: github-output/packet.json
+          retention-days: 3
+      - name: Package website
+        if: steps.mode.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: engine
+    if: needs.engine.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - id: dep
+        uses: actions/deploy-pages@v4

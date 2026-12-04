@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $EUID = 0 ]] || { echo 'Use sudo strata …' >&2; exit 1; }
+# Import files via stdin or a readable temporary copy; never run untrusted code.
+if [[ ${1:-} =~ ^(import-analysis|import-knowledge|forecast)$ ]]; then
+  [[ $# = 2 ]] || { echo 'sudo strata import-analysis FILE' >&2; exit 1; }
+  f=$(mktemp /var/lib/strata/import.XXXXXX); trap 'rm -f "$f"' EXIT
+  cat -- "$2" > "$f"; chown strata:strata "$f"; set -- "$1" "$f"
+fi
+exec_args=(env STRATA_DATA=/var/lib/strata flock -w 300 /var/lib/strata/engine.lock python3 /opt/strata/vps/strata.py "$@")
+runuser -u strata -- "${exec_args[@]}"

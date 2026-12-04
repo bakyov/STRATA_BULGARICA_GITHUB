@@ -1,0 +1,97 @@
+"""Browser scenario for the public STRATA interface (standalone snapshot, no server).
+
+    python tests/browser_observatory.py   # needs Playwright and Chromium/Chrome
+"""
+import asyncio, os, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'engine'))
+from standalone import build
+from playwright.async_api import async_playwright
+
+CHROME = os.environ.get('STRATA_CHROME', '/usr/bin/google-chrome')
+
+
+async def main():
+    html = Path(tempfile.mkdtemp()) / 'STRATA_BULGARICA.html'
+    build(html)
+    content = html.read_text(encoding='utf-8')
+    errors, checks = [], []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME if Path(CHROME).exists() else None, args=['--no-sandbox'])
+        ctx = await b.new_context(viewport={'width': 1440, 'height': 900})
+        await ctx.add_init_script("try{sessionStorage.setItem('strataIntroSeenV2','1')}catch(e){}")
+        pg = await ctx.new_page()
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+        await pg.goto(html.as_uri()); await pg.wait_for_timeout(600)
+        nav = await pg.locator('#nav').inner_text()
+        checks.append(('eight sections', all(x in nav for x in ['Оперативна картина', 'Риск монитор', 'Решения и сценарии', 'Анализи', 'Международно право', 'Държави', 'Документи', 'Ранно предупреждение'])))
+        checks.append(('risk matrix on overview', await pg.locator('.mx-dot').count() == 8))
+        await pg.click('#nav [data-go="risk"]')
+        checks.append(('risk table', await pg.locator('.obs-risk tbody tr').count() == 8))
+        await pg.click('.obs-risk [data-mon="black-sea"]')
+        mt = await pg.locator('#main').inner_text()
+        checks.append(('monitor page', all(x.lower() in mt.lower() for x in ['Ключов извод', 'Индикатори', 'Сценарии', 'Международноправно измерение', 'Автоматични сигнали', 'Източници'])))
+        rt = (await pg.locator('.obs-recs').inner_text()).lower()
+        checks.append(('recommendations by scenario', await pg.locator('.obs-rec').count() == 3 and 'подготовка сега' in rt and 'при настъпване на сценария' in rt and await pg.locator('.obs-rec').first.get_attribute('class') == 'obs-rec sev3'))
+        await pg.click('#nav [data-go="decide"]')
+        before = await pg.locator('#decResult .obs-opt.lead strong').inner_text()
+        await pg.locator('[data-weight="alliances"]').fill('0'); await pg.locator('[data-weight="law"]').fill('0')
+        after = await pg.locator('#decResult .obs-opt.lead strong').inner_text()
+        checks.append(('decision weights recompute', before != after))
+        await pg.click('[data-tool="whatif"]'); await pg.check('[data-event="nm-amend"]')
+        checks.append(('what-if changes', await pg.locator('.mx-dot.moved').count() == 1))
+        await pg.click('#nav [data-go="intel"]')
+        checks.append(('national warning level', 'висока степен на предупреждение' in await pg.locator('.obs-national').inner_text()))
+        await pg.click('[data-wsel="migration"]'); await pg.select_option('[data-ind="migration:0"]', 'observed')
+        checks.append(('indicator recomputes level', await pg.locator('tr:has([data-wsel="migration"]) .obs-wl').inner_text() == 'предупреждение'))
+        await pg.click('[data-intel="ach"]')
+        checks.append(('ach conclusion', 'H3 се отчита като най-малко вероятна' in await pg.locator('.obs-judgment').inner_text()))
+        await pg.locator('[data-rate="e4|h1"]').click(); await pg.locator('[data-rate="e4|h1"]').click(); await pg.locator('[data-rate="e4|h1"]').click()
+        checks.append(('ach rating changes result', 'H2 се отчита като най-добре подкрепена' in await pg.locator('.obs-judgment').inner_text()))
+        await pg.click('[data-intel="reports"]'); await pg.fill('[data-form="report"] textarea[name="text"]', 'Пробно донесение.'); await pg.click('[data-form="report"] button[type="submit"]')
+        await pg.reload(); await pg.click('#nav [data-go="intel"]'); await pg.click('[data-intel="reports"]')
+        checks.append(('report persists locally', 'Пробно донесение.' in await pg.locator('#main').inner_text()))
+        await pg.evaluate("window.print=()=>{window.__p=1}"); await pg.click('[data-print="bulletin"]'); await pg.wait_for_timeout(100)
+        checks.append(('bulletin print', 'НЕКЛАСИФИЦИРАНА' not in (await pg.locator('#printArea').inner_text()) and 'СОБСТВЕНИ ДОНЕСЕНИЯ' in await pg.locator('#printArea').inner_text()))
+        await pg.evaluate("localStorage.clear()"); await pg.click('#nav [data-go="decide"]')
+        await pg.click('[data-tool="horizon"]')
+        checks.append(('horizon', 'Какво би променило картината' in await pg.locator('#main').inner_text()))
+        await pg.click('#nav [data-go="treaties"]'); await pg.click('[data-nav="ship-attack"]')
+        checks.append(('navigator', 'Ратификация' in await pg.locator('.obs-nav').inner_text()))
+        body = await pg.locator('#main').inner_text()
+        checks.append(('provenance line', 'калибрирана скала' in body))
+        await pg.click('#nav [data-go="treaties"]')
+        checks.append(('matrix 10 rows', await pg.locator('.obs-matrix tbody tr').count() == 10))
+        await pg.click('[data-cell="rome|RUS"]')
+        d = await pg.locator('#drawer').inner_text()
+        checks.append(('russia notification', '30 ноември 2016' in d and 'Само подпис' in d))
+        await pg.keyboard.press('Escape')
+        await pg.click('#nav [data-go="entities"]')
+        n_act = await pg.locator('.obs-actor').count()
+        checks.append(('actor registry cards', n_act >= 30))
+        await pg.locator('.obs-actor').nth(1).locator('summary').click()
+        checks.append(('actor pillars table', await pg.locator('.obs-actor[open] table tbody tr').count() == 8))
+        await pg.click('[data-entity="BGR"]')
+        b_text = await pg.locator('#main').inner_text()
+        checks.append(('bulgaria icj declaration', 'чл. 36, ал. 2' in b_text))
+        checks.append(('bulgaria related risks', 'Свързани рискове' in b_text))
+        await pg.click('#nav [data-go="briefs"]'); await pg.click('[data-brief="ga-es11"]')
+        br = await pg.locator('#main').inner_text()
+        checks.append(('brief template', all(x in br for x in ['Факт', 'Международноправна квалификация', 'Значение за Република България', 'Алтернативно тълкуване', 'Какво да следим', 'Източници'])))
+        checks.append(('provenance label', 'изкуствен интелект' in br))
+        await pg.click('#nav [data-go="documents"]'); await pg.fill('#docQ', 'Шенген'); await pg.wait_for_timeout(200)
+        checks.append(('document search', await pg.locator('.obs-doc').count() >= 1))
+        await pg.fill('#search', 'морско'); await pg.wait_for_timeout(200)
+        checks.append(('global search', 'Конвенция на Организацията на обединените нации по морско право' in await pg.locator('#results').inner_text()))
+        m = await ctx.new_page(); await m.set_viewport_size({'width': 390, 'height': 844}); await m.set_content(content); await m.wait_for_timeout(500)
+        w = await m.evaluate('document.documentElement.scrollWidth')
+        checks.append(('mobile width', w <= 392))
+        await b.close()
+    for n, ok in checks:
+        print(('OK  ' if ok else 'FAIL') + ' ' + n)
+    print('JS errors:', errors)
+    sys.exit(0 if all(ok for _, ok in checks) and not errors else 1)
+
+asyncio.run(main())

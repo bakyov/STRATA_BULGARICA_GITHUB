@@ -1,0 +1,8 @@
+[Unit]
+Description=STRATA recurring collection
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=5min
+Unit=strata-collect.service
+[Install]
+WantedBy=timers.target

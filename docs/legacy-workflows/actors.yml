@@ -1,0 +1,61 @@
+name: STRATA Actors
+# Автоматично наблюдение на регистъра на субектите: на всеки час. Степен А се събира при всяко пускане, степен Б веднъж дневно,
+# всеки изправен източник се проверява в свой час, а повреденият при всяко пускане. Вж. engine/actor_watch.py.
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Работен режим
+        type: choice
+        options: [scheduled, health, harvest, apis]
+        default: scheduled
+      only:
+        description: Само за тези субекти (идентификатори, разделени със запетая), по избор
+        required: false
+  schedule:
+    - cron: '7 * * * *'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: strata-engine
+  cancel-in-progress: false
+jobs:
+  actors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check sources and harvest headlines
+        env:
+          LANE: ${{ inputs.lane || 'scheduled' }}
+          ONLY: ${{ inputs.only }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          DIP_API_KEY: ${{ secrets.DIP_API_KEY }}
+          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
+          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
+          OPENSANCTIONS_API_KEY: ${{ secrets.OPENSANCTIONS_API_KEY }}
+        run: |
+          if [ -n "$ONLY" ]; then python engine/actor_watch.py --lane "$LANE" --budget-minutes 20 --only "$ONLY"
+          else python engine/actor_watch.py --lane "$LANE" --budget-minutes 20; fi
+      - name: Rebuild public snapshot
+        run: |
+          python engine/observatory.py
+          python engine/preflight.py
+      - name: Save results
+        run: |
+          git config user.name 'STRATA Engine'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add site/data
+          if ! git diff --cached --quiet; then
+            git commit -m 'STRATA: actor sources and headlines'
+            git pull --rebase
+            git push
+          fi
+      - name: Open, update or close issues for failing sources and warnings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python engine/actor_issues.py

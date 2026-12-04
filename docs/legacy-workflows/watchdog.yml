@@ -1,0 +1,22 @@
+name: STRATA Watchdog
+# Следи самото наблюдение: ако данните за субектите не са обновявани повече от пет часа, отваря известие.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+permissions:
+  contents: read
+  issues: write
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the last update of the actor watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python engine/actor_issues.py --heartbeat 5

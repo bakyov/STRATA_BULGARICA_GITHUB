@@ -1,0 +1,2283 @@
+{
+ "schema": "strata.actors/1",
+ "kinds": {
+  "state": "Държава",
+  "organisation": "Международна организация или обединение"
+ },
+ "tiers": {
+  "A": "Пълно наблюдение, събиране на всеки час",
+  "B": "Регионално наблюдение, събиране веднъж дневно",
+  "C": "Глобално, по общите регистри"
+ },
+ "statuses": {
+  "configured": "включен в двигателя",
+  "planned": "предвиден, предстои връзка"
+ },
+ "pillars": {
+  "state": [
+   [
+    "law",
+    "Нормативни актове"
+   ],
+   [
+    "exec",
+    "Изпълнителна власт"
+   ],
+   [
+    "statements",
+    "Официални изявления"
+   ],
+   [
+    "persons",
+    "Длъжностни лица"
+   ],
+   [
+    "parliament",
+    "Парламент и опозиция"
+   ],
+   [
+    "media",
+    "Медии"
+   ],
+   [
+    "intl",
+    "Международноправни актове"
+   ],
+   [
+    "data",
+    "Данни"
+   ]
+  ],
+  "organisation": [
+   [
+    "law",
+    "Устройствени и нормативни актове"
+   ],
+   [
+    "exec",
+    "Решения на органите"
+   ],
+   [
+    "statements",
+    "Официални изявления"
+   ],
+   [
+    "persons",
+    "Длъжностни лица"
+   ],
+   [
+    "parliament",
+    "Заседания и гласувания"
+   ],
+   [
+    "media",
+    "Медии"
+   ],
+   [
+    "intl",
+    "Международноправна практика"
+   ],
+   [
+    "data",
+    "Данни"
+   ]
+  ]
+ },
+ "actors": [
+  {
+   "id": "BGR",
+   "kind": "state",
+   "name": "Република България",
+   "short": "България",
+   "group": "Отправна точка",
+   "tier": "A",
+   "iso3": "BGR",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Държавен вестник",
+     "url": "https://dv.parliament.bg",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "Народно събрание, проекти и закони",
+     "url": "https://www.parliament.bg",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.bg",
+     "kind": "archive",
+     "status": "configured"
+    },
+    {
+     "pillar": "exec",
+     "name": "Решения на Министерския съвет",
+     "url": "https://www.gov.bg",
+     "kind": "archive",
+     "status": "configured"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Народно събрание, стенограми и гласувания",
+     "url": "https://www.parliament.bg",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Президент",
+     "url": "https://www.president.bg",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "Конституционен съд",
+     "url": "https://www.constcourt.bg",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Българска телеграфна агенция",
+     "url": "https://www.bta.bg",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "configured"
+    },
+    {
+     "pillar": "data",
+     "name": "Национален статистически институт",
+     "url": "https://www.nsi.bg",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Българска народна банка",
+     "url": "https://www.bnb.bg",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "configured"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "GRC",
+   "kind": "state",
+   "name": "Република Гърция",
+   "short": "Гърция",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "GRC",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Правителствен вестник",
+     "url": "https://www.et.gr",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Министър-председател",
+     "url": "https://www.primeminister.gr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.gr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Гръцки парламент",
+     "url": "https://www.hellenicparliament.gr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ROU",
+   "kind": "state",
+   "name": "Румъния",
+   "short": "Румъния",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "ROU",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален монитор",
+     "url": "https://www.monitoruloficial.ro",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://gov.ro",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mae.ro",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Камара на депутатите",
+     "url": "https://www.cdep.ro",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "TUR",
+   "kind": "state",
+   "name": "Република Турция",
+   "short": "Турция",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "TUR",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален вестник",
+     "url": "https://www.resmigazete.gov.tr",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Президентство",
+     "url": "https://www.tccb.gov.tr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.gov.tr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Велико национално събрание",
+     "url": "https://www.tbmm.gov.tr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "SRB",
+   "kind": "state",
+   "name": "Република Сърбия",
+   "short": "Сърбия",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "SRB",
+   "sources": [
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://www.srbija.gov.rs",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.gov.rs",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Народна скупщина",
+     "url": "https://www.parlament.gov.rs",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "MKD",
+   "kind": "state",
+   "name": "Република Северна Македония",
+   "short": "Северна Македония",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "MKD",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален вестник",
+     "url": "https://www.slvesnik.com.mk",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://vlada.mk",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://mfa.gov.mk",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Събрание",
+     "url": "https://www.sobranie.mk",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "UKR",
+   "kind": "state",
+   "name": "Украйна",
+   "short": "Украйна",
+   "group": "Съседи и регионална среда",
+   "tier": "A",
+   "iso3": "UKR",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Законодателство на Украйна",
+     "url": "https://zakon.rada.gov.ua",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Кабинет на министрите",
+     "url": "https://www.kmu.gov.ua",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://mfa.gov.ua",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Върховна рада",
+     "url": "https://www.rada.gov.ua",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "DEU",
+   "kind": "state",
+   "name": "Федерална република Германия",
+   "short": "Германия",
+   "group": "Основни икономически партньори на Република България",
+   "tier": "A",
+   "iso3": "DEU",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Федерално законодателство онлайн",
+     "url": "https://www.gesetze-im-internet.de",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Федерално правителство",
+     "url": "https://www.bundesregierung.de",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Федерално външно министерство",
+     "url": "https://www.auswaertiges-amt.de",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Бундестаг",
+     "url": "https://www.bundestag.de",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ITA",
+   "kind": "state",
+   "name": "Италианска република",
+   "short": "Италия",
+   "group": "Основни икономически партньори на Република България",
+   "tier": "A",
+   "iso3": "ITA",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален вестник",
+     "url": "https://www.gazzettaufficiale.it",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://www.governo.it",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.esteri.it",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "POL",
+   "kind": "state",
+   "name": "Република Полша",
+   "short": "Полша",
+   "group": "Основни икономически партньори на Република България",
+   "tier": "A",
+   "iso3": "POL",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Система за правни актове",
+     "url": "https://isap.sejm.gov.pl",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://www.gov.pl",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.gov.pl/web/diplomacy",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Сейм",
+     "url": "https://www.sejm.gov.pl",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "DZA",
+   "kind": "state",
+   "name": "Алжирска народна демократична република",
+   "short": "Алжир",
+   "group": "Основни икономически партньори на Република България",
+   "tier": "B",
+   "iso3": "DZA",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален вестник",
+     "url": "https://www.joradp.dz",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mae.gov.dz",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "SAU",
+   "kind": "state",
+   "name": "Кралство Саудитска Арабия",
+   "short": "Саудитска Арабия",
+   "group": "Държави от Персийския залив",
+   "tier": "A",
+   "iso3": "SAU",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Бюро на експертите към Министерския съвет",
+     "url": "https://laws.boe.gov.sa",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mofa.gov.sa",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Саудитска информационна агенция",
+     "url": "https://www.spa.gov.sa",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ARE",
+   "kind": "state",
+   "name": "Обединени арабски емирства",
+   "short": "Обединени арабски емирства",
+   "group": "Държави от Персийския залив",
+   "tier": "A",
+   "iso3": "ARE",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Законодателство на Обединените арабски емирства",
+     "url": "https://uaelegislation.gov.ae",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mofa.gov.ae",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Информационна агенция на емирствата",
+     "url": "https://www.wam.ae",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "QAT",
+   "kind": "state",
+   "name": "Държавата Катар",
+   "short": "Катар",
+   "group": "Държави от Персийския залив",
+   "tier": "A",
+   "iso3": "QAT",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Правна информационна система",
+     "url": "https://www.almeezan.qa",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://mofa.gov.qa",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Катарска информационна агенция",
+     "url": "https://www.qna.org.qa",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "KWT",
+   "kind": "state",
+   "name": "Държавата Кувейт",
+   "short": "Кувейт",
+   "group": "Държави от Персийския залив",
+   "tier": "B",
+   "iso3": "KWT",
+   "sources": [
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mofa.gov.kw",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Кувейтска информационна агенция",
+     "url": "https://www.kuna.net.kw",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "OMN",
+   "kind": "state",
+   "name": "Султанат Оман",
+   "short": "Оман",
+   "group": "Държави от Персийския залив",
+   "tier": "B",
+   "iso3": "OMN",
+   "sources": [
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.gov.om",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Информационна агенция на Оман",
+     "url": "https://omannews.gov.om",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "BHR",
+   "kind": "state",
+   "name": "Кралство Бахрейн",
+   "short": "Бахрейн",
+   "group": "Държави от Персийския залив",
+   "tier": "B",
+   "iso3": "BHR",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Институт за правно законодателство",
+     "url": "https://www.legalaffairs.gov.bh",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mofa.gov.bh",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Информационна агенция на Бахрейн",
+     "url": "https://www.bna.bh",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "IRN",
+   "kind": "state",
+   "name": "Ислямска република Иран",
+   "short": "Иран",
+   "group": "Държави от Персийския залив",
+   "tier": "A",
+   "iso3": "IRN",
+   "sources": [
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://en.mfa.ir",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Ислямски консултативен съвет",
+     "url": "https://en.parliran.ir",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Информационна агенция на Ислямска република Иран",
+     "url": "https://en.irna.ir",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": "Достъпът до част от иранските сайтове от чужбина е ограничен; тогава се използват огледални публикации и международните регистри."
+  },
+  {
+   "id": "IRQ",
+   "kind": "state",
+   "name": "Република Ирак",
+   "short": "Ирак",
+   "group": "Държави от Персийския залив",
+   "tier": "B",
+   "iso3": "IRQ",
+   "sources": [
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mofa.gov.iq",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "Информационна агенция на Ирак",
+     "url": "https://www.ina.iq",
+     "kind": "agency",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "USA",
+   "kind": "state",
+   "name": "Съединени американски щати",
+   "short": "САЩ",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "USA",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Федерален регистър",
+     "url": "https://www.federalregister.gov",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Белия дом",
+     "url": "https://www.whitehouse.gov",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Държавен департамент",
+     "url": "https://www.state.gov",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Конгрес",
+     "url": "https://www.congress.gov",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "RUS",
+   "kind": "state",
+   "name": "Руска федерация",
+   "short": "Русия",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "RUS",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официален портал за правна информация",
+     "url": "https://publication.pravo.gov.ru",
+     "kind": "gazette",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Президент",
+     "url": "https://kremlin.ru",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://mid.ru",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Държавна дума",
+     "url": "https://duma.gov.ru",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": "Част от руските сайтове блокират заявки от чужбина; това се отбелязва при проверката на връзките."
+  },
+  {
+   "id": "CHN",
+   "kind": "state",
+   "name": "Китайска народна република",
+   "short": "Китай",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "CHN",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Всекитайско събрание на народните представители",
+     "url": "https://www.npc.gov.cn",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Държавен съвет",
+     "url": "https://www.gov.cn",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.mfa.gov.cn",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "GBR",
+   "kind": "state",
+   "name": "Обединено кралство Великобритания и Северна Ирландия",
+   "short": "Обединеното кралство",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "GBR",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Национален архив, законодателство",
+     "url": "https://www.legislation.gov.uk",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Правителство",
+     "url": "https://www.gov.uk",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Парламент",
+     "url": "https://www.parliament.uk",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "FRA",
+   "kind": "state",
+   "name": "Френска република",
+   "short": "Франция",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "FRA",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Légifrance",
+     "url": "https://www.legifrance.gouv.fr",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Президент",
+     "url": "https://www.elysee.fr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Министерство на Европа и външните работи",
+     "url": "https://www.diplomatie.gouv.fr",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ISR",
+   "kind": "state",
+   "name": "Държавата Израел",
+   "short": "Израел",
+   "group": "Постоянни членове на Съвета за сигурност и други водещи държави",
+   "tier": "A",
+   "iso3": "ISR",
+   "sources": [
+    {
+     "pillar": "statements",
+     "name": "Министерство на външните работи",
+     "url": "https://www.gov.il/en/departments/ministry_of_foreign_affairs",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Кнесет",
+     "url": "https://main.knesset.gov.il",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Колекция на договорите на Организацията на обединените нации",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "law",
+     "name": "WIPO Lex, национално законодателство",
+     "url": "https://www.wipo.int/wipolex",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Световна банка, показатели",
+     "url": "https://data.worldbank.org",
+     "kind": "api",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "EUR",
+   "kind": "organisation",
+   "name": "Европейски съюз",
+   "short": "ЕС",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "EUR-Lex, актове на Европейския съюз",
+     "url": "https://eur-lex.europa.eu",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Европейска комисия, прессъобщения",
+     "url": "https://ec.europa.eu/commission/presscorner",
+     "kind": "feed",
+     "status": "configured"
+    },
+    {
+     "pillar": "statements",
+     "name": "Съвет на Европейския съюз, пресцентър",
+     "url": "https://www.consilium.europa.eu",
+     "kind": "feed",
+     "status": "configured"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Европейски парламент",
+     "url": "https://www.europarl.europa.eu",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Съд на Европейския съюз",
+     "url": "https://curia.europa.eu",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Евростат",
+     "url": "https://ec.europa.eu/eurostat",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "UN",
+   "kind": "organisation",
+   "name": "Организация на обединените нации",
+   "short": "ООН",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Колекция на договорите",
+     "url": "https://treaties.un.org",
+     "kind": "registry",
+     "status": "configured"
+    },
+    {
+     "pillar": "exec",
+     "name": "Съвет за сигурност и Общо събрание, документи",
+     "url": "https://digitallibrary.un.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Новини на Организацията на обединените нации",
+     "url": "https://news.un.org",
+     "kind": "feed",
+     "status": "configured"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Гласувания в Общото събрание",
+     "url": "https://digitallibrary.un.org",
+     "kind": "registry",
+     "status": "configured"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Международен съд",
+     "url": "https://www.icj-cij.org",
+     "kind": "registry",
+     "status": "configured"
+    },
+    {
+     "pillar": "data",
+     "name": "Статистическа служба на ООН",
+     "url": "https://unstats.un.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Служба на ООН в Женева, пресъобщения",
+     "url": "https://www.ungeneva.org",
+     "kind": "feed",
+     "status": "configured"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "COE",
+   "kind": "organisation",
+   "name": "Съвет на Европа",
+   "short": "Съвет на Европа",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Договорна служба",
+     "url": "https://www.coe.int/en/web/conventions",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Комитет на министрите",
+     "url": "https://www.coe.int/en/web/cm",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Пресцентър на Съвета на Европа",
+     "url": "https://www.coe.int/en/web/portal/newsroom",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "parliament",
+     "name": "Парламентарна асамблея",
+     "url": "https://pace.coe.int",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "intl",
+     "name": "Европейски съд по правата на човека, HUDOC",
+     "url": "https://hudoc.echr.coe.int",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "OECD",
+   "kind": "organisation",
+   "name": "Организация за икономическо сътрудничество и развитие",
+   "short": "ОИСР",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Правни инструменти",
+     "url": "https://legalinstruments.oecd.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Новини на ОИСР",
+     "url": "https://www.oecd.org/en/about/news.html",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Данни на ОИСР",
+     "url": "https://data.oecd.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": "Членството на Република България е във фаза на присъединяване; следи се статусът на преговорите."
+  },
+  {
+   "id": "BRICS",
+   "kind": "organisation",
+   "name": "Междуправителствено обединение БРИКС",
+   "short": "БРИКС",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "exec",
+     "name": "Нова банка за развитие",
+     "url": "https://www.ndb.int",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Декларации на председателстващата държава",
+     "url": "https://www.gov.cn",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": "Обединението няма постоянен секретариат и единен сайт, затова източникът се сменя със сменяемия председател."
+  },
+  {
+   "id": "OSCE",
+   "kind": "organisation",
+   "name": "Организация за сигурност и сътрудничество в Европа",
+   "short": "ОССЕ",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Документи на Организацията",
+     "url": "https://www.osce.org/resources/documents",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Постоянен съвет",
+     "url": "https://www.osce.org/permanent-council",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Прессъобщения",
+     "url": "https://www.osce.org/press",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "ASEAN",
+   "kind": "organisation",
+   "name": "Асоциация на народите от Югоизточна Азия",
+   "short": "АСЕАН",
+   "group": "Международни организации и обединения",
+   "tier": "B",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Документи и споразумения",
+     "url": "https://asean.org",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Съобщения на Секретариата",
+     "url": "https://asean.org/category/news",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "NATO",
+   "kind": "organisation",
+   "name": "Организация на Северноатлантическия договор",
+   "short": "НАТО",
+   "group": "Международни организации и обединения",
+   "tier": "A",
+   "sources": [
+    {
+     "pillar": "law",
+     "name": "Официални текстове",
+     "url": "https://www.nato.int/cps/en/natohq/official_texts.htm",
+     "kind": "registry",
+     "status": "planned"
+    },
+    {
+     "pillar": "exec",
+     "name": "Северноатлантически съвет",
+     "url": "https://www.nato.int/cps/en/natohq/topics_49763.htm",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "statements",
+     "name": "Новини и съобщения",
+     "url": "https://www.nato.int/cps/en/natohq/news.htm",
+     "kind": "feed",
+     "status": "planned"
+    },
+    {
+     "pillar": "media",
+     "name": "GDELT, новини по държава",
+     "url": "https://www.gdeltproject.org",
+     "kind": "api",
+     "status": "planned"
+    },
+    {
+     "pillar": "data",
+     "name": "Разходи за отбрана",
+     "url": "https://www.nato.int/cps/en/natohq/topics_49198.htm",
+     "kind": "site",
+     "status": "planned"
+    },
+    {
+     "pillar": "persons",
+     "name": "Wikidata, длъжностни лица и мандати",
+     "url": "https://www.wikidata.org",
+     "kind": "api",
+     "status": "planned"
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "note": "Адресите са официалните сайтове на институциите и подлежат на проверка при първия цикъл на събиране; състоянието „включен в двигателя“ означава само, че източникът има конфигурация в двигателя, а не че събирането е изпитано."
+}

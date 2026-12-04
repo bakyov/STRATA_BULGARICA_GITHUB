@@ -1,0 +1,14 @@
+[Unit]
+Description=STRATA SQLite daily backup
+[Service]
+Type=oneshot
+User=strata
+Group=strata
+Environment=STRATA_DATA=/var/lib/strata
+ExecStart=/usr/bin/python3 /opt/strata/vps/backup.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/strata
+UMask=0077

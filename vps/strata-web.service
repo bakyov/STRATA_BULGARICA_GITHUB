@@ -1,0 +1,16 @@
+[Unit]
+Description=STRATA private web interface
+After=network.target
+[Service]
+User=strata
+Group=strata
+WorkingDirectory=/opt/strata/site
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /opt/strata/site
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

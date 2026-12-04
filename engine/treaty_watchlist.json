@@ -1,0 +1,12 @@
+{
+ "schema": "strata.treaty_watchlist/1",
+ "note": "Многостранни международни договори за автоматично добавяне чрез treaties_online.py. Адресите на XML файловете следват модела на официалните справки MTDSG; проверете ги преди първото пускане.",
+ "treaties": [
+  {"id": "crc_op_ac", "ref": "IV-11-b", "title": "Факултативен протокол към Конвенцията за правата на детето относно участието на деца във въоръжени конфликти", "area": "Международно право в областта на правата на човека", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-11-b.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-11-b.en.xml"},
+  {"id": "cedaw", "ref": "IV-8", "title": "Конвенция за премахване на всички форми на дискриминация по отношение на жените", "area": "Международно право в областта на правата на човека", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-8.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-8.en.xml"},
+  {"id": "cerd", "ref": "IV-2", "title": "Международна конвенция за премахване на всички форми на расова дискриминация", "area": "Международно право в областта на правата на човека", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-2.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-2.en.xml"},
+  {"id": "crpd", "ref": "IV-15", "title": "Конвенция за правата на хората с увреждания", "area": "Международно право в областта на правата на човека", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-15.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20IV/IV-15.en.xml"},
+  {"id": "refugees", "ref": "V-2", "title": "Конвенция за статута на бежанците", "area": "Международно бежанско право", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20V/V-2.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20V/V-2.en.xml"},
+  {"id": "paris", "ref": "XXVII-7-d", "title": "Парижко споразумение", "area": "Международно право в областта на околната среда", "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVII/XXVII-7-d.en.pdf", "xml": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVII/XXVII-7-d.en.xml"}
+ ]
+}

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.tmp
+
+# Extracted source text may be subject to third-party rights.
+engine/private_archive/
+
+runtime/
+github-output/
+*.sqlite-wal
+*.sqlite-shm
+.env
+*.pem
+
+*.tmp-wal
+*.tmp-shm

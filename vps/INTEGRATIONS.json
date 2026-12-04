@@ -1,0 +1,19 @@
+{
+  "schema": "strata.integrations/1",
+  "note": "Архитектурни ориентири и възможни доставчици, не потвърдени действащи интеграции. Не се копира чужд код или защитен корпус.",
+  "integrations": [
+    {"name":"HCSS / DFRI / GINA", "url":"https://hcss.nl/dashboards/", "role":"Национална перспектива, многомерни отношения", "state":"method_reference"},
+    {"name":"Diplometrics / Pardee", "url":"https://korbel.du.edu/pardee/diplometrics/", "role":"Дипломатическо представителство и влияние", "state":"dataset_candidate"},
+    {"name":"Diplomatic Pulse", "url":"https://diplomaticpulse.org/", "role":"Дипломатически изявления", "state":"access_and_terms_pending"},
+    {"name":"CAHDI", "url":"https://www.coe.int/en/web/cahdi/databases", "role":"Държавна практика по МПП", "state":"source_candidate"},
+    {"name":"ICRC Customary IHL", "url":"https://ihl-databases.icrc.org/en/customary-ihl", "role":"МХП и държавна практика", "state":"source_candidate"},
+    {"name":"UN Digital Library", "url":"https://digitallibrary.un.org/", "role":"Резолюции, гласувания, изказвания", "state":"manual_normalized_vote_import"},
+    {"name":"Crossref", "url":"https://www.crossref.org/documentation/retrieve-metadata/rest-api/", "role":"Библиографски кандидати", "state":"scheduled_adapter_mock_tested"},
+    {"name":"OpenAlex", "url":"https://openalex.org/", "role":"Научна библиография и афилиации", "state":"access_and_terms_pending"},
+    {"name":"GDELT", "url":"https://www.gdeltproject.org/", "role":"Медийно събитийно наблюдение", "state":"dataset_candidate"},
+    {"name":"ESPAS", "url":"https://www.espas.eu/", "role":"Хоризонтално наблюдение и сценарии", "state":"method_reference"},
+    {"name":"Metaculus", "url":"https://www.metaculus.com/", "role":"Проверимо вероятностно прогнозиране", "state":"method_reference"},
+    {"name":"World Monitor", "url":"https://github.com/koala73/worldmonitor", "role":"Оперативна архитектура; без копиране на AGPL код", "state":"architecture_reference"},
+    {"name":"Palantir", "url":"https://www.palantir.com/", "role":"Разграничение на субекти, документи, твърдения и отношения", "state":"architecture_reference"}
+  ]
+}
