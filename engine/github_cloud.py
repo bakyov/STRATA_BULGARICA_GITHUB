@@ -58,7 +58,9 @@ def main():
         if not a.question.strip() or len(a.question)>2000:raise ValueError('question required, max 2000 chars')
         cli('task',a.entity,a.question)
     elif a.mode in ('import-analysis','import-knowledge'):cli(a.mode,input_path(a.file))
-    else:cli('init')
+    else:
+        cli('init')
+        run('engine/observatory.py',env=env)
     run('engine/preflight.py',env=env)
     checkpoint(source,STATE)
     with sqlite3.connect(STATE) as c:
