@@ -112,6 +112,18 @@ jobs:
               assert.deepEqual(await page.locator('#nav a').allTextContents(),['Начало','Анализи','Сценарии','Ресурси','За проекта']);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Monitoring page mobile overflow');
               await page.screenshot({path:'preview/live-'+viewport.width+'.png',fullPage:true});
+              await page.goto('http://127.0.0.1:8765/?view=briefs',{waitUntil:'networkidle'});
+              await page.locator('#strategic-agenda').waitFor();
+              assert.equal(await page.locator('#strategic-agenda .strategic-group').count(),6);
+              assert.equal(await page.locator('#strategic-agenda article').count(),25);
+              const civil=page.locator('#strategic-agenda article').filter({has:page.locator('h3',{hasText:'Гражданско общество и гражданско пространство'})});
+              await civil.locator('xpath=ancestor::details[1]/summary').click();
+              await civil.locator('a[href="catalogue.html?topic=civil-society"]').click();
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('индексирани записа общо'));
+              assert.ok((await page.locator('main').innerText()).includes('Тема: Гражданско общество'));
+              await page.goto('http://127.0.0.1:8765/analyses.html?topic=energy',{waitUntil:'networkidle'});
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('анализа ·'));
+              assert.ok(await page.locator('#rows article').count()>0);
               await page.goto('http://127.0.0.1:8765/catalogue.html',{waitUntil:'networkidle'});
               const catalogue=JSON.parse(fs.readFileSync('site/data/catalogue/index.json','utf8'));
               await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('индексирани записа общо'));
