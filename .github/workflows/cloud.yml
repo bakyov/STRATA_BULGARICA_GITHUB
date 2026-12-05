@@ -80,7 +80,7 @@ jobs:
       - name: Mass document intelligence (free only)
         if: steps.mode.outputs.publish == 'true'
         env:
-          STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' }}
+          STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || github.event_name == 'push' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD || '1000' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
