@@ -33,6 +33,7 @@ function render() {
 }
 async function search(id='') {
   const g=++generation, entity=$('entity').value, category=$('category').value, year=$('year').value, source=norm($('source').value.trim()), q=terms($('q').value);
+  $('analysisSearch').href='analyses.html?'+new URLSearchParams({q:$('q').value,entity}).toString();
   const shards=manifest.shards.filter(s=>(!entity||s.entity===entity)&&(!id||(s.first<=id&&id<=s.last)));
   let cursor=0; const result=[];
   $('status').textContent='Търсене…'; $('rows').replaceChildren();$('prev').disabled=$('next').disabled=true;

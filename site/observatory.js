@@ -485,7 +485,7 @@ function entityPage(k) {
   ${ballots.length ? `<section class="panel"><h2>Гласувания в Общото събрание на ООН</h2><p class="muted">Пилотна извадка от три резолюции (март и април 2022 г.); не измерва обща външнополитическа ориентация.</p><div class="tablewrap"><table class="obs-table"><thead><tr><th>Резолюция</th><th>Дата</th><th>${E(name(k))}</th>${!isBG ? '<th>България</th>' : ''}<th>Общ резултат (за · против · въздържали се)</th></tr></thead><tbody>${ballots.map(b => `<tr><th scope="row">${ext(b.url, b.symbol)}<small>${E(b.title)}</small></th><td>${fmt(b.date)}</td><td><span class="vote-chip ${E(b.votes[k])}">${E(VOTE[b.votes[k]] || '—')}</span></td>${!isBG ? `<td><span class="vote-chip ${E(b.votes.BGR)}">${E(VOTE[b.votes.BGR] || '—')}</span></td>` : ''}<td>${E(b.global_totals.Y)} · ${E(b.global_totals.N)} · ${E(b.global_totals.A)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
   ${ideal}
   ${doc ? doctrineBlock(k, doc) : ''}
-  ${rel.length ? `<section class="public-section"><h2>Аналитични справки</h2><div class="public-stories">${rel.map(storyCard).join('')}</div></section>` : ''}
+  ${$('observatoryData') ? '' : `<p><a href="analyses.html?entity=${encodeURIComponent(k)}">Тематични анализи за този субект →</a></p>`}${rel.length ? `<section class="public-section"><h2>Аналитични справки</h2><div class="public-stories">${rel.map(storyCard).join('')}</div></section>` : ''}
   ${dd.length ? `<section class="public-section"><div class="heading"><h2>Официални документи</h2>${dd.length > 6 ? link(`data-docs-for="${E(k)}"`, `Всички ${dd.length} документа →`) : ''}</div><div class="obs-docs">${dd.slice(0, 6).map(docCard).join('')}</div></section>` : ''}`;
 }
 
@@ -545,7 +545,7 @@ function instDrawer(i) {
 
 /* ---------- Справки ---------- */
 function briefsPage() {
-  return `${title('','Анализи','Стратегически оценки и международноправни анализи с фокус върху България.')}<div class="editorial-resources analysis-paths">${resourceTile('risk','Риск монитор','Вероятност и въздействие на конкретни рискове.','radar')}${resourceTile('intel','Ранно предупреждение','Индикатори за промени в рисковата среда.','alert')}${resourceTile('keyfindings','Ключови изводи','Основни оценки и значение за България.','brief')}${resourceTile('developments','Последни развития','Събития и нови сигнали.','clock')}${resourceTile('riskmatrix','Матрица на риска','Сравнение на прогнозните развития.','overview')}</div>${statusStrip()}<h2 class="editorial-subtitle">Аналитични справки</h2><div class="public-stories obs-briefs">${briefs().map(storyCard).join('')}</div>`;
+  return `${title('','Анализи','Стратегически оценки и международноправни анализи с фокус върху България.')}<div class="editorial-resources analysis-paths">${resourceTile('risk','Риск монитор','Вероятност и въздействие на конкретни рискове.','radar')}${resourceTile('intel','Ранно предупреждение','Индикатори за промени в рисковата среда.','alert')}${resourceTile('keyfindings','Ключови изводи','Основни оценки и значение за България.','brief')}${resourceTile('developments','Последни развития','Събития и нови сигнали.','clock')}${resourceTile('riskmatrix','Матрица на риска','Сравнение на прогнозните развития.','overview')}</div>${statusStrip()}<h2 class="editorial-subtitle">Аналитични справки</h2>${$('observatoryData') ? '' : '<p><a href="analyses.html">Всички завършени тематични анализи →</a></p>'}<div class="public-stories obs-briefs">${briefs().map(storyCard).join('')}</div>`;
 }
 function briefPage(id) {
   const b = briefs().find(x => x.id === id); if (!b) return empty('Справката не е намерена.');
@@ -613,7 +613,7 @@ function searchResults() {
     ...briefs().filter(b => norm(b.title + ' ' + b.fact?.text).includes(q)).map(b => [`data-brief="${E(b.id)}"`, b.title, 'Аналитична справка']),
     ...docs().filter(d => norm(d.title + ' ' + d.issuer).includes(q)).slice(0, 8).map(d => [`data-doc="${E(d.id)}"`, d.title, d.issuer])];
   box.innerHTML = hits.slice(0, 16).map(([a, t, s]) => `<button ${a}>${E(t)}<small>${E(s)}</small></button>`).join('') || '<p class="muted">Няма резултати.</p>';
-  if (!$('observatoryData')) box.insertAdjacentHTML('beforeend', `<p><a href="catalogue.html?q=${encodeURIComponent($('search').value.trim())}">Търси в пълния институционален каталог →</a></p>`);
+  if (!$('observatoryData')) box.insertAdjacentHTML('beforeend', `<p><a href="catalogue.html?q=${encodeURIComponent($('search').value.trim())}">Търси в пълния институционален каталог →</a></p><p><a href="analyses.html?q=${encodeURIComponent($('search').value.trim())}">Търси в тематичните анализи →</a></p>`);
   box.hidden = false;
 }
 function drawer(t, html) { returnFocus = document.activeElement; $('drawerTitle').textContent = t; $('drawerBody').innerHTML = html; $('drawer').hidden = false; $('shade').hidden = false; $('close').focus(); }

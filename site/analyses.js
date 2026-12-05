@@ -1,0 +1,55 @@
+'use strict';
+(() => {
+const $=id=>document.getElementById(id);
+const make=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
+const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
+const params=new URLSearchParams(location.search);
+const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
+let manifest,matches=[],page=0;const SIZE=30;
+function render(){
+  $('rows').replaceChildren();
+  for(const x of matches.slice(page*SIZE,(page+1)*SIZE)){
+    const card=make('article','',$('rows'));card.className='doc obs-doc';
+    make('small',manifest.entities[x.entity]+' · '+x.date,card);
+    make('h3',x.title,card);make('p','Аналитична оценка · без човешка проверка',card);
+    make('a','Прочети анализа →',card).href='analyses.html?id='+encodeURIComponent(x.id);
+  }
+  $('page').textContent=matches.length?'Страница '+(page+1)+' / '+Math.ceil(matches.length/SIZE):'';
+  $('prev').disabled=page===0;$('next').disabled=(page+1)*SIZE>=matches.length;
+}
+function search(){
+  const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value;
+  matches=manifest.entries.filter(x=>(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
+  page=0;$('status').textContent=matches.length+' анализа · '+manifest.count+' общо';render();
+}
+async function detail(id){
+  const entry=manifest.entries.find(x=>x.id===id);
+  if(!entry||! /^[a-f0-9]{16}-[a-f0-9]{64}\.json$/.test(entry.file)){ $('status').textContent='Анализът не е намерен.';return;}
+  const x=await fetchJSON('data/analyses/'+entry.file);
+  if(x.id!==id)throw Error('wrong analysis');
+  $('filters').hidden=true;$('status').textContent='Аналитична оценка · без човешка проверка · '+x.date;
+  const card=make('article','',$('rows'));card.className='panel obs-brief';
+  make('h2',x.title,card);make('p',manifest.entities[x.entity],card);
+  for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
+  make('h3','Доказателствена основа',card);
+  const ul=make('ul','',card);
+  for(const s of x.sources){const li=make('li','',ul);const a=make('a',s.title,li);try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}}
+  make('p','Източниците са свързани със записа. Структурната проверка не заменя независимата оценка на изводите.',card);
+  make('a','Други анализи за този субект →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
+  document.title='STRATA BULGARICA · '+x.title;
+}
+async function init(){
+ try{
+  manifest=await fetchJSON('data/analyses/index.json',true);
+  if(manifest.schema!=='strata.analyses/1')throw Error('schema');
+  for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
+  $('q').value=params.get('q')||'';$('entity').value=params.get('entity')||'';if($('entity').selectedIndex<0)$('entity').value='';
+  if(params.get('id')){await detail(params.get('id'));return;}
+  $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
+  $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});
+  $('next').addEventListener('click',()=>{if((page+1)*SIZE<matches.length){page++;render();}});
+  search();
+ }catch(e){$('status').textContent='Анализите временно не са достъпни.';}
+}
+init();
+})();
