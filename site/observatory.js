@@ -225,7 +225,7 @@ function forecastBars(rows){const fs=forecastRows(rows),ys=[...new Set(fs.map(m=
 function scenarioParts(rows){const sc=rows.flatMap(m=>ar(m.scenarios));return [{label:'Условни сценарии',n:visualCount(sc,s=>s.likelihood==null),color:VCOL.unknown},{label:'С оценена вероятност',n:visualCount(sc,s=>s.likelihood!=null),color:VCOL.navy}];}
 function vizPanel(title,body,foot=''){return '<section class="panel viz-panel"><h2>'+E(title)+'</h2>'+body+(foot?'<div class="viz-footer">'+foot+'</div>':'')+'</section>';}
 
-/* Editorial instruments — no synthetic measurements or progress counters. */
+/* Editorial instruments – no synthetic measurements or progress counters. */
 const PCT_BANDS={1:[0,5],2:[5,20],3:[20,45],4:[45,55],5:[55,80],6:[80,95],7:[95,100]};
 function intervalTrack(l){
  const r=PCT_BANDS[l];if(!r)return '';
