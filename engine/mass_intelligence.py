@@ -372,13 +372,14 @@ def main(root=ROOT):
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     used=ledger.get(today,{}).get('requests',0)
-    if key and used<limit:
+    process=os.environ.get('STRATA_MASS_PROCESS','true').lower()=='true'
+    if key and process and used<limit:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         router.run_limit=9
         process_due(due,router,entities,topics,approved,save_all,known,start+360)
         router.run_limit=12
     published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
-    if key and time.monotonic()-start<420:
+    if key and process and time.monotonic()-start<420:
         try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn))
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()

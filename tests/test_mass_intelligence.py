@@ -52,6 +52,14 @@ class MassTests(unittest.TestCase):
                       retriever=lambda u: 'a'*400+u)
         self.assertEqual(router.calls,1)
         self.assertTrue(all(r['state']=='analysed' for r in state.values()))
+    def test_archive_classification(self):
+        r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
+           'source_entities':[],'source_ids':['b'*24],'topics':['legal'],'analysed_at':0,'parts':[{'summary':'Резюме'}]}
+        entries=m.archive_entries([r],[],{'BGR':'България','FRA':'Франция'},{'legal':'Право'})
+        self.assertEqual(entries[0]['entities'],['BGR','FRA'])
+        self.assertEqual(entries[0]['topics'],['legal'])
+        self.assertEqual(entries[0]['file'],'documents-aa.json')
+        self.assertEqual(entries[0]['source_ids'],['b'*24])
     def test_no_keys_means_no_analysis(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

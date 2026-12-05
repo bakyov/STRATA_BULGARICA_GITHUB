@@ -78,8 +78,9 @@ jobs:
           INPUT_FILE: ${{ inputs.file }}
         run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
       - name: Mass document intelligence (free only)
-        if: steps.mode.outputs.publish == 'true' && (steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full')
+        if: steps.mode.outputs.publish == 'true'
         env:
+          STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
