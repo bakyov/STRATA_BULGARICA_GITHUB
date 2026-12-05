@@ -25,6 +25,6 @@ class ThematicAssessmentTests(unittest.TestCase):
         self.assertTrue(all(s['url'].startswith('https://') for s in d['sources'].values()))
     def test_integrated_views(self):
         js=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
-        for k in ('risk','warning','forecast','scenario','analysis'):
-            self.assertIn("thematicModule('"+k+"')",js)
-        self.assertIn('thematicDetail(thematicCase(t.id))',js)
+        self.assertIn('ar(A().risk_register)',js)
+        self.assertIn('analyticalSelection()',js)
+        self.assertIn('forecastDetail',js)
