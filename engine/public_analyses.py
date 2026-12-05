@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from public_catalogue import atomic, encode, host, OFFICIAL, PUBLIC_METADATA, source_class
+from public_catalogue import atomic, encode, host, OFFICIAL, PUBLIC_METADATA, KINDS, source_class
 
 def valid_text(value, limit):
     return isinstance(value,str) and bool(value.strip()) and len(value)<=limit
@@ -19,6 +19,7 @@ def build(c, registry, output):
     allowed={host(s['url']) for s in registry['sources'] if s['category'] in OFFICIAL}
     allowed.discard('')
     registered={(s['category'],host(s['url'])) for s in registry['sources'] if s['category'] in PUBLIC_METADATA and host(s['url'])}
+    registered_by_entity={(s.get('entity'),s['category'],host(s['url'])) for s in registry['sources'] if s['category'] in PUBLIC_METADATA and host(s['url'])}
     entries=[]
     excluded=archived=0
     reasons={}
@@ -39,11 +40,11 @@ def build(c, registry, output):
             sources=[]
             issues=set()
             for i in ids:
-                row=c.execute('SELECT title,url,category FROM items WHERE id=? AND entity=?',(i,entity)).fetchone()
+                row=c.execute('SELECT title,url,category,kind FROM items WHERE id=? AND entity=?',(i,entity)).fetchone()
                 if not row or not valid_text(row[0],1000) or not host(row[1]):
                     issues.add('missing_or_invalid_source')
                     continue
-                title,url,category=row
+                title,url,category,kind=row
                 h=host(url)
                 official=category in OFFICIAL and h in allowed
                 if not official:
@@ -51,7 +52,8 @@ def build(c, registry, output):
                 if not c.execute('SELECT 1 FROM evidence_notes WHERE entity=? AND evidence_id=? AND length(trim(locator))>0',(entity,i)).fetchone():
                     issues.add('missing_anchored_note')
                 if official or (category,h) in registered:
-                    sources.append({'id':i,'title':title,'url':url,'source':h,'source_class':source_class(category)})
+                    in_catalogue=kind in KINDS and ((kind=='original_curated_metadata' and category in OFFICIAL) or (entity,category,h) in registered_by_entity)
+                    sources.append({'id':i,'title':title,'url':url,'source':h,'source_class':source_class(category),'in_catalogue':in_catalogue})
             if issues:
                 # The record is discoverable immediately; do not export an unverified
                 # narrative or a question that might assert a sensitive premise.
