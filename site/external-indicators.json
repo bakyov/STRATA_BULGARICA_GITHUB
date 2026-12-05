@@ -1,0 +1,345 @@
+{
+  "schema": "strata.external-indicators/1",
+  "asof": "2026-12-05",
+  "sources": {
+    "nsi": {
+      "name": "НСИ · Население и демографски процеси",
+      "url": "https://www.nsi.bg/press-release/naselenie-i-demografski-procesi-9002"
+    },
+    "nsiSeries": {
+      "name": "НСИ · Демографска статистика",
+      "url": "https://www.nsi.bg/en/statistical-data/46/195"
+    },
+    "pisa": {
+      "name": "ОИСР · PISA 2025",
+      "url": "https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/bulgaria_27a0d152-en.html"
+    },
+    "poverty": {
+      "name": "Евростат · EU-SILC",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260430-1"
+    },
+    "desi": {
+      "name": "ЕК · DESI 2026",
+      "url": "https://digital-decade-desi.digital-strategy.ec.europa.eu/datasets/desi/charts/country-profile?country=BG&period=desi_2026"
+    },
+    "road": {
+      "name": "ЕК · Пътна безопасност",
+      "url": "https://transport.ec.europa.eu/news-events/news/road-safety-statistics-2025-confirm-drop-eu-road-deaths-2026-10-27_en"
+    },
+    "trade": {
+      "name": "НСИ · Външна търговия",
+      "url": "https://www.nsi.bg/en/statistical-data/401/1157"
+    },
+    "oecd": {
+      "name": "ОИСР · Икономическа прогноза, 04.12.2026",
+      "url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/bulgaria_96aa8039.html"
+    },
+    "vote": {
+      "name": "Съвет на ЕС · Гласуване, 26.01.2026",
+      "url": "https://www.consilium.europa.eu/en/general-secretariat/corporate-policies/transparency/voting-results/?meetingid=4150"
+    }
+  },
+  "metrics": [
+    {
+      "id": "demography",
+      "topics": [
+        "demography"
+      ],
+      "groups": [
+        "people"
+      ],
+      "title": "Население",
+      "type": "line",
+      "unit": "млн. души",
+      "period": "2022–2025 г.",
+      "values": [
+        [
+          "2022",
+          6.44771
+        ],
+        [
+          "2023",
+          6.445481
+        ],
+        [
+          "2024",
+          6.43736
+        ],
+        [
+          "2025",
+          6.423207
+        ]
+      ],
+      "headline": "6 423 207",
+      "context": "−14 153 души през 2025 г. спрямо 2024 г.",
+      "source_ids": [
+        "nsi",
+        "nsiSeries"
+      ],
+      "note": "Население към 31 декември. Оста е съкратена, за да се вижда промяната."
+    },
+    {
+      "id": "education",
+      "topics": [
+        "education"
+      ],
+      "groups": [
+        "people"
+      ],
+      "title": "Основни математически умения",
+      "type": "bars",
+      "unit": "%",
+      "period": "PISA 2025",
+      "values": [
+        [
+          "България",
+          43
+        ],
+        [
+          "ОИСР",
+          65
+        ]
+      ],
+      "max": 100,
+      "headline": "43%",
+      "context": "Дял ученици с поне второ равнище · 22 процентни пункта под ОИСР.",
+      "source_ids": [
+        "pisa"
+      ]
+    },
+    {
+      "id": "poverty",
+      "topics": [
+        "welfare"
+      ],
+      "groups": [
+        "people"
+      ],
+      "title": "Риск от бедност или социално изключване",
+      "type": "bars",
+      "unit": "%",
+      "period": "2025 г.",
+      "values": [
+        [
+          "България",
+          29
+        ],
+        [
+          "ЕС",
+          20.9
+        ]
+      ],
+      "max": 100,
+      "headline": "29,0%",
+      "context": "8,1 процентни пункта над средното за ЕС.",
+      "source_ids": [
+        "poverty"
+      ]
+    },
+    {
+      "id": "digital",
+      "topics": [
+        "digital",
+        "science"
+      ],
+      "groups": [
+        "economy"
+      ],
+      "title": "Предприятия, използващи анализ на данни",
+      "type": "bars",
+      "unit": "%",
+      "period": "2025 г.",
+      "values": [
+        [
+          "България",
+          27.06
+        ],
+        [
+          "ЕС",
+          39.85
+        ]
+      ],
+      "max": 100,
+      "headline": "27,06%",
+      "context": "12,79 процентни пункта под средното за ЕС.",
+      "source_ids": [
+        "desi"
+      ]
+    },
+    {
+      "id": "road",
+      "topics": [
+        "infrastructure",
+        "public-safety"
+      ],
+      "groups": [
+        "environment",
+        "security"
+      ],
+      "title": "Загинали при пътни произшествия",
+      "type": "bars",
+      "unit": "на млн. жители",
+      "period": "2025 г.",
+      "values": [
+        [
+          "България",
+          71
+        ],
+        [
+          "Румъния",
+          68
+        ],
+        [
+          "ЕС",
+          43
+        ]
+      ],
+      "max": 80,
+      "headline": "71",
+      "context": "На един милион жители; средно за ЕС: 43.",
+      "source_ids": [
+        "road"
+      ]
+    },
+    {
+      "id": "trade",
+      "topics": [
+        "global",
+        "investment",
+        "eu"
+      ],
+      "groups": [
+        "international",
+        "economy"
+      ],
+      "title": "Външна търговия със стоки",
+      "type": "pairs",
+      "unit": "млрд. евро",
+      "period": "2025 г.",
+      "values": [
+        [
+          "ЕС",
+          27.5479,
+          30.94
+        ],
+        [
+          "Извън ЕС",
+          15.5083,
+          22.9969
+        ]
+      ],
+      "headline": "−10,88 млрд. €",
+      "context": "Общо търговско салдо; 64% от износа е към ЕС.",
+      "source_ids": [
+        "trade"
+      ],
+      "note": "Износ FOB, внос CIF. Извън ЕС = общо минус ЕС."
+    },
+    {
+      "id": "gdp",
+      "topics": [
+        "fiscal-economy"
+      ],
+      "groups": [
+        "economy"
+      ],
+      "title": "Реален растеж на БВП",
+      "type": "line",
+      "unit": "%",
+      "period": "Прогноза за 2026–2028 г.",
+      "values": [
+        [
+          "2026",
+          2.7
+        ],
+        [
+          "2027",
+          2.3
+        ],
+        [
+          "2028",
+          2.5
+        ]
+      ],
+      "headline": "2,3%",
+      "context": "Очакван растеж през 2027 г. · прогноза на ОИСР.",
+      "source_ids": [
+        "oecd"
+      ],
+      "forecast": true,
+      "note": "Всички стойности са прогнозни, не отчетни."
+    },
+    {
+      "id": "inflation",
+      "topics": [
+        "fiscal-economy",
+        "welfare"
+      ],
+      "groups": [
+        "economy",
+        "people"
+      ],
+      "title": "Инфлация",
+      "type": "line",
+      "unit": "%",
+      "period": "Прогноза за 2026–2028 г.",
+      "values": [
+        [
+          "2026",
+          4.8
+        ],
+        [
+          "2027",
+          4.4
+        ],
+        [
+          "2028",
+          3.5
+        ]
+      ],
+      "headline": "4,4%",
+      "context": "Очаквана инфлация през 2027 г. · прогноза на ОИСР.",
+      "source_ids": [
+        "oecd"
+      ],
+      "forecast": true,
+      "note": "Всички стойности са прогнозни."
+    },
+    {
+      "id": "energy-vote",
+      "topics": [
+        "energy",
+        "eu",
+        "global"
+      ],
+      "groups": [
+        "international",
+        "environment"
+      ],
+      "title": "Прекратяване на вноса на руски газ",
+      "type": "vote",
+      "unit": "държави членки",
+      "period": "Съвет на ЕС · 26.01.2026 г.",
+      "values": [
+        [
+          "За",
+          24
+        ],
+        [
+          "Против",
+          2
+        ],
+        [
+          "Въздържали се",
+          1
+        ]
+      ],
+      "headline": "България: въздържала се",
+      "context": "Унгария и Словакия гласуват против. Актът е приет.",
+      "source_ids": [
+        "vote"
+      ],
+      "note": "Позиция по конкретен акт, не общ индекс на геополитическа ориентация."
+    }
+  ]
+}
