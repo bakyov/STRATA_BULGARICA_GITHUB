@@ -70,7 +70,10 @@ def sync(rows,old,at):
     for key,m in merged.items():
         meta={k:sorted(v) if isinstance(v,set) else v for k,v in m.items()}
         version=digest(meta);prev=old.get(key)
-        if not prev or prev.get('metadata_hash')!=version:
+        if prev and prev.get('metadata_hash')!=version:
+            # Metadata enrichment is not a change to the source body.
+            prev.update(meta=meta,metadata_hash=version)
+        if not prev:
             old[key]={'meta':meta,'metadata_hash':version,'first_seen':prev.get('first_seen',at) if prev else at,
                       'state':'pending','due':0,'attempts':0,'chunks':{},'method':METHOD}
         old[key]['current']=True
@@ -157,6 +160,10 @@ class Router:
         if cost>0:raise Quota()
         choice=answer['choices'][0]
         reason=choice.get('finish_reason')
+        stat.setdefault('finish_reasons',{})
+        code=reason if reason in ('stop','length','error','content_filter','tool_calls') else 'other'
+        stat['finish_reasons'][code]=stat['finish_reasons'].get(code,0)+1
+        self.save()
         if reason!='stop':raise ValueError('incomplete_response')
         return json_answer(choice['message']['content']),str(answer.get('model','openrouter/free'))[:120]
 
@@ -219,7 +226,7 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
         for i,k,part,_ in pending:
             r=staged[k]
             r['chunks'][str(part)]={**checked[i],'model':model}
-            r['state']='partial'
+            r['state']='partial';r.pop('error',None)
             if len(r['chunks'])==r['expected_parts']:
                 r.update(state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0)
                 known[r['body_hash']]=r
@@ -227,7 +234,7 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
     def failure(r,exc):
         r['attempts']+=1
         r['state']='partial' if r.get('chunks') else 'retry'
-        r['error']=str(exc) if isinstance(exc,ValueError) and str(exc) in {'incomplete_response','missing_parts','unexpected_part','invalid_facts','unanchored_fact','invalid_classification','invalid_text','insufficient_extracted_text','unsupported_format','redirect_host_requires_permission','redirect_robots','crawl_delay_requires_adapter'} else type(exc).__name__
+        r['error']='invalid_json' if isinstance(exc,json.JSONDecodeError) else str(exc) if isinstance(exc,ValueError) and str(exc) in {'incomplete_response','missing_parts','missing_part','invalid_response','unexpected_part','invalid_facts','unanchored_fact','invalid_classification','invalid_text','insufficient_extracted_text','unsupported_format','redirect_host_requires_permission','redirect_robots','crawl_delay_requires_adapter'} else type(exc).__name__
         r['due']=time.time()+min(7*DAY,900*2**min(r['attempts'],10))
     # Rotate through different hosts first; permit repeat visits without permanent per-host caps.
     lanes=collections.defaultdict(collections.deque)
