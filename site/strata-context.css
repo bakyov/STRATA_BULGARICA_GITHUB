@@ -100,3 +100,29 @@ body.strata-shell [id^="detail-"],body.strata-shell #indEditor{scroll-margin-top
 @media(max-width:850px){.scope-warning-workspace,.scope-scenario-grid{grid-template-columns:1fr}.scope-timeline article{grid-template-columns:1fr;gap:4px}.scope-module-tabs,.scope-detail-nav{flex-wrap:nowrap;overflow-x:auto}.scope-module-tabs button,.scope-detail-nav button{white-space:nowrap}.scope-risk .scope-assessment{grid-template-columns:1fr}.scope-risk .scope-assessment>div{border:0!important}.scope-risk .scope-assessment>div+div{border-top:1px solid var(--scope-line)!important}}
 
 .scope-region-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.scope-region-directory>a{display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:3px 8px;align-items:center;text-decoration:none;color:var(--scope-ink);padding:11px 12px;border:1px solid var(--scope-line);border-radius:6px;background:#f8fbfd}.scope-region-directory>a strong{font-size:13px;font-weight:650;line-height:1.35}.scope-region-directory>a small{font-size:11px;color:var(--scope-muted);grid-column:1}.scope-region-directory>a span{grid-row:1/3;grid-column:2;color:#63819f}.scope-region-directory>a:hover,.scope-region-directory>a[aria-current]{background:#e8f1fa;border-color:#a1bbd5}.scope-world{margin:8px 0!important}.scope-world[open]>summary{margin-bottom:13px}.scope-world summary{font-size:15px}.scope-region-panel{margin:12px 0!important}@media(max-width:1100px){.scope-region-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.scope-region-directory{grid-template-columns:1fr}}
+
+/* Consistent navigation and readable archive modules. */
+body.strata-shell #nav a{display:flex;align-items:center;gap:9px;min-height:43px;padding:9px 13px!important;border-radius:6px;border:0!important;color:#fff!important;text-decoration:none;line-height:1.35;font-size:15px;font-weight:500;white-space:normal}
+body.strata-shell #nav a svg{flex:0 0 20px;width:20px;height:20px}
+body.strata-shell #nav a:hover{background:#28496c!important}
+body.strata-shell #nav a[aria-current]{background:linear-gradient(90deg,#f8dfa0,#e4bd6b)!important;color:#14243d!important;font-weight:650}
+body.strata-shell .head-inner .archive-top-link{color:#315d87!important;font-size:13px;font-weight:600;margin-left:auto;text-decoration:none}
+body.strata-archive h1{font-size:clamp(28px,2.4vw,36px);line-height:1.2;margin:6px 0 9px;letter-spacing:-.03em}
+.archive-intro{font-size:14px;color:var(--scope-muted);max-width:95ch;margin:0 0 19px}
+.scope-archive-tabs a,.live-jump a{padding:8px 13px;font-size:13px;line-height:1.3;white-space:nowrap;color:#405c77;text-decoration:none;border-radius:5px;font-weight:550}
+.scope-archive-tabs a[aria-current],.scope-archive-tabs a:hover,.live-jump a:hover{background:#fff;color:#204e78;box-shadow:0 1px 3px #183a6814}
+body.strata-archive .obs-filters{display:flex;flex-wrap:wrap;gap:12px;background:#fff;border:1px solid var(--scope-line);border-radius:8px;padding:14px;align-items:end}
+body.strata-archive .obs-filters label{display:grid;gap:5px;flex:1 1 155px;min-width:0;font-size:12px;color:var(--scope-muted)}body.strata-archive .obs-filters label:first-child{flex-basis:240px}body.strata-archive .obs-filters input,body.strata-archive .obs-filters select{min-width:0;width:100%;font-size:13px;border-color:#cddae8}
+body.strata-archive .obs-filters button[type="submit"]{background:#204b77;color:#fff;border-color:#204b77;min-height:41px;font-weight:600}
+body.strata-archive #rows.obs-docs{display:grid;grid-template-columns:1fr;gap:7px}
+body.strata-archive #rows .obs-doc{margin:0!important;padding:14px 16px!important;border-radius:7px!important;box-shadow:none!important}
+body.strata-archive #rows .obs-doc h3{font-size:16px;line-height:1.4;margin:5px 0 9px;overflow-wrap:anywhere}
+body.strata-archive #rows .obs-doc small{font-size:11.5px;color:var(--scope-muted)}
+body.strata-archive #rows .obs-doc a{font-size:12.5px;color:var(--scope-blue);font-weight:550}
+body.strata-archive #status{font-size:12px;color:var(--scope-muted);margin:13px 0}
+body.strata-archive #rows .obs-brief{max-width:1000px;padding:22px!important;font-size:15px;line-height:1.65}
+body.strata-archive #rows .obs-brief h2{font-size:24px!important}
+body.strata-archive .live-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.strata-archive [id^="live-"]{scroll-margin-top:85px}
+body.strata-archive #jobs article,body.strata-archive #items article,body.strata-archive #knowledge article{border-color:var(--scope-line);padding:12px 0}
+@media(max-width:850px){body.strata-shell #nav a{white-space:nowrap;flex:none;padding:9px 12px!important;font-size:13px}.scope-archive-tabs{overflow-x:auto;flex-wrap:nowrap}.scope-archive-tabs a{flex:none}.archive-top-link{display:none}.live-jump{overflow-x:auto}.live-jump a{flex:none}body.strata-archive .live-filters{grid-template-columns:1fr}}

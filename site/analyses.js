@@ -12,7 +12,7 @@ function render(){
   for(const x of matches.slice(page*SIZE,(page+1)*SIZE)){
     const card=make('article','',$('rows'));card.className='doc obs-doc';
     make('small',manifest.entities[x.entity]+' · '+x.date,card);
-    make('h3',x.title,card);make('p',x.availability==='bibliography_only'?'Библиография · необходима проверка на източниците':'STRATA BULGARICA AI · Аналитична оценка',card);
+    make('h3',x.availability==='bibliography_only'?(x.source_titles?.[0]?'Библиографски запис: '+x.source_titles[0]:'Библиографски материал'):x.title,card);make('p',x.availability==='bibliography_only'?'Библиография · свързани източници':'STRATA BULGARICA AI · Аналитична оценка',card);
     if(x.availability==='bibliography_only'&&x.source_titles.length)make('p',x.source_titles.slice(0,3).join(' · '),card);
     make('a',x.availability==='bibliography_only'?'Разгледай източниците →':'Прочети анализа →',card).href='analyses.html?id='+encodeURIComponent(x.id);
   }
@@ -20,9 +20,9 @@ function render(){
   $('prev').disabled=page===0;$('next').disabled=(page+1)*SIZE>=matches.length;
 }
 function search(){
-  const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value;
+  const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value,availability=$('availability')?.value||'';
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!strategicTopic||strategicTopic.terms.some(t=>norm([x.title,...x.source_titles].join(' ')).includes(norm(t))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
+  matches=manifest.entries.filter(x=>(!availability||x.availability===availability)&&(!strategicTopic||strategicTopic.terms.some(t=>norm([x.title,...x.source_titles].join(' ')).includes(norm(t))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
   page=0;$('status').textContent='Резултати: '+matches.length+' · Общо анализи: '+manifest.count+' · С публикуван текст: '+(manifest.published_count??manifest.count)+' · Библиография: '+(manifest.archive_count??0);render();
 }
 async function detail(id){
@@ -32,7 +32,7 @@ async function detail(id){
   if(x.id!==id)throw Error('wrong analysis');
   $('filters').hidden=true;$('status').textContent=(x.availability==='bibliography_only'?'Материал за проверка':'STRATA BULGARICA AI · Аналитична оценка')+' · '+x.date;
   const card=make('article','',$('rows'));card.className='panel obs-brief';
-  make('h2',x.title,card);make('p',manifest.entities[x.entity],card);
+  make('h2',x.availability==='bibliography_only'?(entry.source_titles?.[0]?'Библиографски запис: '+entry.source_titles[0]:'Библиографски материал'):x.title,card);make('p',manifest.entities[x.entity],card);
   if(x.availability==='bibliography_only'){make('p','Аналитичният текст е запазен. Достъпните библиографски сведения са посочени по-долу; те не установяват сами по себе си съдържанието на документите или достоверността на изводите.',card);make('p','Достъпни препратки: '+x.sources.length+' от '+x.source_count,card);}else for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
   make('h3','Доказателствена основа',card);
   const ul=make('ul','',card);

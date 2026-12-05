@@ -22,7 +22,7 @@ function render() {
     const card=make('article','',$('rows')); card.className='doc obs-doc';
     make('small',[manifest.entities[r.entity],manifest.categories[r.category],r.date||'без дата',r.source].join(' · '),card);
     make('h3',r.title,card);
-    make('p','Библиографски сведения. Пълният текст, ако е достъпен, се намира при първоизточника.',card);
+    
     const a=make('a','Оригинален източник ↗',card);
     try {const u=new URL(r.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}
     make('span',' · ',card);

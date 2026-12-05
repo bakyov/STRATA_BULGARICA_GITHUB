@@ -110,9 +110,10 @@ jobs:
               await page.locator('main h1').waitFor();
               assert.equal(await page.locator('main select, main textarea, main form[data-form], main input[type="checkbox"]').count(),0,'Public URL cannot enable editing');
               await page.locator('.approved-nav [data-go="resources"]').count();
-              await page.goto('http://127.0.0.1:8765/live.html',{waitUntil:'networkidle'});
+              await page.goto('http://127.0.0.1:8765/live.html?entity=GEO',{waitUntil:'networkidle'});
               await page.locator('#entity option').first().waitFor({state:'attached'});
-              assert.deepEqual(await page.locator('#nav a').allTextContents(),['Начало','Анализи','Сценарии','Ресурси','За проекта']);
+              assert.equal(await page.locator('#entity').inputValue(),'GEO','Deep geographic link selects the intended subject');
+              assert.ok(await page.locator('#nav a').count()>=10,'Archive navigation must match main application');
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Monitoring page mobile overflow');
               await page.screenshot({path:'preview/live-'+viewport.width+'.png',fullPage:true});
               await page.goto('http://127.0.0.1:8765/?view=briefs',{waitUntil:'networkidle'});
