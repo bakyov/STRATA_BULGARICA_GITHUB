@@ -142,7 +142,7 @@ function overview() {
  const counts=months.map(k=>ar(A().timeline).filter(t=>String(t.date).startsWith(k)).length);
  const peak=Math.max(1,...counts);
  const coords=counts.map((n,i)=>[26+i*254/Math.max(1,counts.length-1),90-n*65/peak]);
- const trendChart='<svg class="dashboard-chart" viewBox="0 0 300 114" role="img" aria-label="Брой публикувани развития по месеци">'+[25,46,68,90].map(y=>'<path d="M26 '+y+'H280" stroke="#dbe4ef"/>').join('')+'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#ce9109" stroke-width="3"/>'+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ce9109"/><text x="'+x+'" y="106" text-anchor="middle" font-size="10" fill="#435773">'+E(months[i].slice(5))+'</text>').join('')+'</svg>';
+ const trendChart='<svg class="dashboard-chart" viewBox="0 0 300 114" role="img" aria-label="Брой публикувани развития по месеци">'+[25,46,68,90].map(y=>'<path d="M26 '+y+'H280" stroke="#dbe4ef"/><text x="20" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#435773">'+Math.round((90-y)*peak/65)+'</text>').join('')+'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#ce9109" stroke-width="3"/>'+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#ce9109"/><text x="'+x+'" y="106" text-anchor="middle" font-size="10" fill="#435773">'+E(months[i].slice(5)+'/'+months[i].slice(2,4))+'</text>').join('')+'</svg>';
  const scenarios=ar(lead?.scenarios).slice(0,3).map(s=>'<article><strong>'+E(s.name)+'</strong><p>'+E(lterm(s.likelihood)||'')+'</p><p>'+E(s.text)+'</p></article>').join('');
  return title('','България','Стратегически профил · Рискове · Тенденции · Сценарии · Прогнози')+statusStrip()+
  '<div class="dashboard-grid">'+
