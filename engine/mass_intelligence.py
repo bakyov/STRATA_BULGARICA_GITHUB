@@ -5,7 +5,7 @@ Run from the single-writer cloud workflow after the catalogue is rebuilt.
 import collections, datetime as dt, hashlib, json, os, re, subprocess, sys, tempfile, time
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit, quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -123,7 +123,7 @@ def retrieve(url):
     policy=robots(url);delay=policy.crawl_delay(AGENT) or 0
     if delay>60:raise ValueError('crawl_delay_requires_adapter')
     time.sleep(max(1,delay))
-    raw,kind,final,*_=fetch(url,limit=20_000_000)
+    raw,kind,final,*_=fetch(iri(url),limit=20_000_000)
     if host(final)!=host(url):raise ValueError('redirect_host_requires_permission')
     if not policy.can_fetch(AGENT,final):raise ValueError('redirect_robots')
     return extract(raw,kind)
@@ -194,6 +194,21 @@ def safe_error(exc):
 
 class Quota(Exception):pass
 
+STRING=r'"((?:[^"\\]|\\.)*)"'
+def salvage(text):
+    """Recover complete fields from a response cut off by the length limit; anchors are still verified later."""
+    if not isinstance(text,str):return None
+    summary=re.search(r'"summary"\s*:\s*'+STRING,text)
+    if not summary:return None
+    load=lambda raw:json.loads('"'+raw+'"')
+    facts=[{'statement':load(a),'anchor':load(b)} for a,b in re.findall(r'\{\s*"statement"\s*:\s*'+STRING+r'\s*,\s*"anchor"\s*:\s*'+STRING+r'\s*\}',text)]
+    codes=lambda key:(lambda m:re.findall(STRING,m.group(1)) if m else [])(re.search(r'"'+key+r'"\s*:\s*\[([^\]]*)\]',text))
+    return {'summary':load(summary.group(1)),'facts':facts,'entities':codes('entities'),'topics':codes('topics')}
+
+def iri(url):
+    """Percent-encode non-ASCII characters so the request line stays valid."""
+    return quote(url,safe=":/?&=%#+,;@~!$'()*[]")
+
 class Router:
     def __init__(self,key,ledger,save,rpd,run_limit=12,models=None,remaining=None):
         self.key=key;self.ledger=ledger;self.save=save;self.rpd=rpd;self.run_limit=run_limit;self.calls=0;self.last=0
@@ -208,7 +223,7 @@ class Router:
         if waiting:
             until,m=min(waiting);time.sleep(max(0,min(120,until-now)));return [m]
         return ['openrouter/free']
-    def __call__(self,prompt,payload,max_tokens=3000):
+    def __call__(self,prompt,payload,max_tokens=1600):
         last=None;tried=[]
         for _ in range(2):
             options=[m for m in self.candidates() if m not in tried] or self.candidates()
@@ -229,7 +244,7 @@ class Router:
         if self.remaining is not None:self.remaining-=1
         body={'model':model,'messages':[{'role':'system','content':prompt},
             {'role':'user','content':json.dumps(payload,ensure_ascii=False)}],
-            'max_tokens':max_tokens,'temperature':0,'response_format':{'type':'json_object'},
+            'max_tokens':max_tokens,'temperature':0.2,'response_format':{'type':'json_object'},
             'provider':{'max_price':{'prompt':0,'completion':0},'require_parameters':True}}
         req=Request('https://openrouter.ai/api/v1/chat/completions',
             data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
@@ -256,6 +271,11 @@ class Router:
         used=str(answer.get('model') or model)[:120]
         choice=(answer.get('choices') or [{}])[0]
         reason=choice.get('finish_reason')
+        if reason=='length':
+            rescued=salvage((choice.get('message') or {}).get('content'))
+            if rescued:
+                self.errors['truncated_salvaged']+=1;self.successes+=1
+                return rescued,used
         if reason not in ('stop',None):
             self.errors['incomplete_response:'+str(reason)]+=1
             raise ModelFailure('incomplete_response '+str(reason)+' '+used)

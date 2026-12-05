@@ -151,4 +151,16 @@ class MassTests(unittest.TestCase):
         r.cooldown['a:free']=time.monotonic()+100
         self.assertEqual(r.candidates(),['b:free'])
 
+    def test_salvage_truncated_response(self):
+        cut='{"parts":[{"id":"0","summary":"Решение на Съвета.","facts":[{"statement":"Съветът приема решение.","anchor":"The Council adopted"},{"statement":"Незавършен'
+        r=m.salvage(cut)
+        self.assertEqual(r['summary'],'Решение на Съвета.')
+        self.assertEqual(len(r['facts']),1)
+        parts=[{'id':'0','text':'The Council adopted the decision.'}]
+        self.assertEqual(len(m.validate_parts(r,parts,{},{})['0']['facts']),1)
+        self.assertIsNone(m.salvage('{"parts":[{"id":"0","summ'))
+    def test_iri_encodes_non_ascii(self):
+        self.assertEqual(m.iri('https://example.bg/новини?a=1'),'https://example.bg/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8?a=1')
+        self.assertEqual(m.iri('https://example.org/a%20b'),'https://example.org/a%20b')
+
 if __name__=='__main__':unittest.main()
