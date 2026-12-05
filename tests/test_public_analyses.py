@@ -7,10 +7,10 @@ class PublicAnalysesTests(unittest.TestCase):
     def setUp(self):
         self.c=sqlite3.connect(':memory:')
         self.addCleanup(self.c.close)
-        self.c.executescript('CREATE TABLE jobs(id,entity,question,completed,result,status); CREATE TABLE items(id,entity,title,url,category); CREATE TABLE evidence_notes(entity,evidence_id,locator);')
-        self.reg={'entities':{'BGR':{'name':'България'}},'sources':[{'category':'law','url':'https://example.org'}]}
+        self.c.executescript('CREATE TABLE jobs(id,entity,question,completed,result,status); CREATE TABLE items(id,entity,title,url,category,kind); CREATE TABLE evidence_notes(entity,evidence_id,locator);')
+        self.reg={'entities':{'BGR':{'name':'България'}},'sources':[{'entity':'BGR','category':'law','url':'https://example.org'}]}
         self.evidence='a'*24
-        self.c.execute('INSERT INTO items VALUES(?,?,?,?,?)',(self.evidence,'BGR','Act','https://example.org/law','law'))
+        self.c.execute('INSERT INTO items VALUES(?,?,?,?,?,?)',(self.evidence,'BGR','Act','https://example.org/law','law','link'))
         self.c.execute('INSERT INTO evidence_notes VALUES(?,?,?)',('BGR',self.evidence,'Article 1'))
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
