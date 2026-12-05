@@ -20,7 +20,8 @@ function render(){
 }
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value;
-  matches=manifest.entries.filter(x=>(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
+  const evidence=params.get('evidence');
+  matches=manifest.entries.filter(x=>(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
   page=0;$('status').textContent=matches.length+' анализа · '+manifest.count+' общо · '+(manifest.published_count??manifest.count)+' с аналитичен текст · '+(manifest.archive_count??0)+' за проверка';render();
 }
 async function detail(id){
@@ -44,6 +45,7 @@ async function init(){
   manifest=await fetchJSON('data/analyses/index.json',true);
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
+  if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
   $('q').value=params.get('q')||'';$('entity').value=params.get('entity')||'';if($('entity').selectedIndex<0)$('entity').value='';
   if(params.get('id')){await detail(params.get('id'));return;}
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
