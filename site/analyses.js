@@ -2,6 +2,7 @@
 (() => {
 const $=id=>document.getElementById(id);
 const make=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
+let strategicTopic=null;
 const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
 const params=new URLSearchParams(location.search);
 const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
@@ -15,14 +16,14 @@ function render(){
     if(x.availability==='bibliography_only'&&x.source_titles.length)make('p',x.source_titles.slice(0,3).join(' · '),card);
     make('a',x.availability==='bibliography_only'?'Разгледай източниците →':'Прочети анализа →',card).href='analyses.html?id='+encodeURIComponent(x.id);
   }
-  $('page').textContent=matches.length?'Страница '+(page+1)+' / '+Math.ceil(matches.length/SIZE):'';
+  $('page').textContent=matches.length?'Страница '+(page+1)+' от '+Math.ceil(matches.length/SIZE):'';
   $('prev').disabled=page===0;$('next').disabled=(page+1)*SIZE>=matches.length;
 }
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value;
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
-  page=0;$('status').textContent=matches.length+' анализа · '+manifest.count+' общо · '+(manifest.published_count??manifest.count)+' с аналитичен текст · '+(manifest.archive_count??0)+' за проверка';render();
+  matches=manifest.entries.filter(x=>(!strategicTopic||strategicTopic.terms.some(t=>norm([x.title,...x.source_titles].join(' ')).includes(norm(t))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
+  page=0;$('status').textContent='Резултати: '+matches.length+' · Общо анализи: '+manifest.count+' · С публикуван текст: '+(manifest.published_count??manifest.count)+' · Библиография: '+(manifest.archive_count??0);render();
 }
 async function detail(id){
   const entry=manifest.entries.find(x=>x.id===id);
@@ -36,13 +37,20 @@ async function detail(id){
   make('h3','Доказателствена основа',card);
   const ul=make('ul','',card);
   for(const s of x.sources){const li=make('li','',ul);const a=make('a',s.title,li);try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}if(s.source)make('small',' · '+s.source,li);const cls={institutional:'Институционален източник',media:'Медийна публикация',research:'Научна доктрина и експертиза',forum:'Форум',dataset:'Данни'};if(cls[s.source_class])make('small',' · '+cls[s.source_class],li);if(s.in_catalogue){make('span',' · ',li);make('a','Запис в архива →',li).href='catalogue.html?entity='+encodeURIComponent(x.entity)+'&id='+encodeURIComponent(s.id);}}
-  make('p','Източниците са свързани със записа. Структурната проверка не заменя независимата оценка на изводите.',card);
-  make('a','Други анализи за този субект →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
+  make('p','Посочените източници са свързани с анализа. Проверката на препратките не заменя независимата оценка на изводите.',card);
+  make('a','Още анализи за тази държава или организация →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
   document.title='STRATA BULGARICA · '+x.title;
 }
 async function init(){
  try{
   manifest=await fetchJSON('data/analyses/index.json',true);
+  if(params.get('topic')){
+    const cfg=await fetchJSON('strategic-topics.json',true);
+    strategicTopic=cfg.topics.find(t=>t.id===params.get('topic'));
+    if(!strategicTopic)throw Error('unknown topic');
+    const heading=document.createElement('p');heading.textContent='Тема: '+strategicTopic.title+' · Подборът е по ключови думи; относимостта подлежи на проверка.';
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';

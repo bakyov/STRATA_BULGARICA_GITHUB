@@ -1,0 +1,992 @@
+{
+  "schema": "strata.strategic-topics/1",
+  "title": "Стратегическо развитие на България",
+  "note": "Темите определят предмета на систематичното наблюдение. Те не представляват оценки на риска. Съвпаденията по ключови думи насочват към документи и анализи, чиято относимост подлежи на проверка. Обществените нагласи се установяват въз основа на представителни проучвания, като се посочват периодът на провеждане, извадката и точната формулировка на въпросите. Честотата на медийните публикации не е достатъчна за установяване на обществените нагласи.",
+  "directions": {
+    "diplomatic": "Дипломатическо",
+    "political": "Политическо",
+    "legal": "Международноправно",
+    "economic": "Икономическо",
+    "financial": "Финансово",
+    "energy": "Енергийно",
+    "defense": "Отбранително",
+    "technology": "Технологично",
+    "transport": "Транспортно",
+    "culture": "Културно и образователно",
+    "institutional": "Институционално",
+    "information": "Информационно"
+  },
+  "groups": [
+    {
+      "id": "people",
+      "title": "Население и човешки капитал"
+    },
+    {
+      "id": "institutions",
+      "title": "Държавност, право и институции"
+    },
+    {
+      "id": "economy",
+      "title": "Икономика и технологично развитие"
+    },
+    {
+      "id": "environment",
+      "title": "Природни ресурси и жизнена среда"
+    },
+    {
+      "id": "international",
+      "title": "Международно положение на България"
+    },
+    {
+      "id": "security",
+      "title": "Сигурност и устойчивост"
+    }
+  ],
+  "topics": [
+    {
+      "id": "demography",
+      "group": "people",
+      "title": "Демография и семейства",
+      "scope": "Раждаемост, смъртност, миграция, жилищни условия, семейна политика и обезлюдяване.",
+      "question": "Как се изменят броят на населението, възрастовата му структура и миграционните процеси по области? Какви са последиците за обществените услуги и пазара на труда?",
+      "terms": [
+        "population",
+        "demograph",
+        "демограф",
+        "раждаем",
+        "смъртност",
+        "обезлюд",
+        "емиграц",
+        "fertility",
+        "migration",
+        "семейна политика"
+      ],
+      "directions": [
+        "economic",
+        "institutional",
+        "culture"
+      ],
+      "source_ids": [
+        "nsi",
+        "semester",
+        "unicef"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "education",
+      "group": "people",
+      "title": "Деца и образование",
+      "scope": "Резултати от международното изследване PISA, грамотност, предучилищно образование, образователни неравенства, училищна среда, висше образование и цифрови умения.",
+      "question": "Как се изменят резултатите от PISA и достъпът до образование в България в сравнение със съответните показатели за Европейския съюз и Организацията за икономическо сътрудничество и развитие (ОИСР)? Кои групи са най-засегнати от образователните неравенства и какви са установените резултати от предприетите мерки?",
+      "terms": [
+        "pisa",
+        "education",
+        "образован",
+        "ученик",
+        "ученици",
+        "детск",
+        "children",
+        "literacy",
+        "грамотност",
+        "school"
+      ],
+      "directions": [
+        "culture",
+        "technology",
+        "institutional",
+        "economic"
+      ],
+      "source_ids": [
+        "pisa",
+        "pisa2025",
+        "unicef",
+        "sdg"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "health",
+      "group": "people",
+      "title": "Здравеопазване",
+      "scope": "Достъп до медицинска помощ, профилактика, детско и психично здраве, медицински специалисти и разходи за здравеопазване.",
+      "question": "Как се изменят предотвратимата смъртност, достъпът до медицинска помощ и разходите на домакинствата за здравеопазване? Какви са различията между регионите в България и спрямо съпоставими държави?",
+      "terms": [
+        "health",
+        "здравеопаз",
+        "здравни",
+        "mortality",
+        "смъртност",
+        "болниц",
+        "mental health",
+        "психично",
+        "лекарств"
+      ],
+      "directions": [
+        "institutional",
+        "economic",
+        "financial"
+      ],
+      "source_ids": [
+        "unicef",
+        "semester",
+        "sdg",
+        "who"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "welfare",
+      "group": "people",
+      "title": "Доходи, жилищни условия и социална закрила",
+      "scope": "Бедност, покупателна способност, социално неравенство, пенсии, достъпност на жилищата и социални услуги.",
+      "question": "Кои групи са изложени на риск от бедност и социално изключване? Кои домакинства изпитват затруднения при осигуряването на жилище и покриването на енергийните си разходи? Как се изменят реалните доходи и обхватът на социалната закрила?",
+      "terms": [
+        "poverty",
+        "бедност",
+        "доход",
+        "income",
+        "pension",
+        "пенси",
+        "housing",
+        "жилищ",
+        "social protection",
+        "социална закрила",
+        "cost of living"
+      ],
+      "directions": [
+        "economic",
+        "financial",
+        "institutional"
+      ],
+      "source_ids": [
+        "semester",
+        "unicef",
+        "sdg"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "rights",
+      "group": "institutions",
+      "title": "Права на човека",
+      "scope": "Равенство и недискриминация, права на детето, свобода на изразяване, защита на личните данни и достъп до правосъдие.",
+      "question": "Кои нарушения на правата на човека и системни затруднения при тяхната защита са установени от компетентните органи? Какви мерки са предприети за отстраняването им?",
+      "terms": [
+        "human rights",
+        "fundamental rights",
+        "права на човека",
+        "основни права",
+        "дискриминац",
+        "discrimination",
+        "child rights",
+        "права на детето",
+        "privacy",
+        "лични данни",
+        "freedom of expression"
+      ],
+      "directions": [
+        "legal",
+        "institutional",
+        "information"
+      ],
+      "source_ids": [
+        "rulelaw",
+        "execution",
+        "sdg",
+        "fra"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "rule-of-law",
+      "group": "institutions",
+      "title": "Върховенство на правото",
+      "scope": "Независимост на съдебната власт, противодействие на корупцията, обществени поръчки, ефективност на правосъдието и достъп до него.",
+      "question": "Кои препоръки и съдебни решения се отнасят до България? Какви мерки са предприети в изпълнение на съдебните решения и в съответствие със съответните препоръки?",
+      "terms": [
+        "rule of law",
+        "върховенство на правото",
+        "съдебн",
+        "judicial",
+        "corruption",
+        "корупц",
+        "прокуратур",
+        "public procurement",
+        "обществени поръчки",
+        "висш съдебен съвет"
+      ],
+      "directions": [
+        "legal",
+        "political",
+        "institutional"
+      ],
+      "source_ids": [
+        "rulelaw",
+        "execution",
+        "semester"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "obligations",
+      "group": "institutions",
+      "title": "Международни задължения и задължения по правото на ЕС",
+      "scope": "Изпълнение на международни договори и съдебни решения, транспониране на директиви, изпълнение на задължения за докладване и политически ангажименти.",
+      "question": "Какво е правното основание на всяко задължение, кой е неговият адресат, кой орган е компетентен да осигури изпълнението му и какъв е приложимият срок? С какви доказателства разполагаме за изпълнението и какви последици произтичат от евентуално неизпълнение? Правните задължения се разграничават от политическите ангажименти.",
+      "terms": [
+        "execution of judgments",
+        "изпълнение на решения",
+        "infringement",
+        "неизпълнение",
+        "transposition",
+        "транспонир",
+        "treaty obligations",
+        "международни задължения",
+        "конвенция",
+        "convention",
+        "accession"
+      ],
+      "directions": [
+        "legal",
+        "diplomatic",
+        "institutional"
+      ],
+      "source_ids": [
+        "execution",
+        "rulelaw",
+        "semester",
+        "nato",
+        "oecd"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "governance",
+      "group": "institutions",
+      "title": "Публично управление и институционален капацитет",
+      "scope": "Административно обслужване, изпълнение на реформите, обществено доверие, местно самоуправление и прозрачност на управлението.",
+      "question": "Как се изменят качеството на административните услуги, административният капацитет и общественото доверие? Какви са измеримите резултати от реформите и как се съпоставят с резултатите в други държави?",
+      "terms": [
+        "public administration",
+        "публична администрация",
+        "административ",
+        "governance",
+        "управление",
+        "e-government",
+        "електронно управление",
+        "municipal",
+        "общин",
+        "transparency",
+        "прозрачност"
+      ],
+      "directions": [
+        "institutional",
+        "political",
+        "technology"
+      ],
+      "source_ids": [
+        "semester",
+        "rulelaw",
+        "digital",
+        "consult"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "civil-society",
+      "group": "institutions",
+      "title": "Гражданско общество и гражданско пространство",
+      "scope": "Свобода на сдружаване и на мирни събрания, участие в обществени консултации, устойчивост и финансиране на юридическите лица с нестопанска цел, доброволчество, достъп до обществена информация и защита срещу злоупотреба със съдебни производства срещу участието на обществеността.",
+      "question": "Какви промени в правната уредба и практиката засягат свободното гражданско пространство? Какви затруднения срещат гражданските организации при финансирането на дейността си и участието в публичното управление? Какви са последиците за гражданите? Съпоставят се официални документи и независими изследвания.",
+      "terms": [
+        "civil society",
+        "civic space",
+        "civil space",
+        "non-profit",
+        "nonprofit",
+        "ngo",
+        "гражданско общество",
+        "гражданско пространство",
+        "граждански сектор",
+        "сдружаване",
+        "събрания",
+        "юлнц",
+        "обществена консултация",
+        "обществени консултации",
+        "доброволч",
+        "slapp"
+      ],
+      "directions": [
+        "legal",
+        "institutional",
+        "political",
+        "information"
+      ],
+      "source_ids": [
+        "rulelaw",
+        "civic",
+        "civicinput",
+        "execution",
+        "consult",
+        "fra"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "fiscal-economy",
+      "group": "economy",
+      "title": "Макроикономика и публични финанси",
+      "scope": "Инфлация, участие в еврозоната, държавен бюджет, публичен дълг, данъчно облагане и финансова стабилност.",
+      "question": "Как се изменят инфлацията, реалният икономически растеж, бюджетният дефицит, публичният дълг и разходите за неговото обслужване? Кои норми на правото на ЕС са приложими?",
+      "terms": [
+        "inflation",
+        "инфлац",
+        "budget",
+        "бюджет",
+        "deficit",
+        "дефицит",
+        "debt",
+        "дълг",
+        "euro area",
+        "еврозон",
+        "fiscal",
+        "фискал"
+      ],
+      "directions": [
+        "economic",
+        "financial",
+        "legal"
+      ],
+      "source_ids": [
+        "semester",
+        "euro"
+      ],
+      "monitors": [
+        "fiscal"
+      ]
+    },
+    {
+      "id": "investment",
+      "group": "economy",
+      "title": "Конкурентоспособност, инвестиции и търговия",
+      "scope": "Производителност, промишленост, инвестиции, външна търговия, критични суровини и вериги на доставки.",
+      "question": "Кои отрасли определят конкурентоспособността на България? Какъв е произходът на инвестициите и в кои отрасли се установява значителна зависимост от ограничен кръг доставчици или пазари?",
+      "terms": [
+        "competitiveness",
+        "конкурентоспособ",
+        "investment",
+        "инвестици",
+        "productivity",
+        "производителност",
+        "trade",
+        "търгов",
+        "industry",
+        "индустр",
+        "critical raw materials",
+        "суровини",
+        "supply chain"
+      ],
+      "directions": [
+        "economic",
+        "financial",
+        "transport"
+      ],
+      "source_ids": [
+        "semester",
+        "eu20",
+        "china"
+      ],
+      "monitors": [
+        "eu-us-trade"
+      ]
+    },
+    {
+      "id": "digital",
+      "group": "economy",
+      "title": "Изкуствен интелект и технологии",
+      "scope": "Изкуствен интелект, цифрови умения, електронна идентификация, автоматизация на труда, защита на децата в цифровата среда и технологичен суверенитет.",
+      "question": "Как цифровизацията и изкуственият интелект изменят условията на труд, образованието, публичните услуги и упражняването на правата на човека? Какви измерими ползи, зависимости и правни задължения могат да бъдат установени?",
+      "terms": [
+        "artificial intelligence",
+        "изкуствен интелект",
+        "digital",
+        "цифров",
+        "технолог",
+        "technology",
+        "automation",
+        "автоматизац",
+        "digital identity",
+        "онлайн",
+        "semiconductor",
+        "полупроводник"
+      ],
+      "directions": [
+        "technology",
+        "culture",
+        "legal",
+        "information",
+        "economic"
+      ],
+      "source_ids": [
+        "digital",
+        "pisa",
+        "semester"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "science",
+      "group": "economy",
+      "title": "Наука и иновации",
+      "scope": "Научни изследвания и развойна дейност, финансиране, патенти, иновации и научни кадри.",
+      "question": "Как се изменят разходите за научноизследователска и развойна дейност, броят на научните кадри и научните резултати в България спрямо съответните показатели за ЕС? Каква е установената връзка с производителността?",
+      "terms": [
+        "research and development",
+        "innovation",
+        "иновац",
+        "научн",
+        "science",
+        "patent",
+        "патент",
+        "research funding",
+        "научни изследвания"
+      ],
+      "directions": [
+        "technology",
+        "culture",
+        "economic",
+        "financial"
+      ],
+      "source_ids": [
+        "semester",
+        "digital"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "climate",
+      "group": "environment",
+      "title": "Климатични изменения и адаптация",
+      "scope": "Екстремни горещини, суши, наводнения, пожари, емисии на парникови газове, икономически загуби и мерки за адаптация.",
+      "question": "Какви климатични изменения и екстремни метеорологични явления са установени? Кои райони и отрасли са уязвими и как се изпълняват мерките за адаптация?",
+      "terms": [
+        "climate",
+        "климат",
+        "drought",
+        "суша",
+        "суши",
+        "flood",
+        "наводнен",
+        "heatwave",
+        "горещин",
+        "wildfire",
+        "пожар",
+        "emissions",
+        "емисии"
+      ],
+      "directions": [
+        "economic",
+        "legal",
+        "energy",
+        "institutional"
+      ],
+      "source_ids": [
+        "environment",
+        "adaptation",
+        "semester"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "water-food",
+      "group": "environment",
+      "title": "Водна и продоволствена сигурност",
+      "scope": "Водоснабдяване, язовири, земеделие, качество и достъпност на храните.",
+      "question": "Какви затруднения са установени във водоснабдяването и земеделието? Как се изменят цените на храните и какви мерки действително се изпълняват?",
+      "terms": [
+        "water supply",
+        "водоснабд",
+        "water scarcity",
+        "воден режим",
+        "язовир",
+        "agriculture",
+        "земедел",
+        "food security",
+        "продоволств",
+        "food prices",
+        "храни"
+      ],
+      "directions": [
+        "economic",
+        "institutional",
+        "legal"
+      ],
+      "source_ids": [
+        "environment",
+        "adaptation",
+        "semester"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "energy",
+      "group": "environment",
+      "title": "Енергийна сигурност и достъп до енергия",
+      "scope": "Природен газ, електроенергия, ядрена енергетика, енергийни мрежи, цени, енергийна бедност и енергиен преход.",
+      "question": "Как се изменят доставките, вносът, транзитът, капацитетът на мрежите, цените и енергийните зависимости? Какви задължения и възможности произтичат от приложимото право на ЕС?",
+      "terms": [
+        "energy",
+        "енерги",
+        "природен газ",
+        "natural gas",
+        "electricity",
+        "електроенер",
+        "nuclear energy",
+        "ядрена енерг",
+        "grids",
+        "мрежи",
+        "ten-e"
+      ],
+      "directions": [
+        "energy",
+        "economic",
+        "legal",
+        "financial"
+      ],
+      "source_ids": [
+        "environment",
+        "semester"
+      ],
+      "monitors": [
+        "energy"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "group": "environment",
+      "title": "Инфраструктура и околна среда",
+      "scope": "Транспорт, железопътна инфраструктура, пътна безопасност, качество на атмосферния въздух, управление на отпадъците, градска среда и регионални различия.",
+      "question": "Как се изменят транспортната свързаност, безопасността, замърсяването и достъпът до инфраструктура в отделните райони? Кои инвестиционни проекти са осъществени?",
+      "terms": [
+        "transport",
+        "транспорт",
+        "railway",
+        "железниц",
+        "road safety",
+        "пътна безопасност",
+        "air quality",
+        "въздуха",
+        "waste",
+        "отпадъц",
+        "infrastructure",
+        "инфраструктур"
+      ],
+      "directions": [
+        "transport",
+        "economic",
+        "institutional"
+      ],
+      "source_ids": [
+        "environment",
+        "semester"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "eu",
+      "group": "international",
+      "title": "България в Европейския съюз",
+      "scope": "Право на ЕС, позиции и гласувания на България, европейски фондове, План за възстановяване и устойчивост, бюджет на ЕС и изпълнение на задълженията.",
+      "question": "Кои решения и законодателни предложения на ЕС имат установими последици за България? Каква позиция е изразила страната и как се изпълняват условията за предоставяне на средства от ЕС?",
+      "terms": [
+        "european semester",
+        "европейски семестър",
+        "recovery and resilience",
+        "план за възстановяване",
+        "европейски фондове",
+        "cohesion",
+        "кохез",
+        "european council",
+        "съвет на ес",
+        "европейски съюз",
+        "eu budget",
+        "бюджет на ес",
+        "mff",
+        "многогодишна"
+      ],
+      "directions": [
+        "diplomatic",
+        "political",
+        "legal",
+        "financial",
+        "institutional"
+      ],
+      "source_ids": [
+        "semester",
+        "eu20",
+        "rulelaw"
+      ],
+      "monitors": [
+        "bg-orientation"
+      ]
+    },
+    {
+      "id": "global",
+      "group": "international",
+      "title": "България и водещите световни сили",
+      "scope": "Китай, САЩ, Русия, Индия, Япония и водещите европейски държави; двустранни отношения и стратегически зависимости.",
+      "question": "Как се развиват двустранните отношения на България с всяка от разглежданите държави? Какви измерими търговски, технологични, енергийни и финансови зависимости могат да бъдат установени?",
+      "terms": [
+        "china",
+        "китай",
+        "united states",
+        "съединени американски",
+        "сша",
+        "russia",
+        "руска федерация",
+        "русия",
+        "india",
+        "индия",
+        "japan",
+        "япония",
+        "global powers",
+        "bilateral relations",
+        "двустранни отношения"
+      ],
+      "directions": [
+        "diplomatic",
+        "economic",
+        "technology",
+        "political",
+        "legal"
+      ],
+      "source_ids": [
+        "digital",
+        "semester",
+        "eu20",
+        "china"
+      ],
+      "monitors": [
+        "eu-us-trade"
+      ]
+    },
+    {
+      "id": "regional",
+      "group": "international",
+      "title": "Балканите и Черноморският регион",
+      "scope": "Гърция, Румъния, Турция, Сърбия, Северна Македония, регионално сътрудничество и свързаност.",
+      "question": "Как се развиват отношенията на България със съседните държави, включително търговията, инфраструктурните връзки, трансграничното сътрудничество и договорните отношения? Какви официални позиции са изразени?",
+      "terms": [
+        "balkan",
+        "балкан",
+        "black sea",
+        "черно море",
+        "черномор",
+        "north macedonia",
+        "северна македония",
+        "turkey",
+        "türkiye",
+        "турция",
+        "greece",
+        "гърция",
+        "romania",
+        "румъния",
+        "serbia",
+        "сърбия"
+      ],
+      "directions": [
+        "diplomatic",
+        "political",
+        "transport",
+        "economic",
+        "legal"
+      ],
+      "source_ids": [
+        "eu20",
+        "environment"
+      ],
+      "monitors": [
+        "north-macedonia",
+        "black-sea"
+      ]
+    },
+    {
+      "id": "multilateral",
+      "group": "international",
+      "title": "Участие в международни организации и международно влияние",
+      "scope": "ООН, НАТО, ОИСР, Съветът на Европа, международни инициативи, гласувания, дипломатическо представителство и културна дипломация.",
+      "question": "Какво показват официалните гласувания, участието в международни организации и инициативи и развитието на процедурата за присъединяване към ОИСР за мястото на България в международната общност?",
+      "terms": [
+        "oecd",
+        "оиср",
+        "united nations",
+        "обединените нации",
+        "council of europe",
+        "съвета на европа",
+        "съвет на европа",
+        "nato",
+        "нато",
+        "osce",
+        "оссе",
+        "diplomacy",
+        "дипломация",
+        "multilateral",
+        "многостран"
+      ],
+      "directions": [
+        "diplomatic",
+        "political",
+        "legal",
+        "culture"
+      ],
+      "source_ids": [
+        "execution",
+        "pisa",
+        "eu20",
+        "oecd"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "defense",
+      "group": "security",
+      "title": "Отбрана и военна сигурност",
+      "scope": "Въоръжени конфликти, отбранителни способности, съюзнически задължения и ангажименти, разходи за отбрана и международно право.",
+      "question": "Какви промени в средата за сигурност са установени? Какви задължения и ангажименти е поела България и кои отбранителни инвестиционни проекти са осъществени?",
+      "terms": [
+        "defence",
+        "defense",
+        "отбрана",
+        "отбранител",
+        "military",
+        "военн",
+        "ukraine",
+        "украйна",
+        "nato",
+        "нато",
+        "security alliance"
+      ],
+      "directions": [
+        "defense",
+        "diplomatic",
+        "legal",
+        "financial"
+      ],
+      "source_ids": [
+        "nato"
+      ],
+      "monitors": [
+        "ukraine-talks",
+        "black-sea"
+      ]
+    },
+    {
+      "id": "public-safety",
+      "group": "security",
+      "title": "Обществена сигурност",
+      "scope": "Престъпност, домашно насилие, трафик на хора, миграция, пътна безопасност и защита на българските граждани в чужбина.",
+      "question": "Как се изменят установените рискове за гражданите, достъпът до защита и ефективността на превантивните мерки? Какви задължения имат компетентните органи?",
+      "terms": [
+        "crime",
+        "престъпност",
+        "domestic violence",
+        "домашно насилие",
+        "trafficking",
+        "трафик на хора",
+        "migration",
+        "миграц",
+        "consular",
+        "консулск",
+        "насилие",
+        "violence"
+      ],
+      "directions": [
+        "legal",
+        "institutional",
+        "political",
+        "diplomatic"
+      ],
+      "source_ids": [
+        "execution",
+        "unicef"
+      ],
+      "monitors": [
+        "migration"
+      ]
+    },
+    {
+      "id": "cyber-info",
+      "group": "security",
+      "title": "Информационна сигурност и киберсигурност",
+      "scope": "Киберустойчивост, медийна грамотност, дезинформация, цифрови зависимости и свобода на изразяване.",
+      "question": "Какви инциденти и зависимости са документирани и какви мерки за киберустойчивост са предприети? Как се съчетават изискванията за сигурност със защитата на правата на човека?",
+      "terms": [
+        "cyber",
+        "кибер",
+        "disinformation",
+        "дезинформац",
+        "media literacy",
+        "медийна грамотност",
+        "information security",
+        "информационна сигурност",
+        "media freedom",
+        "медийна свобода"
+      ],
+      "directions": [
+        "information",
+        "technology",
+        "legal",
+        "institutional"
+      ],
+      "source_ids": [
+        "digital",
+        "rulelaw"
+      ],
+      "monitors": []
+    },
+    {
+      "id": "crisis",
+      "group": "security",
+      "title": "Готовност за кризи и бедствия",
+      "scope": "Бедствия, пандемии, гражданска защита, критична инфраструктура и прекъсване на доставки.",
+      "question": "Какви планове и ресурси са предвидени за предотвратяване и преодоляване на кризи? Какви са установените резултати, пропуски и разходи?",
+      "terms": [
+        "crisis",
+        "криза",
+        "кризи",
+        "disaster",
+        "бедств",
+        "pandemic",
+        "пандем",
+        "civil protection",
+        "гражданска защита",
+        "critical infrastructure",
+        "критична инфраструктура",
+        "resilience",
+        "устойчивост"
+      ],
+      "directions": [
+        "institutional",
+        "defense",
+        "energy",
+        "transport",
+        "legal"
+      ],
+      "source_ids": [
+        "adaptation",
+        "environment",
+        "semester",
+        "who"
+      ],
+      "monitors": []
+    }
+  ],
+  "sources": {
+    "nsi": {
+      "name": "Национален статистически институт",
+      "url": "https://www.nsi.bg/en/statistical-data/46/195",
+      "type": "official"
+    },
+    "pisa": {
+      "name": "ОИСР — PISA, България",
+      "url": "https://www.oecd.org/en/about/programmes/pisa/bulgaria.html",
+      "type": "international"
+    },
+    "pisa2025": {
+      "name": "ОИСР — резултати от PISA 2025, България",
+      "url": "https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/bulgaria_27a0d152-en.html",
+      "type": "international"
+    },
+    "unicef": {
+      "name": "УНИЦЕФ — данни за децата в България",
+      "url": "https://data.unicef.org/country/bgr/",
+      "type": "international"
+    },
+    "sdg": {
+      "name": "УНИЦЕФ — цели за устойчиво развитие и деца",
+      "url": "https://data.unicef.org/sdgs/country/bgr/",
+      "type": "international"
+    },
+    "semester": {
+      "name": "Европейска комисия — Европейски семестър, България",
+      "url": "https://reforms-investments.ec.europa.eu/european-semester-your-country/european-semester-documents-bulgaria_en",
+      "type": "institutional"
+    },
+    "rulelaw": {
+      "name": "Европейска комисия — Доклад за върховенството на правото за 2026 г.",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026SC0902",
+      "type": "institutional"
+    },
+    "execution": {
+      "name": "Съвет на Европа — изпълнение на решенията на ЕСПЧ",
+      "url": "https://www.coe.int/en/web/execution/bulgaria",
+      "type": "international"
+    },
+    "civic": {
+      "name": "Български център за нестопанско право — наблюдение на гражданското пространство",
+      "url": "https://bcnl.org/en/trainings/monitoring-action-for-civil-space-in-bulgaria-2025-macs-report",
+      "type": "civil_society"
+    },
+    "civicinput": {
+      "name": "Европейска комисия — консултации по доклада за върховенството на правото",
+      "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/upholding-rule-law/rule-law/annual-rule-law-cycle/2026-rule-law-report_en",
+      "type": "institutional"
+    },
+    "digital": {
+      "name": "Европейска комисия — Цифрово десетилетие, България",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/bulgarias-2026-digital-decade-country-report",
+      "type": "institutional"
+    },
+    "environment": {
+      "name": "Европейска агенция по околна среда — България",
+      "url": "https://www.eea.europa.eu/en/europe-environment-2025/countries/bulgaria/",
+      "type": "institutional"
+    },
+    "adaptation": {
+      "name": "Climate-ADAPT — България",
+      "url": "https://climate-adapt.eea.europa.eu/en/countries-regions/countries/bulgaria",
+      "type": "institutional"
+    },
+    "eu20": {
+      "name": "Европейски парламент — 20 години членство на България в ЕС",
+      "url": "https://research.europarl.europa.eu/EPRS_BRI%282026%29797039",
+      "type": "institutional"
+    },
+    "who": {
+      "name": "СЗО — здравен профил на България",
+      "url": "https://eurohealthobservatory.who.int/publications/m/bulgaria-country-health-profile-2025",
+      "type": "international"
+    },
+    "oecd": {
+      "name": "ОИСР — България и присъединителен процес",
+      "url": "https://www.oecd.org/en/countries/bulgaria.html",
+      "type": "international"
+    },
+    "china": {
+      "name": "Министерство на икономиката — сътрудничество с Китай",
+      "url": "https://www.mi.government.bg/news/balgariya-i-kitaj-obsadiha-zadalbochavane-na-ikonomicheskoto-satrudnichestvo-i-novi-savmestni-proekti/",
+      "type": "official"
+    },
+    "consult": {
+      "name": "Министерски съвет — Портал за обществени консултации",
+      "url": "https://www.strategy.bg/",
+      "type": "official"
+    },
+    "euro": {
+      "name": "Европейска комисия — България и еврото",
+      "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/bulgaria-and-euro_en",
+      "type": "institutional"
+    },
+    "fra": {
+      "name": "Агенция на ЕС за основните права — гражданско пространство",
+      "url": "https://fra.europa.eu/en/publication/2026/civic-space-update",
+      "type": "institutional"
+    },
+    "nato": {
+      "name": "НАТО — отбранителни разходи и ангажименти",
+      "url": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment",
+      "type": "international"
+    }
+  }
+}
