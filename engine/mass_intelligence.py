@@ -116,6 +116,7 @@ def retrieve(url):
     if delay>60:raise ValueError('crawl_delay_requires_adapter')
     time.sleep(max(1,delay))
     raw,kind,final,*_=fetch(url,limit=20_000_000)
+    if host(final)!=host(url):raise ValueError('redirect_host_requires_permission')
     if not policy.can_fetch(AGENT,final):raise ValueError('redirect_robots')
     return extract(raw,kind)
 
@@ -361,7 +362,8 @@ def main(root=ROOT):
         for k,v in records.items():shards[k[:2]][k]=v
         for k,v in shards.items():write(state/('queue-'+k+'.json'),v)
     save_all()
-    approved={h.strip().lower().removeprefix('www.') for h in os.environ.get('STRATA_MASS_APPROVED_HOSTS','').split(',') if h.strip()}
+    # Default to EU legal documents with published reuse terms; explicit configuration overrides.
+    approved={h.strip().lower().removeprefix('www.') for h in (os.environ.get('STRATA_MASS_APPROVED_HOSTS') or 'eur-lex.europa.eu').split(',') if h.strip()}
     config=read(root/'site/strategic-topics.json',{})
     registry=read(root/'vps/registry.json',{})
     entities={k:v.get('name',k) for k,v in registry.get('entities',{}).items()}
