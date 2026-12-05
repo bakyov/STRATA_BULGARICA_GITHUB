@@ -1,6 +1,7 @@
 """STRATA evidence, bilateral comparisons, and forecast ledger. No external AI required."""
 import datetime as dt, json, hashlib, math, sqlite3
 from contextlib import nullcontext
+import analysis_work
 from urllib.parse import urlsplit, urlunsplit
 KINDS={'official_action','official_statement','legal_act','strategy','scholarship','media_report','forum','assessment'}
 VOTES={'yes','no','abstain','absent','not_member'}
@@ -67,7 +68,15 @@ def ingest(c,reg,data,*,commit=True):
     for i in ids:
      row=c.execute('SELECT id,title,url FROM items WHERE id=?',(i,)).fetchone()
      sources.append(dict(zip(('id','title','url'),row)))
-    result=json.dumps({'analysis':body,'evidence_ids':ids,'sources':sources,'status':'imported_unreviewed'},ensure_ascii=False)
+    payload={'analysis':body,'evidence_ids':ids,'sources':sources,'status':'imported_unreviewed'}
+    if 'evidence_hashes' in x:
+     hashes=x['evidence_hashes']
+     if not isinstance(hashes,dict) or set(hashes)!=set(ids): raise ValueError('evidence hashes must cover exactly the evidence IDs')
+     for i in ids:
+      meta=c.execute('SELECT id,entity,category,url,title,published,kind FROM items WHERE id=? AND entity=?',(i,e)).fetchone()
+      if hashes[i]!=analysis_work.digest(list(meta)): raise ValueError('evidence version mismatch')
+     payload['evidence_hashes']=hashes
+    result=json.dumps(payload,ensure_ascii=False)
     if old:
      if old[0]!=e or old[1]!=q: raise ValueError('analysis job identity mismatch')
      if old[2]=='completed':

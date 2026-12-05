@@ -120,7 +120,7 @@ def reconcile(c,now=None):
                 # to a changed version solely because the original evidence ID matches.
                 versions=c.execute('SELECT count(*) FROM analysis_work WHERE evidence_id=? AND method=?',(i,METHOD)).fetchone()[0]
                 hashes=result.get('evidence_hashes',{})
-                if versions>1 and (not isinstance(hashes,dict) or hashes.get(i)!=fingerprint):continue
+                if ('evidence_hashes' in result or versions>1) and (not isinstance(hashes,dict) or hashes.get(i)!=fingerprint):continue
                 ident=digest([METHOD,i,fingerprint])[:32]
                 n=c.execute("UPDATE analysis_work SET status='linked',result_id=?,updated=? WHERE id=? AND is_current=1 AND status IN ('pending','quarantined')",(job,at,ident)).rowcount
                 if n:
