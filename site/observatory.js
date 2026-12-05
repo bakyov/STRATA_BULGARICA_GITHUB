@@ -4,7 +4,7 @@
 (() => {
 const $ = id => document.getElementById(id);
 const E = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LAB = new URLSearchParams(location.search).get('lab') === '1' || !!$('observatoryData');
+const LAB = !!$('observatoryData') && location.protocol === 'file:';
 const ar = x => Array.isArray(x) ? x : [];
 const obj = x => x && typeof x === 'object' ? x : {};
 const norm = x => String(x ?? '').toLocaleLowerCase('bg').normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -236,7 +236,7 @@ function intelPage() {
 function warnView() {
   const n = nationalLevel(), sel = mon(warnSel) || n?.m;
   const rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score);
-  return `${warnBanner(false)}<section class="panel"><div class="tablewrap"><table class="obs-table obs-warn"><thead><tr><th>Риск</th><th>Ниво</th><th>Индикатори</th><th>Какво би променило нивото</th></tr></thead><tbody>${rows.map(({m, l}) => { const tr = triggers(m), own = WS.reports.filter(r => r.monitor === m.id).length;
+  return `${warnBanner(false)}<section class="panel"><div class="tablewrap"><table class="obs-table obs-warn"><thead><tr><th>Риск</th><th>Ниво</th><th>Индикатори</th><th>Какво би променило нивото</th></tr></thead><tbody>${rows.map(({m, l}) => { const tr = triggers(m), own = LAB ? WS.reports.filter(r => r.monitor === m.id).length : 0;
     return `<tr class="${sel?.id === m.id ? 'sel' : ''}"><th scope="row"><button class="quiet obs-inst" data-wsel="${E(m.id)}">${E(m.title)}</button><small>Вероятност: ${E(m.likelihood_term)} · въздействие върху България: ${E(m.impact_term)}${own ? ` · собствени донесения: ${own}` : ''}</small></th><td>${wchip(l)}${l !== m.warning?.level ? '<small>локално променено</small>' : ''}</td><td><span class="obs-dots">${m.indicators.map((x, i) => `<i class="${E(indStatus(m, i))} ${E(x.direction)}" title="${E(x.text + ' · ' + IND[indStatus(m, i)][1])}"></i>`).join('')}</span><small>${m.indicators.filter((x, i) => indStatus(m, i) === 'observed').length} от ${m.indicators.length} наблюдавани</small></td><td>${tr.length ? `Наблюдаване на „${E(tr[0].x.text)}“ би ${tr[0].l > l ? 'повишило' : 'понижило'} нивото до „${E(WL(tr[0].l))}“.` : '<span class="muted">Нито един отделен индикатор не променя нивото.</span>'}</td></tr>`; }).join('')}</tbody></table></div><p class="obs-provenance">${E(IN().warning_rule)}</p></section>${sel ? indEditor(sel) : ''}`;
 }
 function indEditor(m) {
@@ -290,7 +290,7 @@ function reportsView() {
 }
 const MARK = own => own ? 'СЪДЪРЖА СОБСТВЕНИ ДОНЕСЕНИЯ · МАРКИРОВКАТА СЕ ОПРЕДЕЛЯ ОТ АНАЛИТИКА' : 'НЕКЛАСИФИЦИРАНА ИНФОРМАЦИЯ · ОТКРИТИ ИЗТОЧНИЦИ';
 function productHTML(m) {
-  const own = WS.reports.filter(r => r.monitor === m.id), l = warnLevel(m), no = `STRATA-${m.id.toUpperCase()}-${today().replaceAll('-', '')}`;
+  const own = LAB ? WS.reports.filter(r => r.monitor === m.id) : [], l = warnLevel(m), no = `STRATA-${m.id.toUpperCase()}-${today().replaceAll('-', '')}`;
   return `<div class="pr-mark">${MARK(own.length)}</div><div class="pr-head"><span>STRATA BULGARICA · аналитична оценка</span><span>№ ${E(no)} · ${fmt(today())}</span></div>
   <h1>${E(m.title)}</h1><p class="pr-q">${E(m.question)}</p><h2>Основна преценка</h2><p class="pr-bluf">${E(m.judgment)}</p>
   <table class="pr-kv"><tr><th>Вероятност</th><td>${E(m.likelihood_term)} (${E(m.likelihood_range)})</td><th>Въздействие</th><td>${E(m.impact_term)}</td></tr><tr><th>Аналитична увереност</th><td>${E(m.confidence)}</td><th>Ниво на предупреждение</th><td>${E(WL(l))}</td></tr><tr><th>Хоризонт</th><td>${E(m.horizon)}</td><th>Оценка към</th><td>${fmt(m.updated)}</td></tr></table>
@@ -304,7 +304,7 @@ function productHTML(m) {
   <p class="pr-note">Оценка на източниците: надеждност от A до F, достоверност от 1 до 6. ${E(A().provenance)}</p><div class="pr-mark">${MARK(own.length)}</div>`;
 }
 function bulletinHTML() {
-  const n = nationalLevel(), rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score), own = WS.reports.length;
+  const n = nationalLevel(), rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score), own = LAB ? WS.reports.length : 0;
   return `<div class="pr-mark">${MARK(own)}</div><div class="pr-head"><span>STRATA BULGARICA · бюлетин за ранно предупреждение</span><span>${fmt(today())}</span></div>
   <h1>Ниво на предупреждение за Република България: ${E(WL(n.l))}</h1><p class="pr-q">Определящ риск: ${E(n.m.title)}.</p>
   <table class="pr-tab"><thead><tr><th>Риск</th><th>Ниво</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th></tr></thead><tbody>${rows.map(({m, l}) => `<tr><td>${E(m.title)}</td><td>${E(WL(l))}</td><td>${E(m.likelihood_term)}</td><td>${E(m.impact_term)}</td><td>${E(TREND[m.trend]?.[1] || '')}</td></tr>`).join('')}</tbody></table>
@@ -658,8 +658,8 @@ function wire() {
     else if (d.area) { areaF = d.area; render(); }
     else if (d.tool) { toolTab = d.tool; render(); }
     else if (d.dec) { decId = d.dec; render(); }
-    else if (d.wreset) { weights = null; render(); }
-    else if (d.evreset) { events.clear(); render(); }
+    else if (LAB && d.wreset) { weights = null; render(); }
+    else if (LAB && d.evreset) { events.clear(); render(); }
     else if (d.nav) { navId = d.nav; const y = window.scrollY; render(); window.scrollTo(0, y); }
     else if (d.cell) { const [i, k] = d.cell.split('|'); cellDrawer(i, k); }
     else if (d.inst) { $('results').hidden = true; instDrawer(d.inst); }
