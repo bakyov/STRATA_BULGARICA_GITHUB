@@ -6,7 +6,7 @@ let strategicTopic=null;
 const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
 const params=new URLSearchParams(location.search);
 const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
-let manifest,massIndex,matches=[],page=0;const SIZE=30;
+let manifest,massIndex,massUnavailable=false,matches=[],page=0;const SIZE=30;
 function render(){
   $('rows').replaceChildren();
   for(const x of matches.slice(page*SIZE,(page+1)*SIZE)){
@@ -22,8 +22,8 @@ function render(){
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value,availability=$('availability')?.value||'';
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!availability||x.availability===availability)&&(!strategicTopic||(x.mass_type?(x.topics||[]).includes(strategicTopic.id):strategicTopic.terms.some(t=>norm([x.title,...x.source_titles].join(' ')).includes(norm(t)))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
-  page=0;$('status').textContent='Резултати: '+matches.length;render();
+  matches=manifest.entries.filter(x=>(!availability||x.availability===availability||x.mass_type===availability||(availability==='strategic'&&!x.mass_type&&x.availability==='analysis'))&&(!strategicTopic||(x.mass_type?(x.topics||[]).includes(strategicTopic.id):strategicTopic.terms.some(t=>norm([x.title,x.search_text,...x.source_titles].join(' ')).includes(norm(t)))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
+  page=0;$('status').textContent='Резултати: '+matches.length+(massUnavailable?' · Част от документалната база временно не е достъпна.':'');render();
 }
 function sourceLink(parent,title,url){
   const a=make('a',title,parent);
@@ -34,7 +34,7 @@ async function massDetail(entry){
   const doc=entry.mass_type==='document';
   if(doc&&!/^documents-[a-f0-9]{2}\.json$/.test(entry.file))throw Error('invalid shard');
   if(!doc&&entry.file!=='syntheses.json')throw Error('invalid synthesis');
-  const rows=await fetchJSON('data/mass/'+entry.file);
+  const rows=await fetchJSON('data/mass/'+entry.file,true);
   const x=rows.find(r=>doc?r.id===entry.id:r.group===entry.group);
   if(!x)throw Error('missing record');
   $('filters').hidden=true;$('status').textContent=(doc?'Документален анализ':'Сравнителен анализ')+' · '+entry.date;
@@ -61,7 +61,7 @@ async function detail(id){
   const entry=manifest.entries.find(x=>x.id===id);
   if(entry?.mass_type){await massDetail(entry);return;}
   if(!entry||! /^[a-f0-9]{16}-[a-f0-9]{64}\.json$/.test(entry.file)){ $('status').textContent='Анализът не е намерен.';return;}
-  const x=await fetchJSON('data/analyses/'+entry.file);
+  const x=await fetchJSON('data/analyses/'+entry.file,true);
   if(x.id!==id)throw Error('wrong analysis');
   $('filters').hidden=true;$('status').textContent=(x.availability==='bibliography_only'?'Библиографски материал':'STRATA BULGARICA AI · Аналитична оценка')+' · '+x.date;
   const card=make('article','',$('rows'));card.className='panel obs-brief';
@@ -85,11 +85,12 @@ async function init(){
     $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
   }
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
-  try{massIndex=await fetchJSON('data/mass/index.json',true);if(massIndex.schema==='strata.mass/1'){manifest.entities={...manifest.entities,...massIndex.entities};manifest.entries=[...manifest.entries,...(massIndex.entries||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}}catch{}
+  try{massIndex=await fetchJSON('data/mass/index.json',true);if(massIndex.schema==='strata.mass/1'){manifest.entities={...manifest.entities,...massIndex.entities};manifest.entries=[...manifest.entries,...(massIndex.entries||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}else{massUnavailable=true;}}catch{massUnavailable=true;}
   if(massIndex?.analysed_documents>0){const line=make('p','Документални анализи: '+massIndex.analysed_documents.toLocaleString('bg-BG')+' · Сравнителни анализи: '+massIndex.syntheses.toLocaleString('bg-BG')+' · Обработени през последните 24 часа: '+massIndex.analysed_24h.toLocaleString('bg-BG'),$('filters').parentNode);$('filters').before(line);line.className='archive-intro';}
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
   $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
+  const type=params.get('type')||'';if([...$('availability').options].some(o=>o.value===type))$('availability').value=type;
   if(params.get('id')){await detail(params.get('id'));return;}
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
   $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});

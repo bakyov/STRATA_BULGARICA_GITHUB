@@ -930,6 +930,11 @@ function searchResults() {
     ...docs().filter(d => norm(d.title + ' ' + d.issuer).includes(q)).slice(0, 8).map(d => [`data-doc="${E(d.id)}"`, d.title, d.issuer])];
   box.innerHTML = hits.slice(0, 16).map(([a, t, s]) => `<button ${a}>${E(t)}<small>${E(s)}</small></button>`).join('') || '<p class="muted">Няма резултати.</p>';
   if (!$('observatoryData')) box.insertAdjacentHTML('beforeend', `<p><a href="catalogue.html?q=${encodeURIComponent($('search').value.trim())}">Търси в документалния архив →</a></p><p><a href="analyses.html?q=${encodeURIComponent($('search').value.trim())}">Търси в тематичните анализи →</a></p>`);
+  if (!$('observatoryData')) {
+    const words=q.match(/[\p{L}\p{N}]+/gu)||[];
+    const found=analysisEntries().filter(e=>e.availability==='analysis'&&words.every(w=>norm([e.title,e.search_text,...ar(e.source_titles),...ar(e.entities).map(k=>fullName(k))].join(' ')).includes(w))).slice(0,6);
+    if(found.length)box.insertAdjacentHTML('beforeend','<p class="muted">Аналитична библиотека</p>'+found.map(e=>'<p>'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'</p>').join(''));
+  }
   box.hidden = false;
 }
 function drawer(t, html) { returnFocus = document.activeElement; $('drawerTitle').textContent = t; $('drawerBody').innerHTML = html; $('drawer').hidden = false; $('shade').hidden = false; $('close').focus(); }

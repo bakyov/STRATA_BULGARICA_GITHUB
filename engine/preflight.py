@@ -64,6 +64,59 @@ def inspect_observatory(o):
  if r['public_ready']!=all(g['passed'] for g in r['gates']):err.append('observatory: inconsistent readiness')
  return err
 
+def inspect_analysis_indexes(loaded):
+ """Check complete and mutually consistent public analysis inventories."""
+ import re
+ errors=[]
+ def require(ok,message):
+  if not ok:errors.append('analyses: '+message)
+ a=loaded.get('analyses/index.json')
+ m=loaded.get('mass/index.json')
+ try:
+  if a is not None:
+   rows=a['entries']; ids=[e['id'] for e in rows]
+   require(a['schema']=='strata.analyses/1' and len(ids)==len(set(ids))==a['count'],'strategic index count/identity mismatch')
+   require(a['published_count']==sum(e['availability']=='analysis' for e in rows),'strategic published count mismatch')
+   require(a['archive_count']==sum(e['availability']=='bibliography_only' for e in rows),'strategic archive count mismatch')
+   for e in rows:
+    file=e['file']; ident=e['id']
+    require(bool(re.fullmatch(r'[a-f0-9]{16}-[a-f0-9]{64}\.json',file)) and file.startswith(ident+'-'),'invalid strategic filename '+ident)
+    row=loaded.get('analyses/'+file,{})
+    require(row.get('id')==ident and row.get('availability')==e['availability'],'missing or mismatched strategic record '+ident)
+    if e['availability']=='analysis':require(bool(row.get('analysis')),'empty strategic text '+ident)
+    elif e['availability']=='bibliography_only':require('analysis' not in row,'archived narrative exported '+ident)
+  if m is not None:
+   require(m['schema']=='strata.mass/1','mass index schema')
+   documents={}; document_files={}
+   for s in m['shards']:
+    file=s['file']; rows=loaded.get('mass/'+file,[])
+    require(bool(re.fullmatch(r'documents-[a-f0-9]{2}\.json',file)) and len(rows)==s['count'],'mass shard count '+file)
+    for row in rows:
+     ident=row['id']
+     require(ident not in documents and file=='documents-'+ident[:2]+'.json','duplicate or misplaced document '+ident)
+     documents[ident]=row;document_files[ident]=file
+   syn=loaded.get('mass/syntheses.json',[])
+   groups={row['group']:row for row in syn}
+   require(len(groups)==len(syn)==m['syntheses'],'synthesis count mismatch')
+   require(len(documents)==m['analysed_documents'],'document count mismatch')
+   entries=m['entries']; ids=[e['id'] for e in entries]
+   require(len(ids)==len(set(ids))==len(documents)+len(groups),'mass index count/identity mismatch')
+   indexed_docs=set();indexed_groups=set()
+   for e in entries:
+    require(e['availability']=='analysis','invalid mass availability')
+    if e['mass_type']=='document':
+     ident=e['id']; indexed_docs.add(ident)
+     require(ident in documents and e['file']==document_files.get(ident),'missing document detail '+ident)
+    elif e['mass_type']=='synthesis':
+     group=e['group'];indexed_groups.add(group)
+     require(group in groups and e['file']=='syntheses.json','missing synthesis detail '+group)
+    else:require(False,'unknown mass entry type')
+   require(indexed_docs==set(documents) and indexed_groups==set(groups),'unindexed analytical records')
+   for group,row in groups.items():
+    require(bool(row.get('analysis')) and bool(row.get('evidence_ids')) and all(i in documents and row.get('versions',{}).get(i)==documents[i].get('body_hash') for i in row.get('evidence_ids',[])),'stale or missing synthesis evidence '+group)
+ except (KeyError,TypeError,AttributeError,ValueError) as exc:errors.append('analyses: invalid index '+str(exc))
+ return errors
+
 def inspect(root=ROOT):
  data=root/'site/data';errors=[];total=0;count=0;loaded={}
  for name in REQUIRED:
@@ -109,6 +162,7 @@ def inspect(root=ROOT):
   require(rel.get('operational_approved') is False,'operational approval cannot be automatic')
   errors.extend(inspect_observatory(loaded.get('observatory.json',{})))
   errors.extend(inspect_actor_data(loaded))
+  errors.extend(inspect_analysis_indexes(loaded))
  except (KeyError,TypeError,ValueError,AttributeError) as e:errors.append('schema or cross-reference failure: '+str(e))
  return {'files_json':count,'site_bytes':total,'errors':errors}
 if __name__=='__main__':

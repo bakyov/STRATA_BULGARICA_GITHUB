@@ -143,7 +143,7 @@ jobs:
           import hashlib,json,subprocess,re
           from pathlib import Path
           site=Path("site")
-          names=["index.html","observatory.js","observatory.css","approved-home.png"]
+          names=["index.html","observatory.js","observatory.css","approved-home.png","analyses.html","analyses.js","catalogue.html","catalogue.js","data/analyses/index.json","data/mass/index.json","data/catalogue/index.json"]
           html=(site/"index.html").read_text()
           assets={}
           for name in names:
