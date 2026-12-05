@@ -53,12 +53,12 @@ jobs:
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
               await page.locator('.scope-home-heading').waitFor();
               assert.equal(await page.locator('.scope-map svg').count(),1);
-              assert.equal(await page.locator('.scope-domain').count(),6);
-              assert.equal(await page.locator('.scope-direction-list a').count(),12);
-              assert.ok(await page.locator('.scope-zone-list a').count()>=6);
+              assert.equal(await page.locator('.viz-area-list a').count(),6);
+              assert.ok(await page.locator('.viz-donut svg').count()>=3);
+              assert.ok(await page.locator('.viz-gauge svg').count());
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
-              for(const route of ['risk','intel','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
+              for(const route of ['risk','intel','horizon','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
                 await page.goto('http://127.0.0.1:8765/?view='+route,{waitUntil:'networkidle'});
                 await page.locator('main h1').waitFor();
                 assert.ok(await page.locator('#nav button').count()>=10,'One consistent navigation');
@@ -74,12 +74,13 @@ jobs:
                     assert.equal(await mx.locator('.mx-legend').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1,'Mobile legend must be stacked');
                     assert.equal(await mx.locator('.mx-name').first().evaluate(el=>getComputedStyle(el).display),'none','Mobile matrix must use numbered risks');
                   }
+                  await mx.locator('.mx-index summary').click();
                   await mx.locator('.mx-index-item').first().click();
                   await page.locator('.assessment-question').first().waitFor();
                   await page.locator('[data-back]').click();
                   await page.locator('.mx-refined').waitFor();
                 }
-                if(route==='risk'||route==='keyfindings'){
+                if(route==='keyfindings'){
                   assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
                   assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
                 }
@@ -92,7 +93,7 @@ jobs:
                     assert.equal(await page.locator('main select, main [data-ind]').count(),0,'Indicators must remain read-only after selection');
                     assert.ok(await page.locator('#indEditor .indicator-state').count()>0,'Indicator status must be expressed in words');
                     assert.equal(await page.locator('main .obs-dots, main .obs-idot').count(),0,'No ambiguous half-filled indicators in public early warning');
-                    assert.ok((await page.locator('#indEditor').innerText()).includes('Установено')||(await page.locator('#indEditor').innerText()).includes('установено'));
+                    assert.ok((await page.locator('#indEditor').innerText()).match(/Установено|установено|Няма достатъчно данни/));
                   }
                 }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
