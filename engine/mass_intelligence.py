@@ -54,12 +54,14 @@ def sync(rows,old,at):
     for r in rows:
         u=canonical(r.get('url',''));title=r.get('title','')
         if not u or not isinstance(title,str) or not title.strip():continue
-        key=digest(u);m=merged.setdefault(key,{'url':u,'titles':set(),'dates':set(),'entities':set(),'categories':set()})
+        key=digest(u);m=merged.setdefault(key,{'url':u,'titles':set(),'dates':set(),'entities':set(),'categories':set(),'source_ids':set()})
         m['titles'].add(title[:600])
         day=r.get('date') or r.get('published')
         if isinstance(day,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):m['dates'].add(day)
         e=r.get('entity') or r.get('iso3')
         if isinstance(e,str) and re.fullmatch(r'[A-Z0-9]{2,12}',e):m['entities'].add(e)
+        ident=r.get('id')
+        if isinstance(ident,str) and re.fullmatch(r'[a-f0-9]{24}',ident):m['source_ids'].add(ident)
         category=r.get('category') or r.get('kind')
         if isinstance(category,str):m['categories'].add(category[:80])
     for key,m in merged.items():
@@ -268,7 +270,7 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
 def public_record(key,r):
     parts=[r['chunks'][k] for k in sorted(r['chunks'],key=int)]
     return {'id':key,'url':r['meta']['url'],'title':r['meta']['titles'][0],
-            'dates':r['meta']['dates'],'source_entities':r['meta']['entities'],
+            'dates':r['meta']['dates'],'source_entities':r['meta']['entities'],'source_ids':r['meta'].get('source_ids',[]),
             'entities':sorted(set(x for p in parts for x in p['entities'])),
             'topics':sorted(set(x for p in parts for x in p['topics'])),
             'body_hash':r['body_hash'],'part_count':len(parts),'analysed_at':r['analysed_at'],
@@ -321,6 +323,29 @@ def synthesise(records,old,router,save):
                         'evidence_ids':ids,'versions':{r['id']:r['body_hash'] for r in rows if r['id'] in ids},'model':model}
             save()
         except (ValueError,TypeError,KeyError):continue
+
+def archive_entries(documents,syntheses,entities,topics):
+    entries=[];by={r['id']:r for r in documents}
+    day=lambda value:dt.datetime.fromtimestamp(value,dt.timezone.utc).date().isoformat()
+    for r in documents:
+        es=sorted(set(r['entities']+r['source_entities'])&set(entities))
+        entries.append({'id':r['id'],'mass_type':'document','file':'documents-'+r['id'][:2]+'.json',
+          'title':r['title'],'date':day(r['analysed_at']),'entity':es[0] if es else '',
+          'entities':es,'topics':r['topics'],'availability':'analysis',
+          'search_text':' '.join(p['summary'] for p in r['parts'])[:1500],
+          'source_titles':[r['title']],'source_ids':r.get('source_ids',[])})
+    for r in syntheses:
+        kind,*codes=r['group'].split(':');docs=[by[i] for i in r['evidence_ids']]
+        es=codes if kind in ('entity','pair','multi') else sorted(set(x for d in docs for x in d['entities']))
+        ts=codes if kind=='topic' else sorted(set(x for d in docs for x in d['topics']))
+        title={'entity':'Профил · ','pair':'Двустранен анализ · ','multi':'Многостранен анализ · ','topic':'Тематичен анализ · '}.get(kind,'Анализ · ')
+        title+=(' / '.join(entities.get(x,x) for x in codes) if kind!='topic' else ' / '.join(topics.get(x,x) for x in codes))
+        entries.append({'id':digest(['synthesis',r['group']]),'group':r['group'],'mass_type':'synthesis','file':'syntheses.json',
+          'title':title,'date':day(r['updated']),'entity':es[0] if es else '',
+          'entities':es,'topics':ts,'availability':'analysis','search_text':r['analysis'][:2000],
+          'source_titles':[d['title'] for d in docs],'source_ids':sorted(set(x for d in docs for x in d.get('source_ids',[]))),
+          'sources':[{'title':d['title'],'url':d['url']} for d in docs]})
+    return sorted(entries,key=lambda r:(r['date'],r['id']),reverse=True)
 
 def main(root=ROOT):
     state=root/'github-state/mass';out=root/'site/data/mass';at=time.time()
@@ -379,7 +404,8 @@ def main(root=ROOT):
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
        'provider_configured':bool(key),'daily_free_request_cap':limit,'paid_routes_enabled':False,
        'usage_utc':ledger.get(dt.datetime.now(dt.timezone.utc).date().isoformat(),{}),
-       'shards':manifest,'syntheses_file':'syntheses.json'}
+       'shards':manifest,'syntheses_file':'syntheses.json','entities':entities,
+       'entries':archive_entries(published,syntheses,entities,topics)}
     write(out/'index.json',status)
     print(json.dumps(status,ensure_ascii=False))
     return status

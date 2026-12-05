@@ -89,6 +89,7 @@ jobs:
         run: |
           python -m unittest discover -s tests
           node --check site/observatory.js
+          node --check site/analyses.js
           node --check site/intro.js
           python engine/preflight.py
       - name: Persist checkpoint and site

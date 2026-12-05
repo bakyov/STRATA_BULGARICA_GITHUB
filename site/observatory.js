@@ -140,8 +140,8 @@ const scopeCfg = () => obj(D.strategic_topics);
 const geoEntities = () => obj(D.public_scope?.entities);
 const geoGroups = () => [...new Set(Object.values(geoEntities()).map(e=>e.group).filter(Boolean))];
 const archiveCounts = () => ar(D.catalogue_index?.shards).reduce((a,s)=>(a[s.entity]=(a[s.entity]||0)+s.count,a),{});
-const analysisEntries = () => ar(D.analysis_index?.entries);
-const topicMatches = (t,e) => ar(t.terms).some(k=>norm([e.title,e.search_text,...ar(e.source_titles)].join(' ')).includes(norm(k)));
+const analysisEntries = () => [...ar(D.analysis_index?.entries),...ar(D.mass_index?.entries)];
+const topicMatches = (t,e) => e.mass_type?ar(e.topics).includes(t.id):ar(t.terms).some(k=>norm([e.title,e.search_text,...ar(e.source_titles)].join(' ')).includes(norm(k)));
 const arrowLink = (url, label, cls='') => '<a class="context-link '+cls+'" href="'+E(url)+'">'+E(label)+' <span aria-hidden="true">→</span></a>';
 const topicLinks = t => arrowLink('analyses.html?topic='+encodeURIComponent(t.id),'Анализи по темата')+arrowLink('catalogue.html?topic='+encodeURIComponent(t.id),'Документи');
 
@@ -379,7 +379,7 @@ function topicPage() {
  return title(ar(cfg.groups).find(g=>g.id===t.group)?.title||'',t.title,t.scope)+
  '<section class="panel scope-question-panel"><h2>Основен аналитичен въпрос</h2><p>'+E(t.question)+'</p><div class="scope-topic-tags">'+ar(t.directions).map(id=>'<a href="'+E(hrefDirection(id))+'">'+E(obj(cfg.directions)[id]||id)+'</a>').join('')+'</div></section>'+
  '<div class="external-grid">'+externalMetrics().filter(m=>m.topics.includes(t.id)).map(m=>externalCard(m,false)).join('')+'</div>'+ (mon('nat-'+t.id)?'<section class="panel"><h2>Аналитична оценка</h2>'+(spectrum([mon('nat-'+t.id)])||probabilityScale(mon('nat-'+t.id)))+scopeRisk(mon('nat-'+t.id))+forecastDetail(mon('nat-'+t.id))+'</section>':thematicDetail(thematicCase(t.id)))+
- '<section class="panel"><h2>Налични анализи</h2><p class="muted">Тематичният подбор от архива е по ключови думи. Относимостта се преценява според съдържанието.</p>'+published.map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')+(!published.length?'<p>Няма намерен публикуван тематичен анализ в този индекс.</p>':'')+'<div class="scope-links">'+topicLinks(t)+'</div></section>'+
+ '<section class="panel"><h2>Налични анализи</h2><p class="muted">Тематичният подбор е по класификация на документите и по ключови думи. Пълният архив е достъпен чрез връзката по-долу.</p>'+published.slice(0,12).map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')+(!published.length?'<p>Няма намерен публикуван тематичен анализ в този индекс.</p>':'')+'<div class="scope-links">'+topicLinks(t)+'</div></section>'+
  (ar(t.monitors).some(id=>mon(id))?'<section class="scope-block"><div class="scope-section-heading"><h2>Свързани оценки на риска</h2></div><div class="scope-topic-grid">'+ar(t.monitors).map(id=>mon(id)).filter(Boolean).map(scopeRisk).join('')+'</div></section>':'')+
  '<section class="panel"><h2>Източници за наблюдение</h2><ul class="scope-source-list">'+ar(t.source_ids).filter(id=>cfg.sources?.[id]).map(id=>'<li>'+ext(cfg.sources[id].url,cfg.sources[id].name)+'</li>').join('')+'</ul></section>'+arrowLink('index.html?view=topics&group='+encodeURIComponent(t.group),'Назад към областта');
 }
@@ -837,7 +837,7 @@ function strategicAgenda() {
   return '<section class="panel" id="strategic-agenda"><div class="strategic-header"><div><h2>'+E(cfg.title)+'</h2><p class="muted">Шест области на стратегическо наблюдение. Разгледайте анализите и документите по всяка тема.</p></div><div class="strategic-total"><strong>'+cfg.topics.length+'</strong><span>теми</span></div></div><details class="strategic-method"><summary>Обхват и методика</summary><p>'+E(cfg.note)+'</p></details>'+ar(cfg.groups).map(g=>'<details class="panel strategic-group"><summary><strong>'+E(g.title)+'</strong> · '+cfg.topics.filter(t=>t.group===g.id).length+' теми</summary><div class="strategic-topic-grid">'+cfg.topics.filter(t=>t.group===g.id).map(t=>'<article class="doc obs-doc strategic-topic"><h3>'+E(t.title)+'</h3><p>'+E(t.scope)+'</p><p><a href="analyses.html?topic='+encodeURIComponent(t.id)+'">Свързани анализи →</a> · <a href="catalogue.html?topic='+encodeURIComponent(t.id)+'">Документи →</a></p>'+ar(t.monitors).filter(id=>mon(id)).map(id=>link('data-mon="'+E(id)+'"',mon(id).title)).join(' ') + (ar(t.source_ids).length?'<details><summary>Източници за наблюдение</summary><ul>'+t.source_ids.filter(id=>cfg.sources[id]).map(id=>'<li>'+ext(cfg.sources[id].url,cfg.sources[id].name)+'</li>').join('')+'</ul></details>':'')+'</article>').join('')+'</div></details>').join('')+'</section>';
 }
 function briefsPage() {
- const entries=analysisEntries().filter(e=>e.availability==='analysis').slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const entries=analysisEntries().filter(e=>e.availability==='analysis'&&e.mass_type!=='document').slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  return title('','Анализи и политики','Тематични оценки, справки и източници за развитието на България.')+statusStrip()+analyticalFilters('briefs')+visualOverview('briefs',analyticalSelection())+
  '<section class="panel"><h2>Последни публикувани тематични анализи</h2><p class="muted">Аналитични текстове от публичния индекс. Библиографските записи се показват отделно в библиотеката.</p>'+(entries.slice(0,8).map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')||'<p>Няма намерени публикувани текстове в индекса.</p>')+arrowLink('analyses.html','Библиотека с анализи')+'</section>'+
  '<section class="scope-block"><div class="scope-section-heading"><h2>Аналитични справки</h2>'+link('data-go="keyfindings"','Ключови изводи →')+'</div><div class="public-stories obs-briefs">'+briefs().map(storyCard).join('')+'</div></section>'+
@@ -1006,7 +1006,7 @@ async function init() {
   }
   if (!$('observatoryData')) { try { const r=await fetch('strategic-topics.json',{cache:'no-cache'}); if(r.ok){const cfg=await r.json();if(cfg.schema==='strata.strategic-topics/1')D.strategic_topics=cfg;} } catch {} }
   if(!$('observatoryData')) {
-  const inputs=[['external_indicators','external-indicators.json'],['thematic_assessments','thematic-assessments.json'],['public_scope','observation-zones.json'],['world_coverage','data/coverage.json'],['catalogue_index','data/catalogue/index.json'],['analysis_index','data/analyses/index.json']];
+  const inputs=[['external_indicators','external-indicators.json'],['thematic_assessments','thematic-assessments.json'],['public_scope','observation-zones.json'],['world_coverage','data/coverage.json'],['catalogue_index','data/catalogue/index.json'],['analysis_index','data/analyses/index.json'],['mass_index','data/mass/index.json']];
   await Promise.all(inputs.map(async ([key,path])=>{try{const r=await fetch(path,{cache:'no-cache'});if(r.ok)D[key]=await r.json();}catch{}}));
  }
  const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
