@@ -19,15 +19,18 @@ class PublicMetricsTest(unittest.TestCase):
         home=s[s.index('function overview() {'):s.index('function topicsPage()')]
         for forbidden in ('activityChart(', 'riskParts(', 'forecastParts(', 'scenarioParts(', 'archiveCounts(', 'rows.length', 'sum(sp)'):
             self.assertNotIn(forbidden,home)
-        self.assertIn("card('trade')",home)
-        self.assertIn("card('energy-vote')",home)
+        self.assertIn('priorityDevelopments()',home)
+        self.assertNotIn("card('trade')",home)
+        self.assertNotIn("card('energy-vote')",home)
         self.assertNotIn("'+pending+' без оценена вероятност",s)
 
     def test_home_international_focus(self):
         s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
         home=s[s.index('function overview() {'):s.index('function topicsPage()')]
-        self.assertIn('rows=frontRisks()',home)
-        self.assertIn('miniMatrix(rows,true)',home)
+        self.assertIn('selected=priorityDevelopments()',home)
+        self.assertIn("miniMatrix(rated,'priority')",home)
         for sector in ('demography','education','poverty','digital','gdp','road'):
             self.assertNotIn("card('"+sector+"')",home)
-        self.assertIn("P.get('focus')==='external'?frontRisks():mons()",s)
+        self.assertIn("P.get('focus')==='priority'?priorityRisks()",s)
+        self.assertIn('dayDistance(today,event.date)',s)
+        self.assertIn('dayDistance(t.date,today)<=30',s)
