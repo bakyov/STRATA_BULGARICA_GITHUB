@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import knowledge
 import update_queue
+import analysis_work
 import datasets
 ROOT=Path(__file__).resolve().parents[1]; DATA=Path(os.environ.get('STRATA_DATA',str(ROOT/'runtime'))); REG=ROOT/'vps/registry.json'; AGENT='STRATAResearchBot/1.0'; MAX=2_000_000
 
@@ -105,6 +106,7 @@ def seed(c):
     c.execute('INSERT OR IGNORE INTO evidence_notes VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(ident,code,'assessment',k,d['summary']+' Ограничение: '+d.get('limit','не е посочено'),d.get('date'),d.get('issuer',code),d.get('status','неустановен'),d['anchor'],'Не е добавена нова оценка за България.','original_curated_unreviewed',now()))
  c.commit()
  update_queue.apply_updates(c,reg,(ROOT/'vps/updates').glob('*.json'),knowledge.ingest,now)
+ analysis_work.sync(c,reg);analysis_work.reconcile(c)
  return reg
 
 def check(s):
@@ -178,7 +180,7 @@ def tick(c,reg,limit):
  for entity, in c.execute("SELECT DISTINCT entity FROM items WHERE kind!='original_curated_metadata' AND seen>=?",((dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=24)).isoformat(timespec='seconds'),)).fetchall():
   if not c.execute("SELECT 1 FROM jobs WHERE entity=? AND (status='pending' OR completed>=?)",(entity,(dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=1)).isoformat(timespec='seconds'))).fetchone():
    k=sha(now()+entity+os.urandom(8).hex())[:16];c.execute('INSERT INTO jobs(id,entity,question,created,status) VALUES(?,?,?,?,?)',(k,entity,'Какви значими изменения се установяват, какви са последиците за България и какво следва да се провери?',now(),'pending'))
- c.commit();datasets.run(c,reg,fetch,robots);export(c,reg)
+ c.commit();datasets.run(c,reg,fetch,robots);analysis_work.sync(c,reg);analysis_work.reconcile(c);export(c,reg)
 
 def main():
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True);sub.add_parser('init');t=sub.add_parser('tick');t.add_argument('--limit',type=int,default=24);sub.add_parser('status');j=sub.add_parser('task');j.add_argument('entity');j.add_argument('question');x=sub.add_parser('packet');x.add_argument('job');x.add_argument('--limit',type=int,default=100);i=sub.add_parser('import-analysis');i.add_argument('file');k=sub.add_parser('import-knowledge');k.add_argument('file');v=sub.add_parser('review-claim');v.add_argument('id');f=sub.add_parser('forecast');f.add_argument('file');r=sub.add_parser('resolve-forecast');r.add_argument('id');r.add_argument('outcome',type=int);r.add_argument('source');a=p.parse_args();c=db();reg=seed(c)
