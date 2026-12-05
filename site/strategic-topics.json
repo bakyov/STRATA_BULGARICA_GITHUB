@@ -1,7 +1,7 @@
 {
   "schema": "strata.strategic-topics/1",
   "title": "Стратегическо развитие на България",
-  "note": "Предмети на систематично наблюдение, не оценки на риска. Тематичните препратки по ключови думи не удостоверяват съдържателна относимост или проверка на документите.",
+  "note": "Предмети на систематично наблюдение, не оценки на риска. Тематичните препратки по ключови думи не удостоверяват съдържателна относимост или проверка на документите. Обществените тревоги се установяват чрез представителни проучвания с период, извадка и точна формулировка; не се приписват въз основа на медийна честота.",
   "directions": {
     "diplomatic": "Дипломатическо",
     "political": "Политическо",
@@ -130,7 +130,8 @@
       "source_ids": [
         "unicef",
         "semester",
-        "sdg"
+        "sdg",
+        "who"
       ],
       "monitors": []
     },
@@ -284,7 +285,8 @@
       "source_ids": [
         "semester",
         "rulelaw",
-        "digital"
+        "digital",
+        "consult"
       ],
       "monitors": []
     },
@@ -322,7 +324,8 @@
         "rulelaw",
         "civic",
         "civicinput",
-        "execution"
+        "execution",
+        "consult"
       ],
       "monitors": []
     },
@@ -352,7 +355,8 @@
         "legal"
       ],
       "source_ids": [
-        "semester"
+        "semester",
+        "euro"
       ],
       "monitors": [
         "fiscal"
@@ -386,7 +390,8 @@
       ],
       "source_ids": [
         "semester",
-        "eu20"
+        "eu20",
+        "china"
       ],
       "monitors": [
         "eu-us-trade"
@@ -655,7 +660,8 @@
       "source_ids": [
         "digital",
         "semester",
-        "eu20"
+        "eu20",
+        "china"
       ],
       "monitors": [
         "eu-us-trade"
@@ -733,7 +739,8 @@
       "source_ids": [
         "execution",
         "pisa",
-        "eu20"
+        "eu20",
+        "oecd"
       ],
       "monitors": []
     },
@@ -863,7 +870,8 @@
       "source_ids": [
         "adaptation",
         "environment",
-        "semester"
+        "semester",
+        "who"
       ],
       "monitors": []
     }
@@ -937,6 +945,31 @@
     "eu20": {
       "name": "Европейски парламент — 20 години членство на България в ЕС",
       "url": "https://research.europarl.europa.eu/EPRS_BRI%282026%29797039",
+      "type": "institutional"
+    },
+    "who": {
+      "name": "СЗО — здравен профил на България",
+      "url": "https://eurohealthobservatory.who.int/publications/m/bulgaria-country-health-profile-2025",
+      "type": "international"
+    },
+    "oecd": {
+      "name": "ОИСР — България и присъединителен процес",
+      "url": "https://www.oecd.org/en/countries/bulgaria.html",
+      "type": "international"
+    },
+    "china": {
+      "name": "Министерство на икономиката — сътрудничество с Китай",
+      "url": "https://www.mi.government.bg/news/balgariya-i-kitaj-obsadiha-zadalbochavane-na-ikonomicheskoto-satrudnichestvo-i-novi-savmestni-proekti/",
+      "type": "official"
+    },
+    "consult": {
+      "name": "Министерски съвет — Портал за обществени консултации",
+      "url": "https://www.strategy.bg/",
+      "type": "official"
+    },
+    "euro": {
+      "name": "Европейска комисия — България и еврото",
+      "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/bulgaria-and-euro_en",
       "type": "institutional"
     }
   }
