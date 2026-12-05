@@ -24,7 +24,7 @@ const ICON = {
  scale:'<path d="M12 3v17m-6 1h12M4 7h16M7 7l-4 8h8Zm10 0-4 8h8Z"/>', doc:'<path d="M6 3h9l4 4v14H6Z M14 3v5h5 M9 13h7 M9 17h7"/>',
  brief:'<path d="M4 4h16v13H9l-5 4Z M8 8h8m-8 4h6"/>', radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', alert:'<path d="M12 3 2 20h20Z M12 10v4 M12 17v.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7v.5"/>'};
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.info}</svg>`;
-const NAV = [['overview','Начало','overview'],['briefs','Анализи','brief'],['decide','Сценарии','clock'],['resources','Ресурси','globe'],['about','За проекта','info']];
+const NAV = [['overview','Начало','overview'],['entity:BGR','България','flag'],['briefs','Анализи и политики','brief'],['risk','Рискове','radar'],['intel','Ранно предупреждение','alert'],['horizon','Прогнози','clock'],['decide','Сценарии','clock'],['entities','Международна среда','globe'],['treaties','Международно право','scale'],['documents','Документи','doc'],['resources','Инструменти и ресурси','overview'],['about','За проекта','info']];
 
 let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'all', toolTab = 'decisions', decId = null, weights = null, events = new Set(), navId = null, checks = new Set(), docQ = '', docEnt = 'ALL', history = [], returnFocus = null;
 
@@ -128,18 +128,31 @@ function approvedButton(a, cls) {
  const [route,label,desc,x,y,w,h,ico] = a;
  return `<button type="button" class="approved-action ${cls}" data-go="${E(route)}" ${label==='Търсене'?'data-search-focus="1"':''} style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%"><span class="approved-symbol" aria-hidden="true">${ico?icon(ico):''}</span><span class="approved-copy"><strong>${E(label)}</strong>${desc?`<small>${E(desc)}</small>`:''}</span><span class="approved-arrow" aria-hidden="true">›</span></button>`;
 }
+function dashboardMap() {
+ const geo=window.OBS_GEO || {}, points=geo.points||{}, land=ar(geo.land);
+ const proj=(x,y)=>[(x+14)*10,(62-y)*10];
+ const dots=land.filter(p=>p[0]>=-14&&p[0]<=45&&p[1]>=35&&p[1]<=62).map(p=>{const [x,y]=proj(...p);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6.8" fill="#9db9d3" opacity=".8"/>';}).join('');
+ const labels=['България','Румъния','Гърция','Турция','Украйна','Германия','Франция'].map(n=>{if(!points[n])return '';const [x,y]=proj(...points[n]);const bg=n==='България';return '<circle cx="'+x+'" cy="'+y+'" r="'+(bg?8:3)+'" fill="'+(bg?'#dda315':'#2c5883')+'"/><text x="'+(x+8)+'" y="'+(y+(bg?16:-7))+'" font-size="'+(bg?16:12)+'" font-weight="'+(bg?700:500)+'" fill="#14243d">'+E(n)+'</text>';}).join('');
+ return '<svg viewBox="0 0 590 270" role="img" aria-label="Схематична географска карта на Европа с обозначена България"><rect width="590" height="270" rx="8" fill="#e1edf8"/>'+dots+labels+'</svg>';
+}
 function overview() {
- if (!approvedArtReady) return fallbackOverview();
- return `<section class="approved-home" aria-label="STRATA BULGARICA AI">
- <img class="approved-render" src="approved-home.png?v=45058ee5" width="1672" height="941" alt="" aria-hidden="true">
- <div class="approved-mobile-heading"><h1>Светът през перспективата на България</h1></div>
- <div class="approved-desktop-heading"><h1>Светът през перспективата на България</h1></div>
- <nav class="approved-nav" aria-label="Основно меню">${renderNav.map(a=>approvedButton(a,'approved-nav-item')).join('')}</nav>
- <div class="approved-tools" aria-label="Стратегически инструменти">${renderTools.map(a=>approvedButton(a,'approved-tool')).join('')}</div>
- <div class="approved-mobile-art" aria-hidden="true"></div>
- <div class="approved-bottom" aria-label="Аналитични прегледи">${renderBottom.map(a=>approvedButton(a,'approved-bottom-item')).join('')}</div>
- <div class="approved-credit">д-р Г. Бакьов</div>
- </section>`;
+ const ms=mons(), tl=ar(A().timeline).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4);
+ const ranked=ms.slice().sort((a,b)=>(b.band*b.impact)-(a.band*a.impact));
+ const lead=ranked[0], warn=ms.length&&IN().warning_levels?nationalLevel():null;
+ const riskRows=ranked.slice(0,4).map(m=>'<div class="dashboard-line"><button data-mon="'+E(m.id)+'">'+E(m.short||m.title)+'</button><strong>'+E(lterm(m.likelihood)||'Без оценка')+'</strong></div>').join('');
+ const trendRows=[['up','Нараства'],['flat','Без промяна'],['down','Намалява']].map(([k,t])=>'<div class="dashboard-line"><span>'+E(TREND[k][0])+' '+t+'</span><strong>'+ms.filter(m=>m.trend===k).length+'</strong></div>').join('');
+ const cells=[5,4,3,2,1].map(b=>'<tr><th scope="row">'+b+'</th>'+[1,2,3,4,5].map(i=>{const [c]=matrixLevel(b,i);return '<td class="s'+c+'">'+(ms.filter(m=>m.band===b&&m.impact===i).length||'·')+'</td>';}).join('')+'</tr>').join('');
+ const scenarios=ar(lead?.scenarios).slice(0,3).map(s=>'<article><strong>'+E(s.name)+'</strong><p>'+E(lterm(s.likelihood)||'')+'</p><p>'+E(s.text)+'</p></article>').join('');
+ return title('','България','Стратегически профил · Рискове · Тенденции · Сценарии · Прогнози')+statusStrip()+
+ '<div class="dashboard-grid">'+
+ '<section class="panel dashboard-panel dashboard-map"><div><h2>България в европейската и глобалната среда</h2><p>Стратегическо наблюдение на националното развитие и международното положение.</p>'+link('data-go="entities"','Държави и организации')+'</div>'+dashboardMap()+'</section>'+
+ '<section class="panel dashboard-panel dashboard-risk"><h2>Наблюдение на рисковете</h2><div class="dashboard-stat">'+ms.length+'</div><p class="muted">Наблюдавани рискове</p>'+riskRows+link('data-go="risk"','Всички оценки')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-trends"><h2>Тенденции</h2><p class="muted">Посока на публикуваните оценки</p>'+trendRows+link('data-go="keyfindings"','Ключови изводи')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-matrix"><h2>Матрица на риска</h2><p class="muted">Брой оценки по вероятност (редове) и въздействие (колони)</p><table aria-label="Брой оценки по степени"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>'+cells+'</tbody></table>'+link('data-go="riskmatrix"','Подробна матрица')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-alerts"><h2>Ранно предупреждение</h2>'+(warn?'<p><strong>'+E(WL(warn.l))+'</strong></p><div class="dashboard-line"><button data-mon="'+E(warn.m.id)+'">'+E(warn.m.title)+'</button></div>':'')+tl.map(t=>'<div class="dashboard-line"><div><small>'+fmt(t.date)+'</small><p>'+E(t.text)+'</p></div></div>').join('')+link('data-go="intel"','Индикатори и сигнали')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-scenarios"><h2>Сценарии и прогнози</h2>'+(lead?'<p class="muted">'+E(lead.title)+' · '+E(lead.horizon)+'</p>':'')+'<div class="obs-scen">'+(scenarios||empty('Няма публикувани сценарии.'))+'</div>'+link('data-go="decide"','Сценарийно моделиране')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-coverage"><h2>Стратегическо наблюдение</h2><div class="dashboard-stat">'+ar(D.strategic_topics?.topics).length+'</div><p class="muted">Предмети на наблюдение</p><div class="dashboard-line"><span>Анализи</span><strong>'+briefs().length+'</strong></div><div class="dashboard-line"><span>Документи</span><strong>'+docs().length+'</strong></div>'+link('data-go="briefs"','Стратегически анализи')+'</section>'+
+ '<section class="panel dashboard-panel dashboard-tools"><h2>Инструменти</h2><div class="dashboard-tools-grid">'+[['risk','Наблюдение','Рискове и тенденции','radar'],['intel','Ранно предупреждение','Индикатори и сигнали','alert'],['decide','Сценарии','Възможни развития и действия','clock'],['horizon','Прогнозиране','Времеви хоризонти','clock'],['entities','Сравнение','Държави и организации','globe'],['documents','Документи','Източници и практика','doc'],['treaties','Международно право','Договори и правна практика','scale'],['developments','Последни развития','Събития и сигнали','brief']].map(a=>resourceTile(...a)).join('')+'</div></section></div>';
 }
 function keyfindingsPage() {
  return `${title('','Ключови изводи','Тенденции, зависимости и последици за България.')}${statusStrip()}<div class="obs-top">${mons().map(m=>monCard(m)).join('') || empty('Няма публикувани оценки.')}</div>`;
@@ -636,12 +649,12 @@ function drawer(t, html) { returnFocus = document.activeElement; $('drawerTitle'
 function closeDrawer() { if ($('drawer').hidden) return; $('drawer').hidden = true; $('shade').hidden = true; returnFocus?.focus?.(); }
 
 function render() {
-  const active = ['risk','monitor','intel','keyfindings','developments','riskmatrix','brief','briefs'].includes(page) ? 'briefs' : ['decide','horizon'].includes(page) ? 'decide' : ['entities','entity','documents','treaties','resources'].includes(page) ? 'resources' : page;
-  $('nav').innerHTML = NAV.map(([k,t,i]) => `<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${E(t)}</button>`).join('');
+  const active = page==='entity' ? (ent==='BGR'?'entity:BGR':'entities') : ['monitor','riskmatrix'].includes(page)?'risk':['keyfindings','developments','brief'].includes(page)?'briefs':page;
+  $('nav').innerHTML = NAV.map(([k,t,i]) => `<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${icon(i)}${E(t)}</button>`).join('');
   const back = page !== 'overview' ? `<div class="public-breadcrumb"><button data-go="overview">Начало</button>${history.length ? '<button data-back="1">← Назад</button>' : ''}</div>` : '';
   const view = {overview, keyfindings:keyfindingsPage, developments:developmentsPage, riskmatrix:riskmatrixPage, resources:resourcesPage, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
   document.body.classList.toggle('strata-home', page === 'overview');
-  document.body.classList.toggle('approved-home-active', page === 'overview' && approvedArtReady);
+  document.body.classList.remove('approved-home-active');
   $('main').innerHTML = back + view();
   document.title = `STRATA BULGARICA · ${({overview: 'Начало', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
@@ -703,12 +716,8 @@ async function init() {
   if (!$('observatoryData')) { try { const r=await fetch('strategic-topics.json',{cache:'no-cache'}); if(r.ok){const cfg=await r.json();if(cfg.schema==='strata.strategic-topics/1')D.strategic_topics=cfg;} } catch {} }
   const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
-    for (const suffix of ['', '&retry=1']) {
-      const artwork = new Image(); artwork.src = 'approved-home.png?v=45058ee5'+suffix;
-      try { await artwork.decode(); approvedArtReady=true; break; } catch {}
-    }
     const route = new URLSearchParams(location.search).get('view');
-    if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents'].includes(route)) page=route;
+    if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon'].includes(route)) page=route;
     if (LAB) wsLoad(); wire(); render();
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }

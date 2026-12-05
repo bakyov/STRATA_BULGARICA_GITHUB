@@ -1,0 +1,2 @@
+# STRATA — approved light visual standard
+Reference: user-approved white/navy/gold dashboard, 5 December 2026. Preserve navy navigation, white panels, slate-blue background, restrained gold selection, readable sans-serif type, thin borders and small shadows. No cartoon or military artwork, decorative glow or fabricated indices. The home dashboard is live HTML, not a screenshot. Use existing data and methodology. Preserve keyboard access, mobile layouts and analytical logic. Use strata-light.css after existing stylesheets.
