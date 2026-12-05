@@ -14,7 +14,9 @@ class MassTests(unittest.TestCase):
         r['state']='analysed'
         self.assertEqual(next(iter(m.sync(rows,state,2).values()))['state'],'analysed')
         rows[0]['title']='Changed'
-        self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'pending')
+        # Enriched metadata does not discard a completed analysis; the body hash decides on the next due date.
+        self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'analysed')
+        self.assertIn('Changed',r['meta']['titles'])
     def test_anchor(self):
         parts=[{'id':'0','text':'This is an exact passage from a public document.'}]
         obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'an exact passage'}],
@@ -53,6 +55,11 @@ class MassTests(unittest.TestCase):
         ranked=m.free_text_models('k',fetcher=lambda:data)
         self.assertEqual(ranked[0],'google/gemma-4-31b-it:free')
         self.assertNotIn('x/toolcall:free',ranked)
+    def test_small_models_are_not_used(self):
+        for small in ('liquid/lfm-3-1.7b:free','mistralai/mistral-7b-instruct:free','google/gemma-3-12b-it:free'):
+            self.assertTrue(m.too_small(small),small)
+        for large in ('google/gemma-4-26b-a4b-it:free','meta-llama/llama-3.3-70b-instruct:free','openai/gpt-oss-20b:free','qwen/qwen3-235b-a22b:free','baidu/ernie-5.5-flash-preview:free'):
+            self.assertFalse(m.too_small(large),large)
     def test_router_falls_back_to_next_model(self):
         r=m.Router('k',{},lambda:None,1000,run_limit=10,models=['bad:free','good:free'])
         seen=[]
@@ -125,6 +132,49 @@ class MassTests(unittest.TestCase):
                       retriever=lambda u: 'a'*400+u)
         self.assertEqual(router.calls,(len(rows)+m.BATCH-1)//m.BATCH)
         self.assertTrue(all(r['state']=='analysed' for r in state.values()))
+    def test_parallel_workers_process_every_document_once(self):
+        import threading
+        rows=[{'url':'https://example.org/'+str(i),'title':'Doc '+str(i)} for i in range(24)]
+        state=m.sync(rows,{},1)
+        class Fake:
+            run_limit=100
+            def __init__(self):self.calls=0;self.live=0;self.peak=0;self.lock=threading.Lock();self.seen=[]
+            def __call__(self,prompt,payload):
+                with self.lock:self.calls+=1;self.live+=1;self.peak=max(self.peak,self.live);self.seen.append(payload['parts'][0]['id'])
+                time.sleep(0.02)
+                with self.lock:self.live-=1
+                return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        router=Fake()
+        m.process_due(list(state.items()),router,{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u:'a'*400+u,workers=6)
+        self.assertTrue(all(r['state']=='analysed' for r in state.values()))
+        self.assertEqual(len(router.seen),len(set(router.seen)))
+        self.assertEqual(router.calls,24)
+        self.assertGreater(router.peak,1)
+    def test_quota_stops_all_workers(self):
+        rows=[{'url':'https://example.org/'+str(i),'title':'Doc '+str(i)} for i in range(10)]
+        state=m.sync(rows,{},1)
+        class Fake:
+            calls=0;run_limit=100
+            def __call__(self,prompt,payload):
+                self.calls+=1;raise m.Quota()
+        m.process_due(list(state.items()),Fake(),{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u:'a'*400+u,workers=4)
+        self.assertTrue(all(r['state']=='pending' and not r.get('error') for r in state.values()))
+    def test_router_dispatch_is_serialised_but_requests_overlap(self):
+        r=m.Router('k',{},lambda:None,1000,run_limit=10,models=['a:free'])
+        self.assertTrue(hasattr(r,'lock'))
+        r.attempt=lambda model,prompt,payload,max_tokens:({'ok':1},model)
+        self.assertEqual(r('p',{}),({'ok':1},'a:free'))
+    def test_error_code_and_permanent_failures(self):
+        self.assertEqual(m.error_code('ValueError: robots disallows'),'robots')
+        self.assertEqual(m.error_code('ValueError: insufficient_extracted_text'),'insufficient_extracted_text')
+        self.assertEqual(m.error_code("UnicodeEncodeError: 'ascii' codec"),'UnicodeEncodeError')
+        self.assertIn('robots',m.PERMANENT)
+    def test_synthesis_respects_deadline(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],'analysed_at':1,
+               'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
+        m.synthesise(docs,{},lambda *a:self.fail('no request after the deadline'),lambda:None,deadline=time.monotonic()-1)
     def test_archive_classification(self):
         r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
            'source_entities':[],'source_ids':['b'*24],'topics':['legal'],'analysed_at':0,'parts':[{'summary':'Резюме'}]}
