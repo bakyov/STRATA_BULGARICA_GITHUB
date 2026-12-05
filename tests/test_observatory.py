@@ -205,6 +205,8 @@ class TestTreatyAdapter(unittest.TestCase):
 class TestTerminology(unittest.TestCase):
     def test_public_texts(self):
         texts = ''.join((REPO / f).read_text(encoding='utf-8') for f in ['site/observatory.js', 'engine/briefs.json', 'engine/observatory_scope.json', 'engine/monitors.json', 'engine/tools.json', 'engine/intel.json'])
+        # Deliberate user-approved bilingual panel label; other English usage remains forbidden.
+        texts = texts.replace('Risk Monitor · Ключови рискове', '')
         for bad in ['ИИ', 'Risk Monitor', 'Правна рамка', 'правна рамка', 'правен въпрос', 'правни въпроси', 'меко право', 'правата на хората', ' — ', 'при БАН', 'Устав на ООН']:
             self.assertNotIn(bad, texts, bad)
 
