@@ -1,7 +1,6 @@
 """Durable metadata work ledger. Evidence linkage is not proof of full-text retrieval."""
 import hashlib
 import json
-import re
 import secrets
 import time
 
@@ -16,7 +15,8 @@ def schema(c):
     CREATE TABLE IF NOT EXISTS analysis_work (
         id TEXT PRIMARY KEY, evidence_id TEXT NOT NULL, evidence_hash TEXT NOT NULL,
         entity TEXT NOT NULL, category TEXT NOT NULL, method TEXT NOT NULL,
-        priority INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
+        priority INTEGER NOT NULL, is_current INTEGER NOT NULL DEFAULT 1,
+        status TEXT NOT NULL DEFAULT 'pending',
         attempts INTEGER NOT NULL DEFAULT 0, available REAL NOT NULL DEFAULT 0,
         lease_token TEXT, lease_until REAL, checkpoint TEXT, result_id TEXT,
         created REAL NOT NULL, updated REAL NOT NULL
@@ -47,16 +47,18 @@ def sync(c,registry,now=None):
             if n:
                 added+=n
                 history(c,ident,'queued',at)
-                # Retain old versions; never overwrite completed work or active leases.
-                old=c.execute("SELECT id FROM analysis_work WHERE evidence_id=? AND method=? AND id!=? AND status='pending'",(i,METHOD,ident)).fetchall()
-                for (other,) in old:
-                    c.execute("UPDATE analysis_work SET status='superseded',updated=? WHERE id=?",(at,other))
-                    history(c,other,'superseded',at,ident)
+            # Keep immutable historical versions; never issue work for obsolete metadata.
+            old=c.execute('SELECT id FROM analysis_work WHERE evidence_id=? AND method=? AND id!=? AND is_current=1',(i,METHOD,ident)).fetchall()
+            for (other,) in old:
+                c.execute("UPDATE analysis_work SET is_current=0,status=CASE WHEN status='pending' THEN 'superseded' ELSE status END,updated=? WHERE id=?",(at,other))
+                history(c,other,'superseded',at,ident)
+            if c.execute("UPDATE analysis_work SET is_current=1,status=CASE WHEN status='superseded' THEN 'pending' ELSE status END,updated=? WHERE id=? AND is_current=0",(at,ident)).rowcount:
+                history(c,ident,'version_returned',at)
     return added
 
 def _expire(c,at):
-    for ident,attempts in c.execute("SELECT id,attempts FROM analysis_work WHERE status='leased' AND lease_until<=?",(at,)).fetchall():
-        status='quarantined' if attempts>=MAX_ATTEMPTS else 'pending'
+    for ident,attempts,current in c.execute("SELECT id,attempts,is_current FROM analysis_work WHERE status='leased' AND lease_until<=?",(at,)).fetchall():
+        status='superseded' if not current else 'quarantined' if attempts>=MAX_ATTEMPTS else 'pending'
         c.execute('UPDATE analysis_work SET status=?,available=?,lease_token=NULL,lease_until=NULL,updated=? WHERE id=?',(status,at+min(3600,60*2**attempts),at,ident))
         history(c,ident,'lease_expired',at,status)
 
@@ -68,7 +70,7 @@ def claim(c,limit=20,lease_seconds=900,now=None):
     with c:
         c.execute('BEGIN IMMEDIATE')
         _expire(c,at)
-        rows=c.execute("SELECT id,evidence_id,evidence_hash,entity,category,method,checkpoint FROM analysis_work WHERE status='pending' AND available<=? AND attempts<? ORDER BY priority,created,id LIMIT ?",(at,MAX_ATTEMPTS,limit)).fetchall()
+        rows=c.execute("SELECT id,evidence_id,evidence_hash,entity,category,method,checkpoint FROM analysis_work WHERE status='pending' AND is_current=1 AND available<=? AND attempts<? ORDER BY priority,created,id LIMIT ?",(at,MAX_ATTEMPTS,limit)).fetchall()
         for row in rows:
             c.execute("UPDATE analysis_work SET status='leased',attempts=attempts+1,lease_token=?,lease_until=?,updated=? WHERE id=?",(token,at+lease_seconds,at,row[0]))
             history(c,row[0],'claimed',at)
@@ -79,7 +81,7 @@ def checkpoint(c,ident,token,value,now=None):
     raw=json.dumps(value,ensure_ascii=False,separators=(',',':'))
     if len(raw)>10000:raise ValueError('checkpoint too large')
     with c:
-        if c.execute("UPDATE analysis_work SET checkpoint=?,updated=? WHERE id=? AND status='leased' AND lease_token=? AND lease_until>?",(raw,at,ident,token,at)).rowcount!=1:
+        if c.execute("UPDATE analysis_work SET checkpoint=?,updated=? WHERE id=? AND is_current=1 AND status='leased' AND lease_token=? AND lease_until>?",(raw,at,ident,token,at)).rowcount!=1:
             raise ValueError('stale lease')
         history(c,ident,'checkpoint',at)
 
@@ -87,7 +89,7 @@ def fail(c,ident,token,reason,now=None):
     at=time.time() if now is None else now
     with c:
         c.execute('BEGIN IMMEDIATE')
-        row=c.execute("SELECT attempts FROM analysis_work WHERE id=? AND status='leased' AND lease_token=? AND lease_until>?",(ident,token,at)).fetchone()
+        row=c.execute("SELECT attempts FROM analysis_work WHERE id=? AND is_current=1 AND status='leased' AND lease_token=? AND lease_until>?",(ident,token,at)).fetchone()
         if not row:raise ValueError('stale lease')
         status='quarantined' if row[0]>=MAX_ATTEMPTS else 'pending'
         c.execute("UPDATE analysis_work SET status=?,available=?,lease_token=NULL,lease_until=NULL,updated=? WHERE id=?",(status,at+min(3600,60*2**row[0]),at,ident))
@@ -113,13 +115,38 @@ def reconcile(c,now=None):
                 if not isinstance(i,str):continue
                 meta=c.execute('SELECT id,entity,category,url,title,published,kind FROM items WHERE id=? AND entity=?',(i,e)).fetchone()
                 if not meta or not c.execute('SELECT 1 FROM evidence_notes WHERE entity=? AND evidence_id=? AND length(trim(locator))>0',(e,i)).fetchone():continue
-                # Imported evidence does not carry a text hash. Link metadata versions only.
-                ident=digest([METHOD,i,digest(list(meta))])[:32]
-                n=c.execute("UPDATE analysis_work SET status='linked',result_id=?,updated=? WHERE id=? AND status IN ('pending','quarantined')",(job,at,ident)).rowcount
+                fingerprint=digest(list(meta))
+                # Legacy imports do not identify the metadata version. Never attach them
+                # to a changed version solely because the original evidence ID matches.
+                versions=c.execute('SELECT count(*) FROM analysis_work WHERE evidence_id=? AND method=?',(i,METHOD)).fetchone()[0]
+                hashes=result.get('evidence_hashes',{})
+                if versions>1 and (not isinstance(hashes,dict) or hashes.get(i)!=fingerprint):continue
+                ident=digest([METHOD,i,fingerprint])[:32]
+                n=c.execute("UPDATE analysis_work SET status='linked',result_id=?,updated=? WHERE id=? AND is_current=1 AND status IN ('pending','quarantined')",(job,at,ident)).rowcount
                 if n:
                     history(c,ident,'analysis_linked',at,job)
                     linked+=1
     return linked
+
+def complete(c,ident,token,result_id,now=None):
+    """Attach an existing validated result to a live work lease.
+    The result must explicitly bind to this metadata fingerprint.
+    """
+    at=time.time() if now is None else now
+    with c:
+        c.execute('BEGIN IMMEDIATE')
+        work=c.execute("SELECT evidence_id,evidence_hash,entity FROM analysis_work WHERE id=? AND is_current=1 AND status='leased' AND lease_token=? AND lease_until>?",(ident,token,at)).fetchone()
+        if not work:raise ValueError('stale lease')
+        i,h,e=work
+        job=c.execute("SELECT result FROM jobs WHERE id=? AND entity=? AND status='completed'",(result_id,e)).fetchone()
+        if not job:raise ValueError('no completed analysis')
+        result=json.loads(job[0])
+        if (result.get('status')!='imported_unreviewed' or not isinstance(result.get('analysis'),str) or not result['analysis'].strip()
+            or i not in result.get('evidence_ids',[]) or result.get('evidence_hashes',{}).get(i)!=h
+            or not c.execute('SELECT 1 FROM evidence_notes WHERE entity=? AND evidence_id=? AND length(trim(locator))>0',(e,i)).fetchone()):
+            raise ValueError('result does not bind to evidence version')
+        c.execute("UPDATE analysis_work SET status='linked',result_id=?,lease_token=NULL,lease_until=NULL,updated=? WHERE id=?",(result_id,at,ident))
+        history(c,ident,'analysis_linked',at,result_id)
 
 def stats(c):
     return dict(c.execute('SELECT status,count(*) FROM analysis_work GROUP BY status'))
