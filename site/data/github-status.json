@@ -1,33 +1,33 @@
 {
   "analytical_progress": {
-    "analyses": 5,
+    "analyses": 11,
     "pending_questions": 55,
-    "claims": 422,
+    "claims": 484,
     "changes": 0
   },
   "snapshot_visible_progress": {
-    "analyses": 5,
+    "analyses": 11,
     "pending_questions": 55,
-    "claims": 422,
+    "claims": 450,
     "changes": 0
   },
   "public_catalogue": {
     "indexed_records": 4086,
     "unique_urls": 2806,
-    "excluded_records": 1443
+    "excluded_records": 1493
   },
   "public_analyses": {
     "published_analyses": 3,
-    "excluded_completed_analyses": 2
+    "excluded_completed_analyses": 8
   },
-  "mode": "collect",
-  "generated": "2026-12-05T08:22:37.325300+00:00",
+  "mode": "build",
+  "generated": "2026-12-05T09:12:38.223308+00:00",
   "source_status": {
     "error": 553,
     "ok": 1223,
     "pending": 836
   },
-  "items": 5529,
+  "items": 5579,
   "paid_ai": false,
   "note": "Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review."
 }
