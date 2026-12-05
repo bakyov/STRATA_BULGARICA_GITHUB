@@ -3809,7 +3809,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:30+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 1.31,
+     "fails": 0,
+     "since": "2026-12-05T04:26:30+00:00"
+    }
    },
    {
     "id": "eurostat",
@@ -3837,7 +3845,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:31+00:00",
+     "state": "error",
+     "code": 404,
+     "error": "HTTP Error 404: Not Found",
+     "seconds": 1.44,
+     "fails": 1,
+     "since": "2026-12-05T04:26:31+00:00"
+    }
    },
    {
     "id": "ep-open-data",
@@ -3858,7 +3874,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:32+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 1.45,
+     "fails": 0,
+     "since": "2026-12-05T04:26:32+00:00"
+    }
    },
    {
     "id": "ipu-parline",
@@ -3903,7 +3927,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:34+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 2.44,
+     "fails": 0,
+     "since": "2026-12-05T04:26:34+00:00"
+    }
    },
    {
     "id": "parliament-bg",
@@ -3924,7 +3956,15 @@
     "state": "planned",
     "note": "Неофициална документация; без гаранция за стабилност.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:36+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 2.43,
+     "fails": 0,
+     "since": "2026-12-05T04:26:36+00:00"
+    }
    },
    {
     "id": "egov-bg",
@@ -3945,7 +3985,15 @@
     "state": "planned",
     "note": "Точният адрес на REST интерфейса не е потвърден; да се определи от документацията на портала.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:39+00:00",
+     "state": "no_probe",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:26:39+00:00"
+    }
    },
    {
     "id": "federal-register",
@@ -3966,7 +4014,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:39+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 0.92,
+     "fails": 0,
+     "since": "2026-12-05T04:26:39+00:00"
+    }
    },
    {
     "id": "congress-gov",
@@ -3987,7 +4043,15 @@
     "state": "planned",
     "note": "Ключ: https://api.congress.gov/sign-up/",
     "key_param": "api_key",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:40+00:00",
+     "state": "needs_key",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:26:40+00:00"
+    }
    },
    {
     "id": "legislation-uk",
@@ -4008,7 +4072,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:40+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 1.52,
+     "fails": 0,
+     "since": "2026-12-05T04:26:40+00:00"
+    }
    },
    {
     "id": "bundestag-dip",
@@ -4029,7 +4101,15 @@
     "state": "planned",
     "note": "Постоянен ключ: parlamentsdokumentation@bundestag.de",
     "key_param": "apikey",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:41+00:00",
+     "state": "needs_key",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:26:41+00:00"
+    }
    },
    {
     "id": "sejm",
@@ -4050,7 +4130,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:26:41+00:00",
+     "state": "unreachable",
+     "code": 0,
+     "error": "The read operation timed out",
+     "seconds": 27.12,
+     "fails": 1,
+     "since": "2026-12-05T04:26:41+00:00"
+    }
    },
    {
     "id": "eli-pl",
@@ -4071,7 +4159,15 @@
     "state": "planned",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:08+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 1.82,
+     "fails": 0,
+     "since": "2026-12-05T04:27:08+00:00"
+    }
    },
    {
     "id": "diavgeia",
@@ -4092,7 +4188,15 @@
     "state": "planned",
     "note": "Потвърдено от описание на трето лице; официална документация да се прегледа.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:10+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 21.64,
+     "fails": 0,
+     "since": "2026-12-05T04:27:10+00:00"
+    }
    },
    {
     "id": "oecd-sdmx",
@@ -4113,7 +4217,15 @@
     "state": "planned",
     "note": "Ограничение: 60 изтегляния на час.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:32+00:00",
+     "state": "no_probe",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:27:32+00:00"
+    }
    },
    {
     "id": "comtrade",
@@ -4145,7 +4257,15 @@
     "state": "planned",
     "note": "Ключ: https://comtradedeveloper.un.org",
     "key_param": "subscription-key",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:32+00:00",
+     "state": "no_probe",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:27:32+00:00"
+    }
    },
    {
     "id": "reliefweb",
@@ -4169,7 +4289,15 @@
     "state": "planned",
     "note": "Име на приложение: https://apidoc.reliefweb.int/",
     "key_param": "appname",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:32+00:00",
+     "state": "no_probe",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:27:32+00:00"
+    }
    },
    {
     "id": "gdelt-doc",
@@ -4193,7 +4321,15 @@
     "state": "configured",
     "note": "",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:32+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 13.71,
+     "fails": 0,
+     "since": "2026-12-05T04:27:32+00:00"
+    }
    },
    {
     "id": "opensanctions",
@@ -4218,7 +4354,15 @@
     "state": "planned",
     "note": "Масови данни без ключ: https://www.opensanctions.org/docs/bulk/",
     "key_param": "api_key",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:45+00:00",
+     "state": "no_probe",
+     "code": 200,
+     "error": "",
+     "seconds": 0,
+     "fails": 0,
+     "since": "2026-12-05T04:27:45+00:00"
+    }
    },
    {
     "id": "wikidata",
@@ -4247,7 +4391,15 @@
     "state": "planned",
     "note": "Адресът не е потвърден от документация в тази сесия; първото изпълнение в GitHub го проверява.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:45+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 0.92,
+     "fails": 0,
+     "since": "2026-12-05T04:27:45+00:00"
+    }
    },
    {
     "id": "worldbank",
@@ -4268,7 +4420,15 @@
     "state": "configured",
     "note": "Вече се ползва от двигателя; документацията не е прегледана в тази сесия.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:46+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 0.76,
+     "fails": 0,
+     "since": "2026-12-05T04:27:46+00:00"
+    }
    },
    {
     "id": "crossref",
@@ -4289,7 +4449,15 @@
     "state": "configured",
     "note": "Вече се ползва от двигателя; документацията не е прегледана в тази сесия.",
     "key_param": "",
-    "health": null
+    "health": {
+     "checked": "2026-12-05T04:27:47+00:00",
+     "state": "ok",
+     "code": 200,
+     "error": "",
+     "seconds": 2.03,
+     "fails": 0,
+     "since": "2026-12-05T04:27:47+00:00"
+    }
    }
   ],
   "apis_note": "Адресите с дата в полето „потвърдено“ са проверени по документацията на доставчика на 4 декември 2026 г.; останалите са от паметта и се проверяват при първото изпълнение в GitHub. Ключовете се пазят само като тайни на хранилището (Secrets), никога във файловете.",
@@ -4299,14 +4467,27 @@
    "appname": "одобрено име на приложение"
   },
   "live": {
-   "ok": 0,
-   "bad": 0,
-   "unchecked": 258
+   "ok": 23,
+   "bad": 9,
+   "unchecked": 226
   },
   "alerts": [],
-  "warnings": [],
+  "warnings": [
+   {
+    "actor": "TUR",
+    "name": "Турция",
+    "pillar": "statements",
+    "url": "https://www.mfa.gov.tr",
+    "state": "ok",
+    "since": "2026-12-05T04:30:49+00:00",
+    "error": "",
+    "warn": [
+     "cert_invalid"
+    ]
+   }
+  ],
   "items_total": 0,
-  "generated": "",
+  "generated": "2026-12-05T04:31:31+00:00",
   "schema": "strata.actors/1",
   "kinds": {
    "state": "Държава",
@@ -4408,7 +4589,14 @@
       "url": "https://dv.parliament.bg",
       "kind": "gazette",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4416,7 +4604,14 @@
       "url": "https://www.parliament.bg",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": true,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4424,7 +4619,14 @@
       "url": "https://www.mfa.bg",
       "kind": "archive",
       "status": "configured",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "exec",
@@ -4432,7 +4634,14 @@
       "url": "https://www.gov.bg",
       "kind": "archive",
       "status": "configured",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "parliament",
@@ -4440,7 +4649,14 @@
       "url": "https://www.parliament.bg",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": true,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4448,7 +4664,14 @@
       "url": "https://www.president.bg",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4456,7 +4679,14 @@
       "url": "https://www.constcourt.bg",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -4464,7 +4694,14 @@
       "url": "https://www.bta.bg",
       "kind": "agency",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "error",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -4504,7 +4741,14 @@
       "url": "https://treaties.un.org",
       "kind": "registry",
       "status": "configured",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "persons",
@@ -4544,7 +4788,14 @@
       "url": "https://www.et.gr",
       "kind": "gazette",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": true,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "exec",
@@ -4552,7 +4803,14 @@
       "url": "https://www.primeminister.gr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "blocked",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4560,7 +4818,14 @@
       "url": "https://www.mfa.gr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "blocked",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "parliament",
@@ -4568,7 +4833,16 @@
       "url": "https://www.hellenicparliament.gr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "blocked",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [
+        "cert_invalid"
+       ],
+       "changed": ""
+      }
      },
      {
       "pillar": "persons",
@@ -4584,7 +4858,14 @@
       "url": "https://treaties.un.org",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4592,7 +4873,14 @@
       "url": "https://www.wipo.int/wipolex",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -4640,7 +4928,14 @@
       "url": "https://www.monitoruloficial.ro",
       "kind": "gazette",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": true,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "exec",
@@ -4648,7 +4943,14 @@
       "url": "https://gov.ro",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "unreachable",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4656,7 +4958,14 @@
       "url": "https://www.mae.ro",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "unreachable",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "parliament",
@@ -4664,7 +4973,14 @@
       "url": "https://www.cdep.ro",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "unreachable",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "persons",
@@ -4680,7 +4996,14 @@
       "url": "https://treaties.un.org",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4688,7 +5011,14 @@
       "url": "https://www.wipo.int/wipolex",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -4736,7 +5066,14 @@
       "url": "https://www.resmigazete.gov.tr",
       "kind": "gazette",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "error",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "exec",
@@ -4744,7 +5081,14 @@
       "url": "https://www.tccb.gov.tr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "unreachable",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 1,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4752,7 +5096,16 @@
       "url": "https://www.mfa.gov.tr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": true,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [
+        "cert_invalid"
+       ],
+       "changed": ""
+      }
      },
      {
       "pillar": "parliament",
@@ -4760,7 +5113,14 @@
       "url": "https://www.tbmm.gov.tr",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "persons",
@@ -4776,7 +5136,14 @@
       "url": "https://treaties.un.org",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4784,7 +5151,14 @@
       "url": "https://www.wipo.int/wipolex",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -4832,7 +5206,14 @@
       "url": "https://www.srbija.gov.rs",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "statements",
@@ -4840,7 +5221,14 @@
       "url": "https://www.mfa.gov.rs",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "parliament",
@@ -4848,7 +5236,14 @@
       "url": "https://www.parlament.gov.rs",
       "kind": "site",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "persons",
@@ -4864,7 +5259,14 @@
       "url": "https://treaties.un.org",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "law",
@@ -4872,7 +5274,14 @@
       "url": "https://www.wipo.int/wipolex",
       "kind": "registry",
       "status": "planned",
-      "health": null
+      "health": {
+       "state": "ok",
+       "feed": false,
+       "checked": "2026-12-05",
+       "fails": 0,
+       "warn": [],
+       "changed": ""
+      }
      },
      {
       "pillar": "media",
@@ -10591,7 +11000,13 @@
  "positions_module": {
   "visible": false,
   "validation": {
-   "status": "not_started"
+   "documents": 0,
+   "status": "not_started",
+   "thresholds": {
+    "documents": 200,
+    "precision": 0.8
+   },
+   "checked": "2026-12-05"
   }
  },
  "excluded": {
