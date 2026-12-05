@@ -126,3 +126,17 @@ body.strata-archive .live-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.strata-archive [id^="live-"]{scroll-margin-top:85px}
 body.strata-archive #jobs article,body.strata-archive #items article,body.strata-archive #knowledge article{border-color:var(--scope-line);padding:12px 0}
 @media(max-width:850px){body.strata-shell #nav a{white-space:nowrap;flex:none;padding:9px 12px!important;font-size:13px}.scope-archive-tabs{overflow-x:auto;flex-wrap:nowrap}.scope-archive-tabs a{flex:none}.archive-top-link{display:none}.live-jump{overflow-x:auto}.live-jump a{flex:none}body.strata-archive .live-filters{grid-template-columns:1fr}}
+
+/* National thematic analytical layer: one dossier per topic, contextual views. */
+.thematic-module{scroll-margin-top:85px;margin-top:25px}.thematic-jump{margin:8px 0 15px}
+.thematic-group{margin:17px 0 22px}.thematic-group>h3{font-size:17px!important;color:#16344f;margin:0 0 9px;border-bottom:1px solid #d5e0ea;padding:0 0 7px}
+.thematic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thematic-grid.thematic-wide{grid-template-columns:1fr}
+.thematic-card{background:#fff;border:1px solid #d5e0eb;border-radius:8px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.thematic-card h4{margin:0;color:#142d49;font-size:16px;line-height:1.35}.thematic-card h4 .context-link{font-size:16px;color:#142d49;line-height:1.4}.thematic-card p{margin:0;color:#40576e;font-size:13px;line-height:1.55}.thematic-card .scope-links{margin-top:auto;padding-top:7px}
+.thematic-card .scope-meaning strong{color:#203b56}.thematic-state{color:#566a80!important;font-size:11.5px!important;border-left:2px solid #b5c5d5;padding-left:8px}.thematic-horizon{font-weight:650;color:#234f77!important}
+.thematic-scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}.thematic-scenario{border:1px solid #d9e3ed;border-top:3px solid #9baec0;border-radius:6px;background:#f8fbfd;padding:12px;min-width:0}.thematic-scenario.adverse{border-top-color:#bd746a}.thematic-scenario.improvement{border-top-color:#749c86}.thematic-scenario h4{font-size:14px!important;margin:4px 0 6px}
+.thematic-indicators{list-style:none;padding:0!important;margin:4px 0!important;display:grid;gap:0}.thematic-indicators li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:1px solid #e1e9f1;padding:8px 0;font-size:13px;color:#233f59}.thematic-indicators li small{font-size:11px;color:#63788c}
+.thematic-evidence,.thematic-direction-filter{margin:5px 0}.thematic-evidence summary,.thematic-direction-filter summary{cursor:pointer;color:#28547b;font-weight:600;font-size:12px;padding:5px 0}
+.thematic-facts h4{font-size:13px!important;margin:8px 0 4px}.thematic-sources{font-size:12px;line-height:1.45;margin:6px 0 12px;padding-left:18px}.thematic-sources li{margin:4px 0}.thematic-sources small{color:#63788c}
+.thematic-detail{scroll-margin-top:85px}.thematic-detail h3{margin:19px 0 7px;font-size:16px!important}.thematic-detail p{max-width:100ch;color:#344d65;line-height:1.6}
+@media(max-width:850px){.thematic-grid,.thematic-scenario-grid{grid-template-columns:1fr}.thematic-card{padding:13px}.thematic-module,.thematic-detail{scroll-margin-top:115px}}

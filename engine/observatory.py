@@ -206,6 +206,7 @@ def build(root=ROOT, today=None):
         'asof': t.get('checked') or built,
         'scope': cfg,
         'analysis': analysis,
+        'thematic_assessments': read(root / 'site/thematic-assessments.json', {}),
         'tools': tools,
         'intel': intel,
         'actors': actors_mod.build_section(root),
