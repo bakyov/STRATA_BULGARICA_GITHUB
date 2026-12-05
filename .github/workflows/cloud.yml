@@ -95,7 +95,7 @@ jobs:
           STRATA_MASS_RUN_REQUESTS: ${{ steps.mode.outputs.mode == 'mass' && '300' || '9' }}
           STRATA_MASS_VALIDATE_HOSTS: ${{ steps.mode.outputs.mode == 'mass' && '80' || '15' }}
           # Concurrent documents; dispatch stays under 20 requests per minute across all workers.
-          STRATA_MASS_WORKERS: ${{ steps.mode.outputs.mode == 'mass' && '6' || '2' }}
+          STRATA_MASS_WORKERS: ${{ steps.mode.outputs.mode == 'mass' && '10' || '2' }}
           STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'mass' || github.event_name == 'push' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD || '1000' }}
@@ -123,7 +123,7 @@ jobs:
             git push
           fi
       - name: Continue mass analysis while free quota and due work remain
-        if: steps.mass.outputs.continue == 'true' && fromJSON(inputs.chain || '0') < 30
+        if: steps.mass.outputs.continue == 'true' && fromJSON(inputs.chain || '0') < 96
         env:
           GH_TOKEN: ${{ github.token }}
           CHAIN: ${{ inputs.chain || '0' }}

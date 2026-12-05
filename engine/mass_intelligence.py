@@ -13,14 +13,14 @@ from urllib.error import HTTPError
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'vps'))
-from strata import fetch, AGENT
+from strata import fetch, AGENT, ascii_url
 from public_catalogue import host
 from source_coverage import coverage
 from source_priority import prioritise
 import host_validation as hv
 METHOD='mass/1'
 # Raised when a fix makes earlier transient failures worth one immediate retry.
-RETRY_REVISION=2
+RETRY_REVISION=3
 DAY=86400
 CHUNK=6000
 BATCH=1
@@ -92,15 +92,21 @@ def sync(rows,old,at):
 
 class Text(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True);self.stack=[];self.parts=[];self.preferred=[]
+        super().__init__(convert_charrefs=True);self.stack=[];self.parts=[];self.preferred=[];self.loose=[];self.skip=0
     def handle_starttag(self,tag,attrs):
         if tag in ('script','style','nav','footer','header','aside','noscript','form','article','main','p','h1','h2','h3','li','td','blockquote'):
             self.stack.append(tag)
+        if tag in ('script','style','noscript','template','svg'):self.skip+=1
     def handle_endtag(self,tag):
+        if tag in ('script','style','noscript','template','svg') and self.skip:self.skip-=1
         if tag in self.stack:
             i=len(self.stack)-1-self.stack[::-1].index(tag);self.stack=self.stack[:i]
     def handle_data(self,data):
         if set(self.stack)&{'script','style','nav','footer','header','aside','noscript','form'}:return
+        if not self.skip:
+            # Body text outside paragraph markup (div-based layouts); used only when paragraphs are too thin.
+            t=' '.join(data.split())
+            if len(t)>=40:self.loose.append(t)
         if not set(self.stack)&{'p','h1','h2','h3','li','td','blockquote'}:return
         t=' '.join(data.split())
         if t:
@@ -117,7 +123,10 @@ def extract(raw,kind):
     if kind=='text/plain':return raw.decode('utf-8','replace')
     if kind not in ('text/html','application/xhtml+xml'):raise ValueError('unsupported_format')
     parser=Text();parser.feed(raw.decode('utf-8','replace'))
-    return '\n'.join(parser.preferred if len(' '.join(parser.preferred))>=500 else parser.parts)
+    if len(' '.join(parser.preferred))>=500:return '\n'.join(parser.preferred)
+    if len(' '.join(parser.parts))>=500:return '\n'.join(parser.parts)
+    loose=list(dict.fromkeys(parser.loose))
+    return '\n'.join(loose if len(' '.join(loose))>len(' '.join(parser.parts)) else parser.parts)
 
 def chunks(text):
     text=text.strip()
@@ -269,7 +278,7 @@ def salvage(text):
 
 def iri(url):
     """Percent-encode non-ASCII characters so the request line stays valid."""
-    return quote(url,safe=":/?&=%#+,;@~!$'()*[]")
+    return quote(ascii_url(url),safe=":/?&=%#+,;@~!$'()*[]")
 
 class Router:
     def __init__(self,key,ledger,save,rpd,run_limit=12,models=None,remaining=None):
@@ -280,25 +289,35 @@ class Router:
         self.lock=threading.RLock();self.spacing=3.2
         self.inflight=collections.Counter();self.model_successes=collections.Counter();self.model_attempts=collections.Counter()
         self.available=threading.Condition(self.lock);self.deadline=None
+        # Concurrent requests per model; consecutive throttling per model sets an increasing pause.
+        self.per_model=max(1,int(os.environ.get('STRATA_MASS_PER_MODEL') or 3));self.throttled=collections.Counter()
+        # The provider's own count is authoritative when available; the local ledger also counts refused dispatches.
+        self.provider_quota=remaining is not None
     def candidates(self):
         with self.lock:
             now=time.monotonic()
             live=[m for m in self.models if self.failures[m]<3 and self.cooldown.get(m,0)<=now]
             return sorted(live,key=lambda m:(self.inflight[m],-self.model_successes[m]/max(1,self.model_attempts[m]),self.models.index(m)))
     def reserve_model(self,tried):
-        # Never route around a cooling-down provider or retry a model already tried for this part.
-        until=time.monotonic()+45
+        """Wait for a usable model instead of abandoning the run: throttling pauses are short and
+        end on their own. Only when every model has failed permanently is no model available."""
         with self.available:
             while True:
-                if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
+                now=time.monotonic()
+                if self.deadline is not None and now>=self.deadline:raise Quota()
                 if self.calls>=self.run_limit or (self.remaining is not None and self.remaining<=0):raise Quota()
+                usable=[m for m in self.models if self.failures[m]<3 and m not in tried]
+                if not usable:raise ModelFailure('models_exhausted' if not tried else 'models_temporarily_unavailable',True)
                 live=[m for m in self.candidates() if m not in tried]
-                ready=[m for m in live if self.inflight[m]<2]
+                ready=[m for m in live if self.inflight[m]<self.per_model]
                 if ready:
                     model=ready[0];self.inflight[model]+=1;return model
-                if not live or time.monotonic()>=until:raise ModelFailure('models_temporarily_unavailable',True)
-                self.available.wait(timeout=min(2,max(0,until-time.monotonic())))
-    def __call__(self,prompt,payload,max_tokens=3000):
+                # A second model for the same part is optional: do not hold the document for long.
+                if tried and not live:raise ModelFailure('models_temporarily_unavailable',True)
+                wake=min([self.cooldown.get(m,0) for m in usable if self.cooldown.get(m,0)>now] or [now+2])
+                if self.deadline is not None:wake=min(wake,self.deadline)
+                self.available.wait(timeout=max(0.2,min(5,wake-now)))
+    def __call__(self,prompt,payload,max_tokens=4096):
         last=None;tried=[]
         for _ in range(2):
             try:model=self.reserve_model(tried)
@@ -322,7 +341,8 @@ class Router:
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
         with self.lock:
             stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
-            if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd or stat['cost_usd']>0:raise Quota()
+            if not self.key or self.calls>=self.run_limit or stat['cost_usd']>0:raise Quota()
+            if not self.provider_quota and stat['requests']>=self.rpd:raise Quota()
             if self.remaining is not None and self.remaining<=0:raise Quota()
             if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
             # At most one dispatch every 3.2 s (under 20 per minute) across all workers.
@@ -351,14 +371,20 @@ class Router:
                 if exc.code==402 or (exc.code==429 and re.search(r'per[- ]day|daily|free-models-per',detail,re.I)):
                     self.errors['quota_http_'+str(exc.code)]+=1;self.remaining=0;raise Quota() from None
                 self.errors['provider_http_'+str(exc.code)]+=1
-                if exc.code==429:self.cooldown[model]=time.monotonic()+120
+                if exc.code==429:
+                    # Upstream throttling of a shared free endpoint: pause this model briefly, longer if it repeats.
+                    self.throttled[model]+=1
+                    try:hint=float((exc.headers or {}).get('Retry-After') or 0)
+                    except (TypeError,ValueError):hint=0
+                    self.cooldown[model]=time.monotonic()+max(min(hint,300),min(240,20*2**min(self.throttled[model]-1,4)))
+                elif exc.code>=500:self.cooldown[model]=time.monotonic()+30
                 # A missing model rests for an hour; a routing mismatch only briefly.
                 elif exc.code==404:self.cooldown[model]=time.monotonic()+(300 if re.search(r'parameters|endpoints',detail,re.I) else 3600)
-            transient=exc.code==429 or (exc.code==404 and bool(re.search(r'parameters|endpoints',detail,re.I)))
+            transient=exc.code==429 or exc.code>=500 or (exc.code==404 and bool(re.search(r'parameters|endpoints',detail,re.I)))
             raise ModelFailure('provider_http_'+str(exc.code)+(' '+detail[:120] if detail else ''),transient) from None
         except (TimeoutError,OSError) as exc:
-            with self.lock:self.errors['network']+=1
-            raise ModelFailure('network '+type(exc).__name__) from None
+            with self.lock:self.errors['network']+=1;self.cooldown[model]=time.monotonic()+20
+            raise ModelFailure('network '+type(exc).__name__,True) from None
         if answer.get('error'):
             with self.lock:self.errors['provider_error']+=1
             raise ModelFailure('provider_error '+str(answer['error'].get('message',''))[:120])
@@ -387,7 +413,7 @@ class Router:
             with self.lock:self.errors[str(exc)]+=1
             raise ModelFailure(str(exc)+' '+used) from None
         with self.lock:
-            self.failures[model]=0;self.successes+=1
+            self.failures[model]=0;self.throttled[model]=0;self.successes+=1
             if model in self.models:self.models.remove(model);self.models.insert(0,model)
         return parsed,used
 
@@ -463,6 +489,10 @@ def analyse(record,router,entities,topics,retriever=retrieve,save=lambda:None):
     record.update(state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0,error=None)
     save()
 
+# Failures of the free model service, not of the document: the document is retried later in the same run.
+TRANSIENT=re.compile(r'^(provider_http_(429|5\d\d)|provider_http_404 No endpoints|network|models_temporarily_unavailable|incomplete_response|invalid_json|empty_content|unsuitable_routed_model|provider_error|missing_parts)')
+REQUEUES=2
+
 PERMANENT={'insufficient_extracted_text','unsupported_format','redirect_host_requires_permission','redirect_robots','crawl_delay_requires_adapter','robots','response'}
 
 def error_code(error):
@@ -476,12 +506,16 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
     With several workers, documents are processed concurrently: retrieval stays polite per host
     (see retrieve) and the router spaces dispatches, so free-model latency no longer serialises the run."""
     stats=collections.Counter() if stats is None else stats
-    lock=threading.RLock();halt=threading.Event()
+    lock=threading.RLock();halt=threading.Event();requeued=collections.Counter();bodies={}
     def failure(r,exc):
-        r['attempts']=r.get('attempts',0)+1
+        transient=isinstance(exc,ValueError) and bool(TRANSIENT.match(str(exc)))
         r['state']='partial' if r.get('chunks') else 'retry'
         r['error']=safe_error(exc)
         stats[r['error'].split(':')[0] if not isinstance(exc,ValueError) else (str(exc).split(' ')[0] or 'ValueError')]+=1
+        if transient:
+            # The model service failed, not the document: no escalating penalty, due again within the hour.
+            r['due']=time.time()+1800;return
+        r['attempts']=r.get('attempts',0)+1
         permanent=isinstance(exc,ValueError) and str(exc).split(' ')[0] in PERMANENT
         r['due']=time.time()+(14*DAY if permanent else min(7*DAY,900*2**min(r['attempts'],10)))
     def complete(r,fingerprint):
@@ -505,10 +539,18 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
             if queue:lanes.move_to_end(h)
             else:del lanes[h]
             return item
+    def requeue(k,r):
+        with lock:
+            if requeued[k]>=REQUEUES:return False
+            requeued[k]+=1;lanes.setdefault(host(r['meta']['url']),collections.deque()).append((k,r))
+            stats['requeued_transient']+=1;return True
     def handle(k,r):
         with lock:r['last_attempt']=time.time()
-        # The fetcher checks robots, public HTTPS and per-host delay.
-        body=retriever(r['meta']['url']);pieces=chunks(body);fingerprint=digest(body)
+        # The fetcher checks robots, public HTTPS and per-host delay; a requeued document is not fetched twice.
+        body=bodies.get(k)
+        if body is None:body=retriever(r['meta']['url'])
+        pieces=chunks(body);fingerprint=digest(body)
+        with lock:bodies[k]=body
         with lock:
             if r.get('body_hash')!=fingerprint or r.get('method')!=METHOD:
                 r.update(body_hash=fingerprint,chunks={},method=METHOD)
@@ -529,7 +571,7 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
                 r['state']='partial';save()
         with lock:
             if len(r['chunks'])>=min(len(pieces),MAX_PARTS):complete(r,fingerprint)
-            save()
+            bodies.pop(k,None);save()
     def worker():
         while open_():
             item=take()
@@ -540,12 +582,14 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
                 halt.set()
                 with lock:save()
             except Exception as exc:
-                if str(exc)=='models_temporarily_unavailable':
-                    # No model is currently usable: leave untouched work due, rather than backing off every document.
+                if str(exc).startswith('models_exhausted'):
+                    # Every model failed permanently in this run: leave the work due for the next run.
                     halt.set()
-                    with lock:stats['models_temporarily_unavailable']+=1;save()
+                    with lock:stats['models_exhausted']+=1;save()
+                elif isinstance(exc,ValueError) and TRANSIENT.match(str(exc)) and open_() and requeue(k,r):
+                    continue
                 else:
-                    with lock:failure(r,exc);save()
+                    with lock:failure(r,exc);bodies.pop(k,None);save()
     workers=max(1,int(workers))
     if workers==1:worker()
     else:
@@ -553,9 +597,18 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
             for f in [pool.submit(worker) for _ in range(workers)]:f.result()
     return stats
 
+CSS_RULE=re.compile(r'(?:[.#@]?[\w-]+(?:\s*[,>]\s*[.#]?[\w-]+)*\s*\{[^{}]*\}\s*)+')
+
+def clean_title(titles):
+    """Page titles sometimes carry inline CSS ('.cls-1 { fill: … } Media Advisory'); keep the readable title."""
+    for t in titles:
+        t=' '.join(CSS_RULE.sub(' ',t).split())
+        if len(t)>=3:return t
+    return titles[0] if titles else ''
+
 def public_record(key,r):
     parts=[r['chunks'][k] for k in sorted(r['chunks'],key=int)]
-    return {'id':key,'url':r['meta']['url'],'title':r['meta']['titles'][0],
+    return {'id':key,'url':r['meta']['url'],'title':clean_title(r['meta']['titles']),
             'dates':r['meta']['dates'],'source_entities':r['meta']['entities'],'source_ids':r['meta'].get('source_ids',[]),'source_categories':r['meta'].get('categories',[]),
             'entities':sorted(set(x for p in parts for x in p['entities'])),
             'topics':sorted(set(x for p in parts for x in p['topics'])),
@@ -650,7 +703,8 @@ def main(root=ROOT):
     # One immediate retry of earlier transient failures after a reliability fix; permanent refusals keep their delay.
     for r in records.values():
         if r.get('state') in ('retry','partial') and r.get('retry_revision',0)<RETRY_REVISION:
-            if error_code(r.get('error')) not in PERMANENT:r['due']=0
+            # The extractor now reads div-based pages too, so thin-text refusals are retried once as well.
+            if error_code(r.get('error')) not in PERMANENT or error_code(r.get('error'))=='insufficient_extracted_text':r['due']=0
             r['retry_revision']=RETRY_REVISION
     save_all()
     last_save=[time.monotonic()]
@@ -674,7 +728,7 @@ def main(root=ROOT):
     models=free_text_models(key) if key and process else ['openrouter/free']
     budget=max(60,min(2700,int(os.environ.get('STRATA_MASS_SECONDS') or 360)))
     per_run=max(1,min(1000,int(os.environ.get('STRATA_MASS_RUN_REQUESTS') or 9)))
-    workers=max(1,min(8,int(os.environ.get('STRATA_MASS_WORKERS') or 1)))
+    workers=max(1,min(12,int(os.environ.get('STRATA_MASS_WORKERS') or 1)))
     router=Router(key,ledger,lambda:write(state/'quota.json',ledger),limit,models=models,
                   remaining=provider['remaining'] if provider else None)
     stats=collections.Counter()
@@ -697,7 +751,9 @@ def main(root=ROOT):
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     used=ledger.get(today,{}).get('requests',0)
-    if key and process and used<limit:
+    # The provider's remaining allowance decides when it is known; the local ledger also counts refused dispatches.
+    allowance=provider['remaining']>0 if provider else used<limit
+    if key and process and allowance:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         # Reserve a quarter of the cycle for multi-document syntheses, both time and requests.
         router.run_limit=max(1,int(per_run*0.75))
@@ -747,8 +803,10 @@ def main(root=ROOT):
     write(out/'index.json',status)
     print(json.dumps({k:v for k,v in status.items() if k not in ('entries','entities','shards')},ensure_ascii=False))
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
-    remaining=max(0,min(router.remaining if router.remaining is not None else limit,limit-ledger.get(today,{}).get('requests',0)))
-    more=bool(key and process and remaining>0 and status['eligible_pending']>0 and router.successes>0)
+    remaining=max(0,router.remaining if router.remaining is not None else limit-ledger.get(today,{}).get('requests',0))
+    # A run that was only throttled by the free service still continues; a run with no model at all does not.
+    progressed=router.successes>0 or (router.calls>0 and not stats.get('models_exhausted'))
+    more=bool(key and process and remaining>0 and status['eligible_pending']>0 and progressed)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
         with open(target,'a',encoding='utf-8') as fh:fh.write('continue='+('true' if more else 'false')+'\n')

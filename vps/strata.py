@@ -2,7 +2,7 @@
 """Bounded autonomous public-source collector; no paid AI or external dependencies."""
 import argparse, concurrent.futures, datetime as dt, hashlib, html, ipaddress, json, os, re, socket, sqlite3, time
 from pathlib import Path
-from urllib.parse import urlsplit,urlunsplit,urljoin
+from urllib.parse import urlsplit,urlunsplit,urljoin,quote
 from urllib.request import build_opener, ProxyHandler, HTTPRedirectHandler, Request
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
@@ -23,14 +23,26 @@ def safe(u):
  if p.scheme!='https' or not p.hostname or p.username or p.password or p.port not in (None,443):raise ValueError('only public HTTPS')
  if any(not ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM)):raise ValueError('nonpublic DNS')
  return u
+def ascii_url(u):
+ """IDNA host and percent-encoded path and query, so the request line stays ASCII."""
+ if u.isascii():return u
+ p=urlsplit(u)
+ try:netloc=p.netloc.encode('idna').decode('ascii')
+ except UnicodeError:netloc=p.netloc
+ keep=":/?&=%#+,;@~!$'()*[]"
+ return urlunsplit((p.scheme,netloc,quote(p.path,safe=keep),quote(p.query,safe=keep),quote(p.fragment,safe=keep)))
 class Redirect(HTTPRedirectHandler):
  def redirect_request(self,req,fp,code,msg,headers,newurl):
+  # A Location header with non-ASCII characters would break the request line; percent-encode it.
+  newurl=ascii_url(newurl)
   safe(newurl)
   # Redirects to another host must be registered separately; do not bypass its robots rules.
-  if urlsplit(newurl).hostname!=urlsplit(req.full_url).hostname:raise ValueError('cross-host redirect: '+newurl[:300])
+  # The bare and www forms of one host are the same site (esteri.it -> www.esteri.it); any other host is not.
+  same=lambda h:(h or '').lower().removeprefix('www.')
+  if same(urlsplit(newurl).hostname)!=same(urlsplit(req.full_url).hostname):raise ValueError('cross-host redirect: '+newurl[:300])
   return super().redirect_request(req,fp,code,msg,headers,newurl)
 def fetch(u,limit=MAX,headers=None):
- safe(u);op=build_opener(ProxyHandler({}),Redirect());req=Request(u,headers={'User-Agent':AGENT,**(headers or {})})
+ u=ascii_url(u);safe(u);op=build_opener(ProxyHandler({}),Redirect());req=Request(u,headers={'User-Agent':AGENT,**(headers or {})})
  with op.open(req,timeout=12) as r:
   b=r.read(limit+1)
   if len(b)>limit:raise ValueError('response too large')
