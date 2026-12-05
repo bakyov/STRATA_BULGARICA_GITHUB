@@ -1,0 +1,48 @@
+import json, tempfile, unittest, sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'engine'))
+import mass_intelligence as m
+
+class MassTests(unittest.TestCase):
+    def test_dedup_and_version(self):
+        rows=[{'url':'https://example.org/a#x','title':'A','entity':'BGR'},
+              {'url':'https://example.org/a','title':'A','entity':'FRA'}]
+        state=m.sync(rows,{},1)
+        self.assertEqual(len(state),1)
+        r=next(iter(state.values()))
+        self.assertEqual(r['meta']['entities'],['BGR','FRA'])
+        r['state']='analysed'
+        self.assertEqual(next(iter(m.sync(rows,state,2).values()))['state'],'analysed')
+        rows[0]['title']='Changed'
+        self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'pending')
+    def test_anchor(self):
+        parts=[{'id':'0','text':'This is an exact passage from a public document.'}]
+        obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'an exact passage'}],
+                       'entities':['BGR'],'topics':['legal']}]}
+        result=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
+        self.assertNotIn('anchor',result['0']['facts'][0])
+        obj['parts'][0]['facts'][0]['anchor']='not actually present'
+        with self.assertRaises(ValueError):m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
+    def test_partial_resume(self):
+        r={'meta':{'url':'https://example.org/a'},'chunks':{}}
+        source='a'*20000
+        def fake(prompt,payload):
+            return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        m.analyse(r,fake,{}, {},retriever=lambda u:source)
+        self.assertEqual(r['state'],'analysed')
+        self.assertEqual(len(r['chunks']),3)
+        m.analyse(r,lambda *a: self.fail('unexpected request'),{}, {},retriever=lambda u:source)
+    def test_synthesis_groups(self):
+        r={'entities':['BGR','FRA','DEU'],'topics':['education']}
+        g=m.groups([r])
+        self.assertIn('pair:BGR:FRA',g)
+        self.assertIn('multi:BGR:FRA:DEU',g)
+        self.assertIn('topic:education',g)
+    def test_no_keys_means_no_analysis(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            status=m.main(root)
+            self.assertEqual(status['analysed_documents'],0)
+            self.assertFalse(status['paid_routes_enabled'])
+
+if __name__=='__main__':unittest.main()

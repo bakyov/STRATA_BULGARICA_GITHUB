@@ -77,6 +77,13 @@ jobs:
           JOB: ${{ inputs.job }}
           INPUT_FILE: ${{ inputs.file }}
         run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
+      - name: Mass document intelligence (free only)
+        if: steps.mode.outputs.publish == 'true' && (steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full')
+        env:
+          STRATA_OPENROUTER_KEY: ${{ secrets.STRATA_OPENROUTER_KEY }}
+          STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD }}
+          STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
+        run: python engine/mass_intelligence.py
       - name: Validate application before publication
         if: steps.mode.outputs.publish == 'true'
         run: |
@@ -90,6 +97,7 @@ jobs:
           git config user.name 'STRATA Engine'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add github-state/strata.sqlite site/data engine/state.json
+          if [ -d github-state/mass ]; then git add github-state/mass; fi
           if [ -f engine/treaty_online.json ]; then git add engine/treaty_online.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'STRATA: cloud checkpoint and snapshot'
