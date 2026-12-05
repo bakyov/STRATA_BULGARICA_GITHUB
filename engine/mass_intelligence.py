@@ -17,6 +17,7 @@ from strata import fetch, AGENT
 from public_catalogue import host
 from source_coverage import coverage
 from source_priority import prioritise
+import host_validation as hv
 METHOD='mass/1'
 # Raised when a fix makes earlier transient failures worth one immediate retry.
 RETRY_REVISION=1
@@ -160,6 +161,21 @@ def retrieve(url):
     if host(final)!=host(url):raise ValueError('redirect_host_requires_permission')
     if not policy.can_fetch(AGENT,final):raise ValueError('redirect_robots')
     return extract(raw,kind)
+
+def follow(url,allowed,pending,fetcher=None):
+    """Retrieve, following redirects (DOI resolver, www variants) only to hosts that are themselves approved."""
+    fetcher=fetcher or retrieve;target=url
+    for _ in range(5):
+        try:return fetcher(target)
+        except ValueError as exc:
+            m=re.match(r'cross-host redirect: (https://\S+)',str(exc))
+            if not m:raise
+            nxt=m.group(1);h=host(nxt)
+            if not h:raise ValueError('redirect_host_requires_permission') from None
+            if h not in allowed:
+                pending.add(h);raise ValueError('redirect_target_pending '+h) from None
+            target=nxt
+    raise ValueError('too_many_redirects')
 
 def json_answer(text):
     if not isinstance(text,str) or not text.strip():raise ValueError('empty_content')
@@ -603,8 +619,8 @@ def main(root=ROOT):
     # Default to EU legal documents with published reuse terms; explicit configuration overrides.
     configured=os.environ.get('STRATA_MASS_APPROVED_HOSTS') or ','.join(read(ROOT/'engine/mass_approved_hosts.json',{}).get('hosts',[])) or 'eur-lex.europa.eu'
     approved={h.strip().lower().removeprefix('www.') for h in configured.split(',') if h.strip()}
-    # Never through a resolver: doi.org redirects to publishers whose terms are not approved here.
-    approved.discard('doi.org')
+    official=set(approved)
+    denied={h.lower().removeprefix('www.') for h in read(ROOT/'engine/mass_denied_hosts.json',{}).get('hosts',[])}
     config=read(root/'site/strategic-topics.json',{})
     registry=read(root/'vps/registry.json',{})
     entities={k:v.get('name',k) for k,v in registry.get('entities',{}).items()}
@@ -621,6 +637,21 @@ def main(root=ROOT):
     router=Router(key,ledger,lambda:write(state/'quota.json',ledger),limit,models=models,
                   remaining=provider['remaining'] if provider else None)
     stats=collections.Counter()
+    # Every other host is checked automatically: public HTTPS, robots.txt, and no AI or TDM reservation.
+    validation=read(state/'host_validation.json',{})
+    redirect_targets=set(read(state/'redirect_targets.json',[]))
+    weights=collections.Counter(host(r['meta']['url']) for r in records.values() if r.get('current'))
+    for h in redirect_targets:weights[h]+=1
+    pool={h:n for h,n in weights.items() if h and h not in official and h!='doi.org' and h not in denied}
+    if key and process:
+        hv.refresh(pool,validation,lambda u,l:fetch(iri(u),l),AGENT,
+                   max(0,min(300,int(os.environ.get('STRATA_MASS_VALIDATE_HOSTS') or 15))),
+                   time.monotonic()+min(300,budget*0.2))
+        write(state/'host_validation.json',validation)
+    # doi.org is only a resolver: a document is read only if the publisher host is approved too.
+    approved=(official|hv.approved(validation)|{'doi.org'})-denied
+    pending_targets=set()
+    retriever=lambda u:follow(u,approved,pending_targets)
     due=prioritise(((k,r) for k,r in records.items() if r.get('current') and r.get('due',0)<=at and host(r['meta']['url']) in approved),registry,at)
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
@@ -628,7 +659,8 @@ def main(root=ROOT):
     if key and process and used<limit:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         router.run_limit=per_run
-        process_due(due,router,entities,topics,approved,save_soon,known,start+budget*0.85,stats=stats,workers=workers)
+        process_due(due,router,entities,topics,approved,save_soon,known,start+budget*0.85,stats=stats,workers=workers,retriever=retriever)
+        write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
         router.run_limit=per_run+max(3,per_run//10)
     published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
     if key and process and time.monotonic()-start<budget:
@@ -657,6 +689,7 @@ def main(root=ROOT):
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
        'provider_configured':bool(key),'daily_free_request_cap':limit,'paid_routes_enabled':False,
        'provider_quota':provider,'models':models[:4],
+       'approved_hosts':len(approved),'official_hosts':len(official),'validated_hosts':hv.summary(validation),
        'last_run':{'requests':router.calls,'successful_responses':router.successes,
                    'provider_errors':dict(router.errors),'document_errors':dict(stats),'seconds':round(time.monotonic()-start),'workers':workers},
        'eligible_pending':sum(1 for r in current if r.get('state') in ('pending','retry','partial') and host(r['meta']['url']) in approved),

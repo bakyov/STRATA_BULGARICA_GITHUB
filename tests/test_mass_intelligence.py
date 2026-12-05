@@ -213,4 +213,13 @@ class MassTests(unittest.TestCase):
         self.assertEqual(m.iri('https://example.bg/новини?a=1'),'https://example.bg/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8?a=1')
         self.assertEqual(m.iri('https://example.org/a%20b'),'https://example.org/a%20b')
 
+    def test_follow_redirect_only_to_approved_hosts(self):
+        def fetcher(u):
+            if 'doi.org' in u:raise ValueError('cross-host redirect: https://publisher.example/article')
+            return 'text of '+u
+        pending=set()
+        with self.assertRaises(ValueError):m.follow('https://doi.org/10.1/x',{'doi.org'},pending,fetcher)
+        self.assertEqual(pending,{'publisher.example'})
+        self.assertEqual(m.follow('https://doi.org/10.1/x',{'doi.org','publisher.example'},set(),fetcher),'text of https://publisher.example/article')
+
 if __name__=='__main__':unittest.main()
