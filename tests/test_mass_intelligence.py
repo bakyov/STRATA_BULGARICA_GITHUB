@@ -50,7 +50,7 @@ class MassTests(unittest.TestCase):
         router=Fake()
         m.process_due(list(state.items()),router,{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
                       retriever=lambda u: 'a'*400+u)
-        self.assertEqual(router.calls,1)
+        self.assertEqual(router.calls,(len(rows)+m.BATCH-1)//m.BATCH)
         self.assertTrue(all(r['state']=='analysed' for r in state.values()))
     def test_archive_classification(self):
         r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
