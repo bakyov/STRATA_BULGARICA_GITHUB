@@ -1,0 +1,27 @@
+"""National risk register: coverage, forecasts, unknown state and shared consumers."""
+import sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'engine'))
+import monitors,intel,tools,national_risks
+class NativeNationalRiskTests(unittest.TestCase):
+    def test_native_register(self):
+        a=monitors.build_section(ROOT)
+        i=intel.build_section(ROOT,a['monitors'])
+        t=tools.build_section(ROOT,a['monitors'],{})
+        national_risks.integrate(ROOT,a,i,t)
+        r=a['risk_register'];n=[m for m in r if m['kind']=='national']
+        self.assertEqual(len(n),25)
+        self.assertEqual(len(r),len(a['monitors'])+25)
+        self.assertEqual(len({m['id'] for m in r}),len(r))
+        self.assertEqual(len(a['forecast_register']),24)
+        self.assertEqual(sum(m['score'] is not None for m in n),6)
+        self.assertEqual({m['id'] for m in r},set(i['risk_ids']))
+        self.assertEqual(set(i['risk_ids']),set(t['risk_ids']))
+        self.assertEqual(len(a['scenario_register']),sum(len(m['scenarios']) for m in r))
+        self.assertTrue(all(m['forecast']['criteria'] and m['impact_basis'] for m in n))
+        self.assertTrue(all(m['warning'] is None and m['score'] is None for m in n if m['likelihood'] is None))
+        self.assertTrue(all(m['warning']['basis']=='baseline_only' for m in n if m['likelihood'] is not None))
+        self.assertTrue(all(s['likelihood'] is None for m in n for s in m['scenarios']))
+        f=next(x for x in a['forecast_register'] if x['id']=='nat-infrastructure')
+        self.assertEqual(set(f['risk_ids']),{'nat-infrastructure','nat-public-safety'})

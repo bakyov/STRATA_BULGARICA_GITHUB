@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import monitors as monitors_mod
+import national_risks
 import tools as tools_mod
 import intel as intel_mod
 import actors as actors_mod
@@ -198,6 +199,8 @@ def build(root=ROOT, today=None):
     analysis = monitors_mod.build_section(root)
     tools = tools_mod.build_section(root, (analysis or {}).get('monitors', []), t)
     intel = intel_mod.build_section(root, (analysis or {}).get('monitors', []))
+    if analysis and intel and tools:
+        national_risks.integrate(root, analysis, intel, tools)
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {

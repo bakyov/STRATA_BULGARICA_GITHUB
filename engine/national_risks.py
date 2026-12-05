@@ -1,0 +1,76 @@
+"""Canonical national risk register; preserves legacy compatibility and unknown states."""
+import json
+from pathlib import Path
+from datetime import date
+from monitors import LIKELIHOOD_BAND, signals
+from intel import source_grade, fact_grade
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def integrate(root, analysis, intel, tools):
+    root=Path(root)
+    paths=[root/'site/thematic-assessments.json',root/'site/strategic-topics.json',root/'engine/national_risk_model.json']
+    if not all(p.is_file() for p in paths):
+        return
+    dossiers,cfg,model=map(load,paths)
+    topics={t['id']:t for t in cfg['topics']}
+    cases={c['id']:c for c in dossiers['cases']}
+    specs=model['risks']
+    if set(topics)!=set(cases) or set(cases)!=set(specs):
+        raise ValueError('National risk coverage mismatch')
+    groups={g['id']:g['title'] for g in cfg['groups']}
+    scales=analysis['scales']
+    texts={1:'Без осезаеми последици за гражданите, обществото или държавата.',2:'Ограничени последици в отделен сектор или район.',3:'Съществени секторни, регионални или многосекторни последици.',4:'Значителни последици за живота, здравето, правата, икономиката, институциите или сигурността.',5:'Тежки системни последици за населението, държавността или критични услуги.'}
+    for x in scales['impact']: x['text']=texts[x['level']]
+    lk={x['level']:x for x in scales['likelihood']}
+    im={x['level']:x for x in scales['impact']}
+    icfg=load(root/'engine/intel.json')
+    register=[]
+    for m in analysis['monitors']:
+        m=dict(m)
+        ts=[t for t in topics.values() if m['id'] in t.get('monitors',[])]
+        m.update(kind='event', assessment_status='existing', topic_ids=[t['id'] for t in ts], group_ids=sorted({t['group'] for t in ts}), directions=sorted({v for t in ts for v in t['directions']}))
+        register.append(m)
+    items=[]
+    for file,key,origin in [('pro.json','documents','Официален документ'),('command.json','records','Индексиран запис')]:
+        p=root/'site/data'/file
+        if p.is_file():items.extend(dict(x,origin=origin) for x in load(p).get(key,[]))
+    forecasts={}
+    for id,c in cases.items():
+        spec=specs[id];t=topics[id];l=spec['likelihood'];impact=spec['impact'];band=LIKELIHOOD_BAND.get(l)
+        if (l is not None and l not in lk) or impact not in im:raise ValueError(id+': invalid rating')
+        for k in ('event_end','resolve_by'):date.fromisoformat(spec[k])
+        if spec['resolve_by']<spec['event_end'] or not spec['criteria'] or not spec['rationale']:raise ValueError(id+': invalid forecast')
+        srcids=list(dict.fromkeys(c['source_ids']+[spec['resolution_source']]))
+        sources=[dict(id=k,title=dossiers['sources'][k]['name'],url=dossiers['sources'][k]['url'],period=dossiers['sources'][k]['period']) for k in srcids]
+        byid={s['id']:s for s in sources}
+        for s in sources:s['grade'],s['grade_label']=source_grade(s['url'],icfg['source_classes'])
+        facts=[dict(text=f['text'],sources=f['source_ids'],date=None) for f in c['facts']]
+        if spec.get('baseline'):facts.append(dict(text=spec['baseline'],sources=[spec['resolution_source']],date=None))
+        for f in facts:f['grade']=fact_grade(f,byid,icfg['source_classes'])
+        indicators=[dict(text=i['text'],status='unknown',direction='watch',note='Изисква съпоставима серия и проверка.') for i in c['indicators']]
+        if spec.get('baseline'):indicators.insert(0,dict(text='Изходно наблюдение',status='observed',direction='watch',note=spec['baseline']))
+        scenarios=[dict(id='nat-'+id+'-'+s['type'],name=s['title'],type=s['type'],text=s['condition'],likelihood=None,trigger=s['condition'],risk_id='nat-'+id) for s in c['scenarios']]
+        f=dict(id=spec['forecast_id'],question=spec['question'],event_end=spec['event_end'],resolve_by=spec['resolve_by'],criteria=spec['criteria'],resolution_source=byid[spec['resolution_source']]['url'],resolution_source_title=byid[spec['resolution_source']]['title'],likelihood=l,probability_band=lk[l]['range'] if l else None,assessment_status='expert_provisional' if l else 'pending',rationale=spec['rationale'],outcome=None,risk_ids=[])
+        if f['id'] in forecasts:
+            if forecasts[f['id']]['question']!=f['question'] or forecasts[f['id']]['likelihood']!=l:raise ValueError('Shared forecast inconsistent')
+            f=forecasts[f['id']]
+        else:forecasts[f['id']]=f
+        f['risk_ids'].append('nat-'+id)
+        m=dict(id='nat-'+id,title=c['risk'],short=t['title'],area=groups[t['group']],group_ids=[t['group']],topic_ids=[id],directions=t['directions'],kind='national',question=spec['question'],judgment=c['analysis'],implications=c['implications'],horizon=c['horizon'],updated=c['asof'],likelihood=l,band=band,likelihood_term=lk[l]['term'] if l else 'Неоценена',likelihood_range=lk[l]['range'] if l else None,impact=impact,impact_term=im[impact]['term'],impact_basis=spec['impact_basis'],score=band*impact if band else None,confidence='умерена' if l else 'ниска',trend=None,assessment_status=f['assessment_status'],assessment_basis=spec['rationale'],facts=facts,sources=sources,indicators=indicators,scenarios=scenarios,forecast=f,forecast_text=c['forecast'],drivers=[c['analysis']],options=[c['response']],law={'text':'Правните последици зависят от конкретните факти и приложимите актове.','provisions':[],'recommendations':[]},entities=['BGR'],linked_monitors=c['linked_monitors'],keywords=t['terms'],signals=[],warning=None,stale=False)
+        m['signals']=signals(m,items,analysis['asof'])
+        if m['score'] is not None:
+            level=3 if m['score']>=12 else 2 if m['score']>=6 else 1
+            m['warning']=dict(level=level,term=next(x['term'] for x in intel['warning_levels'] if x['level']==level),basis='baseline_only',pressure=None,relief=None)
+        register.append(m)
+    register.sort(key=lambda m:(m['score'] is None,-(m['score'] or 0),m['title']))
+    analysis['risk_register']=register
+    analysis['forecast_register']=list(forecasts.values())
+    analysis['scenario_register']=[dict(s,risk_id=m['id']) for m in register for s in m['scenarios']]
+    analysis['risk_model']=dict(asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
+    intel['risk_ids']=[m['id'] for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],warning=m.get('warning'),indicators=m['indicators']) for m in register]
+    tools['risk_ids']=[m['id'] for m in register]
+    tools['scenario_register']=analysis['scenario_register']
+    tools['forecast_register']=analysis['forecast_register']
