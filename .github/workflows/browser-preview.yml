@@ -1,7 +1,7 @@
 name: STRATA Browser Preview
 on:
   push:
-    branches: ['main', 'redesign/editorial-preview']
+    branches: ['redesign/editorial-preview']
     paths: ['site/index.html', 'site/observatory.js', 'site/strata-light.css', '.github/workflows/browser-preview.yml']
   pull_request:
   workflow_dispatch:
