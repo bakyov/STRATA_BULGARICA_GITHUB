@@ -14,7 +14,8 @@ on:
     - cron: '2,32,47 3 * * *'
     - cron: '17 3 * * *'
     # Lightweight document-only cycles between full collection runs.
-    - cron: '7,12,22,27,37,42,52,57 * * *'
+    - cron: '7,22,37,52 * * *'
+    - cron: '12,27,42,57 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -66,12 +67,12 @@ jobs:
           INPUT_MODE: ${{ inputs.mode }}
         run: |
           if [ "$EVENT" = schedule ]; then
-            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; elif [ "$CRON" = '7,12,22,27,37,42,52,57 * * *' ]; then MODE=mass; else MODE=collect; fi
+            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; elif [ "$CRON" = '7,22,37,52 * * *' ] || [ "$CRON" = '12,27,42,57 * * *' ]; then MODE=mass; else MODE=collect; fi
           else MODE="${INPUT_MODE:-build}"; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
       - name: Run cloud engine
-        if: steps.mode.outputs.mode != 'mass'
+        if: ${{ steps.mode.outputs.mode != 'mass' }}
         env:
           STRATA_DATA: ${{ runner.temp }}/strata-runtime
           MODE: ${{ steps.mode.outputs.mode }}
