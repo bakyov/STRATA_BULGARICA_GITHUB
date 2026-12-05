@@ -114,7 +114,7 @@ const renderNav = [
 const renderTools = [
  ['risk','Наблюдение на рисковете','Ключови заплахи и тенденции',60.1,15.2,32.8,8.9,'radar'],
  ['intel','Ранно предупреждение','Сигнали за нарастващ риск',60.1,25.1,32.8,8.9,'alert'],
- ['decide','Сценарии и възможни действия','Сценарии и възможни действия',60.1,34.9,32.8,8.9,'clock'],
+ ['decide','Сценарии и възможни действия','Прогнози, условия и последици',60.1,34.9,32.8,8.9,'clock'],
  ['treaties','Международно право','Правни основания, практика и последици',60.1,44.7,32.8,8.9,'scale'],
  ['briefs','Стратегическа картина','Обобщен анализ и изводи за България',60.1,54.4,32.8,8.9,'brief']
 ];
@@ -212,7 +212,7 @@ const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOff
 const relOpts = s => ar(IN().reliability).map(x => `<option value="${x.code}" ${x.code === s ? 'selected' : ''}>${x.code}: ${E(x.term)}</option>`).join('');
 const credOpts = s => ar(IN().credibility).map(x => `<option value="${x.code}" ${x.code === s ? 'selected' : ''}>${x.code}: ${E(x.term)}</option>`).join('');
 const EFF = {up: '↑ повишава риска', down: '↓ понижава риска', none: 'без ясно значение'};
-const DIRT = {up: 'Повишава риска', down: 'Понижава риска', watch: 'За проследяване'};
+const DIRT = {up: 'При установяване повишава риска', down: 'При установяване понижава риска', watch: 'За проследяване'};
 const indStatus = (m, i) => (LAB && WS.indicators[m.id + ':' + i]) || m.indicators[i].status;
 function warnLevel(m, over = {}) {
   const v = {observed: 1, partial: .5, not_observed: 0}, up = [], down = [];
