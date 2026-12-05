@@ -52,11 +52,12 @@ jobs:
               page.on('console', m => {if(m.type()==='error') errors.push(m.text());});
               await page.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-              await page.locator('.scope-home-heading').waitFor();
+              await page.locator('.premium-heading').waitFor();
               assert.equal(await page.locator('.instrument-map svg').count(),1);
               assert.equal(await page.locator('.external-value').count(),0);
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
-              assert.ok(await page.locator('.instrument-corpus').count());
+              assert.equal(await page.locator('.premium-corpus').count(),1);
+              assert.ok(await page.locator('.premium-metrics a').count()>0);
               assert.ok(await page.locator('.instrument-map svg').count());
               assert.ok([0,25].includes(await page.locator('.viz-mini-matrix a').count()));
               if(await page.locator('.front-development').count() && await page.locator('.instrument-spectrum').count()) assert.ok(await page.locator('.viz-gauge svg').count());
@@ -78,7 +79,7 @@ jobs:
                 await page.goto('http://127.0.0.1:8765/?view='+route,{waitUntil:'networkidle'});
                 await page.locator('main h1').waitFor();
                 assert.ok(await page.locator('#nav button').count()>=10,'One consistent navigation');
-                assert.ok(!(await page.locator('.scope-home-heading').count()),route+' did not navigate');
+                assert.ok(!(await page.locator('.premium-heading').count()),route+' did not navigate');
                 if(route==='risk'||route==='riskmatrix'){
                   const mx=page.locator('.mx-refined');
                   assert.equal(await mx.locator('.mx-legend > div').count(),3,'Three visible risk categories');
@@ -124,7 +125,7 @@ jobs:
                 }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
                 await page.locator('#brand').click();
-                await page.locator('.scope-home-heading').waitFor();
+                await page.locator('.premium-heading').waitFor();
               }
               await page.goto('http://127.0.0.1:8765/?view=topics',{waitUntil:'networkidle'});
               assert.equal(await page.locator('.scope-topic').count(),25);
