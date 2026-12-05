@@ -29,7 +29,7 @@ class CloudTests(unittest.TestCase):
         self.assertIn('contents: read',preview)
     def test_collection_schedule_and_batch_bound(self):
         w=(ROOT/'.github/workflows/cloud.yml').read_text()
-        for cron in ('2,17,32,47 0-2,4-23 * * *', '2,32,47 3 * * *', '17 3 * * *'):
+        for cron in ('2-57/5 * * * *',):
             self.assertIn("- cron: '"+cron+"'",w)
         self.assertEqual(cloud.MAX_BATCH,96)
         self.assertEqual(cloud.MAX_DB,40*1024*1024)
