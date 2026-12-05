@@ -22,7 +22,65 @@ class MassTests(unittest.TestCase):
         result=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
         self.assertNotIn('anchor',result['0']['facts'][0])
         obj['parts'][0]['facts'][0]['anchor']='not actually present'
+        # An unanchored fact is never published; the anchored summary survives.
+        result=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
+        self.assertEqual(result['0']['facts'],[])
+        self.assertEqual(result['0']['dropped_facts'],1)
+        obj['parts'][0]['summary']=''
         with self.assertRaises(ValueError):m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
+    def test_whitespace_and_unknown_codes(self):
+        parts=[{'id':'0','text':'The Council\nadopted   the decision on 4 May.'}]
+        obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'The Council adopted the decision'}],
+                       'entities':['BGR','XXX'],'topics':['legal','nope']}]}
+        r=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})['0']
+        self.assertEqual(len(r['facts']),1)
+        self.assertEqual((r['entities'],r['topics']),(['BGR'],['legal']))
+    def test_json_answer_tolerates_fences(self):
+        self.assertEqual(m.json_answer('```json\n{"a":1}\n```'),{'a':1})
+        self.assertEqual(m.json_answer('Ето: {"a":2} край'),{'a':2})
+        for bad in ('',None,'no json'):
+            with self.assertRaises(ValueError):m.json_answer(bad)
+    def test_free_models_prefer_non_reasoning_and_zero_price(self):
+        data={'data':[
+            {'id':'a/think:free','pricing':{'prompt':'0','completion':'0'},'context_length':128000,'supported_parameters':['reasoning','response_format']},
+            {'id':'b/plain:free','pricing':{'prompt':'0','completion':'0'},'context_length':64000,'supported_parameters':['response_format']},
+            {'id':'c/paid','pricing':{'prompt':'0.1','completion':'0.2'},'context_length':128000},
+            {'id':'d/costly:free','pricing':{'prompt':'0','completion':'0','request':'0.01'},'context_length':128000},
+            {'id':'e/small:free','pricing':{'prompt':'0','completion':'0'},'context_length':4000}]}
+        self.assertEqual(m.free_text_models('k',fetcher=lambda:data),['b/plain:free','a/think:free','openrouter/free'])
+        self.assertEqual(m.free_text_models('k',fetcher=lambda:(_ for _ in ()).throw(OSError())),['openrouter/free'])
+    def test_free_quota(self):
+        q=m.free_quota('k',fetcher=lambda:{'data':{'free_model_daily_requests':{'limit':1000,'remaining':990,'used':10}}})
+        self.assertEqual(q,{'limit':1000,'remaining':990,'used':10})
+        self.assertIsNone(m.free_quota('k',fetcher=lambda:{'data':{}}))
+    def test_error_text_is_redacted(self):
+        self.assertNotIn('sk-or-v1-secret',m.safe_error(ValueError('bad sk-or-v1-secret here')))
+    def test_navigation_and_failure_isolation(self):
+        rows=[{'url':'https://example.org/collection/eu-law.html','title':'Index'},
+              {'url':'https://example.org/doc-ok','title':'Ok'},{'url':'https://example.org/doc-bad','title':'Bad'}]
+        state=m.sync(rows,{},1)
+        class Fake:
+            calls=0;run_limit=20
+            def __call__(self,prompt,payload):
+                self.calls+=1
+                if 'BAD' in payload['parts'][0]['text']:raise ValueError('invalid_json')
+                return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        stats=__import__('collections').Counter()
+        m.process_due(list(state.items()),Fake(),{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u:('BAD ' if 'bad' in u else 'good ')*200,stats=stats)
+        by={r['meta']['url'].rsplit('/',1)[1]:r for r in state.values()}
+        self.assertEqual(by['eu-law.html']['state'],'skipped')
+        self.assertEqual(by['doc-ok']['state'],'analysed')
+        self.assertEqual(by['doc-bad']['state'],'retry')
+        self.assertIn('invalid_json',by['doc-bad']['error'])
+        self.assertEqual(stats['navigation_page'],1)
+    def test_long_document_partial_coverage_label(self):
+        r={'meta':{'url':'https://example.org/a','titles':['A'],'dates':[],'entities':[]},'chunks':{}}
+        fake=lambda prompt,payload:({'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake')
+        m.analyse(r,fake,{}, {},retriever=lambda u:'b'*(m.CHUNK*7))
+        pub=m.public_record('k'*64,r)
+        self.assertEqual((pub['part_count'],pub['expected_parts']),(m.MAX_PARTS,7))
+        self.assertIn('първите 3 от 7',pub['label'])
     def test_partial_resume(self):
         r={'meta':{'url':'https://example.org/a'},'chunks':{}}
         source='a'*20000
@@ -30,7 +88,7 @@ class MassTests(unittest.TestCase):
             return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
         m.analyse(r,fake,{}, {},retriever=lambda u:source)
         self.assertEqual(r['state'],'analysed')
-        self.assertEqual(len(r['chunks']),3)
+        self.assertEqual(len(r['chunks']),min(m.MAX_PARTS,-(-20000//m.CHUNK)))
         m.analyse(r,lambda *a: self.fail('unexpected request'),{}, {},retriever=lambda u:source)
     def test_synthesis_groups(self):
         r={'entities':['BGR','FRA','DEU'],'topics':['education']}
@@ -66,5 +124,11 @@ class MassTests(unittest.TestCase):
             status=m.main(root)
             self.assertEqual(status['analysed_documents'],0)
             self.assertFalse(status['paid_routes_enabled'])
+
+    def test_approved_hosts_file_is_official_and_excludes_resolvers(self):
+        data=json.loads((Path(__file__).resolve().parents[1]/'engine/mass_approved_hosts.json').read_text(encoding='utf-8'))
+        self.assertNotIn('doi.org',data['hosts'])
+        self.assertIn('eur-lex.europa.eu',data['hosts'])
+        self.assertEqual(data['hosts'],sorted(set(data['hosts'])))
 
 if __name__=='__main__':unittest.main()

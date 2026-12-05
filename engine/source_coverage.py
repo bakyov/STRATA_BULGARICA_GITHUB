@@ -11,6 +11,7 @@ def coverage(records, approved, host):
         meta=r['meta']
         domain=host(meta['url'])
         status=('analysed' if r.get('state')=='analysed' and domain in approved
+                else 'skipped_navigation' if r.get('state')=='skipped' and domain in approved
                 else 'eligible_pending' if domain in approved else 'permission_pending')
         totals[status]+=1
         for key in set(meta.get('categories') or ['unclassified']):
