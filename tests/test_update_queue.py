@@ -15,7 +15,7 @@ class UpdateQueueTests(unittest.TestCase):
         self.root=Path(self.tmp.name)
         self.c=sqlite3.connect(':memory:')
         self.addCleanup(self.c.close)
-        self.c.executescript("CREATE TABLE items(id TEXT PRIMARY KEY, source TEXT, entity TEXT, category TEXT, url TEXT, title TEXT, published TEXT, seen TEXT, kind TEXT);")
+        self.c.executescript("CREATE TABLE items(id TEXT PRIMARY KEY, source TEXT, entity TEXT, category TEXT, url TEXT, title TEXT, published TEXT, seen TEXT, kind TEXT); CREATE TABLE jobs(id TEXT PRIMARY KEY, entity TEXT, question TEXT, created TEXT, status TEXT, result TEXT, completed TEXT);")
         knowledge.schema(self.c)
         self.reg={'entities':{'BGR':{}},'categories':{'law':'Law'}}
     def write(self,name,*records):
@@ -74,3 +74,36 @@ class UpdateQueueTests(unittest.TestCase):
             self.apply(a)
         self.assertEqual(self.count(),0)
         self.assertEqual(self.c.execute('SELECT count(*) FROM applied_knowledge_updates').fetchone()[0],0)
+
+    def test_analysis_and_checkpoint_commit_atomically(self):
+        doc=self.doc('law')
+        ident=knowledge.key('BGR','law',doc['url'])
+        analysis={'type':'analysis','entity':'BGR','question':'Scoped analysis',
+                  'analysis':'Evidence-linked synthesis','evidence_ids':[ident]}
+        a=self.write('a.json',doc,analysis)
+        update_queue.schema(self.c)
+        self.c.execute("CREATE TRIGGER reject_analysis_checkpoint BEFORE INSERT ON knowledge_update_checkpoints BEGIN SELECT RAISE(ABORT,'checkpoint error'); END")
+        self.c.commit()
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.apply(a)
+        self.assertEqual(self.count(),0)
+        self.assertEqual(self.c.execute('SELECT count(*) FROM jobs').fetchone()[0],0)
+        self.c.execute('DROP TRIGGER reject_analysis_checkpoint')
+        self.c.commit()
+        self.assertEqual(self.apply(a)['a.json'],'applied')
+        self.assertEqual(self.c.execute("SELECT count(*) FROM jobs WHERE status='completed'").fetchone()[0],1)
+        self.assertEqual(self.apply(a)['a.json'],'applied')
+        self.assertEqual(self.c.execute('SELECT count(*) FROM jobs').fetchone()[0],1)
+
+    def test_conflicting_analysis_preserves_old_result_and_later_files(self):
+        doc=self.doc('law')
+        ident=knowledge.key('BGR','law',doc['url'])
+        analysis={'type':'analysis','entity':'BGR','question':'Scoped analysis',
+                  'analysis':'Original synthesis','evidence_ids':[ident]}
+        a=self.write('a.json',doc,analysis)
+        self.assertEqual(self.apply(a)['a.json'],'applied')
+        b=self.write('b.json',dict(analysis,analysis='Changed result'))
+        good=self.write('c.json',self.doc('later'))
+        self.assertEqual(self.apply(b,good),{'b.json':'failed','c.json':'applied'})
+        self.assertEqual(json.loads(self.c.execute('SELECT result FROM jobs').fetchone()[0])['analysis'],'Original synthesis')
+        self.assertEqual(self.count(),2)

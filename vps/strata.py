@@ -197,7 +197,11 @@ def main():
   if not j:p.error('unknown job')
   items=[dict(r) for r in c.execute('SELECT id,url,title,published,seen,category,kind FROM items WHERE entity=? ORDER BY seen DESC LIMIT ?', (j['entity'],max(1,min(a.limit,500))))];print(json.dumps({'job_id':j['id'],'entity':j['entity'],'question':j['question'],'evidence':items,'existing_claims':knowledge.snapshot(c,reg)['entities'][j['entity']]['claims'],'bibliography_candidates':knowledge.snapshot(c,reg)['entities'][j['entity']]['bibliography'],'instruction':'Metadata only. Verify original sources; distinguish facts, assessment, uncertainty and Bulgarian implications. Return JSON with job_id, analysis (text), evidence_ids (list of IDs). Never claim a link title proves a fact.'},ensure_ascii=False,indent=2))
  elif a.cmd=='import-analysis':
-  d=json.loads(Path(a.file).read_text());j=c.execute('SELECT * FROM jobs WHERE id=?',(d.get('job_id'),)).fetchone();ids=d.get('evidence_ids');text=d.get('analysis')
-  if not j or not isinstance(text,str) or not text.strip() or len(text)>100000 or not isinstance(ids,list) or not ids or not all(isinstance(k,str) and c.execute('SELECT 1 FROM items WHERE id=? AND entity=?',(k,j['entity'])).fetchone() for k in ids):p.error('invalid job, analysis or evidence IDs')
-  result={'analysis':text,'evidence_ids':ids,'sources':[dict(c.execute('SELECT id,title,url FROM items WHERE id=?',(k,)).fetchone()) for k in ids],'status':'imported_unreviewed'};c.execute('UPDATE jobs SET status=?,result=?,completed=? WHERE id=?',('completed',json.dumps(result,ensure_ascii=False),now(),j['id']));c.commit();export(c,reg)
+  d=json.loads(Path(a.file).read_text());j=c.execute('SELECT entity,question FROM jobs WHERE id=?',(d.get('job_id'),)).fetchone()
+  if not j:p.error('unknown analysis job')
+  # Route manual imports through the same immutable and evidence-linked gate.
+  record={'type':'analysis','entity':j['entity'],'question':j['question'],'job_id':d.get('job_id'),'analysis':d.get('analysis'),'evidence_ids':d.get('evidence_ids')}
+  try:knowledge.ingest(c,reg,{'schema':'strata.knowledge/1','records':[record]})
+  except (ValueError,TypeError,KeyError) as exc:p.error(str(exc))
+  export(c,reg)
 if __name__=='__main__':main()
