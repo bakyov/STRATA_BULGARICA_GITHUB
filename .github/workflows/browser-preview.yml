@@ -52,12 +52,13 @@ jobs:
               await page.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
               await page.locator('.scope-home-heading').waitFor();
-              assert.equal(await page.locator('.scope-map svg').count(),1);
+              assert.equal(await page.locator('.instrument-map svg').count(),1);
               assert.equal(await page.locator('.external-value').count(),0);
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
-              assert.ok(await page.locator('.viz-donut svg').count()>=1);
+              assert.ok(await page.locator('.instrument-corpus').count());
+              assert.ok(await page.locator('.instrument-map svg').count());
               assert.ok([0,25].includes(await page.locator('.viz-mini-matrix a').count()));
-              assert.ok(await page.locator('.viz-gauge svg').count());
+              if(await page.locator('.front-development').count() && await page.locator('.instrument-spectrum').count()) assert.ok(await page.locator('.viz-gauge svg').count());
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
               if(await page.locator('.viz-mini-matrix a').count()){
               await page.locator('.viz-mini-matrix a[href*="band=5&impact=4"]').click();
@@ -66,8 +67,8 @@ jobs:
               assert.ok(page.url().includes('focus=priority'));
               }
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-              if(await page.locator('.viz-scenario-preview a').count()){
-              await page.locator('.viz-scenario-preview a').first().click();
+              if(await page.locator('.instrument-branch a').count()){
+              await page.locator('.instrument-branch a').first().click();
               await page.locator('.scope-scenario-case').first().waitFor();
               assert.equal(await page.locator('.scope-scenario-case').count(),1);
               }

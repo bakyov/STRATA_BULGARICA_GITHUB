@@ -28,7 +28,9 @@ class PublicMetricsTest(unittest.TestCase):
         s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
         home=s[s.index('function overview() {'):s.index('function topicsPage()')]
         self.assertIn('selected=priorityDevelopments()',home)
-        self.assertIn("miniMatrix(rated,'priority')",home)
+        self.assertIn('spectrum(rated,4)',home)
+        self.assertIn('empiricalScale()',home)
+        self.assertIn('D.catalogue_index?.unique_urls',s)
         for sector in ('demography','education','poverty','digital','gdp','road'):
             self.assertNotIn("card('"+sector+"')",home)
         self.assertIn("P.get('focus')==='priority'?priorityRisks()",s)
