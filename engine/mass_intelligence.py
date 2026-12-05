@@ -14,6 +14,7 @@ sys.path.insert(0,str(ROOT/'vps'))
 from strata import fetch, robots, AGENT
 from public_catalogue import host
 from source_coverage import coverage
+from source_priority import prioritise
 METHOD='mass/1'
 DAY=86400
 CHUNK=9000
@@ -271,7 +272,7 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
 def public_record(key,r):
     parts=[r['chunks'][k] for k in sorted(r['chunks'],key=int)]
     return {'id':key,'url':r['meta']['url'],'title':r['meta']['titles'][0],
-            'dates':r['meta']['dates'],'source_entities':r['meta']['entities'],'source_ids':r['meta'].get('source_ids',[]),
+            'dates':r['meta']['dates'],'source_entities':r['meta']['entities'],'source_ids':r['meta'].get('source_ids',[]),'source_categories':r['meta'].get('categories',[]),
             'entities':sorted(set(x for p in parts for x in p['entities'])),
             'topics':sorted(set(x for p in parts for x in p['topics'])),
             'body_hash':r['body_hash'],'part_count':len(parts),'analysed_at':r['analysed_at'],
@@ -306,7 +307,7 @@ def synthesise(records,old,router,save):
         if old.get(group,{}).get('hash')==fingerprint:continue
         queue.append((old.get(group,{}).get('updated',0),group,selected,fingerprint))
     for _,group,rows,fingerprint in sorted(queue,key=lambda x:(x[0],x[1])):
-        payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],
+        payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
                     'summaries':[p['summary'] for p in r['parts']][:4],
                     'facts':[f['statement'] for p in r['parts'] for f in p['facts']][:12]} for r in rows]}
         try:obj,model=router(SYN_PROMPT,payload,1800)
@@ -368,8 +369,7 @@ def main(root=ROOT):
     key=os.environ.get('STRATA_OPENROUTER_KEY','')
     limit=max(1,min(1000,int(os.environ.get('STRATA_MASS_FREE_RPD') or 50)))
     router=Router(key,ledger,lambda:write(state/'quota.json',ledger),limit)
-    due=sorted(((k,r) for k,r in records.items() if r.get('current') and r.get('due',0)<=at),
-               key=lambda x:(x[1].get('attempts',0),x[1].get('last_attempt',0),x[1]['first_seen']))
+    due=prioritise(((k,r) for k,r in records.items() if r.get('current') and r.get('due',0)<=at and host(r['meta']['url']) in approved),registry,at)
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     used=ledger.get(today,{}).get('requests',0)
