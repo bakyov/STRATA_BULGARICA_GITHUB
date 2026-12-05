@@ -9,6 +9,7 @@ from urllib.robotparser import RobotFileParser
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import knowledge
+import update_queue
 import datasets
 ROOT=Path(__file__).resolve().parents[1]; DATA=Path(os.environ.get('STRATA_DATA',str(ROOT/'runtime'))); REG=ROOT/'vps/registry.json'; AGENT='STRATAResearchBot/1.0'; MAX=2_000_000
 
@@ -103,11 +104,7 @@ def seed(c):
     ident=knowledge.key('original-curated',code,k,d['summary'],d.get('limit',''))
     c.execute('INSERT OR IGNORE INTO evidence_notes VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(ident,code,'assessment',k,d['summary']+' Ограничение: '+d.get('limit','не е посочено'),d.get('date'),d.get('issuer',code),d.get('status','неустановен'),d['anchor'],'Не е добавена нова оценка за България.','original_curated_unreviewed',now()))
  c.commit()
- c.execute('CREATE TABLE IF NOT EXISTS applied_knowledge_updates (name TEXT PRIMARY KEY, applied TEXT NOT NULL)')
- for patch in sorted((ROOT/'vps/updates').glob('*.json')):
-  if not c.execute('SELECT 1 FROM applied_knowledge_updates WHERE name=?',(patch.name,)).fetchone():
-   knowledge.ingest(c,reg,json.loads(patch.read_text(encoding='utf-8')))
-   c.execute('INSERT OR IGNORE INTO applied_knowledge_updates VALUES(?,?)',(patch.name,now()));c.commit()
+ update_queue.apply_updates(c,reg,(ROOT/'vps/updates').glob('*.json'),knowledge.ingest,now)
  return reg
 
 def check(s):
