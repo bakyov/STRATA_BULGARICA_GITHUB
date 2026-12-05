@@ -278,26 +278,45 @@ class Router:
         self.successes=0;self.errors=collections.Counter();self.cooldown={}
         # Requests run concurrently; dispatch, quota reservation and counters are serialised.
         self.lock=threading.RLock();self.spacing=3.2
+        self.inflight=collections.Counter();self.model_successes=collections.Counter();self.model_attempts=collections.Counter()
+        self.available=threading.Condition(self.lock);self.deadline=None
     def candidates(self):
         with self.lock:
             now=time.monotonic()
             live=[m for m in self.models if self.failures[m]<3 and self.cooldown.get(m,0)<=now]
-            if live:return live
-            # Every model is cooling down: wait for the earliest, bounded, instead of spending quota on refusals.
-            waiting=[(self.cooldown.get(m,0),m) for m in self.models if self.failures[m]<3]
-        if waiting:
-            until,m=min(waiting);time.sleep(max(0,min(120,until-now)));return [m]
-        return ['openrouter/free']
+            return sorted(live,key=lambda m:(self.inflight[m],-self.model_successes[m]/max(1,self.model_attempts[m]),self.models.index(m)))
+    def reserve_model(self,tried):
+        # Never route around a cooling-down provider or retry a model already tried for this part.
+        until=time.monotonic()+45
+        with self.available:
+            while True:
+                if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
+                if self.calls>=self.run_limit or (self.remaining is not None and self.remaining<=0):raise Quota()
+                live=[m for m in self.candidates() if m not in tried]
+                ready=[m for m in live if self.inflight[m]<2]
+                if ready:
+                    model=ready[0];self.inflight[model]+=1;return model
+                if not live or time.monotonic()>=until:raise ModelFailure('models_temporarily_unavailable',True)
+                self.available.wait(timeout=min(2,max(0,until-time.monotonic())))
     def __call__(self,prompt,payload,max_tokens=3000):
         last=None;tried=[]
         for _ in range(2):
-            options=[m for m in self.candidates() if m not in tried] or self.candidates()
-            model=options[0];tried.append(model)
-            try:return self.attempt(model,prompt,payload,max_tokens)
+            try:model=self.reserve_model(tried)
+            except ModelFailure as exc:
+                if last is None:raise ValueError(str(exc)) from None
+                break
+            tried.append(model)
+            try:
+                result=self.attempt(model,prompt,payload,max_tokens)
+                with self.lock:self.model_successes[model]+=1
+                return result
             except ModelFailure as exc:
                 if not exc.transient:
                     with self.lock:self.failures[model]+=1
                 last=exc
+            finally:
+                with self.available:
+                    self.model_attempts[model]+=1;self.inflight[model]-=1;self.available.notify_all()
         raise ValueError(str(last))
     def attempt(self,model,prompt,payload,max_tokens):
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
@@ -305,8 +324,10 @@ class Router:
             stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
             if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd or stat['cost_usd']>0:raise Quota()
             if self.remaining is not None and self.remaining<=0:raise Quota()
+            if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
             # At most one dispatch every 3.2 s (under 20 per minute) across all workers.
             time.sleep(max(0,self.spacing-(time.monotonic()-self.last)))
+            if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
             self.last=time.monotonic()
             # Reserve before dispatch, including failed or interrupted requests.
             self.calls+=1;stat['requests']+=1;self.save()
@@ -519,7 +540,12 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
                 halt.set()
                 with lock:save()
             except Exception as exc:
-                with lock:failure(r,exc);save()
+                if str(exc)=='models_temporarily_unavailable':
+                    # No model is currently usable: leave untouched work due, rather than backing off every document.
+                    halt.set()
+                    with lock:stats['models_temporarily_unavailable']+=1;save()
+                else:
+                    with lock:failure(r,exc);save()
     workers=max(1,int(workers))
     if workers==1:worker()
     else:
@@ -572,6 +598,7 @@ def synthesise(records,old,router,save,deadline=None):
                     'facts':[f['statement'] for p in r['parts'] for f in p['facts']][:12]} for r in rows]}
         try:obj,model=router(SYN_PROMPT,payload,1800)
         except Quota:break
+        except (ValueError,HTTPError,TimeoutError):continue
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed={r['id'] for r in rows}
@@ -672,11 +699,14 @@ def main(root=ROOT):
     used=ledger.get(today,{}).get('requests',0)
     if key and process and used<limit:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
-        router.run_limit=per_run
-        process_due(due,router,entities,topics,approved,save_soon,known,start+budget*0.85,stats=stats,workers=workers,retriever=retriever)
+        # Reserve a quarter of the cycle for multi-document syntheses, both time and requests.
+        router.run_limit=max(1,int(per_run*0.75))
+        router.deadline=start+budget*0.75
+        process_due(due,router,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=workers,retriever=retriever)
         write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
-        router.run_limit=per_run+max(3,per_run//10)
+        router.run_limit=per_run
     published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
+    router.deadline=start+budget
     if key and process and time.monotonic()-start<budget:
         try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
@@ -702,10 +732,11 @@ def main(root=ROOT):
        'analysed_24h':sum(r['analysed_at']>=at-DAY for r in published),
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
        'provider_configured':bool(key),'daily_free_request_cap':limit,'paid_routes_enabled':False,
-       'provider_quota':provider,'models':models[:4],
+       'provider_quota':provider,'provider_quota_sample':'before_run','estimated_remaining_after_run':router.remaining,'models':models[:4],
        'approved_hosts':len(approved),'official_hosts':len(official),'validated_hosts':hv.summary(validation),
        'last_run':{'requests':router.calls,'successful_responses':router.successes,
-                   'provider_errors':dict(router.errors),'document_errors':dict(stats),'seconds':round(time.monotonic()-start),'workers':workers},
+                   'provider_errors':dict(router.errors),'document_errors':dict(stats),'seconds':round(time.monotonic()-start),'workers':workers,
+                   'model_attempts':dict(router.model_attempts),'model_successes':dict(router.model_successes)},
        'eligible_pending':sum(1 for r in current if r.get('state') in ('pending','retry','partial') and host(r['meta']['url']) in approved),
        'usage_utc':ledger.get(dt.datetime.now(dt.timezone.utc).date().isoformat(),{}),
        'shards':manifest,'syntheses_file':'syntheses.json','entities':entities,
@@ -716,7 +747,7 @@ def main(root=ROOT):
     write(out/'index.json',status)
     print(json.dumps({k:v for k,v in status.items() if k not in ('entries','entities','shards')},ensure_ascii=False))
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
-    remaining=router.remaining if router.remaining is not None else limit-ledger.get(today,{}).get('requests',0)
+    remaining=max(0,min(router.remaining if router.remaining is not None else limit,limit-ledger.get(today,{}).get('requests',0)))
     more=bool(key and process and remaining>0 and status['eligible_pending']>0 and router.successes>0)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:

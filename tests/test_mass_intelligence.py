@@ -224,6 +224,53 @@ class MassTests(unittest.TestCase):
         r.cooldown['a:free']=time.monotonic()+100
         self.assertEqual(r.candidates(),['b:free'])
 
+    def test_router_reserves_distinct_models_and_never_uses_cooling_model(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free','b:free'])
+        a=r.reserve_model([])
+        b=r.reserve_model([])
+        self.assertEqual((a,b),('a:free','b:free'))
+        self.assertEqual(r.inflight[a],1)
+        self.assertEqual(r.inflight[b],1)
+        r.cooldown[a]=time.monotonic()+120
+        r.cooldown[b]=time.monotonic()+120
+        self.assertEqual(r.candidates(),[])
+        with self.assertRaisesRegex(ValueError,'models_temporarily_unavailable'):
+            r('p',{})
+
+    def test_router_releases_reservation_and_does_not_repeat_failed_model(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free'])
+        calls=[]
+        def attempt(model,prompt,payload,max_tokens):
+            calls.append(model)
+            raise m.ModelFailure('provider_http_429',True)
+        r.attempt=attempt
+        with self.assertRaisesRegex(ValueError,'provider_http_429'):
+            r('p',{})
+        self.assertEqual(calls,['a:free'])
+        self.assertEqual(r.inflight['a:free'],0)
+        self.assertEqual(r.model_attempts['a:free'],1)
+
+    def test_router_respects_phase_deadline(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free'])
+        r.deadline=time.monotonic()-1
+        with self.assertRaises(m.Quota):
+            r('p',{})
+        self.assertEqual(r.calls,0)
+
+    def test_synthesis_failure_is_isolated(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,
+               'entities':['BGR'],'topics':['legal'],'analysed_at':1,
+               'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
+        seen=[]
+        def router(prompt,payload,max_tokens):
+            seen.append(payload['group'])
+            if len(seen)==1:raise ValueError('provider_http_429')
+            return {'analysis':'Съпоставка','evidence_ids':[x['id'] for x in docs]},'a:free'
+        old={}
+        m.synthesise(docs,old,router,lambda:None)
+        self.assertEqual(len(seen),2)
+        self.assertEqual(len(old),1)
+
     def test_salvage_truncated_response(self):
         cut='{"parts":[{"id":"0","summary":"Решение на Съвета.","facts":[{"statement":"Съветът приема решение.","anchor":"The Council adopted"},{"statement":"Незавършен'
         r=m.salvage(cut)
