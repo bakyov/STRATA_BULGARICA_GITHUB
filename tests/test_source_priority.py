@@ -18,3 +18,8 @@ class SourcePriorityTests(unittest.TestCase):
         rows=[('new',{'meta':{'entities':['USA'],'categories':['law']},'first_seen':100*86400}),
               ('old',{'meta':{'entities':['USA'],'categories':['forum']},'first_seen':0})]
         self.assertEqual(prioritise(rows,{},100*86400)[0][0],'old')
+
+    def test_multi_entity_does_not_create_empty_lane(self):
+        rows=[('joint',{'meta':{'entities':['BGR','EUR','UN'],'categories':['intl']},'first_seen':0}),
+              ('other',{'meta':{'entities':['USA'],'categories':['media']},'first_seen':0})]
+        self.assertEqual({k for k,r in prioritise(rows,{},100)}, {'joint','other'})
