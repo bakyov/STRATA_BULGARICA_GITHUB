@@ -37,3 +37,18 @@ class HostValidation(unittest.TestCase):
         state={};n=hv.refresh({'small.org':1,'big.org':50},state,site(),'X',1,float('inf'),now=0)
         self.assertEqual(n,1);self.assertIn('big.org',state);self.assertNotIn('small.org',state)
         self.assertEqual(hv.approved(state),{'big.org'})
+
+class Revisions(unittest.TestCase):
+    def test_scraper_only_refusal_is_not_ai_reservation(self):
+        r=hv.validate('a.org',site('User-agent: Bytespider\nDisallow: /\n\nUser-agent: *\nAllow: /\n'),'X',0)
+        self.assertEqual(r['status'],'approved')
+    def test_policy_files_follow_www_redirect(self):
+        inner=site()
+        def fetch(url,limit):
+            if url.startswith('https://a.org/'):raise ValueError('cross-host redirect: '+url.replace('https://a.org/','https://www.a.org/'))
+            return inner(url,limit)
+        self.assertEqual(hv.validate('a.org',fetch,'X',0)['status'],'approved')
+    def test_old_revision_is_rechecked(self):
+        state={'a.org':{'status':'unreachable','due':10**12}}
+        hv.refresh({'a.org':1},state,site(),'X',5,float('inf'),now=0)
+        self.assertEqual(state['a.org']['status'],'approved')
