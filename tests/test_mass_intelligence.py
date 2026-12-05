@@ -14,7 +14,8 @@ class MassTests(unittest.TestCase):
         r['state']='analysed'
         self.assertEqual(next(iter(m.sync(rows,state,2).values()))['state'],'analysed')
         rows[0]['title']='Changed'
-        self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'pending')
+        self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'analysed')
+        self.assertIn('Changed',r['meta']['titles'])
     def test_anchor(self):
         parts=[{'id':'0','text':'This is an exact passage from a public document.'}]
         obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'an exact passage'}],
@@ -52,6 +53,20 @@ class MassTests(unittest.TestCase):
                       retriever=lambda u: 'a'*400+u)
         self.assertEqual(router.calls,(len(rows)+m.BATCH-1)//m.BATCH)
         self.assertTrue(all(r['state']=='analysed' for r in state.values()))
+    def test_failed_document_does_not_block_independent_document(self):
+        rows=[{'url':'https://example.org/'+str(i),'title':'Doc '+str(i)} for i in range(2)]
+        state=m.sync(rows,{},1)
+        class Fake:
+            calls=0
+            run_limit=9
+            def __call__(self,prompt,payload):
+                self.calls+=1
+                if self.calls==1:raise ValueError('incomplete_response')
+                return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        m.process_due(list(state.items()),Fake(),{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u: 'a'*400+u)
+        self.assertEqual(sorted(r['state'] for r in state.values()),['analysed','retry'])
+        self.assertEqual(next(r['error'] for r in state.values() if r['state']=='retry'),'incomplete_response')
     def test_archive_classification(self):
         r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
            'source_entities':[],'source_ids':['b'*24],'topics':['legal'],'analysed_at':0,'parts':[{'summary':'Резюме'}]}
