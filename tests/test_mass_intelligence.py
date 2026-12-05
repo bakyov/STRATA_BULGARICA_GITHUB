@@ -60,6 +60,21 @@ class MassTests(unittest.TestCase):
             self.assertTrue(m.too_small(small),small)
         for large in ('google/gemma-4-26b-a4b-it:free','meta-llama/llama-3.3-70b-instruct:free','openai/gpt-oss-20b:free','qwen/qwen3-235b-a22b:free','baidu/ernie-5.5-flash-preview:free'):
             self.assertFalse(m.too_small(large),large)
+    def test_routing_mismatch_is_brief_and_parameters_not_required(self):
+        import io
+        from urllib.error import HTTPError
+        sent=[]
+        def refuse(req,timeout=0):
+            sent.append(json.loads(req.data))
+            raise HTTPError(req.full_url,404,'nf',{},io.BytesIO(b'{"error":{"message":"No endpoints found that can handle the requested parameters."}}'))
+        original=m.urlopen;m.urlopen=refuse
+        try:
+            r=m.Router('k',{},lambda:None,1000,run_limit=5,models=['a:free'])
+            with self.assertRaises(m.ModelFailure):r.attempt('a:free','p',{},100)
+        finally:m.urlopen=original
+        self.assertFalse(sent[0]['provider']['require_parameters'])
+        self.assertEqual(sent[0]['provider']['max_price'],{'prompt':0,'completion':0})
+        self.assertLess(r.cooldown['a:free']-time.monotonic(),400)
     def test_router_falls_back_to_next_model(self):
         r=m.Router('k',{},lambda:None,1000,run_limit=10,models=['bad:free','good:free'])
         seen=[]
