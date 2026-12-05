@@ -12,16 +12,25 @@
     "changes": 0
   },
   "public_catalogue": {
-    "indexed_records": 4298,
-    "unique_urls": 2960,
-    "excluded_records": 1624
+    "indexed_records": 6077,
+    "unique_urls": 4737,
+    "excluded_records": 85,
+    "item_indexed_records": 5837,
+    "item_excluded_records": 85,
+    "bibliography_indexed_records": 240,
+    "bibliography_excluded_records": 0
   },
   "public_analyses": {
     "published_analyses": 3,
-    "excluded_completed_analyses": 8
+    "excluded_completed_analyses": 8,
+    "archived_analyses": 8,
+    "exclusion_reasons": {
+      "missing_anchored_note": 1,
+      "source_outside_official_gate": 8
+    }
   },
   "mode": "build",
-  "generated": "2026-12-05T10:41:24.704053+00:00",
+  "generated": "2026-12-05T11:17:07.273709+00:00",
   "source_status": {
     "error": 592,
     "ok": 1376,
