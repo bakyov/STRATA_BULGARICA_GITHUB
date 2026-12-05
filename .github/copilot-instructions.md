@@ -1,0 +1,1 @@
+Follow the repository-root AGENTS.md and EDITORIAL_BG.md. For analytical assignments, prioritize evidence-linked, independently scoped additive JSON packages covering all twelve directions; run the documented checkpoint preflight. Do not spend analytical sessions on unrelated engineering or UI changes. No additional paid usage.

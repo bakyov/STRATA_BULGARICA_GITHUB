@@ -13,10 +13,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Validate added analyst packages on a temporary SQLite checkpoint
+        if: github.event_name == 'pull_request'
+        run: python engine/validate_analyst_packages.py --base HEAD^1
       - name: Structural preflight of the committed snapshot
         run: python engine/preflight.py
