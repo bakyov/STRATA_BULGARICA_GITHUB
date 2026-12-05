@@ -13,6 +13,8 @@ on:
     - cron: '2,17,32,47 0-2,4-23 * * *'
     - cron: '2,32,47 3 * * *'
     - cron: '17 3 * * *'
+    # Lightweight document-only cycles between full collection runs.
+    - cron: '7,12,22,27,37,42,52,57 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -64,11 +66,12 @@ jobs:
           INPUT_MODE: ${{ inputs.mode }}
         run: |
           if [ "$EVENT" = schedule ]; then
-            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; else MODE=collect; fi
+            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; elif [ "$CRON" = '7,12,22,27,37,42,52,57 * * *' ]; then MODE=mass; else MODE=collect; fi
           else MODE="${INPUT_MODE:-build}"; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
       - name: Run cloud engine
+        if: steps.mode.outputs.mode != 'mass'
         env:
           STRATA_DATA: ${{ runner.temp }}/strata-runtime
           MODE: ${{ steps.mode.outputs.mode }}
@@ -80,7 +83,7 @@ jobs:
       - name: Mass document intelligence (free only)
         if: steps.mode.outputs.publish == 'true'
         env:
-          STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || github.event_name == 'push' }}
+          STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'mass' || github.event_name == 'push' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD || '1000' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
