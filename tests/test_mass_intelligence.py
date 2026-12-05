@@ -1,4 +1,4 @@
-import json, tempfile, unittest, sys
+import json, tempfile, unittest, sys, time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'engine'))
 import mass_intelligence as m
@@ -36,8 +36,22 @@ class MassTests(unittest.TestCase):
         r={'entities':['BGR','FRA','DEU'],'topics':['education']}
         g=m.groups([r])
         self.assertIn('pair:BGR:FRA',g)
-        self.assertIn('multi:BGR:FRA:DEU',g)
+        self.assertIn('multi:BGR:DEU:FRA',g)
         self.assertIn('topic:education',g)
+    def test_batch_across_documents(self):
+        rows=[{'url':'https://example.org/'+str(i),'title':'Doc '+str(i)} for i in range(3)]
+        state=m.sync(rows,{},1)
+        class Fake:
+            calls=0
+            run_limit=9
+            def __call__(self,prompt,payload):
+                self.calls+=1
+                return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        router=Fake()
+        m.process_due(list(state.items()),router,{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u: 'a'*400+u)
+        self.assertEqual(router.calls,1)
+        self.assertTrue(all(r['state']=='analysed' for r in state.values()))
     def test_no_keys_means_no_analysis(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

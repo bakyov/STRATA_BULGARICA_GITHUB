@@ -127,7 +127,7 @@ class Router:
     def __call__(self,prompt,payload,max_tokens=2600):
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
         stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
-        if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd:raise Quota()
+        if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd or stat['cost_usd']>0:raise Quota()
         time.sleep(max(0,3.2-(time.monotonic()-self.last)))
         self.last=time.monotonic()
         # Reserve before dispatch, including failed or interrupted requests.
@@ -198,6 +198,73 @@ def analyse(record,router,entities,topics,retriever=retrieve,save=lambda:None):
     record.update(state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0)
     save()
 
+def process_due(due,router,entities,topics,approved,save,known,deadline,retriever=retrieve):
+    """Fill requests with parts from different short documents; resume long documents."""
+    pending=[];staged={}
+    def flush():
+        nonlocal pending
+        if not pending:return
+        payload=[{'id':i,'text':text} for i,_,_,text in pending]
+        obj,model=router(DOC_PROMPT,{'parts':payload,'entities':entities,'topics':topics})
+        checked=validate_parts(obj,payload,entities,topics)
+        for i,k,part,_ in pending:
+            r=staged[k]
+            r['chunks'][str(part)]={**checked[i],'model':model}
+            r['state']='partial'
+            if len(r['chunks'])==r['expected_parts']:
+                r.update(state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0)
+                known[r['body_hash']]=r
+        pending=[];save()
+    def failure(r,exc):
+        r['attempts']+=1
+        r['state']='partial' if r.get('chunks') else 'retry'
+        r['error']=type(exc).__name__
+        r['due']=time.time()+min(7*DAY,900*2**min(r['attempts'],10))
+    # Rotate through different hosts first; permit repeat visits without permanent per-host caps.
+    lanes=collections.defaultdict(collections.deque)
+    for k,r in due:
+        h=host(r['meta']['url'])
+        if h in approved:lanes[h].append((k,r))
+    while lanes and time.monotonic()<deadline and router.calls<router.run_limit:
+        for h in list(lanes):
+            if time.monotonic()>=deadline or router.calls>=router.run_limit:break
+            k,r=lanes[h].popleft()
+            if not lanes[h]:del lanes[h]
+            r['last_attempt']=time.time()
+            staged[k]=r
+            try:
+                # The existing fetcher checks robots, public HTTPS and per-request delay.
+                body=retriever(r['meta']['url']);pieces=chunks(body);fingerprint=digest(body)
+                if r.get('body_hash')!=fingerprint or r.get('method')!=METHOD:
+                    r.update(body_hash=fingerprint,chunks={},method=METHOD)
+                r['expected_parts']=len(pieces)
+                prior=known.get(fingerprint)
+                if prior and len(prior['chunks'])==len(pieces):
+                    r.update(chunks=dict(prior['chunks']),state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0)
+                    save();continue
+                for part,text in enumerate(pieces):
+                    if str(part) in r['chunks']:continue
+                    if time.monotonic()>=deadline:save();return
+                    ident=k+':'+str(part)
+                    pending.append((ident,k,part,text))
+                    if len(pending)>=BATCH:flush()
+                if len(r['chunks'])==len(pieces):
+                    r.update(state='analysed',analysed_at=time.time(),due=time.time()+30*DAY,attempts=0)
+                    known[fingerprint]=r
+                save()
+            except Quota:save();return
+            except Exception as exc:
+                # A failed batch must not be retried indefinitely with the same bad inputs.
+                for _,other,_,_ in pending:
+                    if other!=k:failure(staged[other],exc)
+                pending=[];failure(r,exc);save()
+    if pending and time.monotonic()<deadline:
+        try:flush()
+        except Quota:save()
+        except Exception as exc:
+            for k in set(p[1] for p in pending):failure(staged[k],exc)
+            save()
+
 def public_record(key,r):
     parts=[r['chunks'][k] for k in sorted(r['chunks'],key=int)]
     return {'id':key,'url':r['meta']['url'],'title':r['meta']['titles'][0],
@@ -210,7 +277,7 @@ def public_record(key,r):
 def groups(records):
     out=collections.defaultdict(list)
     for r in records:
-        e=r['entities'];t=r['topics']
+        e=sorted(set(r['entities']));t=r['topics']
         for entity in e:out['entity:'+entity].append(r)
         for topic in t:out['topic:'+topic].append(r)
         # Co-mention is a candidate for analysis, not proof of a bilateral relation.
@@ -251,7 +318,7 @@ def synthesise(records,old,router,save):
                 if len(ids)<2:raise ValueError('insufficient_sources')
                 status='analysed'
             old[group]={'hash':fingerprint,'updated':time.time(),'status':status,'analysis':analysis,
-                        'evidence_ids':ids,'model':model}
+                        'evidence_ids':ids,'versions':{r['id']:r['body_hash'] for r in rows if r['id'] in ids},'model':model}
             save()
         except (ValueError,TypeError,KeyError):continue
 
@@ -275,24 +342,17 @@ def main(root=ROOT):
     key=os.environ.get('STRATA_OPENROUTER_KEY','')
     limit=max(1,min(1000,int(os.environ.get('STRATA_MASS_FREE_RPD') or 50)))
     router=Router(key,ledger,lambda:write(state/'quota.json',ledger),limit)
-    due=sorted((r for r in records.values() if r.get('current') and r.get('due',0)<=at),
-               key=lambda r:(r.get('attempts',0),r.get('last_attempt',0),r['first_seen']))
-    start=time.monotonic();used_hosts=set()
-    if key:
-        for r in due:
-            if time.monotonic()-start>420 or router.calls>=9:break
-            h=host(r['meta']['url'])
-            if h not in approved or h in used_hosts:continue
-            used_hosts.add(h);r['last_attempt']=time.time()
-            try:analyse(r,router,entities,topics,save=save_all)
-            except Quota:break
-            except Exception as exc:
-                r['attempts']+=1;r['state']='retry'
-                r['error']=type(exc).__name__
-                r['due']=time.time()+min(7*DAY,900*2**min(r['attempts'],10))
-            save_all()
-        # Do not let document traffic consume the entire request budget.
-    published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed']
+    due=sorted(((k,r) for k,r in records.items() if r.get('current') and r.get('due',0)<=at),
+               key=lambda x:(x[1].get('attempts',0),x[1].get('last_attempt',0),x[1]['first_seen']))
+    start=time.monotonic()
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    used=ledger.get(today,{}).get('requests',0)
+    if key and used<limit:
+        known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
+        router.run_limit=9
+        process_due(due,router,entities,topics,approved,save_all,known,start+360)
+        router.run_limit=12
+    published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
     if key and time.monotonic()-start<420:
         try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn))
         except (Quota,ValueError,HTTPError,TimeoutError):pass
@@ -303,15 +363,17 @@ def main(root=ROOT):
     for prefix,rows in sorted(by.items()):
         filename='documents-'+prefix+'.json';write(out/filename,rows)
         manifest.append({'file':filename,'count':len(rows)})
-    active={r['id'] for r in published}
-    syntheses=[{'group':k,**v} for k,v in syn.items() if v['status']=='analysed' and set(v['evidence_ids'])<=active]
+    active={r['id']:r['body_hash'] for r in published}
+    syntheses=[{'group':k,**v} for k,v in syn.items() if v['status']=='analysed' and all(active.get(i)==v.get('versions',{}).get(i) and i in active for i in v['evidence_ids'])]
     write(out/'syntheses.json',syntheses)
     for p in out.glob('documents-*.json'):
         if p.name not in {m['file'] for m in manifest}:p.unlink()
     current=[r for r in records.values() if r.get('current')]
     counts=dict(collections.Counter(r['state'] for r in current))
     status={'schema':'strata.mass/1','generated':dt.datetime.now(dt.timezone.utc).isoformat(),
-       'documents_indexed':len(current),'analysed_documents':len(published),'states':counts,
+       'documents_indexed':len(current),'new_urls_24h':sum(r['first_seen']>=at-DAY for r in current),
+       'text_retrieved_documents':sum(bool(r.get('body_hash')) for r in current),
+       'analysed_documents':len(published),'states':counts,
        'approved_host_documents':sum(host(r['meta']['url']) in approved for r in current),
        'analysed_24h':sum(r['analysed_at']>=at-DAY for r in published),
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
