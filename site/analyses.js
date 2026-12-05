@@ -54,7 +54,7 @@ async function init(){
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
-  $('q').value=params.get('q')||'';$('entity').value=params.get('entity')||'';if($('entity').selectedIndex<0)$('entity').value='';
+  $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
   if(params.get('id')){await detail(params.get('id'));return;}
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
   $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});

@@ -336,5 +336,293 @@
       "group": "Организации",
       "tier": "B"
     }
-  }
+  },
+  "regions": [
+    {
+      "id": "europe-west",
+      "title": "Северна, Западна и Централна Европа",
+      "members": [
+        "AUT",
+        "BEL",
+        "CZE",
+        "DNK",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "HUN",
+        "ISL",
+        "IRL",
+        "LVA",
+        "LIE",
+        "LTU",
+        "LUX",
+        "NLD",
+        "NOR",
+        "POL",
+        "SVK",
+        "SWE",
+        "CHE",
+        "GBR"
+      ]
+    },
+    {
+      "id": "europe-east",
+      "title": "Източна Европа и Черноморски регион",
+      "members": [
+        "BLR",
+        "MDA",
+        "RUS",
+        "UKR"
+      ]
+    },
+    {
+      "id": "europe-south",
+      "title": "Южна Европа и Балкани",
+      "members": [
+        "ALB",
+        "AND",
+        "BIH",
+        "BGR",
+        "HRV",
+        "CYP",
+        "GRC",
+        "ITA",
+        "MLT",
+        "MCO",
+        "MNE",
+        "MKD",
+        "PRT",
+        "ROU",
+        "SMR",
+        "SRB",
+        "SVN",
+        "ESP",
+        "VAT"
+      ]
+    },
+    {
+      "id": "caucasus",
+      "title": "Южен Кавказ",
+      "members": [
+        "ARM",
+        "AZE",
+        "GEO"
+      ]
+    },
+    {
+      "id": "middle-east",
+      "title": "Близък изток",
+      "members": [
+        "TUR",
+        "ISR",
+        "PSE",
+        "IRN",
+        "IRQ",
+        "SYR",
+        "LBN",
+        "SAU",
+        "ARE",
+        "QAT",
+        "JOR",
+        "KWT",
+        "OMN",
+        "BHR",
+        "YEM"
+      ]
+    },
+    {
+      "id": "central-asia",
+      "title": "Централна Азия",
+      "members": [
+        "KAZ",
+        "KGZ",
+        "TJK",
+        "TKM",
+        "UZB"
+      ]
+    },
+    {
+      "id": "south-asia",
+      "title": "Южна Азия",
+      "members": [
+        "AFG",
+        "BGD",
+        "BTN",
+        "IND",
+        "MDV",
+        "NPL",
+        "PAK",
+        "LKA"
+      ]
+    },
+    {
+      "id": "east-asia",
+      "title": "Източна Азия",
+      "members": [
+        "CHN",
+        "JPN",
+        "PRK",
+        "KOR",
+        "MNG"
+      ]
+    },
+    {
+      "id": "southeast-asia",
+      "title": "Югоизточна Азия",
+      "members": [
+        "BRN",
+        "KHM",
+        "IDN",
+        "LAO",
+        "MYS",
+        "MMR",
+        "PHL",
+        "SGP",
+        "THA",
+        "TLS",
+        "VNM"
+      ]
+    },
+    {
+      "id": "north-africa",
+      "title": "Северна Африка",
+      "members": [
+        "DZA",
+        "EGY",
+        "LBY",
+        "MAR",
+        "SDN",
+        "TUN"
+      ]
+    },
+    {
+      "id": "africa",
+      "title": "Африка на юг от Сахара",
+      "members": [
+        "AGO",
+        "BEN",
+        "BWA",
+        "BFA",
+        "BDI",
+        "CPV",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COM",
+        "COG",
+        "COD",
+        "CIV",
+        "DJI",
+        "GNQ",
+        "ERI",
+        "SWZ",
+        "ETH",
+        "GAB",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "KEN",
+        "LSO",
+        "LBR",
+        "MDG",
+        "MWI",
+        "MLI",
+        "MRT",
+        "MUS",
+        "MOZ",
+        "NAM",
+        "NER",
+        "NGA",
+        "RWA",
+        "STP",
+        "SEN",
+        "SYC",
+        "SLE",
+        "SOM",
+        "ZAF",
+        "SSD",
+        "TZA",
+        "TGO",
+        "UGA",
+        "ZMB",
+        "ZWE"
+      ]
+    },
+    {
+      "id": "north-america",
+      "title": "Северна Америка",
+      "members": [
+        "CAN",
+        "USA",
+        "MEX"
+      ]
+    },
+    {
+      "id": "central-america",
+      "title": "Централна Америка и Карибски регион",
+      "members": [
+        "ATG",
+        "BHS",
+        "BRB",
+        "BLZ",
+        "CRI",
+        "CUB",
+        "DMA",
+        "DOM",
+        "SLV",
+        "GRD",
+        "GTM",
+        "HTI",
+        "HND",
+        "JAM",
+        "NIC",
+        "PAN",
+        "KNA",
+        "LCA",
+        "VCT",
+        "TTO"
+      ]
+    },
+    {
+      "id": "south-america",
+      "title": "Южна Америка",
+      "members": [
+        "ARG",
+        "BOL",
+        "BRA",
+        "CHL",
+        "COL",
+        "ECU",
+        "GUY",
+        "PRY",
+        "PER",
+        "SUR",
+        "URY",
+        "VEN"
+      ]
+    },
+    {
+      "id": "oceania",
+      "title": "Океания",
+      "members": [
+        "AUS",
+        "FJI",
+        "KIR",
+        "MHL",
+        "FSM",
+        "NRU",
+        "NZL",
+        "PLW",
+        "PNG",
+        "WSM",
+        "SLB",
+        "TON",
+        "TUV",
+        "VUT"
+      ]
+    }
+  ],
+  "note": "Географски групи за навигация в STRATA, не официална международна класификация. Приоритетните зони на регистъра са отделни от световните региони."
 }
