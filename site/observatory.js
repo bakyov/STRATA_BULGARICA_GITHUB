@@ -4,6 +4,7 @@
 (() => {
 const $ = id => document.getElementById(id);
 const E = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAB = !!$('observatoryData') && location.protocol === 'file:';
 const ar = x => Array.isArray(x) ? x : [];
 const obj = x => x && typeof x === 'object' ? x : {};
 const norm = x => String(x ?? '').toLocaleLowerCase('bg').normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -187,7 +188,7 @@ function monitorPage(id) {
    <section class="panel"><h2>Международноправно измерение</h2><p>${E(m.law?.text)}</p><ul class="obs-provisions">${ar(m.law?.provisions).map(t => `<li>${E(t)}</li>`).join('')}</ul></section>
   ${recsHtml(m)}
   </div>
-  ${WS.reports.some(r => r.monitor === m.id) ? `<section class="panel"><h2>Собствени наблюдения</h2><p class="muted">Пазят се само в този браузър.</p><ol class="obs-feed">${WS.reports.filter(r => r.monitor === m.id).map(r => reportItem(r, false)).join('')}</ol></section>` : ''}
+  ${LAB && WS.reports.some(r => r.monitor === m.id) ? `<section class="panel"><h2>Собствени наблюдения</h2><p class="muted">Пазят се само в този браузър.</p><ol class="obs-feed">${WS.reports.filter(r => r.monitor === m.id).map(r => reportItem(r, false)).join('')}</ol></section>` : ''}
   <section class="panel"><h2>Автоматични сигнали</h2><p class="muted">Документи и записи от корпуса на STRATA BULGARICA, открити по ключови думи за последните 12 месеца. Те не променят оценката, а подсказват какво да се провери при следващата актуализация.</p>${ar(m.signals).length ? `<ul class="obs-sig">${m.signals.map(g => `<li><span>${fmt(g.date)}</span>${ext(g.url, g.title)}<small>${E(g.origin)}</small></li>`).join('')}</ul>` : empty('Няма открити сигнали.')}</section>
   ${ar(m.entities).length ? `<div class="row public-row">${m.entities.map(k => link(`data-entity="${E(k)}"`, name(k) + ' →')).join('')}</div>` : ''}
   <section class="panel"><h2>Източници</h2><ul class="obs-srcs">${ar(m.sources).map(x => `<li>${gchip(x.grade)} ${ext(x.url, x.title)} <span>${E(x.grade_label || '')}</span></li>`).join('')}</ul><p class="obs-provenance">${E(A().provenance)}</p></section>`;
@@ -211,7 +212,7 @@ const relOpts = s => ar(IN().reliability).map(x => `<option value="${x.code}" ${
 const credOpts = s => ar(IN().credibility).map(x => `<option value="${x.code}" ${x.code === s ? 'selected' : ''}>${x.code}: ${E(x.term)}</option>`).join('');
 const EFF = {up: '↑ повишава риска', down: '↓ понижава риска', none: 'без ясно значение'};
 const DIRT = {up: '↑ ескалация', down: '↓ деескалация', watch: '◇ ключово развитие'};
-const indStatus = (m, i) => WS.indicators[m.id + ':' + i] || m.indicators[i].status;
+const indStatus = (m, i) => (LAB && WS.indicators[m.id + ':' + i]) || m.indicators[i].status;
 function warnLevel(m, over = {}) {
   const v = {observed: 1, partial: .5, not_observed: 0}, up = [], down = [];
   m.indicators.forEach((x, i) => { const s = v[over[i] ?? indStatus(m, i)]; if (x.direction === 'up') up.push(s); else if (x.direction === 'down') down.push(s); });
@@ -225,6 +226,7 @@ function warnBanner(compact) {
   return `<section class="panel obs-national w${n.l} ${compact ? 'compact' : ''}"><div><div class="eyebrow">Ниво на предупреждение за Република България</div><h2 class="obs-h2">${E(WL(n.l))}</h2><p>Определя се от монитора с най-високо ниво: <button class="quiet obs-inst" data-mon="${E(n.m.id)}">${E(n.m.title)}</button>.</p></div><div class="obs-wscale">${[1, 2, 3, 4].map(l => `<span class="w${l} ${l === n.l ? 'on' : ''}">${E(WL(l))}</span>`).join('')}${compact ? link('data-go="intel"', 'Ранно предупреждение →') : ''}</div></section>`;
 }
 function intelPage() {
+  if (!LAB) return title('Наблюдение','Ранно предупреждение','Актуални оценки, сигнали и условия за промяна на рисковата среда.') + statusStrip() + '<div class="row">'+btn('data-print="bulletin"','Бюлетин за печат')+'</div>' + warnView() + publicHypotheses();
   const tabs = [['warn', 'Предупреждения'], ['ach', 'Конкуриращи се хипотези'], ['reports', 'Собствени наблюдения']];
   const body = intelTab === 'ach' ? achView() : intelTab === 'reports' ? reportsView() : warnView();
   return `${title('Разузнавателен анализ', 'Ранно предупреждение', 'Индикатори и нива на предупреждение, анализ на конкуриращи се хипотези и собствени донесения на аналитика. Работи и без връзка с интернет; данните на аналитика не напускат компютъра.')}${statusStrip()}
@@ -234,16 +236,20 @@ function intelPage() {
 function warnView() {
   const n = nationalLevel(), sel = mon(warnSel) || n?.m;
   const rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score);
-  return `${warnBanner(false)}<section class="panel"><div class="tablewrap"><table class="obs-table obs-warn"><thead><tr><th>Риск</th><th>Ниво</th><th>Индикатори</th><th>Какво би променило нивото</th></tr></thead><tbody>${rows.map(({m, l}) => { const tr = triggers(m), own = WS.reports.filter(r => r.monitor === m.id).length;
+  return `${warnBanner(false)}<section class="panel"><div class="tablewrap"><table class="obs-table obs-warn"><thead><tr><th>Риск</th><th>Ниво</th><th>Индикатори</th><th>Какво би променило нивото</th></tr></thead><tbody>${rows.map(({m, l}) => { const tr = triggers(m), own = LAB ? WS.reports.filter(r => r.monitor === m.id).length : 0;
     return `<tr class="${sel?.id === m.id ? 'sel' : ''}"><th scope="row"><button class="quiet obs-inst" data-wsel="${E(m.id)}">${E(m.title)}</button><small>Вероятност: ${E(m.likelihood_term)} · въздействие върху България: ${E(m.impact_term)}${own ? ` · собствени донесения: ${own}` : ''}</small></th><td>${wchip(l)}${l !== m.warning?.level ? '<small>локално променено</small>' : ''}</td><td><span class="obs-dots">${m.indicators.map((x, i) => `<i class="${E(indStatus(m, i))} ${E(x.direction)}" title="${E(x.text + ' · ' + IND[indStatus(m, i)][1])}"></i>`).join('')}</span><small>${m.indicators.filter((x, i) => indStatus(m, i) === 'observed').length} от ${m.indicators.length} наблюдавани</small></td><td>${tr.length ? `Наблюдаване на „${E(tr[0].x.text)}“ би ${tr[0].l > l ? 'повишило' : 'понижило'} нивото до „${E(WL(tr[0].l))}“.` : '<span class="muted">Нито един отделен индикатор не променя нивото.</span>'}</td></tr>`; }).join('')}</tbody></table></div><p class="obs-provenance">${E(IN().warning_rule)}</p></section>${sel ? indEditor(sel) : ''}`;
 }
 function indEditor(m) {
+  if (!LAB) return `<section class="panel" id="indEditor"><div class="heading"><h2>Индикатори: ${E(m.title)}</h2>${link(`data-mon="${E(m.id)}"`, 'Пълна оценка →')}</div><ul class="obs-ind">${m.indicators.map(x=>`<li><strong>${E(x.text)}</strong><small> · ${E(IND[x.status]?.[1] || x.status)}${x.note?' · '+E(x.note):''}</small></li>`).join('')}</ul></section>`;
   const local = Object.keys(WS.indicators).some(k => k.startsWith(m.id + ':'));
   return `<section class="panel" id="indEditor"><div class="heading"><div><h2>Индикатори: ${E(m.title)}</h2><p class="muted">Отбележете ново наблюдение. Нивото се преизчислява веднага; промените се пазят само в този браузър.</p></div><div class="obs-tools-r">${btn(`data-print="${E(m.id)}"`, 'Аналитична оценка за печат')}${link(`data-mon="${E(m.id)}"`, 'Монитор →')}</div></div>
   <ul class="obs-indedit">${m.indicators.map((x, i) => { const k = m.id + ':' + i, cur = indStatus(m, i); return `<li><div><strong>${E(x.text)}</strong><small>${E(DIRT[x.direction] || '')}${x.note ? ' · ' + E(x.note) : ''}</small></div><select data-ind="${E(k)}" aria-label="Състояние на индикатора">${Object.entries(IND).map(([s, [g, t]]) => `<option value="${s}" ${s === cur ? 'selected' : ''}>${t}</option>`).join('')}</select>${WS.indicators[k] ? '<span class="label neutral">локално</span>' : '<span></span>'}</li>`; }).join('')}</ul>${local ? btn(`data-indreset="${E(m.id)}"`, 'Върни изходните състояния') : ''}</section>`;
 }
 const RT = {N: ['0', 'неутрално'], C: ['+', 'съвместимо'], CC: ['++', 'силно съвместимо'], I: ['−', 'несъвместимо'], II: ['−−', 'силно несъвместимо']};
 const RV = {CC: 2, C: 1, N: 0, I: -1, II: -2}, RW = {A: 1, B: 1, C: .8, D: .5, E: .3, F: .5};
+function publicHypotheses() {
+  return ar(IN().ach).map(c=>`<section class="panel"><div class="eyebrow">Конкуриращи се хипотези</div><h2>${E(c.title)}</h2><p>${E(c.question)}</p><p>${E(achConclusion(c))}</p><ul>${ar(c.hypotheses).map(h=>`<li>${E(h.text)}</li>`).join('')}</ul>${ar(c.discriminators).length?'<h3>Условия за разграничаване на хипотезите</h3><ul>'+c.discriminators.map(t=>'<li>'+E(t)+'</li>').join('')+'</ul>':''}</section>`).join('');
+}
 function achCases() { const base = ar(IN().ach); return [...base.map(c => WS.ach[c.id] || c), ...Object.values(WS.ach).filter(c => c.local)]; }
 function achCase() { const cs = achCases(); return cs.find(c => c.id === achId) || cs[0]; }
 function achEdit(c) { if (!WS.ach[c.id]) WS.ach[c.id] = JSON.parse(JSON.stringify(c)); return WS.ach[c.id]; }
@@ -284,7 +290,7 @@ function reportsView() {
 }
 const MARK = own => own ? 'СЪДЪРЖА СОБСТВЕНИ ДОНЕСЕНИЯ · МАРКИРОВКАТА СЕ ОПРЕДЕЛЯ ОТ АНАЛИТИКА' : 'НЕКЛАСИФИЦИРАНА ИНФОРМАЦИЯ · ОТКРИТИ ИЗТОЧНИЦИ';
 function productHTML(m) {
-  const own = WS.reports.filter(r => r.monitor === m.id), l = warnLevel(m), no = `STRATA-${m.id.toUpperCase()}-${today().replaceAll('-', '')}`;
+  const own = LAB ? WS.reports.filter(r => r.monitor === m.id) : [], l = warnLevel(m), no = `STRATA-${m.id.toUpperCase()}-${today().replaceAll('-', '')}`;
   return `<div class="pr-mark">${MARK(own.length)}</div><div class="pr-head"><span>STRATA BULGARICA · аналитична оценка</span><span>№ ${E(no)} · ${fmt(today())}</span></div>
   <h1>${E(m.title)}</h1><p class="pr-q">${E(m.question)}</p><h2>Основна преценка</h2><p class="pr-bluf">${E(m.judgment)}</p>
   <table class="pr-kv"><tr><th>Вероятност</th><td>${E(m.likelihood_term)} (${E(m.likelihood_range)})</td><th>Въздействие</th><td>${E(m.impact_term)}</td></tr><tr><th>Аналитична увереност</th><td>${E(m.confidence)}</td><th>Ниво на предупреждение</th><td>${E(WL(l))}</td></tr><tr><th>Хоризонт</th><td>${E(m.horizon)}</td><th>Оценка към</th><td>${fmt(m.updated)}</td></tr></table>
@@ -298,7 +304,7 @@ function productHTML(m) {
   <p class="pr-note">Оценка на източниците: надеждност от A до F, достоверност от 1 до 6. ${E(A().provenance)}</p><div class="pr-mark">${MARK(own.length)}</div>`;
 }
 function bulletinHTML() {
-  const n = nationalLevel(), rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score), own = WS.reports.length;
+  const n = nationalLevel(), rows = mons().map(m => ({m, l: warnLevel(m)})).sort((a, b) => b.l - a.l || b.m.score - a.m.score), own = LAB ? WS.reports.length : 0;
   return `<div class="pr-mark">${MARK(own)}</div><div class="pr-head"><span>STRATA BULGARICA · бюлетин за ранно предупреждение</span><span>${fmt(today())}</span></div>
   <h1>Ниво на предупреждение за Република България: ${E(WL(n.l))}</h1><p class="pr-q">Определящ риск: ${E(n.m.title)}.</p>
   <table class="pr-tab"><thead><tr><th>Риск</th><th>Ниво</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th></tr></thead><tbody>${rows.map(({m, l}) => `<tr><td>${E(m.title)}</td><td>${E(WL(l))}</td><td>${E(m.likelihood_term)}</td><td>${E(m.impact_term)}</td><td>${E(TREND[m.trend]?.[1] || '')}</td></tr>`).join('')}</tbody></table>
@@ -359,10 +365,14 @@ const crit = () => ar(TL().criteria);
 function lead(d, w) { const tot = Object.values(w).reduce((a, b) => a + b, 0) || 1;
   return d.options.map(o => ({o, v: crit().reduce((a, c) => a + o.scores[c.id] * w[c.id], 0) / tot})).sort((a, b) => b.v - a.v || a.o.id.localeCompare(b.o.id)); }
 function decidePage() {
+  if (!LAB) return horizonPage() + publicScenarioOptions();
   const tabs = [['decisions', 'Решения за България'], ['whatif', 'Проверка на сценарии'], ['horizon', 'Хоризонт']];
   const body = toolTab === 'whatif' ? whatifView() : toolTab === 'horizon' ? horizonView() : decisionView();
   return `${title('Инструменти за анализ', 'Сценарии и решения', 'Структурирана оценка на вариантите за решение, проверка „какво ако“ и хоризонт на развитията.')}${statusStrip()}
   <div class="obs-areas">${tabs.map(([k, t]) => btn(`data-tool="${k}"`, t, toolTab === k ? 'active' : '')).join('')}</div>${body}`;
+}
+function publicScenarioOptions() {
+ return ar(TL().decisions).map(d=>`<section class="panel"><div class="eyebrow">Възможни действия</div><h2>${E(d.title)}</h2><p>${E(d.context)}</p><div class="obs-scen">${ar(d.options).map(o=>`<article><h3>${E(o.name)}</h3><p>${E(o.rationale)}</p></article>`).join('')}</div><p>${ar(d.monitors).map(id=>link(`data-mon="${E(id)}"`,mon(id)?.title||id)).join(' ')}</p></section>`).join('');
 }
 function decisionResult(d) {
   const r = lead(d, weights), top = r[0];
@@ -401,7 +411,7 @@ function navigator() {
   <div class="obs-areas">${ns.map(x => btn(`data-nav="${E(x.id)}"`, x.title, x.id === n.id ? 'active' : '')).join('')}</div>
   <div class="public-hero obs-hero2"><div><h3>Приложими източници</h3><ul class="obs-srcs">${ar(n.sources).map(x => `<li><strong>${E(x.name)}</strong><span>${E(x.provisions)}</span></li>`).join('')}</ul>
    ${ar(n.bg_status).length ? `<h3>Позиция на Република България</h3><ul class="obs-srcs">${n.bg_status.map(x => `<li><strong>${E(x.instrument || 'Участие')}</strong><span>${E(x.text)}${x.date ? ' · ' + fmt(x.date) : ''} ${ext(x.url, 'източник')}</span></li>`).join('')}</ul>` : ''}</div>
-   <div><h3>Въпроси за проверка</h3><ul class="obs-check">${ar(n.checklist).map((q, i) => { const k = n.id + ':' + i; return `<li><label><input type="checkbox" data-check="${E(k)}" ${checks.has(k) ? 'checked' : ''}> <span>${E(q)}</span></label></li>`; }).join('')}</ul>
+   <div><h3>Въпроси за проверка</h3><ul class="obs-check">${ar(n.checklist).map((q, i) => { const k = n.id + ':' + i; return LAB ? `<li><label><input type="checkbox" data-check="${E(k)}" ${checks.has(k) ? 'checked' : ''}> <span>${E(q)}</span></label></li>` : `<li>${E(q)}</li>`; }).join('')}</ul>
    <h3>Компетентни органи и форуми</h3><p>${ar(n.forums).map(E).join(' · ')}</p>
    <div class="obs-chips">${ar(n.monitors).map(id => link(`data-mon="${E(id)}"`, 'Риск: ' + (mon(id)?.short || id) + ' →')).join('')}</div></div></div></section>`;
 }
@@ -641,15 +651,15 @@ function wire() {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
     if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('search').focus(); }
-    else if (intelClick(d)) {}
+    else if ((LAB || d.wsel || d.print) && intelClick(d)) {}
     else if (d.entity) { $('search').value = ''; go('entity', {ent: d.entity}); }
     else if (d.brief) { $('search').value = ''; go('brief', {brief: d.brief}); }
     else if (d.mon) { $('search').value = ''; go('monitor', {mon: d.mon}); }
     else if (d.area) { areaF = d.area; render(); }
     else if (d.tool) { toolTab = d.tool; render(); }
     else if (d.dec) { decId = d.dec; render(); }
-    else if (d.wreset) { weights = null; render(); }
-    else if (d.evreset) { events.clear(); render(); }
+    else if (LAB && d.wreset) { weights = null; render(); }
+    else if (LAB && d.evreset) { events.clear(); render(); }
     else if (d.nav) { navId = d.nav; const y = window.scrollY; render(); window.scrollTo(0, y); }
     else if (d.cell) { const [i, k] = d.cell.split('|'); cellDrawer(i, k); }
     else if (d.inst) { $('results').hidden = true; instDrawer(d.inst); }
@@ -665,14 +675,14 @@ function wire() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('results').hidden = true; } });
   $('search').addEventListener('input', searchResults);
   document.addEventListener('input', e => { if (e.target.id === 'docQ') { docQ = e.target.value; const pos = e.target.selectionStart; render(); const el = $('docQ'); el.focus(); el.setSelectionRange(pos, pos); } });
-  document.addEventListener('submit', e => { if (e.target.dataset?.form) { e.preventDefault(); intelSubmit(e.target); } });
+  document.addEventListener('submit', e => { if (LAB && e.target.dataset?.form) { e.preventDefault(); intelSubmit(e.target); } });
   document.addEventListener('change', e => { const t = e.target, y = window.scrollY;
     if (t.id === 'docEnt') { docEnt = t.value; render(); }
-    else if (t.id === 'wsImport' && t.files?.[0]) wsImport(t.files[0]);
-    else if (t.dataset.ind) { const [mid, i] = t.dataset.ind.split(':'), m = mon(mid); if (t.value === m.indicators[+i].status) delete WS.indicators[t.dataset.ind]; else WS.indicators[t.dataset.ind] = t.value; wsSave(); render(); window.scrollTo(0, y); }
-    else if (t.dataset.event) { t.checked ? events.add(t.dataset.event) : events.delete(t.dataset.event); render(); window.scrollTo(0, y); }
-    else if (t.dataset.check) { t.checked ? checks.add(t.dataset.check) : checks.delete(t.dataset.check); } });
-  document.addEventListener('input', e => { const k = e.target.dataset?.weight; if (!k) return; weights[k] = +e.target.value; e.target.nextElementSibling.textContent = e.target.value;
+    else if (LAB && t.id === 'wsImport' && t.files?.[0]) wsImport(t.files[0]);
+    else if (LAB && t.dataset.ind) { const [mid, i] = t.dataset.ind.split(':'), m = mon(mid); if (t.value === m.indicators[+i].status) delete WS.indicators[t.dataset.ind]; else WS.indicators[t.dataset.ind] = t.value; wsSave(); render(); window.scrollTo(0, y); }
+    else if (LAB && t.dataset.event) { t.checked ? events.add(t.dataset.event) : events.delete(t.dataset.event); render(); window.scrollTo(0, y); }
+    else if (LAB && t.dataset.check) { t.checked ? checks.add(t.dataset.check) : checks.delete(t.dataset.check); } });
+  document.addEventListener('input', e => { const k = e.target.dataset?.weight; if (!LAB || !k) return; weights[k] = +e.target.value; e.target.nextElementSibling.textContent = e.target.value;
     const ds = ar(TL().decisions), d = ds.find(x => x.id === decId) || ds[0]; if (d) $('decResult').innerHTML = decisionResult(d); });
 }
 
@@ -692,7 +702,7 @@ async function init() {
     }
     const route = new URLSearchParams(location.search).get('view');
     if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents'].includes(route)) page=route;
-    wsLoad(); wire(); render();
+    if (LAB) wsLoad(); wire(); render();
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }
 init();
