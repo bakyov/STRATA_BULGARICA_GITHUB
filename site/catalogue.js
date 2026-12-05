@@ -60,7 +60,7 @@ async function search(id='') {
     if(g!==generation)return;
     const dateSort=$('sort').value==='date';
     result.sort((a,b)=>(dateSort?0:b.score-a.score)||dateKey(b.row.date)-dateKey(a.row.date)||a.row.id.localeCompare(b.row.id));
-    matches=result;page=0;$('status').textContent='Резултати: '+matches.length+' · Общо записи в каталога: '+manifest.count;render();
+    matches=result;page=0;$('status').textContent='Резултати: '+matches.length;render();
   } catch(e) {if(g===generation){matches=[];page=0;render();$('status').textContent='Каталогът не е зареден изцяло. Опитайте отново.';}}
 }
 async function init(){

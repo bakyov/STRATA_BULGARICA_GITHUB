@@ -53,8 +53,8 @@ jobs:
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
               await page.locator('.scope-home-heading').waitFor();
               assert.equal(await page.locator('.scope-map svg').count(),1);
-              assert.equal(await page.locator('.viz-area-list a').count(),6);
-              assert.ok(await page.locator('.viz-donut svg').count()>=2);
+              assert.ok(await page.locator('.external-value').count()>=7);
+              assert.ok(await page.locator('.viz-donut svg').count()>=1);
               assert.equal(await page.locator('.viz-mini-matrix a').count(),25);
               assert.ok(await page.locator('.viz-gauge svg').count());
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
@@ -98,7 +98,7 @@ jobs:
                   assert.ok(await row.locator('.viz-scale strong').count()===2,'Probability and impact labels');
                 }
                 if(route==='horizon'){
-                  assert.ok(await page.locator('.viz-donut svg').count());
+                  assert.ok(await page.locator('.external-line').count());
                   await page.locator('.viz-forecast-detail summary').first().click();
                   assert.ok(await page.locator('.native-forecast:visible').count());
                 }
@@ -142,14 +142,14 @@ jobs:
               const civil=page.locator('#strategic-agenda article').filter({has:page.locator('h3',{hasText:'Гражданско общество и гражданско пространство'})});
               await civil.locator('xpath=ancestor::details[1]/summary').click();
               await civil.locator('a[href="catalogue.html?topic=civil-society"]').click();
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо записи в каталога:'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               assert.ok((await page.locator('main').innerText()).includes('Тема: Гражданско общество'));
               await page.goto('http://127.0.0.1:8765/analyses.html?topic=energy',{waitUntil:'networkidle'});
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо анализи:'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               assert.ok(await page.locator('#rows article').count()>0);
               await page.goto('http://127.0.0.1:8765/catalogue.html',{waitUntil:'networkidle'});
               const catalogue=JSON.parse(fs.readFileSync('site/data/catalogue/index.json','utf8'));
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо записи в каталога:'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               assert.equal(await page.locator('#status').innerText(),'Резултати: '+catalogue.count+' · Общо записи в каталога: '+catalogue.count);
               assert.equal(await page.locator('#rows article').count(),Math.min(30,catalogue.count));
               const first=await page.locator('#rows article h3').first().innerText();
@@ -161,22 +161,22 @@ jobs:
                 assert.equal(await page.locator('#rows article h3').first().innerText(),first);
               }
               await page.goto('http://127.0.0.1:8765/'+direct,{waitUntil:'networkidle'});
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: 1 ·'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: 1'));
               assert.equal(await page.locator('#rows article').count(),1);
               assert.equal(await page.locator('#rows article h3').innerText(),first);
               await page.goto('http://127.0.0.1:8765/catalogue.html?entity=BGR',{waitUntil:'networkidle'});
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо записи в каталога:'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               const bg=catalogue.shards.filter(s=>s.entity==='BGR').reduce((n,s)=>n+s.count,0);
-              assert.ok((await page.locator('#status').innerText()).startsWith('Резултати: '+bg+' ·'));
+              assert.ok((await page.locator('#status').innerText()).startsWith('Резултати: '+bg));
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Catalogue mobile overflow');
               await page.goto('http://127.0.0.1:8765/analyses.html',{waitUntil:'networkidle'});
               const analyses=JSON.parse(fs.readFileSync('site/data/analyses/index.json','utf8'));
-              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо анализи:'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count));
               const full=analyses.entries.find(e=>e.availability==='analysis');
-              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Общо анализи:'));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
+              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
-              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Аналитичният текст е запазен'));}
+              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
               assert.deepEqual(errors,[]);
               await page.close();
             }
