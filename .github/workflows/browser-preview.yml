@@ -90,10 +90,22 @@ jobs:
                   assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
                   assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
                 }
+                if(['intel','decide','treaties'].includes(route)){
+                  const editable='main select, main textarea, main input[type="checkbox"], main input[type="range"], main input[type="file"], main form[data-form], main [data-achnew], main [data-wreset], main [data-evreset]';
+                  assert.equal(await page.locator(editable).count(),0,route+' must be read-only');
+                  assert.ok(!(await page.locator('main').innerText()).includes('Собствени наблюдения'),route+' must not expose local reports');
+                  if(route==='intel'){
+                    await page.locator('main [data-wsel]').first().click();
+                    assert.equal(await page.locator('main select, main [data-ind]').count(),0,'Indicators must remain read-only after selection');
+                  }
+                }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
                 await page.locator('#brand').click();
                 await page.locator('.approved-home').waitFor();
               }
+              await page.goto('http://127.0.0.1:8765/?view=intel&lab=1',{waitUntil:'networkidle'});
+              await page.locator('main h1').waitFor();
+              assert.equal(await page.locator('main select, main textarea, main form[data-form], main input[type="checkbox"]').count(),0,'Public URL cannot enable editing');
               await page.locator('.approved-nav [data-go="resources"]').count();
               await page.goto('http://127.0.0.1:8765/live.html',{waitUntil:'networkidle'});
               await page.locator('#entity option').first().waitFor({state:'attached'});
