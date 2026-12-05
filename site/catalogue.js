@@ -27,6 +27,7 @@ function render() {
     make('span',' · ',card);
     const direct=make('a','Постоянна препратка',card);
     direct.href='catalogue.html?entity='+encodeURIComponent(r.entity)+'&id='+encodeURIComponent(r.id);
+    if(r.kind!=='bibliography_metadata'){make('span',' · ',card);make('a','Свързани анализи →',card).href='analyses.html?evidence='+encodeURIComponent(r.id);}
   }
   $('page').textContent=matches.length?'Страница '+(page+1)+' / '+Math.ceil(matches.length/SIZE):'';
   $('prev').disabled=page===0; $('next').disabled=(page+1)*SIZE>=matches.length;
