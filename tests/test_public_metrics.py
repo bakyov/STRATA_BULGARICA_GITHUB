@@ -16,7 +16,7 @@ class PublicMetricsTest(unittest.TestCase):
                 self.assertIn('Прогноза',m['period'])
     def test_public_dashboard_no_internal_counters(self):
         s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
-        home=s[s.index('function overview() {'):s.index('function topicsPage()')]
+        home=s[s.index('function overview(){'):s.index('function topicsPage()')]
         for forbidden in ('activityChart(', 'riskParts(', 'forecastParts(', 'scenarioParts(', 'archiveCounts(', 'rows.length', 'sum(sp)'):
             self.assertNotIn(forbidden,home)
         self.assertIn('priorityDevelopments()',home)
@@ -26,13 +26,13 @@ class PublicMetricsTest(unittest.TestCase):
 
     def test_home_international_focus(self):
         s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
-        home=s[s.index('function overview() {'):s.index('function topicsPage()')]
+        home=s[s.index('function overview(){'):s.index('function topicsPage()')]
         self.assertIn('selected=priorityDevelopments()',home)
-        self.assertIn('directionBoard(rated,4)',home)
+        self.assertIn('directionBoard(rated,5)',home)
         self.assertIn('frontRiskTable(rated)',home)
-        self.assertIn('frontForecast(rated',home)
-        self.assertIn('empiricalScale()',home)
-        self.assertIn('D.catalogue_index?.unique_urls',s)
+        self.assertIn('frontForecast(current',home)
+        self.assertIn('premiumCorpus()',home)
+        self.assertIn('ci.unique_urls',s)
         for sector in ('demography','education','poverty','digital','gdp','road'):
             self.assertNotIn("card('"+sector+"')",home)
         self.assertIn("P.get('focus')==='priority'?priorityRisks()",s)
