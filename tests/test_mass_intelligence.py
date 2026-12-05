@@ -234,8 +234,12 @@ class MassTests(unittest.TestCase):
         r.cooldown[a]=time.monotonic()+120
         r.cooldown[b]=time.monotonic()+120
         self.assertEqual(r.candidates(),[])
-        with self.assertRaisesRegex(ValueError,'models_temporarily_unavailable'):
+        # Throttling pauses are waited out within the phase deadline, never turned into a run halt.
+        r.deadline=time.monotonic()+0.5
+        started=time.monotonic()
+        with self.assertRaises(m.Quota):
             r('p',{})
+        self.assertGreaterEqual(time.monotonic()-started,0.4)
 
     def test_router_releases_reservation_and_does_not_repeat_failed_model(self):
         r=m.Router('k',{},lambda:None,1000,models=['a:free'])
@@ -293,3 +297,89 @@ class MassTests(unittest.TestCase):
         self.assertEqual(m.follow('https://doi.org/10.1/x',{'doi.org','publisher.example'},set(),fetcher),'text of https://publisher.example/article')
 
 if __name__=='__main__':unittest.main()
+
+class ResilienceTests(unittest.TestCase):
+    def test_router_waits_for_cooldown_then_uses_model(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free'])
+        r.cooldown['a:free']=time.monotonic()+0.6
+        r.attempt=lambda model,prompt,payload,max_tokens:({'ok':1},model)
+        started=time.monotonic()
+        self.assertEqual(r('p',{}),({'ok':1},'a:free'))
+        self.assertGreaterEqual(time.monotonic()-started,0.5)
+
+    def test_permanently_failed_models_end_the_phase(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free'])
+        r.failures['a:free']=3
+        with self.assertRaisesRegex(ValueError,'models_exhausted'):
+            r('p',{})
+
+    def test_throttling_backs_off_progressively_and_resets(self):
+        import io
+        from urllib.error import HTTPError
+        def refuse(req,timeout=0):
+            raise HTTPError(req.full_url,429,'busy',{},io.BytesIO(b'{"error":{"message":"Provider returned error"}}'))
+        original=m.urlopen;m.urlopen=refuse
+        try:
+            r=m.Router('k',{},lambda:None,1000,run_limit=5,models=['a:free']);r.spacing=0
+            for _ in range(3):
+                with self.assertRaises(m.ModelFailure) as ctx:r.attempt('a:free','p',{},100)
+                self.assertTrue(ctx.exception.transient)
+        finally:m.urlopen=original
+        self.assertEqual(r.throttled['a:free'],3)
+        self.assertGreater(r.cooldown['a:free']-time.monotonic(),60)
+        self.assertEqual(r.failures['a:free'],0)
+
+    def test_transient_model_failure_is_retried_in_the_same_run(self):
+        rows=[{'url':'https://example.org/doc','title':'Doc'}]
+        state=m.sync(rows,{},1)
+        fetched=[]
+        class Flaky:
+            calls=0;run_limit=20
+            def __call__(self,prompt,payload):
+                self.calls+=1
+                if self.calls==1:raise ValueError('provider_http_429 Provider returned error')
+                return {'parts':[{'id':p['id'],'summary':'Резюме','facts':[],'entities':[],'topics':[]} for p in payload['parts']]},'fake'
+        stats=__import__('collections').Counter()
+        m.process_due(list(state.items()),Flaky(),{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u:fetched.append(u) or 'текст '*100,stats=stats)
+        r=next(iter(state.values()))
+        self.assertEqual(r['state'],'analysed')
+        self.assertEqual(r.get('attempts'),0)
+        self.assertEqual(len(fetched),1)
+        self.assertEqual(stats['requeued_transient'],1)
+
+    def test_persistent_throttling_does_not_escalate_document_penalty(self):
+        rows=[{'url':'https://example.org/doc','title':'Doc'}]
+        state=m.sync(rows,{},1)
+        class Busy:
+            calls=0;run_limit=20
+            def __call__(self,prompt,payload):
+                self.calls+=1;raise ValueError('provider_http_429 Provider returned error')
+        m.process_due(list(state.items()),Busy(),{}, {},{'example.org'},lambda:None,{},time.monotonic()+10,
+                      retriever=lambda u:'текст '*100)
+        r=next(iter(state.values()))
+        self.assertEqual(r['state'],'retry')
+        self.assertEqual(r.get('attempts',0),0)
+        self.assertLess(r['due']-time.time(),3700)
+
+    def test_div_based_pages_are_extracted(self):
+        html=('<html><body><nav>Меню</nav><div class="content"><div>'+'Министърът на външните работи заяви позицията на правителството. '*12+
+              '</div></div><script>var x="'+'z'*500+'";</script><footer>Контакти</footer></body></html>').encode()
+        text=m.extract(html,'text/html')
+        self.assertIn('Министърът',text)
+        self.assertNotIn('zzz',text)
+        self.assertNotIn('Контакти',text)
+        self.assertGreater(len(text),250)
+
+    def test_css_is_removed_from_titles(self):
+        self.assertEqual(m.clean_title(['.cls-1 { fill: #4b4b4b; } Media Advisory']),'Media Advisory')
+        self.assertEqual(m.clean_title(['Обикновено заглавие']),'Обикновено заглавие')
+
+    def test_idn_hosts_are_ascii(self):
+        self.assertTrue(m.iri('https://пример.бг/път').isascii())
+
+    def test_collector_urls_are_ascii(self):
+        import strata
+        self.assertEqual(strata.ascii_url('https://example.org/a'),'https://example.org/a')
+        u=strata.ascii_url('https://petra.gov.jo/ar/news/عجلون')
+        self.assertTrue(u.isascii());self.assertTrue(u.startswith('https://petra.gov.jo/ar/news/%'))
