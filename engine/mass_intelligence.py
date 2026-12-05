@@ -19,7 +19,7 @@ from source_coverage import coverage
 from source_priority import prioritise
 METHOD='mass/1'
 # Raised when a fix makes earlier transient failures worth one immediate retry.
-RETRY_REVISION=1
+RETRY_REVISION=2
 DAY=86400
 CHUNK=6000
 BATCH=1
@@ -259,7 +259,7 @@ class Router:
         self.models=list(models or ['openrouter/free']);self.failures=collections.Counter();self.remaining=remaining
         self.successes=0;self.errors=collections.Counter();self.cooldown={}
         # Requests run concurrently; dispatch, quota reservation and counters are serialised.
-        self.lock=threading.RLock()
+        self.lock=threading.RLock();self.spacing=3.2
     def candidates(self):
         with self.lock:
             now=time.monotonic()
@@ -287,7 +287,7 @@ class Router:
             if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd or stat['cost_usd']>0:raise Quota()
             if self.remaining is not None and self.remaining<=0:raise Quota()
             # At most one dispatch every 3.2 s (under 20 per minute) across all workers.
-            time.sleep(max(0,3.2-(time.monotonic()-self.last)))
+            time.sleep(max(0,self.spacing-(time.monotonic()-self.last)))
             self.last=time.monotonic()
             # Reserve before dispatch, including failed or interrupted requests.
             self.calls+=1;stat['requests']+=1;self.save()
@@ -295,7 +295,10 @@ class Router:
         body={'model':model,'messages':[{'role':'system','content':prompt},
             {'role':'user','content':json.dumps(payload,ensure_ascii=False)}],
             'max_tokens':max_tokens,'temperature':0.2,'response_format':{'type':'json_object'},
-            'provider':{'max_price':{'prompt':0,'completion':0},'require_parameters':True}}
+            # Zero price is enforced by max_price and the cost check below. require_parameters is off:
+            # free endpoints often omit response_format, and requiring it returned 404 "No endpoints found".
+            # The answer is parsed leniently and validated against the source text either way.
+            'provider':{'max_price':{'prompt':0,'completion':0},'require_parameters':False}}
         if model in REASONING:body['reasoning']={'effort':'low','exclude':True}
         req=Request('https://openrouter.ai/api/v1/chat/completions',
             data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
@@ -308,7 +311,9 @@ class Router:
                 if exc.code==402 or (exc.code==429 and re.search(r'per[- ]day|daily|free-models-per',detail,re.I)):
                     self.errors['quota_http_'+str(exc.code)]+=1;self.remaining=0;raise Quota() from None
                 self.errors['provider_http_'+str(exc.code)]+=1
-                if exc.code in (404,429):self.cooldown[model]=time.monotonic()+(120 if exc.code==429 else 3600)
+                if exc.code==429:self.cooldown[model]=time.monotonic()+120
+                # A missing model rests for an hour; a routing mismatch only briefly.
+                elif exc.code==404:self.cooldown[model]=time.monotonic()+(300 if re.search(r'parameters|endpoints',detail,re.I) else 3600)
             raise ModelFailure('provider_http_'+str(exc.code)+(' '+detail[:120] if detail else '')) from None
         except (TimeoutError,OSError) as exc:
             with self.lock:self.errors['network']+=1
