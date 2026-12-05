@@ -16,8 +16,13 @@ on:
       mode:
         description: Operation
         type: choice
-        options: [build, collect, full, task, packet, import-analysis, import-knowledge]
+        options: [build, collect, full, mass, task, packet, import-analysis, import-knowledge]
         default: build
+      chain:
+        description: Internal counter for continued mass analysis runs
+        type: string
+        required: false
+        default: '0'
       entity:
         description: ISO3 code for task (e.g. UKR)
         type: string
@@ -45,6 +50,7 @@ jobs:
     timeout-minutes: 50
     permissions:
       contents: write
+      actions: write
     outputs:
       publish: ${{ steps.mode.outputs.publish }}
       manifest_hash: ${{ steps.revision.outputs.manifest_hash }}
@@ -68,18 +74,22 @@ jobs:
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
       - name: Run cloud engine
-        if: ${{ steps.mode.outputs.mode != 'mass' }}
         env:
           STRATA_DATA: ${{ runner.temp }}/strata-runtime
-          MODE: ${{ steps.mode.outputs.mode }}
+          # A mass run also collects, so a continued run never displaces collection.
+          MODE: ${{ steps.mode.outputs.mode == 'mass' && 'collect' || steps.mode.outputs.mode }}
           ENTITY: ${{ inputs.entity }}
           QUESTION: ${{ inputs.question }}
           JOB: ${{ inputs.job }}
           INPUT_FILE: ${{ inputs.file }}
         run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
       - name: Mass document intelligence (free only)
+        id: mass
         if: steps.mode.outputs.publish == 'true'
         env:
+          # Long budget only in mass mode; other modes keep a short bounded pass.
+          STRATA_MASS_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '1320' || '360' }}
+          STRATA_MASS_RUN_REQUESTS: ${{ steps.mode.outputs.mode == 'mass' && '300' || '9' }}
           STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'mass' || github.event_name == 'push' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_FREE_RPD: ${{ vars.STRATA_MASS_FREE_RPD || '1000' }}
@@ -106,6 +116,12 @@ jobs:
             git pull --rebase origin "${{ github.event.repository.default_branch }}"
             git push
           fi
+      - name: Continue mass analysis while free quota and due work remain
+        if: steps.mass.outputs.continue == 'true' && fromJSON(inputs.chain || '0') < 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain || '0' }}
+        run: gh workflow run cloud.yml --ref "${{ github.event.repository.default_branch }}" -f mode=mass -f chain=$((CHAIN+1))
       - name: Export requested analysis packet
         if: steps.mode.outputs.publish == 'false'
         uses: actions/upload-artifact@v4
