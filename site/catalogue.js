@@ -22,7 +22,7 @@ function render() {
     const card=make('article','',$('rows')); card.className='doc obs-doc';
     make('small',[manifest.entities[r.entity],manifest.categories[r.category],r.date||'без дата',r.source].join(' · '),card);
     make('h3',r.title,card);
-    make('p','Метаданни · пълният текст е при издателя, ако е достъпен.',card);
+    make('p','Библиографски сведения. Пълният текст, ако е достъпен, се намира при първоизточника.',card);
     const a=make('a','Оригинален източник ↗',card);
     try {const u=new URL(r.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}
     make('span',' · ',card);
@@ -30,7 +30,7 @@ function render() {
     direct.href='catalogue.html?entity='+encodeURIComponent(r.entity)+'&id='+encodeURIComponent(r.id);
     if(r.kind!=='bibliography_metadata'){make('span',' · ',card);make('a','Свързани анализи →',card).href='analyses.html?evidence='+encodeURIComponent(r.id);}
   }
-  $('page').textContent=matches.length?'Страница '+(page+1)+' / '+Math.ceil(matches.length/SIZE):'';
+  $('page').textContent=matches.length?'Страница '+(page+1)+' от '+Math.ceil(matches.length/SIZE):'';
   $('prev').disabled=page===0; $('next').disabled=(page+1)*SIZE>=matches.length;
 }
 async function search(id='') {
@@ -60,7 +60,7 @@ async function search(id='') {
     if(g!==generation)return;
     const dateSort=$('sort').value==='date';
     result.sort((a,b)=>(dateSort?0:b.score-a.score)||dateKey(b.row.date)-dateKey(a.row.date)||a.row.id.localeCompare(b.row.id));
-    matches=result;page=0;$('status').textContent=matches.length+' резултата · '+manifest.count+' индексирани записа общо';render();
+    matches=result;page=0;$('status').textContent='Резултати: '+matches.length+' · Общо записи в каталога: '+manifest.count;render();
   } catch(e) {if(g===generation){matches=[];page=0;render();$('status').textContent='Каталогът не е зареден изцяло. Опитайте отново.';}}
 }
 async function init(){
@@ -70,7 +70,7 @@ async function init(){
     const cfg=await fetchJSON('strategic-topics.json',true);
     strategicTopic=cfg.topics.find(t=>t.id===params.get('topic'));
     if(!strategicTopic)throw Error('unknown topic');
-    const heading=document.createElement('p');heading.textContent='Тема: '+strategicTopic.title+' · съвпадения по ключови думи, не съдържателна проверка.';
+    const heading=document.createElement('p');heading.textContent='Тема: '+strategicTopic.title+' · Подборът е по ключови думи; относимостта подлежи на проверка.';
     $('filters').before(heading);const clear=document.createElement('a');clear.href='catalogue.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
   }
   if(manifest.schema!=='strata.catalogue/1')throw Error('schema');
