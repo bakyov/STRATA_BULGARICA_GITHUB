@@ -83,6 +83,9 @@ jobs:
           JOB: ${{ inputs.job }}
           INPUT_FILE: ${{ inputs.file }}
         run: python engine/github_cloud.py "$MODE" --entity "$ENTITY" --question "$QUESTION" --job "$JOB" --file "$INPUT_FILE"
+      - name: PDF text extraction tool
+        if: steps.mode.outputs.publish == 'true'
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
       - name: Mass document intelligence (free only)
         id: mass
         if: steps.mode.outputs.publish == 'true'

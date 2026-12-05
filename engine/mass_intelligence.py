@@ -170,7 +170,7 @@ def free_text_models(key,fetcher=None):
         family=next((i for i,f in enumerate(FAMILIES) if f in ident.lower()),len(FAMILIES))
         ranked.append((family==len(FAMILIES),reasoning,not structured,family,-min(context,262144),ident))
     models=[r[-1] for r in sorted(ranked)]
-    return (models[:8] or [])+['openrouter/free']
+    return (models[:12] or [])+['openrouter/free']
 
 def free_quota(key,fetcher=None):
     """Daily free-model allowance reported by OpenRouter for this key, if exposed."""
@@ -198,10 +198,16 @@ class Router:
     def __init__(self,key,ledger,save,rpd,run_limit=12,models=None,remaining=None):
         self.key=key;self.ledger=ledger;self.save=save;self.rpd=rpd;self.run_limit=run_limit;self.calls=0;self.last=0
         self.models=list(models or ['openrouter/free']);self.failures=collections.Counter();self.remaining=remaining
-        self.successes=0;self.errors=collections.Counter()
+        self.successes=0;self.errors=collections.Counter();self.cooldown={}
     def candidates(self):
-        live=[m for m in self.models if self.failures[m]<3]
-        return live or ['openrouter/free']
+        now=time.monotonic()
+        live=[m for m in self.models if self.failures[m]<3 and self.cooldown.get(m,0)<=now]
+        if live:return live
+        # Every model is cooling down: wait for the earliest, bounded, instead of spending quota on refusals.
+        waiting=[(self.cooldown.get(m,0),m) for m in self.models if self.failures[m]<3]
+        if waiting:
+            until,m=min(waiting);time.sleep(max(0,min(120,until-now)));return [m]
+        return ['openrouter/free']
     def __call__(self,prompt,payload,max_tokens=3000):
         last=None;tried=[]
         for _ in range(2):
@@ -235,6 +241,7 @@ class Router:
             if exc.code==402 or (exc.code==429 and re.search(r'per[- ]day|daily|free-models-per',detail,re.I)):
                 self.errors['quota_http_'+str(exc.code)]+=1;raise Quota() from None
             self.errors['provider_http_'+str(exc.code)]+=1
+            if exc.code in (404,429):self.cooldown[model]=time.monotonic()+(120 if exc.code==429 else 3600)
             raise ModelFailure('provider_http_'+str(exc.code)+(' '+detail[:120] if detail else '')) from None
         except (TimeoutError,OSError) as exc:
             self.errors['network']+=1;raise ModelFailure('network '+type(exc).__name__) from None
@@ -256,6 +263,7 @@ class Router:
         except ValueError as exc:
             self.errors[str(exc)]+=1;raise ModelFailure(str(exc)+' '+used) from None
         self.failures[model]=0;self.successes+=1
+        if model in self.models:self.models.remove(model);self.models.insert(0,model)
         return parsed,used
 
 class ModelFailure(Exception):pass
