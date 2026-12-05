@@ -93,6 +93,7 @@ jobs:
           # Long budget only in mass mode; other modes keep a short bounded pass.
           STRATA_MASS_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '1320' || '360' }}
           STRATA_MASS_RUN_REQUESTS: ${{ steps.mode.outputs.mode == 'mass' && '300' || '9' }}
+          STRATA_MASS_VALIDATE_HOSTS: ${{ steps.mode.outputs.mode == 'mass' && '80' || '15' }}
           # Concurrent documents; dispatch stays under 20 requests per minute across all workers.
           STRATA_MASS_WORKERS: ${{ steps.mode.outputs.mode == 'mass' && '6' || '2' }}
           STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'mass' || github.event_name == 'push' }}
