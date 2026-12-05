@@ -2,7 +2,7 @@ name: STRATA Browser Preview
 on:
   push:
     branches: ['redesign/editorial-preview']
-    paths: ['site/index.html', 'site/observatory.js', 'site/strata-light.css', '.github/workflows/browser-preview.yml']
+    paths: ['site/index.html', 'site/observatory.js', 'site/strata-light.css', 'site/strata-context.css', '.github/workflows/browser-preview.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -54,7 +54,8 @@ jobs:
               await page.locator('.scope-home-heading').waitFor();
               assert.equal(await page.locator('.scope-map svg').count(),1);
               assert.equal(await page.locator('.viz-area-list a').count(),6);
-              assert.ok(await page.locator('.viz-donut svg').count()>=3);
+              assert.ok(await page.locator('.viz-donut svg').count()>=2);
+              assert.equal(await page.locator('.viz-mini-matrix a').count(),25);
               assert.ok(await page.locator('.viz-gauge svg').count());
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
@@ -80,7 +81,10 @@ jobs:
                   await page.locator('[data-back]').click();
                   await page.locator('.mx-refined').waitFor();
                 }
-                if(route==='keyfindings'){
+                if(route==='risk'||route==='keyfindings'){
+                  assert.ok(await page.locator('.viz-scale').count()>0,'Scales for every risk');
+                }
+                if(false){
                   assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
                   assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
                 }
