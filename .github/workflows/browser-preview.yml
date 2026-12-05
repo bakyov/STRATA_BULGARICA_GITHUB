@@ -33,6 +33,7 @@ jobs:
               print(build(c,json.loads(Path('vps/registry.json').read_text()),'site/data/catalogue'))
               print(build_analyses(c,json.loads(Path('vps/registry.json').read_text()),'site/data/analyses'))
           PY
+          node --check site/observatory.js
           node --check site/catalogue.js
           node --check site/analyses.js
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/strata-http.log 2>&1 &
@@ -50,17 +51,18 @@ jobs:
               page.on('console', m => {if(m.type()==='error') errors.push(m.text());});
               await page.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
-              await page.locator('.dashboard-grid').waitFor();
-              assert.equal(await page.locator('.dashboard-map svg').count(),1);
-              assert.equal(await page.locator('.dashboard-matrix td').count(),25);
-              assert.ok(await page.locator('.dashboard-index .dashboard-ring').count());
+              await page.locator('.scope-home-heading').waitFor();
+              assert.equal(await page.locator('.scope-map svg').count(),1);
+              assert.equal(await page.locator('.scope-domain').count(),6);
+              assert.equal(await page.locator('.scope-direction-list a').count(),12);
+              assert.ok(await page.locator('.scope-zone-list a').count()>=6);
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
               for(const route of ['risk','intel','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
-                await page.locator('main [data-go="'+route+'"], #nav [data-go="'+route+'"]').first().click();
+                await page.goto('http://127.0.0.1:8765/?view='+route,{waitUntil:'networkidle'});
                 await page.locator('main h1').waitFor();
                 assert.ok(await page.locator('#nav button').count()>=10,'One consistent navigation');
-                assert.ok(!(await page.locator('.dashboard-grid').count()),route+' did not navigate');
+                assert.ok(!(await page.locator('.scope-home-heading').count()),route+' did not navigate');
                 if(route==='risk'||route==='riskmatrix'){
                   const mx=page.locator('.mx-refined');
                   assert.equal(await mx.locator('.mx-legend > div').count(),3,'Three visible risk categories');
@@ -95,8 +97,15 @@ jobs:
                 }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
                 await page.locator('#brand').click();
-                await page.locator('.dashboard-grid').waitFor();
+                await page.locator('.scope-home-heading').waitFor();
               }
+              await page.goto('http://127.0.0.1:8765/?view=topics',{waitUntil:'networkidle'});
+              assert.equal(await page.locator('.scope-topic').count(),25);
+              await page.goto('http://127.0.0.1:8765/?view=topic&topic=civil-society',{waitUntil:'networkidle'});
+              assert.ok(await page.locator('.scope-question-panel').count());
+              assert.ok(await page.locator('a[href="catalogue.html?topic=civil-society"]').count());
+              await page.goto('http://127.0.0.1:8765/?view=zones',{waitUntil:'networkidle'});
+              assert.ok(await page.locator('.scope-country').count()>=195);
               await page.goto('http://127.0.0.1:8765/?view=intel&lab=1',{waitUntil:'networkidle'});
               await page.locator('main h1').waitFor();
               assert.equal(await page.locator('main select, main textarea, main form[data-form], main input[type="checkbox"]').count(),0,'Public URL cannot enable editing');
