@@ -146,4 +146,9 @@ class MassTests(unittest.TestCase):
         self.assertIn('eur-lex.europa.eu',data['hosts'])
         self.assertEqual(data['hosts'],sorted(set(data['hosts'])))
 
+    def test_cooldown_skips_throttled_model(self):
+        r=m.Router('k',{},lambda:None,1000,models=['a:free','b:free'])
+        r.cooldown['a:free']=time.monotonic()+100
+        self.assertEqual(r.candidates(),['b:free'])
+
 if __name__=='__main__':unittest.main()
