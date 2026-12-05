@@ -78,13 +78,15 @@ def main():
     from public_catalogue import build as build_catalogue
     with sqlite3.connect(source) as db:
         catalogue = build_catalogue(db, json.loads((ROOT/'vps/registry.json').read_text(encoding='utf-8')), ROOT/'site/data/catalogue')
+        from public_analyses import build as build_analyses
+        analyses = build_analyses(db, json.loads((ROOT/'vps/registry.json').read_text(encoding='utf-8')), ROOT/'site/data/analyses')
     run('engine/preflight.py',env=env)
     checkpoint(source,STATE)
     live=json.loads((ROOT/'site/data/vps-live.json').read_text(encoding='utf-8'))
     with sqlite3.connect(STATE) as c:
         stats=dict(c.execute('SELECT status,count(*) FROM sources GROUP BY status'));items=c.execute('SELECT count(*) FROM items').fetchone()[0]
         progress,visible=analytical_progress(c,live)
-    info={'analytical_progress':progress,'snapshot_visible_progress':visible,'public_catalogue':catalogue,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review.'}
+    info={'analytical_progress':progress,'snapshot_visible_progress':visible,'public_catalogue':catalogue,'public_analyses':analyses,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review.'}
     (ROOT/'site/data/github-status.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
     print(info)
 if __name__=='__main__':main()

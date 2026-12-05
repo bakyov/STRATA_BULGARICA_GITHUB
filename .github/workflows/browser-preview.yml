@@ -31,10 +31,13 @@ jobs:
           from pathlib import Path
           sys.path.insert(0,'engine')
           from public_catalogue import build
+          from public_analyses import build as build_analyses
           with sqlite3.connect('file:github-state/strata.sqlite?mode=ro',uri=True) as c:
               print(build(c,json.loads(Path('vps/registry.json').read_text()),'site/data/catalogue'))
+              print(build_analyses(c,json.loads(Path('vps/registry.json').read_text()),'site/data/analyses'))
           PY
           node --check site/catalogue.js
+          node --check site/analyses.js
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/strata-http.log 2>&1 &
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
@@ -119,6 +122,11 @@ jobs:
               const bg=catalogue.shards.filter(s=>s.entity==='BGR').reduce((n,s)=>n+s.count,0);
               assert.ok((await page.locator('#status').innerText()).startsWith(bg+' резултата'));
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Catalogue mobile overflow');
+              await page.goto('http://127.0.0.1:8765/analyses.html',{waitUntil:'networkidle'});
+              const analyses=JSON.parse(fs.readFileSync('site/data/analyses/index.json','utf8'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('анализа ·'));
+              assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count));
+              if(analyses.count){await page.locator('#rows article a').first().click();await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);}
               assert.deepEqual(errors,[]);
               await page.close();
             }
