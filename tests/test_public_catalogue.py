@@ -33,3 +33,32 @@ class PublicCatalogueTests(unittest.TestCase):
             cat.build(c,reg,d)
             self.assertEqual(len(list(Path(d).glob('*.json'))),4)
             self.assertEqual(json.loads((Path(d)/'index.json').read_text())['count'],600)
+
+    def test_committed_checkpoint_roundtrip(self):
+        root = Path(__file__).resolve().parents[1]
+        db = root / 'github-state/strata.sqlite'
+        if not db.exists():
+            self.skipTest('no committed checkpoint')
+        reg = json.loads((root/'vps/registry.json').read_text(encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as d, sqlite3.connect(db.resolve().as_uri()+'?mode=ro', uri=True) as c:
+            stats = cat.build(c,reg,d)
+            m = json.loads((Path(d)/'index.json').read_text())
+            self.assertGreater(m['count'],0)
+            self.assertEqual(stats['indexed_records']+stats['excluded_records'],c.execute('SELECT count(*) FROM items').fetchone()[0])
+            self.assertEqual(sum(s['count'] for s in m['shards']),m['count'])
+            ids = set()
+            for s in m['shards']:
+                data = (Path(d)/s['file']).read_bytes()
+                import hashlib
+                self.assertIn(hashlib.sha256(data).hexdigest(),s['file'])
+                rows = json.loads(data)
+                self.assertEqual(len(rows),s['count'])
+                self.assertTrue(all(x['entity']==s['entity'] and x['content_status']=='metadata_only' for x in rows))
+                self.assertEqual(rows[0]['id'],s['first'])
+                self.assertEqual(rows[-1]['id'],s['last'])
+                for row in rows:
+                    self.assertNotIn(row['id'],ids)
+                    ids.add(row['id'])
+                    self.assertEqual(c.execute('SELECT url,title FROM items WHERE id=?',(row['id'],)).fetchone(),(row['url'],row['title']))
+            self.assertEqual(len(ids),m['count'])
+            print('Catalogue checkpoint counts:', stats)
