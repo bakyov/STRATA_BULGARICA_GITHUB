@@ -12,7 +12,7 @@ def prioritise(due, registry, now):
     for key, record in due:
         meta=record['meta']
         codes=sorted(set(meta.get('entities',[])))
-        lane=min(codes,key=lambda c:(len(lanes[c]),c)) if codes else 'unclassified'
+        lane=min(codes,key=lambda c:(len(lanes.get(c,())),c)) if codes else 'unclassified'
         age=max(0,(now-record.get('first_seen',now))/DAY)
         tier=max(({'A':2,'B':1}.get(entities.get(c,{}).get('tier'),0) for c in codes),default=0)
         weight=max((WEIGHTS.get(c,2) for c in meta.get('categories',[])),default=2)
@@ -24,7 +24,7 @@ def prioritise(due, registry, now):
             except (ValueError,TypeError):pass
         score=weight+tier+recency+age/7
         lanes[lane].append((-score,record.get('last_attempt',0),key,record))
-    queues={c:deque(sorted(rows,key=lambda x:x[:3])) for c,rows in lanes.items()}
+    queues={c:deque(sorted(rows,key=lambda x:x[:3])) for c,rows in lanes.items() if rows}
     # Oldest neglected lane first; every nonempty lane gets a turn.
     result=[]
     while queues:
