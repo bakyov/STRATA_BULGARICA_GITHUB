@@ -193,7 +193,8 @@
       "source_ids": [
         "rulelaw",
         "execution",
-        "sdg"
+        "sdg",
+        "fra"
       ],
       "monitors": []
     },
@@ -254,7 +255,9 @@
       "source_ids": [
         "execution",
         "rulelaw",
-        "semester"
+        "semester",
+        "nato",
+        "oecd"
       ],
       "monitors": []
     },
@@ -325,7 +328,8 @@
         "civic",
         "civicinput",
         "execution",
-        "consult"
+        "consult",
+        "fra"
       ],
       "monitors": []
     },
@@ -769,7 +773,9 @@
         "legal",
         "financial"
       ],
-      "source_ids": [],
+      "source_ids": [
+        "nato"
+      ],
       "monitors": [
         "ukraine-talks",
         "black-sea"
@@ -971,6 +977,16 @@
       "name": "Европейска комисия — България и еврото",
       "url": "https://economy-finance.ec.europa.eu/euro/eu-countries-and-euro/bulgaria-and-euro_en",
       "type": "institutional"
+    },
+    "fra": {
+      "name": "Агенция на ЕС за основните права — гражданско пространство",
+      "url": "https://fra.europa.eu/en/publication/2026/civic-space-update",
+      "type": "institutional"
+    },
+    "nato": {
+      "name": "НАТО — отбранителни разходи и ангажименти",
+      "url": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment",
+      "type": "international"
     }
   }
 }
