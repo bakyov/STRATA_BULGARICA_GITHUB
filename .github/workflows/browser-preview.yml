@@ -26,6 +26,15 @@ jobs:
       - name: Browser navigation and screenshots
         run: |
           mkdir -p preview
+          python3 - <<'PY'
+          import json, sqlite3, sys
+          from pathlib import Path
+          sys.path.insert(0,'engine')
+          from public_catalogue import build
+          with sqlite3.connect('file:github-state/strata.sqlite?mode=ro',uri=True) as c:
+              print(build(c,json.loads(Path('vps/registry.json').read_text()),'site/data/catalogue'))
+          PY
+          node --check site/catalogue.js
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/strata-http.log 2>&1 &
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
@@ -88,6 +97,28 @@ jobs:
               assert.deepEqual(await page.locator('#nav a').allTextContents(),['Начало','Анализи','Сценарии','Ресурси','За проекта']);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Monitoring page mobile overflow');
               await page.screenshot({path:'preview/live-'+viewport.width+'.png',fullPage:true});
+              await page.goto('http://127.0.0.1:8765/catalogue.html',{waitUntil:'networkidle'});
+              const catalogue=JSON.parse(fs.readFileSync('site/data/catalogue/index.json','utf8'));
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('индексирани записа общо'));
+              assert.equal(await page.locator('#status').innerText(),catalogue.count+' резултата · '+catalogue.count+' индексирани записа общо');
+              assert.equal(await page.locator('#rows article').count(),Math.min(30,catalogue.count));
+              const first=await page.locator('#rows article h3').first().innerText();
+              const direct=await page.locator('#rows article a').nth(1).getAttribute('href');
+              if(catalogue.count>30){
+                await page.locator('#next').click();
+                assert.ok((await page.locator('#page').innerText()).startsWith('Страница 2'));
+                await page.locator('#prev').click();
+                assert.equal(await page.locator('#rows article h3').first().innerText(),first);
+              }
+              await page.goto('http://127.0.0.1:8765/'+direct,{waitUntil:'networkidle'});
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('1 резултата'));
+              assert.equal(await page.locator('#rows article').count(),1);
+              assert.equal(await page.locator('#rows article h3').innerText(),first);
+              await page.goto('http://127.0.0.1:8765/catalogue.html?entity=BGR',{waitUntil:'networkidle'});
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('индексирани записа общо'));
+              const bg=catalogue.shards.filter(s=>s.entity==='BGR').reduce((n,s)=>n+s.count,0);
+              assert.ok((await page.locator('#status').innerText()).startsWith(bg+' резултата'));
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Catalogue mobile overflow');
               assert.deepEqual(errors,[]);
               await page.close();
             }

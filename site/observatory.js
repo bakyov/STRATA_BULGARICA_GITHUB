@@ -569,7 +569,7 @@ const docCard = d => `<article class="doc obs-doc"><small>${E(d.issuer)} · ${d.
 function documentsPage() {
   const q = norm(docQ);
   const rows = docs().filter(d => (docEnt === 'ALL' || ar(d.scope).includes(docEnt)) && (!q || norm([d.title, d.issuer, d.summary, d.status].join(' ')).includes(q)));
-  return `${title('Документална база', 'Официални документи', 'Подбрани официални документи с резюме, статус и ограничения. Пълните текстове са при издателя.')}${statusStrip()}
+  return `${title('Документална база', 'Официални документи', 'Подбрани официални документи с резюме, статус и ограничения. Пълните текстове са при издателя.')}${statusStrip()}${$('observatoryData') ? '' : '<p><a href="catalogue.html">Всички индексирани институционални документи →</a></p>'}
   <div class="row obs-filters"><label>Търсене <input id="docQ" type="search" value="${E(docQ)}" placeholder="заглавие, издател, съдържание"></label><label>Субект <select id="docEnt"><option value="ALL">Всички</option>${Object.keys(entities()).map(k => `<option value="${E(k)}" ${k === docEnt ? 'selected' : ''}>${E(name(k))}</option>`).join('')}</select></label><strong>${rows.length} документа</strong></div>
   <div class="obs-docs">${rows.map(docCard).join('') || empty('Няма документи по зададените условия.')}</div>`;
 }
@@ -613,6 +613,7 @@ function searchResults() {
     ...briefs().filter(b => norm(b.title + ' ' + b.fact?.text).includes(q)).map(b => [`data-brief="${E(b.id)}"`, b.title, 'Аналитична справка']),
     ...docs().filter(d => norm(d.title + ' ' + d.issuer).includes(q)).slice(0, 8).map(d => [`data-doc="${E(d.id)}"`, d.title, d.issuer])];
   box.innerHTML = hits.slice(0, 16).map(([a, t, s]) => `<button ${a}>${E(t)}<small>${E(s)}</small></button>`).join('') || '<p class="muted">Няма резултати.</p>';
+  if (!$('observatoryData')) box.insertAdjacentHTML('beforeend', `<p><a href="catalogue.html?q=${encodeURIComponent($('search').value.trim())}">Търси в пълния институционален каталог →</a></p>`);
   box.hidden = false;
 }
 function drawer(t, html) { returnFocus = document.activeElement; $('drawerTitle').textContent = t; $('drawerBody').innerHTML = html; $('drawer').hidden = false; $('shade').hidden = false; $('close').focus(); }
