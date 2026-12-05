@@ -1,6 +1,7 @@
 'use strict';
 (() => {
 const $ = id => document.getElementById(id);
+let strategicTopic=null;
 const norm = v => String(v ?? '').toLocaleLowerCase('bg').normalize('NFC');
 const words = v => norm(v).match(/[\p{L}\p{N}]+/gu) || [];
 const aliases = [['българия','bulgaria','bgr'],['турция','turkey','türkiye','tur'],['китай','china','chn'],['русия','russia','rus'],['газ','gas'],['черноморска','черно','black sea'],['сигурност','security']];
@@ -34,7 +35,7 @@ function render() {
 }
 async function search(id='') {
   const g=++generation, entity=$('entity').value, category=$('category').value, year=$('year').value, source=norm($('source').value.trim()), q=terms($('q').value);
-  $('analysisSearch').href='analyses.html?'+new URLSearchParams({q:$('q').value,entity}).toString();
+  $('analysisSearch').href='analyses.html?'+new URLSearchParams({q:$('q').value,entity,...(strategicTopic?{topic:strategicTopic.id}:{})}).toString();
   const shards=manifest.shards.filter(s=>(!entity||s.entity===entity)&&(!id||(s.first<=id&&id<=s.last)));
   let cursor=0; const result=[];
   $('status').textContent='Търсене…'; $('rows').replaceChildren();$('prev').disabled=$('next').disabled=true;
@@ -49,6 +50,7 @@ async function search(id='') {
           if((id&&row.id!==id)||(category&&row.category!==category)||(year&&String(new Date(row.date).getUTCFullYear())!==year)||(source&&!norm(row.source).includes(source)))continue;
           const title=norm(row.title), hay=norm([row.title,row.source,row.entity,manifest.entities[row.entity],manifest.categories[row.category]].join(' '));
           if(!q.every(a=>a.some(w=>hay.includes(w))))continue;
+          if(strategicTopic&&!strategicTopic.terms.some(t=>hay.includes(norm(t))))continue;
           const score=q.reduce((n,a)=>n+(a.some(w=>title.includes(w))?2:1),0);
           result.push({row,score});
         }
@@ -64,6 +66,13 @@ async function search(id='') {
 async function init(){
  try{
   manifest=await fetchJSON('data/catalogue/index.json',true);
+  if(params.get('topic')){
+    const cfg=await fetchJSON('strategic-topics.json',true);
+    strategicTopic=cfg.topics.find(t=>t.id===params.get('topic'));
+    if(!strategicTopic)throw Error('unknown topic');
+    const heading=document.createElement('p');heading.textContent='Тема: '+strategicTopic.title+' · съвпадения по ключови думи, не съдържателна проверка.';
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='catalogue.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   if(manifest.schema!=='strata.catalogue/1')throw Error('schema');
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   for(const [id,label] of Object.entries(manifest.categories))make('option',label,$('category')).value=id;
