@@ -34,6 +34,23 @@ class PublicCatalogueTests(unittest.TestCase):
             self.assertEqual(len(list(Path(d).glob('*.json'))),4)
             self.assertEqual(json.loads((Path(d)/'index.json').read_text())['count'],600)
 
+    def test_registered_media_and_research_metadata_only(self):
+        with tempfile.TemporaryDirectory() as d, sqlite3.connect(':memory:') as c:
+            c.execute('CREATE TABLE items(id,entity,category,url,title,published,kind)')
+            reg={'entities':{'BGR':{'name':'България'}},'categories':{'media':'Медии','doctrine':'Наука','persons':'Лица'},
+                 'sources':[{'entity':'BGR','category':'media','url':'https://news.example'},{'entity':'BGR','category':'doctrine','url':'https://research.example'}]}
+            c.executemany('INSERT INTO items VALUES(?,?,?,?,?,?,?)',[
+                ('a'*24,'BGR','media','https://news.example/article','News',None,'feed'),
+                ('b'*24,'BGR','doctrine','https://research.example/paper','Paper',None,'link'),
+                ('c'*24,'BGR','media','https://unregistered.example/private','Private',None,'link'),
+                ('d'*24,'BGR','persons','https://news.example/person','Person',None,'link')])
+            stats=cat.build(c,reg,d)
+            m=json.loads((Path(d)/'index.json').read_text())
+            rows=[x for s in m['shards'] for x in json.loads((Path(d)/s['file']).read_text())]
+            self.assertEqual(stats['indexed_records'],2)
+            self.assertEqual({x['source_class'] for x in rows},{'media','research'})
+            self.assertTrue(all(x['content_status']=='metadata_only' for x in rows))
+
     def test_committed_checkpoint_roundtrip(self):
         root = Path(__file__).resolve().parents[1]
         db = root / 'github-state/strata.sqlite'
