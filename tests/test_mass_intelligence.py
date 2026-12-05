@@ -49,11 +49,13 @@ class MassTests(unittest.TestCase):
             {'id':'c/paid','pricing':{'prompt':'0.1','completion':'0.2'},'context_length':128000},
             {'id':'d/costly:free','pricing':{'prompt':'0','completion':'0','request':'0.01'},'context_length':128000},
             {'id':'e/small:free','pricing':{'prompt':'0','completion':'0'},'context_length':4000}]}
-        self.assertEqual(m.free_text_models('k',fetcher=lambda:data),['b/plain:free','a/think:free','openrouter/free'])
+        self.assertEqual(m.free_text_models('k',fetcher=lambda:data),['b/plain:free','a/think:free'])
         data['data']+= [{'id':'x/toolcall:free','pricing':{'prompt':'0','completion':'0'},'context_length':128000,'supported_parameters':['response_format']},
                         {'id':'google/gemma-4-31b-it:free','pricing':{'prompt':'0','completion':'0'},'context_length':128000,'supported_parameters':['response_format']}]
         ranked=m.free_text_models('k',fetcher=lambda:data)
         self.assertEqual(ranked[0],'google/gemma-4-31b-it:free')
+        self.assertNotIn('openrouter/free',ranked)
+        self.assertEqual(m.free_text_models('k',fetcher=lambda:{'data':[]}),['openrouter/free'])
         self.assertNotIn('x/toolcall:free',ranked)
     def test_small_models_are_not_used(self):
         for small in ('liquid/lfm-3-1.7b:free','mistralai/mistral-7b-instruct:free','google/gemma-3-12b-it:free'):
@@ -75,6 +77,12 @@ class MassTests(unittest.TestCase):
         self.assertFalse(sent[0]['provider']['require_parameters'])
         self.assertEqual(sent[0]['provider']['max_price'],{'prompt':0,'completion':0})
         self.assertLess(r.cooldown['a:free']-time.monotonic(),400)
+        self.assertEqual(r.failures['a:free'],0)
+        def throttled(model,prompt,payload,max_tokens):raise m.ModelFailure('provider_http_429',True)
+        r2=m.Router('k',{},lambda:None,1000,run_limit=5,models=['a:free','b:free'])
+        r2.attempt=throttled
+        with self.assertRaises(ValueError):r2('p',{})
+        self.assertEqual(sum(r2.failures.values()),0)
     def test_router_falls_back_to_next_model(self):
         r=m.Router('k',{},lambda:None,1000,run_limit=10,models=['bad:free','good:free'])
         seen=[]
