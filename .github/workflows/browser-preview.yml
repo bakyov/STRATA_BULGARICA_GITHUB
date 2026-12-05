@@ -58,6 +58,13 @@ jobs:
               assert.equal(await page.locator('.viz-mini-matrix a').count(),25);
               assert.ok(await page.locator('.viz-gauge svg').count());
               await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
+              await page.locator('.viz-mini-matrix a[href*="band=5&impact=4"]').click();
+              await page.locator('.mx-refined').waitFor();
+              assert.ok((await page.locator('.scope-filter').innerText()).includes('Избрана клетка'));
+              await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+              await page.locator('.viz-scenario-preview a').first().click();
+              await page.locator('.scope-scenario-case').first().waitFor();
+              assert.equal(await page.locator('.scope-scenario-case').count(),1);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
               for(const route of ['risk','intel','horizon','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
                 await page.goto('http://127.0.0.1:8765/?view='+route,{waitUntil:'networkidle'});
@@ -84,9 +91,16 @@ jobs:
                 if(route==='risk'||route==='keyfindings'){
                   assert.ok(await page.locator('.viz-scale').count()>0,'Scales for every risk');
                 }
-                if(false){
-                  assert.ok(await page.locator('.assessment-question').count()>0,'Forecast question must be visible');
-                  assert.ok(await page.locator('.assessment-grid dt').filter({hasText:'Вероятност за посоченото развитие'}).count()>0,'Probability needs a label');
+                if(route==='risk'||route==='keyfindings'){
+                  const row=page.locator('.viz-risk-row').first();
+                  await row.locator('details summary').click();
+                  assert.ok((await row.locator('details p').first().innerText()).trim().length>0,'Risk question must remain accessible');
+                  assert.ok(await row.locator('.viz-scale strong').count()===2,'Probability and impact labels');
+                }
+                if(route==='horizon'){
+                  assert.ok(await page.locator('.viz-donut svg').count());
+                  await page.locator('.viz-forecast-detail summary').first().click();
+                  assert.ok(await page.locator('.native-forecast:visible').count());
                 }
                 if(['intel','decide','treaties'].includes(route)){
                   const editable='main select, main textarea, main input[type="checkbox"], main input[type="range"], main input[type="file"], main form[data-form], main [data-achnew], main [data-wreset], main [data-evreset]';
