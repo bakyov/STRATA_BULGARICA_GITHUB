@@ -16,7 +16,12 @@ class CloudTests(unittest.TestCase):
         w=(ROOT/'.github/workflows/cloud.yml').read_text()
         for marker in ('STRATA_PUBLIC_OK', '!github.event.repository.private', 'cancel-in-progress: false', 'contents: write', 'actions/deploy-pages@v4'):
             self.assertIn(marker,w)
-        self.assertEqual({p.name for p in (ROOT/'.github/workflows').glob('*.yml')},{'cloud.yml','tests.yml','browser-preview.yml'})
+        workflows=list((ROOT/'.github/workflows').glob('*.yml'))
+        self.assertEqual([p.name for p in workflows if 'schedule:' in p.read_text()],['cloud.yml'])
+        for p in workflows:
+            if p.name.startswith('openrouter-'):
+                self.assertIn('contents: read',p.read_text())
+                self.assertNotIn('contents: write',p.read_text())
         preview=(ROOT/'.github/workflows/browser-preview.yml').read_text()
         for forbidden in ('schedule:', 'contents: write', 'pages: write', 'id-token: write', 'actions/deploy-pages', 'git push'):
             self.assertNotIn(forbidden,preview)
