@@ -9,6 +9,7 @@ from urllib.robotparser import RobotFileParser
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 import knowledge
+import update_queue
 import datasets
 ROOT=Path(__file__).resolve().parents[1]; DATA=Path(os.environ.get('STRATA_DATA',str(ROOT/'runtime'))); REG=ROOT/'vps/registry.json'; AGENT='STRATAResearchBot/1.0'; MAX=2_000_000
 
@@ -103,11 +104,7 @@ def seed(c):
     ident=knowledge.key('original-curated',code,k,d['summary'],d.get('limit',''))
     c.execute('INSERT OR IGNORE INTO evidence_notes VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(ident,code,'assessment',k,d['summary']+' Ограничение: '+d.get('limit','не е посочено'),d.get('date'),d.get('issuer',code),d.get('status','неустановен'),d['anchor'],'Не е добавена нова оценка за България.','original_curated_unreviewed',now()))
  c.commit()
- c.execute('CREATE TABLE IF NOT EXISTS applied_knowledge_updates (name TEXT PRIMARY KEY, applied TEXT NOT NULL)')
- for patch in sorted((ROOT/'vps/updates').glob('*.json')):
-  if not c.execute('SELECT 1 FROM applied_knowledge_updates WHERE name=?',(patch.name,)).fetchone():
-   knowledge.ingest(c,reg,json.loads(patch.read_text(encoding='utf-8')))
-   c.execute('INSERT OR IGNORE INTO applied_knowledge_updates VALUES(?,?)',(patch.name,now()));c.commit()
+ update_queue.apply_updates(c,reg,(ROOT/'vps/updates').glob('*.json'),knowledge.ingest,now)
  return reg
 
 def check(s):
@@ -200,7 +197,11 @@ def main():
   if not j:p.error('unknown job')
   items=[dict(r) for r in c.execute('SELECT id,url,title,published,seen,category,kind FROM items WHERE entity=? ORDER BY seen DESC LIMIT ?', (j['entity'],max(1,min(a.limit,500))))];print(json.dumps({'job_id':j['id'],'entity':j['entity'],'question':j['question'],'evidence':items,'existing_claims':knowledge.snapshot(c,reg)['entities'][j['entity']]['claims'],'bibliography_candidates':knowledge.snapshot(c,reg)['entities'][j['entity']]['bibliography'],'instruction':'Metadata only. Verify original sources; distinguish facts, assessment, uncertainty and Bulgarian implications. Return JSON with job_id, analysis (text), evidence_ids (list of IDs). Never claim a link title proves a fact.'},ensure_ascii=False,indent=2))
  elif a.cmd=='import-analysis':
-  d=json.loads(Path(a.file).read_text());j=c.execute('SELECT * FROM jobs WHERE id=?',(d.get('job_id'),)).fetchone();ids=d.get('evidence_ids');text=d.get('analysis')
-  if not j or not isinstance(text,str) or not text.strip() or len(text)>100000 or not isinstance(ids,list) or not ids or not all(isinstance(k,str) and c.execute('SELECT 1 FROM items WHERE id=? AND entity=?',(k,j['entity'])).fetchone() for k in ids):p.error('invalid job, analysis or evidence IDs')
-  result={'analysis':text,'evidence_ids':ids,'sources':[dict(c.execute('SELECT id,title,url FROM items WHERE id=?',(k,)).fetchone()) for k in ids],'status':'imported_unreviewed'};c.execute('UPDATE jobs SET status=?,result=?,completed=? WHERE id=?',('completed',json.dumps(result,ensure_ascii=False),now(),j['id']));c.commit();export(c,reg)
+  d=json.loads(Path(a.file).read_text());j=c.execute('SELECT entity,question FROM jobs WHERE id=?',(d.get('job_id'),)).fetchone()
+  if not j:p.error('unknown analysis job')
+  # Route manual imports through the same immutable and evidence-linked gate.
+  record={'type':'analysis','entity':j['entity'],'question':j['question'],'job_id':d.get('job_id'),'analysis':d.get('analysis'),'evidence_ids':d.get('evidence_ids')}
+  try:knowledge.ingest(c,reg,{'schema':'strata.knowledge/1','records':[record]})
+  except (ValueError,TypeError,KeyError) as exc:p.error(str(exc))
+  export(c,reg)
 if __name__=='__main__':main()

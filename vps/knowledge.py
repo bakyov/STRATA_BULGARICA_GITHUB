@@ -1,5 +1,6 @@
 """STRATA evidence, bilateral comparisons, and forecast ledger. No external AI required."""
 import datetime as dt, json, hashlib, math, sqlite3
+from contextlib import nullcontext
 from urllib.parse import urlsplit, urlunsplit
 KINDS={'official_action','official_statement','legal_act','strategy','scholarship','media_report','forum','assessment'}
 VOTES={'yes','no','abstain','absent','not_member'}
@@ -29,13 +30,13 @@ def evidence(c,reg,entity,ids):
  for i in ids:
   if not isinstance(i,str) or not c.execute('SELECT 1 FROM items WHERE id=? AND entity=?',(i,entity)).fetchone(): raise ValueError('unknown evidence ID for entity')
  return list(dict.fromkeys(ids))
-def ingest(c,reg,data):
+def ingest(c,reg,data,*,commit=True):
  """Atomic import; sources must exist and claims must carry a locator. Human review is separate."""
  if data.get('schema')!='strata.knowledge/1': raise ValueError('unsupported schema')
  records=data.get('records')
  if not isinstance(records,list) or not 1<=len(records)<=5000: raise ValueError('invalid records')
  count=0
- with c:
+ with (c if commit else nullcontext()):
   for x in records:
    t=x['type']; e=x['entity'];
    if e not in reg['entities']: raise ValueError('unknown entity')
