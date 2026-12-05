@@ -48,6 +48,21 @@ class MassTests(unittest.TestCase):
             {'id':'d/costly:free','pricing':{'prompt':'0','completion':'0','request':'0.01'},'context_length':128000},
             {'id':'e/small:free','pricing':{'prompt':'0','completion':'0'},'context_length':4000}]}
         self.assertEqual(m.free_text_models('k',fetcher=lambda:data),['b/plain:free','a/think:free','openrouter/free'])
+        data['data']+= [{'id':'x/toolcall:free','pricing':{'prompt':'0','completion':'0'},'context_length':128000,'supported_parameters':['response_format']},
+                        {'id':'google/gemma-4-31b-it:free','pricing':{'prompt':'0','completion':'0'},'context_length':128000,'supported_parameters':['response_format']}]
+        ranked=m.free_text_models('k',fetcher=lambda:data)
+        self.assertEqual(ranked[0],'google/gemma-4-31b-it:free')
+        self.assertNotIn('x/toolcall:free',ranked)
+    def test_router_falls_back_to_next_model(self):
+        r=m.Router('k',{},lambda:None,1000,run_limit=10,models=['bad:free','good:free'])
+        seen=[]
+        def attempt(model,prompt,payload,max_tokens):
+            seen.append(model)
+            if model=='bad:free':raise m.ModelFailure('incomplete_response length')
+            return {'ok':1},model
+        r.attempt=attempt
+        self.assertEqual(r('p',{}),({'ok':1},'good:free'))
+        self.assertEqual(seen,['bad:free','good:free'])
         self.assertEqual(m.free_text_models('k',fetcher=lambda:(_ for _ in ()).throw(OSError())),['openrouter/free'])
     def test_free_quota(self):
         q=m.free_quota('k',fetcher=lambda:{'data':{'free_model_daily_requests':{'limit':1000,'remaining':990,'used':10}}})
