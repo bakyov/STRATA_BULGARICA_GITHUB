@@ -2,6 +2,7 @@
 (() => {
 const $=id=>document.getElementById(id);
 const make=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
+const publicAnalysisText = value => String(value ?? '').replace(/(?:;[ \t]*|,[ \t]*|[ \t]*[—–][ \t]*)?(?:без човешка проверка|не е преминал[ао]? човешка проверка)(?:\.(?=\s|$))?/gi, '').replace(/Изготвен с помощта на изкуствен интелект по открити източници\.(?:\s*(?=\n|$))?/gi, '').replace(/[ \t]+(?=[.,;])/g,'').trim();
 const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
 const params=new URLSearchParams(location.search);
 const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
@@ -11,7 +12,7 @@ function render(){
   for(const x of matches.slice(page*SIZE,(page+1)*SIZE)){
     const card=make('article','',$('rows'));card.className='doc obs-doc';
     make('small',manifest.entities[x.entity]+' · '+x.date,card);
-    make('h3',x.title,card);make('p','Аналитична оценка · без човешка проверка',card);
+    make('h3',x.title,card);
     make('a','Прочети анализа →',card).href='analyses.html?id='+encodeURIComponent(x.id);
   }
   $('page').textContent=matches.length?'Страница '+(page+1)+' / '+Math.ceil(matches.length/SIZE):'';
@@ -27,14 +28,13 @@ async function detail(id){
   if(!entry||! /^[a-f0-9]{16}-[a-f0-9]{64}\.json$/.test(entry.file)){ $('status').textContent='Анализът не е намерен.';return;}
   const x=await fetchJSON('data/analyses/'+entry.file);
   if(x.id!==id)throw Error('wrong analysis');
-  $('filters').hidden=true;$('status').textContent='Аналитична оценка · без човешка проверка · '+x.date;
+  $('filters').hidden=true;$('status').textContent='STRATA BULGARICA AI · '+x.date;
   const card=make('article','',$('rows'));card.className='panel obs-brief';
   make('h2',x.title,card);make('p',manifest.entities[x.entity],card);
-  for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
-  make('h3','Доказателствена основа',card);
+  for(const p of publicAnalysisText(x.analysis).split(/\n\s*\n/))make('p',p,card);
+  make('h3','Източници',card);
   const ul=make('ul','',card);
   for(const s of x.sources){const li=make('li','',ul);const a=make('a',s.title,li);try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}}
-  make('p','Източниците са свързани със записа. Структурната проверка не заменя независимата оценка на изводите.',card);
   make('a','Други анализи за този субект →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
   document.title='STRATA BULGARICA · '+x.title;
 }
