@@ -20,7 +20,7 @@ class PublicCatalogueTests(unittest.TestCase):
             c.executemany('INSERT INTO items VALUES(?,?,?,?,?,?,?)',rows)
             stats = cat.build(c,reg,d)
             m = json.loads((Path(d)/'index.json').read_text())
-            self.assertEqual(stats,{'indexed_records':601,'unique_urls':601,'excluded_records':3})
+            self.assertEqual({k:stats[k] for k in ('indexed_records','unique_urls','excluded_records')},{'indexed_records':601,'unique_urls':601,'excluded_records':3})
             self.assertEqual([x['count'] for x in m['shards']],[250,250,101])
             all_rows = [x for s in m['shards'] for x in json.loads((Path(d)/s['file']).read_text())]
             self.assertEqual(len({x['id'] for x in all_rows}),601)
@@ -51,6 +51,23 @@ class PublicCatalogueTests(unittest.TestCase):
             self.assertEqual({x['source_class'] for x in rows},{'media','research'})
             self.assertTrue(all(x['content_status']=='metadata_only' for x in rows))
 
+    def test_doi_bibliography_and_private_links(self):
+        with tempfile.TemporaryDirectory() as d, sqlite3.connect(':memory:') as c:
+            c.execute('CREATE TABLE items(id,entity,category,url,title,published,kind)')
+            c.execute('CREATE TABLE bibliography(id,entity,title,doi,url,published)')
+            reg={'entities':{'BGR':{'name':'България'}},'categories':{},'sources':[]}
+            c.executemany('INSERT INTO bibliography VALUES(?,?,?,?,?,?)',[
+                ('a'*24,'BGR','Article','10.1234/abc','https://doi.org/10.1234/abc','2020'),
+                ('b'*24,'BGR','Unregistered','10.1234/abc','https://other.example/private','2020')])
+            stats=cat.build(c,reg,d)
+            self.assertEqual(stats['bibliography_indexed_records'],1)
+            self.assertEqual(stats['bibliography_excluded_records'],1)
+            m=json.loads((Path(d)/'index.json').read_text())
+            self.assertEqual(m['count'],1)
+            row=json.loads((Path(d)/m['shards'][0]['file']).read_text())[0]
+            self.assertEqual(row['kind'],'bibliography_metadata')
+            self.assertEqual(row['content_status'],'metadata_only')
+
     def test_committed_checkpoint_roundtrip(self):
         root = Path(__file__).resolve().parents[1]
         db = root / 'github-state/strata.sqlite'
@@ -61,7 +78,7 @@ class PublicCatalogueTests(unittest.TestCase):
             stats = cat.build(c,reg,d)
             m = json.loads((Path(d)/'index.json').read_text())
             self.assertGreater(m['count'],0)
-            self.assertEqual(stats['indexed_records']+stats['excluded_records'],c.execute('SELECT count(*) FROM items').fetchone()[0])
+            self.assertEqual(stats['item_indexed_records']+stats['item_excluded_records'],c.execute('SELECT count(*) FROM items').fetchone()[0])
             self.assertEqual(sum(s['count'] for s in m['shards']),m['count'])
             ids = set()
             for s in m['shards']:
@@ -76,6 +93,9 @@ class PublicCatalogueTests(unittest.TestCase):
                 for row in rows:
                     self.assertNotIn(row['id'],ids)
                     ids.add(row['id'])
-                    self.assertEqual(c.execute('SELECT url,title FROM items WHERE id=?',(row['id'],)).fetchone(),(row['url'],row['title']))
+                    if row['kind']=='bibliography_metadata':
+                        self.assertEqual(c.execute('SELECT url,title FROM bibliography WHERE id=?',(row['bibliography_id'],)).fetchone(),(row['url'],row['title']))
+                    else:
+                        self.assertEqual(c.execute('SELECT url,title FROM items WHERE id=?',(row['id'],)).fetchone(),(row['url'],row['title']))
             self.assertEqual(len(ids),m['count'])
             print('Catalogue checkpoint counts:', stats)
