@@ -22,3 +22,12 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertIn("card('trade')",home)
         self.assertIn("card('energy-vote')",home)
         self.assertNotIn("'+pending+' без оценена вероятност",s)
+
+    def test_home_international_focus(self):
+        s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
+        home=s[s.index('function overview() {'):s.index('function topicsPage()')]
+        self.assertIn('rows=frontRisks()',home)
+        self.assertIn('miniMatrix(rows,true)',home)
+        for sector in ('demography','education','poverty','digital','gdp','road'):
+            self.assertNotIn("card('"+sector+"')",home)
+        self.assertIn("P.get('focus')==='external'?frontRisks():mons()",s)
