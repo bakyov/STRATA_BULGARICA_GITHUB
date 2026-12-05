@@ -2,6 +2,7 @@
 (() => {
 const $=id=>document.getElementById(id);
 const make=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
+let strategicTopic=null;
 const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
 const params=new URLSearchParams(location.search);
 const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
@@ -21,7 +22,7 @@ function render(){
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value;
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
+  matches=manifest.entries.filter(x=>(!strategicTopic||strategicTopic.terms.some(t=>norm([x.title,...x.source_titles].join(' ')).includes(norm(t))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e)&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...x.source_titles].join(' ')).includes(w)));
   page=0;$('status').textContent=matches.length+' анализа · '+manifest.count+' общо · '+(manifest.published_count??manifest.count)+' с аналитичен текст · '+(manifest.archive_count??0)+' за проверка';render();
 }
 async function detail(id){
@@ -43,6 +44,13 @@ async function detail(id){
 async function init(){
  try{
   manifest=await fetchJSON('data/analyses/index.json',true);
+  if(params.get('topic')){
+    const cfg=await fetchJSON('strategic-topics.json',true);
+    strategicTopic=cfg.topics.find(t=>t.id===params.get('topic'));
+    if(!strategicTopic)throw Error('unknown topic');
+    const heading=document.createElement('p');heading.textContent='Тема: '+strategicTopic.title+' · съвпадения по ключови думи, не съдържателна проверка.';
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
