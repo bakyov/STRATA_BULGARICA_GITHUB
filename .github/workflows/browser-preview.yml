@@ -138,7 +138,10 @@ jobs:
               const analyses=JSON.parse(fs.readFileSync('site/data/analyses/index.json','utf8'));
               await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('анализа ·'));
               assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count));
-              if(analyses.count){await page.locator('#rows article a').first().click();await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);}
+              const full=analyses.entries.find(e=>e.availability==='analysis');
+              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('анализа ·'));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
+              const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
+              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Аналитичният текст е запазен'));}
               assert.deepEqual(errors,[]);
               await page.close();
             }
