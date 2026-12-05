@@ -9,6 +9,10 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qsl
 
 OFFICIAL = {'exec', 'law', 'statements', 'strategy', 'parliament', 'intl'}
+PUBLIC_METADATA = OFFICIAL | {'media', 'doctrine', 'forum', 'data'}
+
+def source_class(category):
+    return 'institutional' if category in OFFICIAL else {'media':'media','doctrine':'research','forum':'forum','data':'dataset'}.get(category,'other')
 KINDS = {'feed', 'link', 'original_curated_metadata', 'analyst_imported_metadata'}
 PAGE = 250
 
@@ -36,11 +40,11 @@ def build(c, registry, output, page_size=PAGE):
         raise ValueError('invalid shard size')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    # Registered public institutional sources only. Auxiliary datasets and
-    # media/doctrine require a separate, reviewed publication policy.
+    # Metadata only, including registered public media, research, forums and data.
+    # No article text, personal dossiers, private URLs or working notes.
     allowed = defaultdict(set)
     for s in registry['sources']:
-        if s['category'] in OFFICIAL and host(s['url']):
+        if s['category'] in PUBLIC_METADATA and host(s['url']):
             allowed[(s['entity'], s['category'])].add(host(s['url']))
     # A curated original document is already intended for public metadata use;
     # all other records need a matching registered institutional host.
@@ -51,14 +55,14 @@ def build(c, registry, output, page_size=PAGE):
         'SELECT id,entity,category,url,title,published,kind FROM items ORDER BY entity,id'
     ):
         h = host(url)
-        if (entity not in registry['entities'] or category not in OFFICIAL or kind not in KINDS
+        if (entity not in registry['entities'] or category not in PUBLIC_METADATA or kind not in KINDS
                 or not h or not title or not re.fullmatch(r'[a-f0-9]{24}', ident)
-                or (kind != 'original_curated_metadata' and h not in allowed[(entity, category)])):
+                or (not (kind == 'original_curated_metadata' and category in OFFICIAL) and h not in allowed[(entity, category)])):
             excluded += 1
             continue
         groups[entity].append({'id': ident, 'entity': entity, 'category': category,
                               'url': url, 'title': title, 'date': day or '',
-                              'source': h, 'kind': kind, 'content_status': 'metadata_only'})
+                              'source': h, 'kind': kind, 'source_class': source_class(category), 'content_status': 'metadata_only'})
         total += 1
         urls.add(url)
     shards = []
@@ -75,7 +79,7 @@ def build(c, registry, output, page_size=PAGE):
                            'first': chunk[0]['id'], 'last': chunk[-1]['id']})
     manifest = {'schema': 'strata.catalogue/1', 'count': total, 'unique_urls': len(urls),
                 'entities': {k: v['name'] for k, v in registry['entities'].items()},
-                'categories': {k: v for k, v in registry['categories'].items() if k in OFFICIAL},
+                'categories': {k: v for k, v in registry['categories'].items() if k in PUBLIC_METADATA},
                 'shards': shards}
     atomic(output / 'index.json', encode(manifest))
     keep = {s['file'] for s in shards}
