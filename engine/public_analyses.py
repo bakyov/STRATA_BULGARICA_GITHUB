@@ -78,7 +78,8 @@ def build(c, registry, output):
             atomic(path,data)
         entries.append({'id':ident,'entity':entity,'title':record['title'],'date':record['date'],
                         'review':'unreviewed','availability':record['availability'],'file':filename,
-                        'search_text':record.get('analysis',''), 'source_titles':[s['title'] for s in sources]})
+                        'search_text':record.get('analysis',''), 'source_titles':[s['title'] for s in sources],
+                        'source_ids':[s['id'] for s in sources if s['in_catalogue']]})
     manifest={'schema':'strata.analyses/1','count':len(entries),'published_count':len(entries)-archived,'archive_count':archived,
               'entities':{k:v['name'] for k,v in registry['entities'].items()},'entries':entries}
     atomic(output/'index.json',encode(manifest))
