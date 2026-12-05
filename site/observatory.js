@@ -554,8 +554,13 @@ function instDrawer(i) {
 }
 
 /* ---------- Справки ---------- */
+function strategicAgenda() {
+  const cfg=D.strategic_topics;
+  if(!cfg||!ar(cfg.topics).length)return '';
+  return '<section class="panel" id="strategic-agenda"><h2>'+E(cfg.title)+'</h2><p class="muted">'+E(cfg.note)+'</p>'+ar(cfg.groups).map(g=>'<details class="panel strategic-group"><summary><strong>'+E(g.title)+'</strong> · '+cfg.topics.filter(t=>t.group===g.id).length+' теми</summary><div class="obs-docs">'+cfg.topics.filter(t=>t.group===g.id).map(t=>'<article class="doc obs-doc"><h3>'+E(t.title)+'</h3><p>'+E(t.scope)+'</p><p><a href="analyses.html?topic='+encodeURIComponent(t.id)+'">Свързани анализи →</a> · <a href="catalogue.html?topic='+encodeURIComponent(t.id)+'">Документи →</a></p>'+ar(t.monitors).filter(id=>mon(id)).map(id=>link('data-mon="'+E(id)+'"',mon(id).title)).join(' ') + (ar(t.source_ids).length?'<details><summary>Източници за наблюдение</summary><ul>'+t.source_ids.filter(id=>cfg.sources[id]).map(id=>'<li>'+ext(cfg.sources[id].url,cfg.sources[id].name)+'</li>').join('')+'</ul></details>':'')+'</article>').join('')+'</div></details>').join('')+'</section>';
+}
 function briefsPage() {
-  return `${title('','Анализи','Стратегически оценки и международноправни анализи с фокус върху България.')}<div class="editorial-resources analysis-paths">${resourceTile('risk','Риск монитор','Вероятност и въздействие на конкретни рискове.','radar')}${resourceTile('intel','Ранно предупреждение','Индикатори за промени в рисковата среда.','alert')}${resourceTile('keyfindings','Ключови изводи','Основни оценки и значение за България.','brief')}${resourceTile('developments','Последни развития','Събития и нови сигнали.','clock')}${resourceTile('riskmatrix','Матрица на риска','Сравнение на прогнозните развития.','overview')}</div>${statusStrip()}<h2 class="editorial-subtitle">Аналитични справки</h2>${$('observatoryData') ? '' : '<p><a href="analyses.html">Всички завършени тематични анализи →</a></p>'}<div class="public-stories obs-briefs">${briefs().map(storyCard).join('')}</div>`;
+  return `${title('','Анализи','Стратегически оценки и международноправни анализи с фокус върху България.')}<div class="editorial-resources analysis-paths">${resourceTile('risk','Риск монитор','Вероятност и въздействие на конкретни рискове.','radar')}${resourceTile('intel','Ранно предупреждение','Индикатори за промени в рисковата среда.','alert')}${resourceTile('keyfindings','Ключови изводи','Основни оценки и значение за България.','brief')}${resourceTile('developments','Последни развития','Събития и нови сигнали.','clock')}${resourceTile('riskmatrix','Матрица на риска','Сравнение на прогнозните развития.','overview')}</div>${statusStrip()}${strategicAgenda()}<h2 class="editorial-subtitle">Аналитични справки</h2>${$('observatoryData') ? '' : '<p><a href="analyses.html">Всички завършени тематични анализи →</a></p>'}<div class="public-stories obs-briefs">${briefs().map(storyCard).join('')}</div>`;
 }
 function briefPage(id) {
   const b = briefs().find(x => x.id === id); if (!b) return empty('Справката не е намерена.');
@@ -694,6 +699,7 @@ async function init() {
     $('main').innerHTML = empty('Данните не могат да бъдат заредени. При локален преглед стартирайте HTTP сървър в папката site.');
     return;
   }
+  if (!$('observatoryData')) { try { const r=await fetch('strategic-topics.json',{cache:'no-cache'}); if(r.ok){const cfg=await r.json();if(cfg.schema==='strata.strategic-topics/1')D.strategic_topics=cfg;} } catch {} }
   const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
     for (const suffix of ['', '&retry=1']) {
