@@ -19,12 +19,14 @@ const PARTY = new Set(['ratification','accession','succession','formal_confirmat
 const ACT = {withdrawal_reservation:'Оттегляне на резерва', withdrawal_declaration:'Оттегляне на декларация', article_41_declaration:'Декларация по чл. 41', notification_no_intention:'Уведомление, че държавата няма намерение да стане страна', article_287_declaration:'Декларация по чл. 287', icj_declaration:'Декларация по чл. 36, ал. 2 от Статута на Международния съд', icj_declaration_modified:'Изменение на декларацията по чл. 36, ал. 2'};
 const VOTE = {Y:'За', N:'Против', A:'Въздържал се', X:'Не е гласувал'};
 const ICON = {
+ forecast:'<path d="M3 19V5 M3 19h18 M6 15l5-5 4 2"/><path d="m15 12 6-7" stroke-dasharray="2 2"/><path d="M17 5h4v4"/>',
+ scenarios:'<path d="M5 12h5m0 0 6-7m-6 7 6 7"/><circle cx="4" cy="12" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="18" cy="20" r="2"/>',
  overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  flag:'<path d="M5 22V3h14l-2 5 2 5H5"/>', globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
  scale:'<path d="M12 3v17m-6 1h12M4 7h16M7 7l-4 8h8Zm10 0-4 8h8Z"/>', doc:'<path d="M6 3h9l4 4v14H6Z M14 3v5h5 M9 13h7 M9 17h7"/>',
  brief:'<path d="M4 4h16v13H9l-5 4Z M8 8h8m-8 4h6"/>', radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', alert:'<path d="M12 3 2 20h20Z M12 10v4 M12 17v.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7v.5"/>'};
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.info}</svg>`;
-const NAV = [['overview','Начало','overview'],['topics','Теми и въпроси','flag'],['briefs','Анализи и политики','brief'],['risk','Рискове','radar'],['intel','Ранно предупреждение','alert'],['horizon','Прогнози','clock'],['decide','Сценарии','clock'],['zones','Международна среда','globe'],['treaties','Международно право','scale'],['documents','Документи','doc'],['resources','Инструменти и ресурси','overview'],['about','За проекта','info']];
+const NAV = [['overview','Начало','overview'],['topics','Теми и въпроси','flag'],['briefs','Анализи и политики','brief'],['risk','Рискове','radar'],['intel','Ранно предупреждение','alert'],['horizon','Прогнози','forecast'],['decide','Сценарии','scenarios'],['zones','Международна среда','globe'],['treaties','Международно право','scale'],['documents','Документи','doc'],['resources','Инструменти и ресурси','overview'],['about','За проекта','info']];
 
 let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'all', toolTab = 'decisions', decId = null, weights = null, events = new Set(), navId = null, checks = new Set(), docQ = '', docEnt = 'ALL', history = [], returnFocus = null;
 
