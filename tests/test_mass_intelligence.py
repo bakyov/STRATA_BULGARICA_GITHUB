@@ -198,6 +198,23 @@ class MassTests(unittest.TestCase):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],'analysed_at':1,
                'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
         m.synthesise(docs,{},lambda *a:self.fail('no request after the deadline'),lambda:None,deadline=time.monotonic()-1)
+    def test_parallel_syntheses_cover_every_group_once(self):
+        import threading
+        codes=['BGR','DEU','FRA','ITA','POL','ROU']
+        docs=[{'id':format(i,'064x'),'title':'T','url':'https://example.org/'+str(i),'entities':[codes[i%6],codes[(i+1)%6]],'topics':['legal'],
+               'analysed_at':i,'body_hash':str(i),'parts':[{'summary':'Р','facts':[]}]} for i in range(12)]
+        seen=[];lock=threading.Lock()
+        def router(prompt,payload,max_tokens):
+            with lock:seen.append(payload['group'])
+            time.sleep(0.01)
+            ids=[d['id'] for d in payload['documents']][:2]
+            return {'analysis':'Сравнителен анализ.','evidence_ids':ids},'fake'
+        old={}
+        m.synthesise(docs,old,router,lambda:None,deadline=time.monotonic()+10,workers=4)
+        groups=[g for g,rows in m.groups(docs).items() if len(rows)>=2]
+        self.assertEqual(sorted(seen),sorted(groups))
+        self.assertEqual(set(old),set(groups))
+        self.assertTrue(all(v['status']=='analysed' for v in old.values()))
     def test_archive_classification(self):
         r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
            'source_entities':[],'source_ids':['b'*24],'topics':['legal'],'analysed_at':0,'parts':[{'summary':'Резюме'}]}

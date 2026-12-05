@@ -582,7 +582,7 @@ SYN_PROMPT=('Състави кратък сравнителен анализ н�
  'Върни JSON {"analysis":"...","evidence_ids":["..."]}. Използвай поне два различни действително относими документа; '
  'ако няма основание за съпоставка, върни {"analysis":"","evidence_ids":[]}. Сведенията са за извлечен текст, не независима проверка.')
 
-def synthesise(records,old,router,save,deadline=None):
+def synthesise(records,old,router,save,deadline=None,workers=1):
     # Revisit changed evidence; bounded per cycle, never cap total groups.
     queue=[]
     for group,rows in groups(records).items():
@@ -591,14 +591,14 @@ def synthesise(records,old,router,save,deadline=None):
         fingerprint=digest([(r['id'],r['body_hash']) for r in selected])
         if old.get(group,{}).get('hash')==fingerprint:continue
         queue.append((old.get(group,{}).get('updated',0),group,selected,fingerprint))
-    for _,group,rows,fingerprint in sorted(queue,key=lambda x:(x[0],x[1])):
-        if deadline is not None and time.monotonic()>=deadline:break
+    # Oldest first; several groups in flight at once, each saved as soon as it is checked.
+    queue=collections.deque(sorted(queue,key=lambda x:(x[0],x[1])))
+    lock=threading.Lock();halt=threading.Event()
+    def one(group,rows,fingerprint):
         payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
                     'summaries':[p['summary'] for p in r['parts']][:4],
                     'facts':[f['statement'] for p in r['parts'] for f in p['facts']][:12]} for r in rows]}
-        try:obj,model=router(SYN_PROMPT,payload,1800)
-        except Quota:break
-        except (ValueError,HTTPError,TimeoutError):continue
+        obj,model=router(SYN_PROMPT,payload,1800)
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed={r['id'] for r in rows}
@@ -608,10 +608,24 @@ def synthesise(records,old,router,save,deadline=None):
                 bounded(analysis,8000)
                 if len(ids)<2:raise ValueError('insufficient_sources')
                 status='analysed'
+        except (ValueError,TypeError,KeyError):return
+        with lock:
             old[group]={'hash':fingerprint,'updated':time.time(),'status':status,'analysis':analysis,
                         'evidence_ids':ids,'versions':{r['id']:r['body_hash'] for r in rows if r['id'] in ids},'model':model}
             save()
-        except (ValueError,TypeError,KeyError):continue
+    def worker():
+        while not halt.is_set() and (deadline is None or time.monotonic()<deadline):
+            with lock:
+                if not queue:return
+                _,group,rows,fingerprint=queue.popleft()
+            try:one(group,rows,fingerprint)
+            except Quota:halt.set()
+            except (ValueError,HTTPError,TimeoutError,OSError):continue
+    workers=max(1,int(workers))
+    if workers==1:worker()
+    else:
+        with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='synthesis') as pool:
+            for f in [pool.submit(worker) for _ in range(workers)]:f.result()
 
 def archive_entries(documents,syntheses,entities,topics):
     entries=[];by={r['id']:r for r in documents}
@@ -708,7 +722,7 @@ def main(root=ROOT):
     published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
     router.deadline=start+budget
     if key and process and time.monotonic()-start<budget:
-        try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget)
+        try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
