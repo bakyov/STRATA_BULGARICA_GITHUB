@@ -12,22 +12,22 @@
     "changes": 0
   },
   "public_catalogue": {
-    "indexed_records": 4086,
-    "unique_urls": 2806,
-    "excluded_records": 1493
+    "indexed_records": 4200,
+    "unique_urls": 2884,
+    "excluded_records": 1555
   },
   "public_analyses": {
     "published_analyses": 3,
     "excluded_completed_analyses": 8
   },
-  "mode": "build",
-  "generated": "2026-12-05T09:13:06.172323+00:00",
+  "mode": "collect",
+  "generated": "2026-12-05T09:27:39.771564+00:00",
   "source_status": {
-    "error": 553,
-    "ok": 1223,
-    "pending": 836
+    "error": 568,
+    "ok": 1304,
+    "pending": 779
   },
-  "items": 5579,
+  "items": 5755,
   "paid_ai": false,
   "note": "Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review."
 }
