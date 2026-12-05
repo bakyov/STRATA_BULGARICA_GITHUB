@@ -367,7 +367,7 @@ function premiumCorpus(){
  return '<a class="premium-corpus" href="catalogue.html"><div><span class="premium-eyebrow">Натрупване на знание</span><h2>Нашата емпирична база</h2><strong>'+n.toLocaleString('bg-BG')+'</strong><p>Уникални URL адреси към материали</p><small>Към документалния архив →</small></div><svg viewBox="0 0 550 240" role="img" aria-label="Пространствена логаритмична скала на текущия обем, не исторически растеж"><defs><linearGradient id="pribbon" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#426e65"/><stop offset="1" stop-color="#e9ce8d"/></linearGradient></defs><path d="M40 200 L490 200 530 170 80 170Z" fill="#ffffff0b" stroke="#8cbaad55"/>'+ticks+'<path d="M70 188 L'+end+' 55 l26 -18 L96 170Z" fill="#d8ad6755"/><path d="M70 188 L'+end+' 55 L'+end+' 78 L70 200Z" fill="url(#pribbon)"/><circle cx="'+end+'" cy="55" r="6" fill="#fff3cd"/><path d="M'+end+' 65 V200" stroke="#d8ad67" stroke-dasharray="4 5"/><text x="275" y="238" text-anchor="middle" fill="#d2e3db" font-size="10">Логаритмична скала на обема · не времеви ред</text></svg></a>';
 }
 function premiumSignals(){
- const list=ar(A().timeline).filter(t=>t.text&&t.date&&/^https:\\/\\//.test(t.source?.url||'')&&dayDistance(frontDay(),t.date)>=0).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ const list=ar(A().timeline).filter(t=>t.text&&t.date&&(t.source?.url||'').startsWith('https://')&&dayDistance(frontDay(),t.date)>=0).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
  return list.length?'<div class="premium-signals">'+list.map(t=>'<article><time>'+fmt(t.date)+'</time><p>'+E(t.text)+'</p>'+ext(t.source.url,t.source.title||'Източник')+'</article>').join('')+'</div>':'';
 }
 function overview(){
