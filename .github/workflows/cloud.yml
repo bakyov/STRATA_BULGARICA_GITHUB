@@ -9,13 +9,8 @@ on:
       - 'tests/**'
       - '.github/workflows/cloud.yml'
   schedule:
-    # Staggered quarter-hour collection; retain one daily full cycle.
-    - cron: '2,17,32,47 0-2,4-23 * * *'
-    - cron: '2,32,47 3 * * *'
-    - cron: '17 3 * * *'
-    # Lightweight document-only cycles between full collection runs.
-    - cron: '7,22,37,52 * * *'
-    - cron: '12,27,42,57 * * *'
+    # One schedule; select collection or mass processing by UTC minute.
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -67,7 +62,8 @@ jobs:
           INPUT_MODE: ${{ inputs.mode }}
         run: |
           if [ "$EVENT" = schedule ]; then
-            if [ "$CRON" = '17 3 * * *' ]; then MODE=full; elif [ "$CRON" = '7,22,37,52 * * *' ] || [ "$CRON" = '12,27,42,57 * * *' ]; then MODE=mass; else MODE=collect; fi
+            MINUTE=$(date -u +%M); HOUR=$(date -u +%H)
+            if [ "$HOUR" = '03' ] && [ "$MINUTE" -ge 17 ] && [ "$MINUTE" -lt 22 ]; then MODE=full; elif [ $(( (10#$MINUTE + 13) % 15 )) -lt 5 ]; then MODE=collect; else MODE=mass; fi
           else MODE="${INPUT_MODE:-build}"; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
