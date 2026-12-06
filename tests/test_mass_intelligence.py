@@ -98,21 +98,36 @@ class MassTests(unittest.TestCase):
         q=m.free_quota('k',fetcher=lambda:{'data':{'free_model_daily_requests':{'limit':1000,'remaining':990,'used':10}}})
         self.assertEqual(q,{'limit':1000,'remaining':990,'used':10})
         self.assertIsNone(m.free_quota('k',fetcher=lambda:{'data':{}}))
-    def test_free_recovery_credit_is_bounded_and_not_replenished(self):
-        stat={'requests':1000,'cost_usd':0}
-        provider={'limit':1000,'used':858,'remaining':142}
-        self.assertEqual(m.recovery_credit(stat,1000,provider),140)
-        self.assertEqual(stat['requests'],1000)
-        stat['requests']=1140
-        self.assertEqual(m.recovery_credit(stat,1000,provider),140)
-        self.assertEqual(stat['requests'],1140)
-        self.assertEqual(m.recovery_credit(stat,1000,None),0)
-        self.assertEqual(m.recovery_credit(stat,1000,{'limit':1000,'used':1000,'remaining':0}),0)
-        self.assertEqual(m.recovery_credit({'requests':1000,'cost_usd':1},1000,provider),0)
-        self.assertEqual(m.recovery_credit({'requests':1000},1000,{'limit':1000,'used':850,'remaining':142}),0)
-        self.assertEqual(m.recovery_credit({'requests':50},50,{'limit':50,'used':25,'remaining':25}),0)
-        self.assertEqual(m.recovery_credit({'requests':999},1000,provider),0)
-        self.assertEqual(m.recovery_credit({'requests':1000},1000,{'limit':1000,'used':500,'remaining':500}),150)
+    def test_provider_only_dispatch_ignores_local_attempt_count(self):
+        import io
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        day=m.dt.datetime.now(m.dt.timezone.utc).date().isoformat()
+        ledger={day:{'requests':10000,'input_tokens':0,'output_tokens':0,'cost_usd':0}}
+        sent=[]
+        def refuse(req,timeout=0):
+            sent.append(json.loads(req.data))
+            raise HTTPError(req.full_url,429,'quota',{},io.BytesIO(b'{"error":{"message":"Free daily limit reached"}}'))
+        r=m.Router('k',ledger,lambda:None,None,run_limit=float('inf'),models=['a:free'])
+        r.spacing=0
+        with patch.object(m,'urlopen',side_effect=refuse):
+            with self.assertRaises(m.Quota):r.attempt('a:free','p',{},100)
+            with self.assertRaises(m.Quota):r.attempt('a:free','p',{},100)
+        self.assertEqual(len(sent),1)
+        self.assertEqual(ledger[day]['requests'],10001)
+        self.assertEqual(r.remaining,0)
+        self.assertEqual(sent[0]['provider']['max_price'],{'prompt':0,'completion':0})
+        self.assertEqual(r.errors['quota_http_429'],1)
+
+    def test_provider_only_stops_if_provider_reports_zero_or_cost_detected(self):
+        from unittest.mock import patch
+        day=m.dt.datetime.now(m.dt.timezone.utc).date().isoformat()
+        for remaining,cost in ((0,0),(None,0.01)):
+            ledger={day:{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':cost}}
+            r=m.Router('k',ledger,lambda:None,None,run_limit=float('inf'),models=['a:free'],remaining=remaining)
+            with patch.object(m,'urlopen') as dispatch:
+                with self.assertRaises(m.Quota):r.attempt('a:free','p',{},100)
+                dispatch.assert_not_called()
 
     def test_error_text_is_redacted(self):
         self.assertNotIn('sk-or-v1-secret',m.safe_error(ValueError('bad sk-or-v1-secret here')))
