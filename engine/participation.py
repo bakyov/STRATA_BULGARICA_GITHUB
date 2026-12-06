@@ -4,6 +4,7 @@ Run weekly; retain the last successful snapshot on download/parse failure.
 """
 import csv, io, json, zipfile, urllib.request, collections, datetime as dt, re, hashlib
 from pathlib import Path
+import funding_projects as funding
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'site/data/participation'
 BASE='https://cordis.europa.eu/data/'
@@ -63,12 +64,19 @@ def refresh(out=OUT,force=False):
     if not force and old.get('last_attempt')==str(today):return
     errors={}
     attempted=False
-    for programme,filename in DATASETS.items():
+    for programme,filename in {**DATASETS,**funding.PROGRAMMES}.items():
         previous=updated.get(programme,{})
         if not force and previous.get('retrieved') and (today-dt.date.fromisoformat(previous['retrieved'])).days<7:continue
         attempted=True
-        url=BASE+filename
+        url=BASE+filename if programme in DATASETS else funding.DOCS
         try:
+            if programme in funding.PROGRAMMES:
+                projects,coverage=funding.collect(programme,filename)
+                data=json.dumps(projects,ensure_ascii=False,sort_keys=True).encode()
+                name='funding-'+filename+'-'+hashlib.sha256(data).hexdigest()[:16]+'.json'
+                write(out/name,projects)
+                updated[programme]={'retrieved':str(today),'source':url,'file':name,'sha256':hashlib.sha256(data).hexdigest(),**summary(projects),**coverage}
+                continue
             req=urllib.request.Request(url,headers={'User-Agent':'STRATAResearchBot/1.0'})
             with urllib.request.urlopen(req,timeout=45) as response:
                 if not response.geturl().startswith(BASE):raise ValueError('Unexpected dataset redirect')
@@ -77,7 +85,7 @@ def refresh(out=OUT,force=False):
             projects=parse(data,programme)
             name=('horizon-europe' if programme=='Horizon Europe' else 'horizon-2020')+'-'+hashlib.sha256(data).hexdigest()[:16]+'.json'
             write(out/name,projects)
-            updated[programme]={'retrieved':str(today),'source':url,'file':name,'sha256':hashlib.sha256(data).hexdigest(),**summary(projects)}
+            updated[programme]={'retrieved':str(today),'source':url,'file':name,'sha256':hashlib.sha256(data).hexdigest(),**summary(projects),'coverage':'cordis_bulk_dataset'}
         except Exception as exc:
             errors[programme]=str(exc)[:220]
             print(programme,'retained previous data:',exc)

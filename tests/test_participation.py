@@ -19,3 +19,25 @@ class ParticipationTests(unittest.TestCase):
         data=json.loads((ROOT/'site/participation.json').read_text())
         for row in data['programmes']+data['institutions']:
             self.assertIn(row['source'],cfg['sources'])
+
+    def test_funding_index_uses_explicit_country_and_role(self):
+        import funding_projects as f
+        m={'programId':['43251589'],'projectId':['101234567'],'title':['Example civic project'],
+           'participants':[json.dumps([{'pic':1,'legalName':'BG NGO','role':'participant','countryCode':{'abbreviation':'BG'}},
+                                      {'pic':2,'legalName':'Romanian NGO','role':'coordinator','countryCode':{'abbreviation':'RO'}}])]}
+        row={'reference':'43251589101234567','url':'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43251589/101234567/CERV','metadata':m}
+        records,coverage=f.collect('CERV','43251589',fetch=lambda pid,page:{'totalResults':1,'results':[row]},pause=lambda _:None)
+        self.assertEqual(p.summary(records)['coordinated_projects'],0)
+        self.assertEqual(records[0]['partner_countries'],['RO'])
+        self.assertEqual(coverage['verified_results'],1)
+        m['participants']=[json.dumps([{'legalName':'Bulgaria in title only','countryCode':{'abbreviation':'RO'}}])]
+        with self.assertRaises(ValueError):f.collect('CERV','43251589',fetch=lambda pid,page:{'totalResults':1,'results':[row]},pause=lambda _:None)
+    def test_funding_pagination_fails_closed(self):
+        import funding_projects as f
+        with self.assertRaises(ValueError):f.collect('CERV','43251589',fetch=lambda pid,page:{'totalResults':100,'results':[]},pause=lambda _:None)
+
+    def test_postal_address_country(self):
+        import funding_projects as f
+        self.assertEqual(f.country_code({'postalAddress':{'countryCode':{'abbreviation':'BG'}}}),'BG')
+        self.assertEqual(f.country_code({'postalAddress':{'country':'Bulgaria'}}),'BG')
+        self.assertEqual(f.country_code({'legalName':'Bulgaria'}),'')

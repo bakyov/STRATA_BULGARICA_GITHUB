@@ -1,0 +1,49 @@
+name: STRATA Project Sources
+on:
+  pull_request:
+    paths: ['engine/participation.py','engine/funding_projects.py','.github/workflows/participation-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect public project API schema (no personal fields)
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,'engine')
+          import funding_projects as f
+          for name,pid in f.PROGRAMMES.items():
+              try:
+                  data=f.request_page(pid,1);rows=data.get('results',[])
+                  print(name,'total',data.get('totalResults'),'rows',len(rows))
+                  for r in rows[:1]:
+                      m=r.get('metadata',{}); print('metadata keys',sorted(m))
+                      print('selected',json.dumps({k:m.get(k) for k in ('programId','programmeId','frameworkProgramme','projectId','countries','title')},ensure_ascii=False)[:1500]);print('url',r.get('url'))
+                      try:
+                          p=f.participant_list(m)
+                          print('participant keys',sorted(p[0]),'countries',[f.country_code(x) for x in p][:20])
+                          a=p[0].get('postalAddress'); print('address schema', sorted(a) if isinstance(a,dict) else type(a).__name__); print('country fields',json.dumps({k:v for k,v in a.items() if 'country' in k.lower()},ensure_ascii=False)[:1000] if isinstance(a,dict) else '')
+                      except Exception as exc:print('participant parse',str(exc))
+              except Exception as exc:print(name,str(exc))
+          PY
+      - name: Live source test (read-only, no AI)
+        run: |
+          python - <<'PY'
+          import sys,json,tempfile
+          from pathlib import Path
+          sys.path.insert(0,'engine')
+          import participation
+          with tempfile.TemporaryDirectory() as d:
+              participation.refresh(Path(d),force=True)
+              ix=json.loads((Path(d)/'index.json').read_text())
+              print(json.dumps(ix,ensure_ascii=False,indent=2))
+              if ix['errors']: raise SystemExit('One or more sources need verification')
+          PY
