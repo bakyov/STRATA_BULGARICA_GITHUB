@@ -983,9 +983,12 @@ function appendAnalyticalContext(){
       }
     }else if(['keyfindings','developments'].includes(page))rows=mons();
     else if(page==='treaties')rows=mons().filter(m=>m.id==='nat-obligations');
+    else if(page==='entity')rows=[];
     else return;
-    if(!rows.length)return;
-    const ids=rows.map(m=>m.id),items=contextualAnalysis.selectEntries(contextualIndex,ids);
+    if(!rows.length&&page!=='entity')return;
+    const ids=rows.map(m=>m.id),items=page==='entity'
+      ? [...contextualIndex.rows.values()].map(r=>r.entry).filter(e=>e.entity===ent||ar(e.entities).includes(ent)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.id.localeCompare(b.id))
+      : contextualAnalysis.selectEntries(contextualIndex,ids);
     if(!items.length)return;
     const panel=document.createElement('details');panel.id='analysis-context-panel';panel.className='panel scope-disclosure';
     panel.open=page==='monitor'||page==='intel';
@@ -998,7 +1001,7 @@ function appendAnalyticalContext(){
       const a=make('a',entry.title,line);a.className='context-link';a.href='analyses.html?id='+encodeURIComponent(entry.id);
       make('small',fmt(entry.date)+' · '+(entry.mass_type==='document'?'Документален анализ':entry.mass_type==='synthesis'?'Сравнителен анализ':'Стратегически анализ'),line);
     }
-    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href='analyses.html?risks='+encodeURIComponent(ids.join(','));
+    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=page==='entity'?'analyses.html?entity='+encodeURIComponent(ent)+'&availability=analysis':'analyses.html?risks='+encodeURIComponent(ids.join(','));
     $('main').append(panel);
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
