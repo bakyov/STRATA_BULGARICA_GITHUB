@@ -181,7 +181,7 @@ function forecastDetail(m){
  const f=m.forecast;if(!f)return '';
  return '<div class="native-forecast"><h3>Проверима прогноза</h3><p><strong>'+E(f.question)+'</strong></p><dl class="assessment-grid"><div><dt>Период на събитието до</dt><dd>'+fmt(f.event_end)+'</dd></div><div><dt>Срок за установяване</dt><dd>'+fmt(f.resolve_by)+'</dd></div><div><dt>Вероятност</dt><dd>'+E(f.probability_band||'Неоценена')+'</dd></div><div><dt>Статус</dt><dd>Отворена</dd></div></dl><p><strong>Критерий за проверка:</strong> '+E(f.criteria)+'</p><p><strong>Основание:</strong> '+E(f.rationale)+'</p>'+ext(f.resolution_source,f.resolution_source_title)+'</div>';
 }
-function scenarioProbability(sc){return sc.likelihood==null?'Условен сценарий · неоценена вероятност':(lterm(sc.likelihood)+' · '+lrange(sc.likelihood));}
+function scenarioProbability(sc){return sc.likelihood==null?'Условен сценарий':(lterm(sc.likelihood)+' · '+lrange(sc.likelihood));}
 
 function scopeRisk(m) {
  return '<article class="scope-risk" data-risk-id="'+E(m.id)+'"><div class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</div><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3><p class="assessment-question">'+E(m.question)+'</p><dl class="assessment-grid scope-assessment"><div><dt>Вероятност за посоченото развитие</dt><dd>'+E(lrange(m.likelihood)||lterm(m.likelihood)||'Неоценена')+'</dd></div><div><dt>Въздействие върху България</dt><dd>'+E(m.impact_term||'Не е посочено')+'</dd></div></dl>'+(m.kind==='national'?'<p class="scope-meta">'+E(m.assessment_status==='expert_provisional'?'Предварителна експертна оценка':'Вероятност: изисква данни')+' · '+E(m.assessment_basis)+'</p>':'')+'<p class="scope-meaning"><strong>Ключов извод</strong> '+E(m.judgment||'')+'</p><p class="scope-meaning"><strong>Значение за България</strong> '+E(m.implications||'')+'</p>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';
@@ -238,11 +238,11 @@ function impactDots(n){return '<span class="instrument-impact" role="img" aria-l
 function spectrum(rows,limit=8){
  const chosen=rows.filter(m=>PCT_BANDS[m.likelihood]&&Number.isInteger(m.impact)).slice().sort((a,b)=>(b.score||0)-(a.score||0)||String(a.id).localeCompare(String(b.id))).slice(0,limit);
  if(!chosen.length)return '';
- return '<div class="instrument-spectrum">'+rangeAxis()+chosen.map(m=>'<a class="instrument-spectrum-row" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'"><div class="instrument-spectrum-label"><strong>'+E(m.short||m.title)+'</strong><span>'+E(lrange(m.likelihood))+'</span></div>'+intervalTrack(m.likelihood)+'<div class="instrument-spectrum-foot"><span>Въздействие: '+E(m.impact_term)+'</span>'+impactDots(m.impact)+(m.assessment_status==='expert_provisional'?'<small>Предварителна оценка</small>':'')+'</div></a>').join('')+'</div><p class="instrument-note">Интервали на аналитичните оценки, не точкови статистически вероятности.</p>';
+ return '<div class="instrument-spectrum">'+rangeAxis()+chosen.map(m=>'<a class="instrument-spectrum-row" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'"><div class="instrument-spectrum-label"><strong>'+E(m.short||m.title)+'</strong><span>'+E(lrange(m.likelihood))+'</span></div>'+intervalTrack(m.likelihood)+'<div class="instrument-spectrum-foot"><span>Въздействие: '+E(m.impact_term)+'</span>'+impactDots(m.impact)+(m.assessment_status==='expert_provisional'?'<small>Предварителна оценка</small>':'')+'</div></a>').join('')+'</div><p class="instrument-note">Оценени диапазони на вероятността.</p>';
 }
 function directionBoard(rows,limit=6){
  const known=rows.filter(m=>TREND[m.trend]).slice().sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,limit);
- return known.length?'<div class="instrument-directions">'+known.map(m=>'<a href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'" class="instrument-direction '+E(m.trend)+'"><span class="instrument-arrow" aria-hidden="true">'+E(TREND[m.trend][0])+'</span><span><strong>'+E(m.short||m.title)+'</strong><small>Рискът '+E(TREND[m.trend][1])+' · '+fmt(m.updated)+'</small></span><span aria-hidden="true">›</span></a>').join('')+'</div><p class="instrument-note">Посока на аналитичната оценка; не измерена скорост.</p>':'';
+ return known.length?'<div class="instrument-directions">'+known.map(m=>'<a href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'" class="instrument-direction '+E(m.trend)+'"><span class="instrument-arrow" aria-hidden="true">'+E(TREND[m.trend][0])+'</span><span><strong>'+E(m.short||m.title)+'</strong><small>Рискът '+E(TREND[m.trend][1])+' · '+fmt(m.updated)+'</small></span><span aria-hidden="true">›</span></a>').join('')+'</div><p class="instrument-note">Тенденция според последната оценка.</p>':'';
 }
 function scenarioTree(m,compact=false){
  const sc=ar(m?.scenarios);if(!sc.length)return '';
@@ -280,11 +280,11 @@ function votingComparison(){
 function visualOverview(kind,rows){
  const sp=spectrum(rows),dir=directionBoard(rows),due=deadlineRail(rows),lead=rows.filter(m=>ar(m.scenarios).length).slice().sort((a,b)=>(b.score||0)-(a.score||0))[0];
  const panel=(name,body,foot='')=>body?vizPanel(name,body,foot):'';
- if(kind==='risk')return '<div class="viz-overview instrument-grid">'+panel('Вероятност и въздействие',sp)+panel('Посока на риска',dir)+'</div>'+externalSection(rows,'briefs');
+ if(kind==='risk')return '<div class="viz-overview instrument-grid risk-editorial-overview">'+panel('Водещи рискове',spectrum(rows,4))+panel('Тенденции',directionBoard(rows,4))+'</div>'+externalSection(rows,'briefs');
  if(kind==='intel')return '<div class="viz-overview instrument-grid">'+(rows.some(m=>warnLevel(m)!=null)?vizPanel('Предупредително ниво',gauge(rows)):'')+panel('Посока на риска',dir)+panel('Следващи събития и срокове',due)+'</div>';
  if(kind==='horizon')return '<div class="viz-overview instrument-grid">'+panel('Вероятностни диапазони',sp)+panel('Ключови срокове',due)+'</div>'+externalSection(rows,'horizon');
  if(kind==='decide')return '<div class="viz-overview instrument-grid">'+panel('Разклонения на водещото развитие',lead?scenarioTree(lead):'')+panel('Рискове и въздействие',sp)+'</div>';
- return '<div class="viz-overview instrument-grid">'+panel('Съпоставка на аналитичните оценки',sp)+panel('Посоки на развитие',dir)+'</div>'+externalSection(rows,'briefs');
+ return externalSection(rows,'briefs');
 }
 function probabilityScale(m){const n=m.likelihood;return '<div class="viz-scale '+(n==null?'unrated':'')+'" aria-label="'+E(n==null?'Вероятност не е оценена':lterm(n))+'"><span>Вероятност</span><div>'+[1,2,3,4,5,6,7].map(i=>'<i class="'+(n!=null&&i<=n?'filled':'')+'"></i>').join('')+'</div><strong>'+E(n==null?'Неоценена':lterm(n)+' · '+lrange(n))+'</strong></div><div class="viz-scale impact"><span>Въздействие</span><div>'+[1,2,3,4,5].map(i=>'<i class="'+(m.impact!=null&&i<=m.impact?'filled':'')+'"></i>').join('')+'</div><strong>'+E(m.impact_term||'Неоценено')+'</strong></div>'+(m.assessment_status==='expert_provisional'?'<small class="viz-note">Предварителна експертна оценка</small>':'');}
 function compactRisk(m){return '<article class="viz-risk-row" data-risk-id="'+E(m.id)+'"><div><span class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</span><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3>'+probabilityScale(m)+'</div><details><summary>Аналитичен извод и последици</summary><p>'+E(m.question)+'</p><p>'+E(m.judgment)+'</p><p>'+E(m.implications)+'</p></details>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';}
@@ -305,7 +305,7 @@ function scenarioPreview(rows,focus=P.get('focus')||''){const m=rows.filter(x=>a
 
 function nationalAnalyticalPicture(){
  const rows=mons(),groups=ar(scopeCfg().groups),total=rows.length,scored=rows.filter(m=>m.score!=null).length;
- return '<section class="scope-block national-picture"><div class="scope-section-heading"><div><h2>Стратегическа картина по области</h2><p>Общ регистър на рисковете, прогнозите и сценариите.</p></div>'+link('data-go="risk"','Матрица на риска')+'</div><div class="national-picture-summary"><div><strong>'+total+'</strong><span>рискови записа</span></div><div><strong>'+scored+'</strong><span>с оценена вероятност</span></div><div><strong>'+(total-scored)+'</strong><span>с неоценена вероятност</span></div><div><strong>'+ar(A().forecast_register).length+'</strong><span>нови прогнозни въпроса</span></div></div><div class="national-picture-grid">'+groups.map(g=>{const ms=rows.filter(m=>ar(m.group_ids).includes(g.id)),valid=ms.filter(m=>m.score!=null).sort((a,b)=>b.score-a.score),top=valid[0];return '<article class="national-picture-card"><h3>'+E(g.title)+'</h3><div class="scope-meta">'+ms.length+' риска · '+valid.length+' оценени</div>'+(top?'<div class="national-picture-lead"><small>Най-висок индекс сред оценените в областта</small><button data-mon="'+E(top.id)+'">'+E(top.title)+'</button><p>'+E(top.likelihood_term)+' · '+E(top.impact_term)+' въздействие</p>'+(top.assessment_status==='expert_provisional'?'<small>Предварителна експертна оценка</small>':'')+'</div>':'<p class="muted">Вероятността все още не е оценена.</p>')+'<div class="scope-links">'+arrowLink('index.html?view=risk&group='+encodeURIComponent(g.id),'Рискове')+arrowLink('index.html?view=intel&group='+encodeURIComponent(g.id),'Сигнали')+arrowLink('index.html?view=horizon&group='+encodeURIComponent(g.id),'Прогнози')+arrowLink('index.html?view=decide&group='+encodeURIComponent(g.id),'Сценарии')+'</div></article>'}).join('')+'</div><p class="scope-meta">Рисковете могат да обхващат повече от една област; броевете по области не се сумират. Двата контекста на пътната безопасност споделят един прогнозен въпрос.</p></section>';
+ return '<section class="scope-block national-picture"><div class="scope-section-heading"><div><h2>Стратегическа картина по области</h2><p>Общ регистър на рисковете, прогнозите и сценариите.</p></div>'+link('data-go="risk"','Матрица на риска')+'</div><div class="national-picture-grid">'+groups.map(g=>{const ms=rows.filter(m=>ar(m.group_ids).includes(g.id)),valid=ms.filter(m=>m.score!=null).sort((a,b)=>b.score-a.score),top=valid[0];return '<article class="national-picture-card"><h3>'+E(g.title)+'</h3>'+(top?'<div class="national-picture-lead"><small>Най-висок индекс сред оценените в областта</small><button data-mon="'+E(top.id)+'">'+E(top.title)+'</button><p>'+E(top.likelihood_term)+' · '+E(top.impact_term)+' въздействие</p>'+(top.assessment_status==='expert_provisional'?'<small>Предварителна експертна оценка</small>':'')+'</div>':'<p class="muted">Вероятността все още не е оценена.</p>')+'<div class="scope-links">'+arrowLink('index.html?view=risk&group='+encodeURIComponent(g.id),'Рискове')+arrowLink('index.html?view=intel&group='+encodeURIComponent(g.id),'Сигнали')+arrowLink('index.html?view=horizon&group='+encodeURIComponent(g.id),'Прогнози')+arrowLink('index.html?view=decide&group='+encodeURIComponent(g.id),'Сценарии')+'</div></article>'}).join('')+'</div><p class="scope-meta">Рисковете могат да засягат повече от една стратегическа област.</p></section>';
 }
 
 const externalMetrics=()=>ar(D.external_indicators?.metrics);
@@ -375,24 +375,28 @@ function premiumSignals(){
 
 /* Editorial home. All figures remain sourced from the existing assessment model. */
 function frontEditionMap(){
- let map=dashboardMap().replace('#6b9dc5','#17384e').replace('#164e7d','#091e31').replace('#e4edf5','#608398').replace('#8facc6','#284d66').replace('#f6d573','#e7c77f').replace('#bf8007','#a57b35').replace('stroke="#f4f8fc" stroke-width="1"','stroke="#d3e2e8" stroke-opacity=".78" stroke-width=".8"').replace('fill="#16304f"','fill="#f7f7f3"').replace('font-family="system-ui,sans-serif" font-weight="700" font-size="12"','font-family="Georgia,serif" font-weight="700" font-size="14"');
+ let map=dashboardMap().replace('aria-label="Географска карта на Европа. България е подчертана в златисто."','aria-label="Европа"').replace('role="img"','role="group"').replace('#6b9dc5','#17384e').replace('#164e7d','#091e31').replace('#e4edf5','#608398').replace('#8facc6','#284d66').replace('#f6d573','#e7c77f').replace('#bf8007','#a57b35').replace('stroke="#f4f8fc" stroke-width="1"','stroke="#d3e2e8" stroke-opacity=".78" stroke-width=".8"').replace('fill="#16304f"','fill="#f7f7f3"').replace('font-family="system-ui,sans-serif" font-weight="700" font-size="12"','font-family="Georgia,serif" font-weight="700" font-size="14"');
  const labels=[['УКРАЙНА','UA','UKR'],['РУСИЯ','RU','RUS'],['ТУРЦИЯ','TR','TUR'],['БЪЛГАРИЯ','BG','BGR']];
  labels.forEach(([old,short,id])=>{
    const re=new RegExp('(<text [^>]+>)'+old+'(<\\/text>)');
    map=map.replace(re,(_,open,close)=>'<a href="index.html?view=zones&country='+id+'" aria-label="'+E(old)+'">'+open+short+close+'</a>');
  });
- map=map.replace('<text x="215" y="116">ЕС</text>','<text x="212" y="116">ЕС</text>');
+ map=map.replace('<text x="215" y="116">ЕС</text>','');
  const extra=[['PL','POL',310,110],['RO','ROU',367,185],['HU','HUN',299,169],['RS','SRB',322,202],['GR','GRC',346,260],['DE','DEU',220,139],['FR','FRA',139,183],['IT','ITA',241,219],['MD','MDA',399,168]];
  const pins=extra.map(([label,id,x,y])=>'<a href="index.html?view=zones&country='+id+'" aria-label="'+id+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#f1f3f4" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+'</text></a>').join('');
  return map.replace('</svg>',pins+'</svg>');
 }
 function frontEditionWarning(rows){
- const sorted=rows.filter(m=>warnLevel(m)!=null).sort((a,b)=>warnLevel(b)-warnLevel(a)||(b.score||0)-(a.score||0)),lead=sorted[0],n=lead?warnLevel(lead):null;
- return '<section class="sf-card sf-warning"><div class="sf-card-title"><h2>Ранно предупреждение</h2><p class="sf-caption">Оценка на международните рискове за България и региона</p></div><div class="sf-warning-body"><div class="sf-warning-instrument"><div class="sf-warning-scale" role="img" aria-label="'+E(n==null?'Няма актуална оценка':WL(n))+'">'+[1,2,3,4].map(i=>'<span class="sf-level-'+i+(n===i?' sf-level-active':'')+'"><i></i><small>'+E(WL(i))+'</small></span>').join('')+'</div></div><div class="sf-current-level"><small>'+E(lead?.warning?.basis==='baseline_only'?'Изходна оценка':'Текущо ниво')+'</small><strong>'+E(n==null?'Без оценка':WL(n))+'</strong>'+(lead?'<button class="sf-lead-link" data-mon="'+E(lead.id)+'">'+E(lead.short||lead.title)+' →</button>':'')+'</div></div><div class="sf-card-link">'+frontLink('intel','Ранно предупреждение')+'</div><a class="sf-mobile-tool" href="index.html?view=intel">'+icon('alert')+'<span><strong>Ранно предупреждение</strong><small>'+(n==null?'Наблюдавани сигнали':E(WL(n))+' · '+E(lead.short||lead.title))+'</small></span><b>›</b></a></section>';
+ const sorted=rows.filter(m=>Number.isInteger(warnLevel(m))).sort((a,b)=>warnLevel(b)-warnLevel(a)||(b.score||0)-(a.score||0)),lead=sorted[0],n=lead?warnLevel(lead):null;
+ const trend=lead&&TREND[lead.trend],basis=lead?.warning?.basis==='baseline_only'?'Изходна оценка':'Най-високо ниво';
+ const scale='<div class="sf-signal-steps" aria-label="'+E(n==null?'Няма оценка':'Ниво '+n+' от 4')+'">'+[1,2,3,4].map(i=>'<span class="sf-signal-step sf-step-'+i+(n===i?' is-current':'')+'" title="'+E(WL(i))+'"></span>').join('')+'</div>';
+ return '<section class="sf-card sf-warning sf-signal"><div class="sf-signal-header"><h2>Ранно предупреждение</h2><a href="index.html?view=intel&focus=external" aria-label="Всички предупреждения">↗</a></div>'+
+ '<div class="sf-signal-main"><div class="sf-signal-value sf-signal-value-'+(n||0)+'"><strong>'+E(n==null?'—':n)+'</strong><span>/ 4</span><small>'+E(basis)+'</small></div><div class="sf-signal-content"><strong class="sf-signal-label">'+E(n==null?'Няма актуална оценка':WL(n))+'</strong>'+(lead?'<button class="sf-signal-risk" data-mon="'+E(lead.id)+'">'+E(lead.title)+'</button>':'')+scale+'</div></div>'+
+ (lead?'<div class="sf-signal-footer"><span class="sf-signal-trend '+E(lead.trend||'')+'">'+(trend?E(trend[0]+' '+trend[1]):'')+'</span><time>'+fmt(lead.updated)+'</time><a href="index.html?view=intel&focus=external">Към оценките →</a></div>':'')+'</section>';
 }
 function frontEditionForecast(rows){
  const m=rows.filter(m=>m.question&&PCT_BANDS[m.likelihood]).sort((a,b)=>(b.score||0)-(a.score||0)||a.id.localeCompare(b.id))[0],interval=m?PCT_BANDS[m.likelihood]:null;
- const ring=interval?'<svg class="sf-donut" viewBox="0 0 124 124" role="img" aria-label="Интервал на вероятността '+E(lrange(m.likelihood))+'"><circle cx="62" cy="62" r="48" fill="none" stroke="#dbe1e6" stroke-width="15"/><circle cx="62" cy="62" r="48" fill="none" stroke="#2a516c" stroke-width="15" pathLength="100" stroke-dasharray="'+interval[0]+' '+(100-interval[0])+'" transform="rotate(-90 62 62)"/><circle cx="62" cy="62" r="48" fill="none" stroke="#7ea5b8" stroke-width="15" pathLength="100" stroke-dasharray="'+(interval[1]-interval[0])+' '+(100-interval[1]+interval[0])+'" stroke-dashoffset="-'+interval[0]+'" transform="rotate(-90 62 62)"/><text x="62" y="54" text-anchor="middle" font-size="10" fill="#243f55">Вероятност</text><text x="62" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#10293b">'+E(lrange(m.likelihood))+'</text></svg>':'';
+ const ring=interval?'<svg class="sf-donut" viewBox="0 0 124 124" role="img" aria-label="Интервал на вероятността '+E(lrange(m.likelihood))+'"><circle cx="62" cy="62" r="48" fill="none" stroke="#dbe1e6" stroke-width="15"/><circle cx="62" cy="62" r="48" fill="none" stroke="#2a516c" stroke-width="15" pathLength="100" stroke-dasharray="'+interval[0]+' '+(100-interval[0])+'" transform="rotate(-90 62 62)"/><circle cx="62" cy="62" r="48" fill="none" stroke="#7ea5b8" stroke-width="15" pathLength="100" stroke-dasharray="'+(interval[1]-interval[0])+' '+(100-interval[1]+interval[0])+'" stroke-dashoffset="-'+interval[0]+'" transform="rotate(-90 62 62)"/><text x="62" y="54" text-anchor="middle" font-size="10" fill="#243f55">Вероятност</text><text x="62" y="72" text-anchor="middle" font-size="17" font-weight="bold" fill="#10293b">'+E(interval[0]+'–'+interval[1]+'%')+'</text></svg>':'';
  return '<section class="sf-card sf-forecast"><div class="sf-card-title"><h2>Прогностичен хоризонт</h2><p class="sf-caption">Вероятни развития и стратегически последици</p></div>'+(m?'<div class="sf-forecast-body">'+ring+'<div><a class="sf-forecast-title" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'">'+E(m.short||m.title)+'</a><p class="sf-caption">'+E(m.question)+'</p><small>'+E(m.horizon||'')+'</small></div></div>':'<p class="sf-caption">Прогнози по наблюдаваните развития.</p>')+'<div class="sf-card-link">'+frontLink('horizon','Всички прогнози')+'</div><a class="sf-mobile-tool" href="index.html?view=horizon">'+icon('forecast')+'<span><strong>Прогностичен хоризонт</strong><small>Сценарии и вероятни развития</small></span><b>›</b></a></section>';
 }
 /* Illustrative editorial vignettes, not photographs of reported events. */
@@ -410,8 +414,20 @@ function frontEditionHeadline(title){
  return title;
 }
 function frontEditionRow(n,title,excerpt,meta,href,monId){
- const headline=frontEditionHeadline(title);
- return '<article class="sf-story">'+frontEditionArt(title,excerpt)+'<div class="sf-story-copy"><span class="sf-story-number">'+String(n).padStart(2,'0')+'</span><div class="sf-story-text"><h3>'+(href?'<a title="'+E(title)+'" href="'+E(href)+'">'+E(headline)+'</a>':'<button title="'+E(title)+'" data-mon="'+E(monId)+'">'+E(headline)+'</button>')+'</h3><small>'+E(meta)+'</small></div></div><p>'+E(excerpt)+'</p></article>';
+ const headline=frontEditionHeadline(title),clean=String(excerpt||'').replace(/^(?:Установено|Ключов извод|Основен извод|Заключение)\s*[.:–-]\s*/i,'').replace(/\s+/g,' ').trim();
+ const target=href?'href="'+E(href)+'"':'data-mon="'+E(monId)+'"';
+ const tag=href?'a':'button';
+ return '<article class="sf-story '+(n===1?'sf-story-lead':'sf-story-secondary')+'">'+frontEditionArt(title,excerpt)+'<div class="sf-story-copy"><div class="sf-story-text"><small>'+E(meta)+'</small><h3><'+tag+' '+target+' title="'+E(title)+'">'+E(headline)+'</'+tag+'></h3><p class="sf-story-excerpt">'+E(clean)+'</p><'+tag+' class="sf-story-more" '+target+'>Прочети повече →</'+tag+'></div></div></article>';
+}
+function frontEditionDevelopments(today=frontDay()){
+ const map=new Map(frontRisks().filter(m=>m.id!=='fiscal').map(m=>[m.id,m])),used=new Set();
+ const events=ar(A().timeline).filter(t=>map.has(t.monitor)&&t.text&&/^https:\/\//.test(t.source?.url||'')&&dayDistance(today,t.date)>=0&&dayDistance(today,t.date)<=30)
+ .sort((a,b)=>String(b.date).localeCompare(String(a.date))||(map.get(b.monitor).impact||0)-(map.get(a.monitor).impact||0));
+ const out=[];
+ for(const event of events){if(used.has(event.monitor))continue;used.add(event.monitor);const m=map.get(event.monitor);
+ out.push({title:m.title,excerpt:event.text,meta:'Развитие · '+fmt(event.date),id:m.id,href:'index.html?view=monitor&id='+encodeURIComponent(m.id)});
+ if(out.length===3)break;}
+ return out;
 }
 function frontEditionCorpus(){
  const links=[['doc','Документи','catalogue.html'],['brief','Анализи','analyses.html'],['forecast','Прогнози','index.html?view=horizon']];
@@ -420,11 +436,10 @@ function frontEditionCorpus(){
 }
 function overview(){
  const all=frontRisks().filter(m=>m.id!=='fiscal'),today=frontDay(),current=all.filter(m=>PCT_BANDS[m.likelihood]&&dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30);
- const developments=priorityDevelopments().filter(x=>x.m.id!=='fiscal'&&x.event);
- const picked=new Set(developments.map(x=>x.m.id));
- const fallback=developments.map(x=>({title:x.m.title,excerpt:x.event.text,meta:x.m.area+' · '+fmt(x.event.date),id:x.m.id})).concat(current.filter(m=>m.judgment&&!picked.has(m.id)).sort((a,b)=>(b.score||0)-(a.score||0)||String(b.updated).localeCompare(String(a.updated))).map(m=>({title:m.title,excerpt:m.judgment,meta:m.area+' · '+fmt(m.updated),id:m.id}))).slice(0,3);
+ const developments=frontEditionDevelopments(today),picked=new Set(developments.map(x=>x.id));
+ const fallback=developments.concat(current.filter(m=>m.judgment&&!picked.has(m.id)).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||(b.score||0)-(a.score||0)).map(m=>({title:m.title,excerpt:m.judgment,meta:'Оценка · '+fmt(m.updated),id:m.id}))).slice(0,3);
  return '<div class="strategic-front"><div class="sf-grid"><section class="sf-map"><div class="sf-map-copy"><h1>Стратегическа картина</h1><p>Международната среда от българска перспектива</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
- '<div class="sf-tools">'+frontEditionWarning(current)+frontEditionForecast(current)+'</div><section class="sf-stories"><div class="sf-story-heading"><h2>Какво се променя в света</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,'',m.id)).join('')+'</div></div></section>'+frontEditionCorpus()+'</div>'+
+ '<div class="sf-tools">'+frontEditionWarning(current)+frontEditionForecast(current)+'</div><section class="sf-stories"><div class="sf-story-heading"><h2>Какво се променя в света</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,m.href||'',m.id)).join('')+'</div></div></section>'+frontEditionCorpus()+'</div>'+
  '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="index.html?view=topics">'+icon('flag')+'Стратегическо развитие на България <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><button data-go="horizon">'+icon('forecast')+'Прогнози</button><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
 }
 
@@ -481,11 +496,11 @@ function fallbackOverview() {
 /* ---------- Риск монитор ---------- */
 function riskPage() {
   const rows = analyticalSelection();
-  return `${title('Наблюдение', 'Наблюдение на рисковете', 'Рискове за Република България: оценка на вероятността и въздействието, тенденция и фактори за промяна.')}${statusStrip()}<div class="scope-module-note"><strong>Какво се оценява?</strong><p>Всеки риск е обвързан с конкретен въпрос, хоризонт и последици за България. Матрицата сравнява наличните оценки, а не цялостното състояние на страната.</p></div>
+  return `${title('Наблюдение', 'Наблюдение на рисковете', 'Рискове за Република България: оценка на вероятността и въздействието, тенденция и фактори за промяна.')}${statusStrip()}
   
   ${analyticalFilters('risk')}${visualOverview('risk',rows)}
-  <section class="panel risk-matrix-panel"><h2>Съпоставка по вероятност и въздействие</h2>${matrix(null,null,rows)}</section>
-  <details class="panel risk-table-detail"><summary>Сравнителна таблица на оценките</summary><div class="tablewrap"><table class="obs-table obs-risk"><thead><tr><th>Риск</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th><th>Увереност</th></tr></thead><tbody>${rows.map(m => `<tr><th scope="row"><button class="quiet obs-inst" data-mon="${E(m.id)}">${E(m.title)}</button><small>${E(m.area)} · ${E(m.horizon)}</small><p class="assessment-table-question">${E(m.question)}</p></th><td>${E(lterm(m.likelihood)||'Неоценена')}<small>${E(m.likelihood_range || lrange(m.likelihood))}</small></td><td>${E(m.impact_term)}</td><td>${E(TREND[m.trend]?.[1] || "Не е посочена")}</td><td>${E(m.confidence)}</td></tr>`).join('')}</tbody></table></div></details>
+  <section class="panel risk-matrix-panel"><h2>Матрица на риска</h2>${matrix(null,null,rows)}</section>
+  <details class="panel risk-table-detail"><summary>Оценки по рискове</summary><div class="tablewrap"><table class="obs-table obs-risk"><thead><tr><th>Риск</th><th>Вероятност</th><th>Въздействие</th><th>Тенденция</th><th>Увереност</th></tr></thead><tbody>${rows.map(m => `<tr><th scope="row"><button class="quiet obs-inst" data-mon="${E(m.id)}">${E(m.title)}</button><small>${E(m.area)} · ${E(m.horizon)}</small><p class="assessment-table-question">${E(m.question)}</p></th><td>${E(lterm(m.likelihood)||'Неоценена')}<small>${E(m.likelihood_range || lrange(m.likelihood))}</small></td><td>${E(m.impact_term)}</td><td>${E(TREND[m.trend]?.[1] || "Не е посочена")}</td><td>${E(m.confidence)}</td></tr>`).join('')}</tbody></table></div></details>
   <section class="scope-block"><div class="scope-section-heading"><div><h2>Аналитични оценки</h2><p>Въпрос, извод и последици за България по всяко наблюдавано развитие.</p></div></div><div class="viz-risk-list">${rows.map(compactRisk).join('')}</div></section>`;
 }
 
@@ -501,7 +516,7 @@ function monitorPage(id) {
    <section class="panel"><h2>Индикатори</h2><ul class="obs-ind">${ar(m.indicators).map((i, n) => `<li class="${E(indStatus(m, n))}"><div><strong>${E(i.text)}</strong><div class="indicator-meta">${indicatorState(indStatus(m,n))}<small>${E(DIRT[i.direction] || '')}</small></div>${i.note ? `<p class="indicator-note">${E(i.note)}</p>` : ''}</div></li>`).join('')}</ul>
     <h3>Определящи фактори</h3><ul>${ar(m.drivers).map(t => `<li>${E(t)}</li>`).join('')}</ul></section>
   </div>
-  <section class="panel" id="detail-scenarios"><h2>Сценарии</h2>${!LAB?scenarioTree(m):''}<details class="instrument-detail"><summary>Подробни сценарии</summary><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">Вероятност за сценария: ${E(scenarioProbability(sc))}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></details></section>
+  <section class="panel" id="detail-scenarios"><h2>Сценарии</h2>${!LAB?scenarioTree(m):''}<details class="instrument-detail"><summary>Подробни сценарии</summary><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">${sc.likelihood==null?'Условен сценарий':`Вероятност: ${E(scenarioProbability(sc))}`}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></details></section>
   <div class="public-hero public-country-data" id="detail-effects">
    <section class="panel"><h2>Последици за Република България</h2><p>${E(m.implications)}</p>${ar(m.options).length ? `<h3>Възможни действия</h3><ul>${m.options.map(t => `<li>${E(t)}</li>`).join('')}</ul>` : ''}</section>
    <section class="panel"><h2>Международноправно измерение</h2><p>${E(m.law?.text)}</p><ul class="obs-provisions">${ar(m.law?.provisions).map(t => `<li>${E(t)}</li>`).join('')}</ul></section>
@@ -760,7 +775,7 @@ function legacyHorizonPage() {
   const watch = mons().flatMap(m => ar(m.indicators).filter(i => i.status !== 'observed').map(i => ({...i, m})));
   return `${title('Прогнозиране', 'Сценарии и прогнози', 'Възможни развития, предстоящи събития и условия за промяна на оценките.')}${statusStrip()}
   <section class="panel"><h2>Предстоящи събития и срокове</h2><ol class="obs-feed cal">${ar(A().calendar).map(c => `<li><span>${fmt(c.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(c.monitor)}">${E(mon(c.monitor)?.short || '')}</button><p>${E(c.text)}</p></div></li>`).join('')}</ol></section>
-  ${mons().map(m => `<section class="panel"><div class="heading"><div><div class="eyebrow">${E(m.area)} · ${E(m.horizon)}</div><h2>${E(m.title)}</h2></div>${link(`data-mon="${E(m.id)}"`, 'Към оценката →')}</div><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">Вероятност за сценария: ${E(scenarioProbability(sc))}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></section>`).join('')}
+  ${mons().map(m => `<section class="panel"><div class="heading"><div><div class="eyebrow">${E(m.area)} · ${E(m.horizon)}</div><h2>${E(m.title)}</h2></div>${link(`data-mon="${E(m.id)}"`, 'Към оценката →')}</div><div class="obs-scen">${ar(m.scenarios).map(sc => `<article><div class="obs-scen-h"><strong>${E(sc.name)}</strong><span class="assessment-scenario">${sc.likelihood==null?'Условен сценарий':`Вероятност: ${E(scenarioProbability(sc))}`}</span></div><p>${E(sc.text)}</p></article>`).join('')}</div></section>`).join('')}
   <section class="panel"><h2>Условия за промяна на прогнозата</h2><p class="muted">Индикатори, за които все още няма достатъчно потвърждение.</p><ul class="obs-ind">${watch.map(i => `<li class="${E(i.status)}"><div><strong>${E(i.text)}</strong><div class="indicator-meta">${indicatorState(i.status)}<button class="quiet obs-feed-mon" data-mon="${E(i.m.id)}">${E(i.m.short)}</button></div>${i.note?`<p class="indicator-note">${E(i.note)}</p>`:''}</div></li>`).join('')}</ul></section>`;
 }
 
@@ -779,8 +794,8 @@ function apiTable(R) {
   if (!list.length) return '';
   const AS = {ok: ['ok', 'отговаря'], needs_key: ['neutral', 'чака ключ'], no_probe: ['neutral', 'няма проба'], blocked: ['draft', 'достъпът е отказан'], robots: ['draft', 'забранено'], unreachable: ['draft', 'не отговаря'], unexpected: ['draft', 'неочакван отговор'], error: ['draft', 'грешка']};
   const ac = obj(R.apis_auth);
-  const row = a => { const h = a.health, s = h ? AS[h.state] || ['neutral', h.state] : ['neutral', 'непроверен'];
-    return `<tr><th scope="row">${ext(a.docs, a.name)}<small>${E(a.used_for)}</small>${a.note ? `<small class="muted">${E(a.note)}</small>` : ''}</th><td>${E(ac[a.auth] || a.auth)}${a.secret ? `<small>тайна: <code>${E(a.secret)}</code></small>` : ''}</td><td><code>${E(a.base)}</code></td><td><span class="label ${s[0]}">${E(s[1])}${h && h.checked ? ' · ' + fmt(h.checked.slice(0, 10)) : ''}</span>${a.verified ? `<span class="label ok">адресът е потвърден ${fmt(a.verified)}</span>` : '<span class="label neutral">адресът не е потвърден</span>'}</td></tr>`; };
+  const row = a => { const h = a.health, s = h ? AS[h.state] || ['neutral', h.state] : ['neutral', 'Няма данни за достъпността'];
+    return `<tr><th scope="row">${ext(a.docs, a.name)}<small>${E(a.used_for)}</small>${a.note ? `<small class="muted">${E(a.note)}</small>` : ''}</th><td>${E(ac[a.auth] || a.auth)}</td><td><code>${E(a.base)}</code></td><td><span class="label ${s[0]}">${E(s[1])}${h && h.checked ? ' · ' + fmt(h.checked.slice(0, 10)) : ''}</span>${a.verified ? `<span class="label ok">адресът е потвърден ${fmt(a.verified)}</span>` : '<span class="label neutral">адресът не е потвърден</span>'}</td></tr>`; };
   return `<details class="obs-details"><summary>Програмни интерфейси: ${list.length}</summary><p class="muted">${E(R.apis_note)}</p><div class="tablewrap"><table class="obs-table"><thead><tr><th>Интерфейс</th><th>Достъп</th><th>Основен адрес</th><th>Състояние</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div></details>`;
 }
 
@@ -792,20 +807,14 @@ function registrySection() {
   const WN = {moved: 'адресът е пренасочен', slow: 'бавен отговор', cert_invalid: 'невалиден сертификат', cert_expiring: 'сертификатът изтича скоро', empty_feed: 'празна емисия', stale_feed: 'емисията е остаряла', future_dates: 'материали с бъдеща дата'};
   const HS = {ok: ['ok', 'отговаря'], blocked: ['draft', 'достъпът е отказан'], robots: ['draft', 'забранено от robots.txt'], unreachable: ['draft', 'не отговаря'], error: ['draft', 'грешка при проверка']};
   const stat = s => { const h = s.health; if (h) { const [c, l] = HS[h.state] || ['neutral', h.state]; return `<span class="label ${c}">${E(l)}${h.state === 'ok' && h.feed ? ', има емисия' : ''} · ${fmt(h.checked)}</span>${ar(h.warn).map(w => `<span class="label draft">${E(WN[w] || w)}</span>`).join('')}${h.changed ? `<span class="label neutral">страницата е променена ${fmt(h.changed)}</span>` : ''}`; }
-    return `<span class="label ${s.status === 'configured' ? 'ok' : 'neutral'}">${E(obj(R.statuses)[s.status] || s.status)}${s.status === 'planned' ? ', непроверен' : ''}</span>`; };
-  const items = a => ar(a.latest).length ? `<h4 class="obs-sec">Последни материали (${a.items_total} в архива)</h4><ul class="obs-latest">${ar(a.latest).map(i => `<li><span>${fmt(i.date)}</span><div>${ext(i.url, i.title)}${i.excerpt ? `<small>${E(i.excerpt)}</small>` : ''}<small>${E(i.source)}${ar(i.topics).length ? ' · ' + ar(i.topics).map(m => E(mon(m)?.short || m)).join(', ') : ''}</small></div></li>`).join('')}</ul>` : '';
+    return `<span class="label ${s.status === 'configured' ? 'ok' : 'neutral'}">${E(obj(R.statuses)[s.status] || s.status)}</span>`; };
+  const items = a => ar(a.latest).length ? `<h4 class="obs-sec">Последни материали</h4><ul class="obs-latest">${ar(a.latest).map(i => `<li><span>${fmt(i.date)}</span><div>${ext(i.url, i.title)}${i.excerpt ? `<small>${E(i.excerpt)}</small>` : ''}<small>${E(i.source)}${ar(i.topics).length ? ' · ' + ar(i.topics).map(m => E(mon(m)?.short || m)).join(', ') : ''}</small></div></li>`).join('')}</ul>` : '';
   const card = a => { const have = Object.values(obj(a.coverage)).filter(n => n > 0).length;
-    return `<details class="obs-actor"><summary><strong>${E(a.name)}</strong><span class="label neutral">Степен ${E(a.tier)}</span><small>${have} от ${pill(a).length} стълба с източник · ${ar(a.sources).length} източника</small></summary>
+    return `<details class="obs-actor"><summary><strong>${E(a.name)}</strong><span class="label neutral">Степен ${E(a.tier)}</span></summary>
     <div class="tablewrap"><table class="obs-table"><thead><tr><th>Стълб</th><th>Източници</th></tr></thead><tbody>${pill(a).map(([id, lab]) => { const src = ar(a.sources).filter(s => s.pillar === id);
       return `<tr><th scope="row">${E(lab)}</th><td>${src.length ? src.map(s => `<div class="obs-src">${ext(s.url, s.name)} ${stat(s)}</div>`).join('') : '<span class="muted">няма определен източник</span>'}</td></tr>`; }).join('')}</tbody></table></div>${items(a)}${a.note ? `<p class="muted">${E(a.note)}</p>` : ''}</details>`; };
   return `<section class="public-section"><div class="eyebrow">Разширен обхват на наблюдение</div><h2>Регистър на наблюдаваните субекти</h2>
-  <p class="muted">${E(tot.actors)} субекта и ${E(tot.sources)} определени източника, от които ${E(tot.configured)} вече имат конфигурация в двигателя. ${E(R.note)}</p>
-  <p class="muted">Проверени източници: ${E(obj(R.live).ok)} отговарят, ${E(obj(R.live).bad)} имат пречка, ${E(obj(R.live).unchecked)} още не са проверявани. Събрани материали: ${E(R.items_total || 0)}.${R.generated ? ' Последно обновяване: ' + fmt(R.generated.slice(0, 10)) : ' Автоматичното събиране още не е пускано в GitHub.'}</p>
-  ${R.generated && (Date.now() - Date.parse(R.generated)) > 12 * 3600e3 ? `<p class="obs-note"><strong>Внимание:</strong> автоматичното наблюдение не е обновявало данните повече от дванадесет часа (последно ${fmt(R.generated.slice(0, 10))}). Проверете раздела Actions в GitHub.</p>` : ''}
-  ${ar(R.warnings).length ? `<details class="obs-details"><summary>Предупреждения за изправни източници: ${ar(R.warnings).length}</summary><ul>${ar(R.warnings).map(x => `<li><strong>${E(x.name)}</strong>: ${ext(x.url, x.url)}, ${x.warn.map(w => E(WN[w] || w)).join(', ')}</li>`).join('')}</ul></details>` : ''}
-  ${ar(R.alerts).length ? `<details class="obs-details"><summary>Източници, които не отговарят: ${ar(R.alerts).length}</summary><ul>${ar(R.alerts).map(x => `<li><strong>${E(x.name)}</strong>: ${ext(x.url, x.url)}, ${E((HS[x.state] || [0, x.state])[1])}, ${E(x.fails)} проверки подред</li>`).join('')}</ul></details>` : ''}
-  <div class="obs-legend">${Object.entries(obj(R.tiers)).map(([k, v]) => `<span><strong>Степен ${E(k)}</strong> ${E(v)}</span>`).join('')}</div>
-  ${apiTable(R)}
+  <p class="muted">Официални и специализирани източници по държави и организации.${R.generated ? ' Обновено към ' + fmt(R.generated.slice(0,10)) : ''}</p>
   ${groups.map(g => `<h3 class="obs-sec">${E(g)}</h3><div class="obs-actors">${list.filter(a => a.group === g).map(card).join('')}</div>`).join('')}</section>`;
 }
 
@@ -881,7 +890,7 @@ function treatiesPage() {
 function cellDrawer(i, k) {
   const ins = inst(i), o = obsFor(i, k), acts = actsFor(k).filter(a => a.instrument === i), note = successionNote(k, o);
   drawer(`${name(k)} · ${ins?.title || i}`, `<p class="muted">${E(ins?.ref)} · сключен на ${fmt(ins?.concluded)}; в сила в международен план от ${fmt(ins?.global_entry_into_force)}</p>
-  ${o ? `<dl class="obs-dl">${o.signature ? `<dt>Подпис</dt><dd>${fmt(o.signature)}</dd>` : ''}${o.action !== 'signature_only' ? `<dt>${E(ACTION[o.action])}</dt><dd>${fmt(o.date)}</dd>` : '<dt>Статус</dt><dd>Само подпис, без последваща ратификация</dd>'}<dt>Произход на записа</dt><dd>${o.method === 'extracted_mtdsg_pdf' ? 'Извлечен от официалната справка на депозитаря и съпоставен ръчно' : 'Наследен масив, сверен с регистъра на депозитаря'}; проверен към ${fmt(o.checked || T().checked) || 'неизвестна дата'}</dd><dt>Преглед от автора</dt><dd>${o.author_review ? E(o.author_review) : 'Предстои'}</dd></dl>` : '<p>В регистъра на депозитаря няма действие на този субект по този международен договор.</p>'}
+  ${o ? `<dl class="obs-dl">${o.signature ? `<dt>Подпис</dt><dd>${fmt(o.signature)}</dd>` : ''}${o.action !== 'signature_only' ? `<dt>${E(ACTION[o.action])}</dt><dd>${fmt(o.date)}</dd>` : '<dt>Статус</dt><dd>Само подпис, без последваща ратификация</dd>'}<dt>Произход на записа</dt><dd>${o.method === 'extracted_mtdsg_pdf' ? 'Официална справка на депозитаря' : 'Сведения от регистъра на депозитаря'}; проверен към ${fmt(o.checked || T().checked) || 'неизвестна дата'}</dd>${o.author_review ? `<dt>Авторски преглед</dt><dd>${E(o.author_review)}</dd>` : ''}</dl>` : '<p>В регистъра на депозитаря няма действие на този субект по този международен договор.</p>'}
   ${note ? `<p class="obs-note-box">${E(note)}</p>` : ''}
   ${acts.map(a => `<div class="obs-act"><div><strong>${E(ACT[a.kind] || a.kind)}</strong><p>${E(a.description)}</p></div><div class="obs-act-side">${fmt(a.date)}</div></div>`).join('')}
   <p>${ext(o?.source || ins?.url, 'Официална справка на депозитаря')}</p>`);
@@ -920,7 +929,7 @@ function briefPage(id) {
 function exportBrief(id) {
   const b = briefs().find(x => x.id === id); if (!b) return;
   const q = obj(b.qualification);
-  const txt = [`STRATA BULGARICA · Аналитична справка`, b.title, `Към ${fmt(b.asof)} · ${b.reviewed ? `Прегледано от ${b.reviewed_by}, ${fmt(b.reviewed_on)}` : 'Чернова, непрегледана от автора'}`, '', 'ФАКТ', `${fmt(b.fact?.date)}. ${b.fact?.text}`, '', 'МЕЖДУНАРОДНОПРАВНА КВАЛИФИКАЦИЯ', q.text, ...ar(q.provisions).map(p => `  • ${p}`), '', 'ЗНАЧЕНИЕ ЗА РЕПУБЛИКА БЪЛГАРИЯ', b.significance, '', 'АЛТЕРНАТИВНО ТЪЛКУВАНЕ', b.alternative, '', 'КАКВО ДА СЛЕДИМ', ...ar(b.indicators).map(t => `  • ${t}`), '', `СТЕПЕН НА УВЕРЕНОСТ: ${b.confidence}`, '', 'ИЗТОЧНИЦИ', ...ar(b.sources).map(s => `  • ${s.title}: ${s.url}`), '', b.provenance].join('\n');
+  const txt = [`STRATA BULGARICA · Аналитична справка`, b.title, `Към ${fmt(b.asof)} · ${b.reviewed ? `Прегледано от ${b.reviewed_by}, ${fmt(b.reviewed_on)}` : 'Анализ, изготвен с помощта на изкуствен интелект'}`, '', 'ФАКТ', `${fmt(b.fact?.date)}. ${b.fact?.text}`, '', 'МЕЖДУНАРОДНОПРАВНА КВАЛИФИКАЦИЯ', q.text, ...ar(q.provisions).map(p => `  • ${p}`), '', 'ЗНАЧЕНИЕ ЗА РЕПУБЛИКА БЪЛГАРИЯ', b.significance, '', 'АЛТЕРНАТИВНО ТЪЛКУВАНЕ', b.alternative, '', 'КАКВО ДА СЛЕДИМ', ...ar(b.indicators).map(t => `  • ${t}`), '', `СТЕПЕН НА УВЕРЕНОСТ: ${b.confidence}`, '', 'ИЗТОЧНИЦИ', ...ar(b.sources).map(s => `  • ${s.title}: ${s.url}`), '', b.provenance].join('\n');
   const u = URL.createObjectURL(new Blob([txt], {type: 'text/plain;charset=utf-8'})); const a = document.createElement('a'); a.href = u; a.download = `STRATA-${b.id}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
 }
 
@@ -946,7 +955,7 @@ function recsHtml(m, print) {
 function aboutPage() {
   const a = obj(scope().author);
   return `${title('За проекта', 'STRATA BULGARICA', scope().subtitle)}${!LAB?empiricalScale():''}
-  <section class="panel"><h2>Изкуствен интелект и алгоритмични методи</h2><p>Аналитичните оценки (ключов извод, вероятност, въздействие, сценарии и препоръки) са изготвени с помощта на изкуствен интелект въз основа на открити източници и подлежат на преглед от автора. Нивата на предупреждение, кодовете за оценка на източниците, подреждането на матрицата, сравнението на вариантите, правилата „какво ако“ и анализът на конкуриращи се хипотези се изчисляват по прозрачни и възпроизводими правила, посочени в раздела за методиката. Изкуственият интелект не взема решения вместо аналитика.</p></section>
+  <section class="panel"><h2>Изкуствен интелект и алгоритмични методи</h2><p>Аналитичните оценки (ключов извод, вероятност, въздействие, сценарии и препоръки) се изготвят с помощта на изкуствен интелект въз основа на открити източници. Нивата на предупреждение, кодовете за оценка на източниците, подреждането на матрицата, сравнението на вариантите, правилата „какво ако“ и анализът на конкуриращи се хипотези се изчисляват по прозрачни и възпроизводими правила, посочени в раздела за методиката. Изкуственият интелект не взема решения вместо аналитика.</p></section>
   <section class="panel obs-author"><div class="eyebrow">Автор и отговорност</div><h2>д-р Г. Бакьов</h2>${a.affiliation ? `<p>${E(a.affiliation)}</p>` : ''}<p class="muted">${E(a.role)}</p>${a.disclaimer ? `<p>${E(a.disclaimer)}</p>` : ''}${a.contact ? `<p>Сигнали за грешки: <a href="mailto:${E(a.contact)}">${E(a.contact)}</a></p>` : ''}</section>
   <section class="panel"><h2>Обхват и ограничения</h2><p>STRATA обединява стратегически оценки, международноправна практика и официални документи. Покритието се различава по държави и направления. Включването на документ не означава, че всяко твърдение в него е потвърдено. Липсата на данни не е доказателство за липса на събитие или риск.</p></section>
   <section class="panel"><h2>Методика на оценката</h2><p>${E(A().risk_model?.method||'')}</p><p>Всеки монитор формулира неблагоприятно развитие и оценява вероятността му за посочен срок по калибрирана словесна скала, въздействието му върху Република България и аналитичната увереност. Оценките са аналитични преценки, а не статистически изчисления. Вероятността се отнася до конкретно формулираното развитие, въздействието до последиците за България, а увереността до качеството и достатъчността на основанията. Трите величини не са взаимозаменяеми.</p><h3>Подреждане в матрицата</h3><p>Седемстепенната скала на вероятността се представя в пет реда чрез групиране на степени 1 и 2, както и 6 и 7. Степента на реда (1–5) се умножава по степента на въздействие (1–5). Стойности 1–7 означават нисък, 8–14 среден и 15–25 висок относителен риск. Това е порядъчен индекс за визуално сравнение, а не измерена вероятност, очаквана загуба или автоматична препоръка за действие.</p><h3>Увереност и актуалност</h3><p>Степента на увереност отразява качеството и достатъчността на доказателствата, а не вероятността за настъпване на събитието. Нов документ или сигнал не е сам по себе си основание за промяна на прогнозата. Датата на оценката и датата на последното събиране на информация се посочват отделно.</p>
@@ -1018,12 +1027,13 @@ function appendFindingCards(){
   if(page==='overview'){
     const ids=frontRisks().filter(m=>m.id!=='fiscal').map(m=>m.id);
     const findings=contextualAnalysis.recentEvidence(contextualIndex,ids);
-    if(findings.length&&$('home-analytical-findings')?.classList.contains('sf-finding-host')){
-      const seen=new Set(),recent=findings.filter(f=>{const d=f.timestamp?.slice(0,10)||f.date;const age=dayDistance(frontDay(),d);const key=norm(f.title);if(age<0||age>30||!key||!/[А-Яа-я]{3}/.test(f.title)||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>Number(b.kind==='strategic')-Number(a.kind==='strategic')||String(b.timestamp).localeCompare(String(a.timestamp))).slice(0,3);
-      if(recent.length===3)make($('home-analytical-findings'),recent.map((f,i)=>frontEditionRow(i+1,f.title,f.excerpt,fmt(f.timestamp?.slice(0,10)||f.date),'analyses.html?id='+encodeURIComponent(f.id))).join(''));
-    }else if(findings.length){
-      make($('home-analytical-findings'),'<section class="panel"><div class="scope-section-heading"><div><h2>Последни аналитични находки</h2><p>Нови аналитични разработки по международните рискове; датата на анализа не е дата на събитието.</p></div></div>'+
-        findings.slice(0,3).map(findingHtml).join('')+arrowLink('analyses.html?risks='+encodeURIComponent(ids.join(',')),'Всички свързани анализи')+'</section>');
+    if($('home-analytical-findings')?.classList.contains('sf-finding-host')){
+      const events=frontEditionDevelopments(),seen=new Set(events.map(e=>norm(e.title)));
+      const recent=findings.filter(f=>{const d=f.sourceDates.slice().sort().at(-1);const age=dayDistance(frontDay(),d);const key=norm(f.title);if(!d||age<0||age>30||!key||!/[А-Яа-я]{3}/.test(f.title)||seen.has(key))return false;seen.add(key);return true;});
+      // Preserve a place for a recent source-grounded analysis alongside current developments.
+      const analyses=recent.map(f=>({title:f.title,excerpt:f.excerpt,meta:'Анализ · '+fmt(f.date),href:'analyses.html?id='+encodeURIComponent(f.id)}));
+      const stories=events.slice(0,2).concat(analyses.slice(0,1),events.slice(2),analyses.slice(1)).slice(0,3);
+      if(stories.length===3)make($('home-analytical-findings'),stories.map((f,i)=>frontEditionRow(i+1,f.title,f.excerpt,f.meta,f.href,f.id)).join(''));
     }
   }
   if(page==='monitor'||page==='intel'){
@@ -1032,19 +1042,19 @@ function appendFindingCards(){
     if(m){
       const v=contextualAnalysis.riskEvidence(contextualIndex,m);
       if(v.total)make(page==='monitor'?$('detail-assessment'):$('indEditor'),
-        '<div class="scope-module-note"><strong>Нова аналитична основа</strong><p>'+E(v.assessmentDate?'Оценка от '+fmt(v.assessmentDate)+' · '+v.newerCount+' свързани анализа от по-късна дата.':'Дата на оценката не е установена.')+' Свързаните находки са основание за преглед, не автоматично установени индикатори.</p>'+
+        '<div class="scope-module-note"><strong>Аналитична основа</strong><p>'+E(v.assessmentDate?'Оценка към '+fmt(v.assessmentDate)+'.':'')+' Свързани аналитични разработки.</p>'+
         v.findings.slice(0,3).map(findingHtml).join('')+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Пълна аналитична основа')+'</div>');
     }
   }
   for(const card of document.querySelectorAll('article[data-risk-id],section.scope-scenario-case[data-risk-id]')){
     const m=mon(card.dataset.riskId);if(!m)continue;
     const v=contextualAnalysis.riskEvidence(contextualIndex,m);if(!v.total)continue;
-    make(card,'<div class="scope-links"><small class="scope-meta">'+E(v.newerCount?v.newerCount+' анализа след оценката':v.total+' свързани анализа')+'</small>'+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Аналитична основа')+'</div>');
+    make(card,'<div class="scope-links">'+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Аналитична основа')+'</div>');
   }
   for(const button of document.querySelectorAll('button.scope-warning-choice[data-wsel]')){
     const m=mon(button.dataset.wsel);if(!m)continue;
     const v=contextualAnalysis.riskEvidence(contextualIndex,m);
-    if(v.newerCount){const note=document.createElement('small');note.dataset.contextFindings='1';note.textContent=v.newerCount+' анализа след оценката';button.children[1]?.append(note);}
+    if(v.newerCount){const note=document.createElement('small');note.dataset.contextFindings='1';note.textContent='Допълнителни аналитични находки';button.children[1]?.append(note);}
   }
   }catch(err){console.warn('STRATA finding presentation unavailable',err);}
 }
@@ -1092,8 +1102,8 @@ function appendAnalyticalContext(){
     const panel=document.createElement('details');panel.id='analysis-context-panel';panel.className='panel scope-disclosure';
     panel.open=page==='monitor'||page==='intel';
     const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
-    make('summary','Свързани анализи ('+items.length.toLocaleString('bg-BG')+')',panel);
-    make('p','Тематично свързани разработки за допълнителен прочит. Подборът не изменя оценките, индикаторите или прогнозите.',panel).className='muted';
+    make('summary','Свързани анализи',panel);
+    make('p','Тематично свързани разработки за допълнителен прочит.',panel).className='muted';
     const list=make('div','',panel);
     for(const entry of items.slice(0,6)){
       const line=make('div','',list);line.className='scope-evidence-row';

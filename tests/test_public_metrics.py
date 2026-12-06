@@ -19,7 +19,7 @@ class PublicMetricsTest(unittest.TestCase):
         home=s[s.index('function overview(){'):s.index('function topicsPage()')]
         for forbidden in ('activityChart(', 'riskParts(', 'forecastParts(', 'scenarioParts(', 'archiveCounts(', 'rows.length', 'sum(sp)'):
             self.assertNotIn(forbidden,home)
-        self.assertIn('priorityDevelopments()',home)
+        self.assertIn('frontEditionDevelopments(today)',home)
         self.assertNotIn("card('trade')",home)
         self.assertNotIn("card('energy-vote')",home)
         self.assertNotIn("'+pending+' без оценена вероятност",s)
@@ -31,9 +31,16 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertNotIn('layout=legacy',home)
         self.assertNotIn('Предишен изглед',home)
         # New editorial layout retains the same assessment models and public links.
-        self.assertIn('priorityDevelopments()',home)
+        self.assertIn('frontEditionDevelopments(today)',home)
         self.assertIn('frontRisks()',home)
         self.assertIn('frontEditionWarning(current)',home)
+        warning=s[s.index('function frontEditionWarning('):s.index('function frontEditionForecast(')]
+        self.assertIn('warnLevel(lead)',warning)
+        self.assertIn('sf-signal-steps',warning)
+        self.assertNotIn('sf-warning-scale',warning)
+        developments=s[s.index('function frontEditionDevelopments('):s.index('function frontEditionCorpus(')]
+        self.assertIn('dayDistance(today,t.date)',developments)
+        self.assertIn('used.has(event.monitor)',developments)
         self.assertIn('frontEditionForecast(current)',home)
         self.assertIn('frontEditionCorpus()',home)
         self.assertIn('home-analytical-findings',home)
