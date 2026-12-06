@@ -105,6 +105,18 @@ async function init(){
     heading.textContent=(chosen.length===1?'Свързани анализи: '+chosen[0].title:'Свързани анализи по '+chosen.length+' наблюдавани риска')+' · Тематичен подбор, не промяна на оценките.';
     $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
   }
+  if(params.has('contextEntities')||params.has('contextTopics')){
+    const parse=(key,pattern,max)=>{if(!params.has(key))return [];const ids=[...new Set((params.get(key)||'').split(',').filter(Boolean))];if(!ids.length||ids.length>max||ids.some(id=>!pattern.test(id)))throw Error('invalid scope context');return ids;};
+    const entityIds=parse('contextEntities',/^[A-Z0-9]{2,8}$/,250),topicIds=parse('contextTopics',/^[a-z0-9-]{1,64}$/,100);
+    const [context,cfg]=await Promise.all([import('./analysis-context.mjs'),fetchJSON('strategic-topics.json',true)]);
+    if(topicIds.some(id=>!cfg.topics.some(t=>t.id===id)))throw Error('unknown topic context');
+    const index=context.buildIndex(manifest.entries,cfg.topics,[]);
+    const entries=context.selectScope(index,{entityIds,topicIds});
+    contextualIds=new Set(entries.filter(e=>!contextualIds||contextualIds.has(e.id)).map(e=>e.id));
+    manifest.entries=entries.filter(e=>contextualIds.has(e.id));
+    const heading=document.createElement('p');heading.textContent='Свързани анализи по избрания обхват · '+manifest.entries.length.toLocaleString('bg-BG');
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
   $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});
   $('next').addEventListener('click',()=>{if((page+1)*SIZE<matches.length){page++;render();}});
