@@ -66,6 +66,10 @@ jobs:
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New home horizontal overflow');
               assert.equal(await page.locator('.sf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),viewport.width===390?1:2);
               assert.equal(await page.locator('.sf-architecture .sf-area-link').count(),5,'Five architecture entry points');
+              for(const link of await page.locator('.sf-architecture .sf-area-link').all()){
+                assert.ok(await link.locator('svg').isVisible(),'Architecture icon remains visible on mobile');
+                assert.ok(await link.evaluate(a=>{const s=a.querySelector('span').getBoundingClientRect(),i=a.querySelector('svg').getBoundingClientRect(),r=a.querySelector('b').getBoundingClientRect();return s.left>=i.right-1&&s.width>60&&(getComputedStyle(a.querySelector('b')).display==='none'||s.right<=r.left+1);}), 'Architecture text and icon/arrow must not overlap');
+              }
               assert.equal(await page.locator('.sf-architecture a[href="participation.html#institutions"]').count(),1);
               assert.equal(await page.locator('.sf-architecture a[href="participation.html#programmes"]').count(),1);
               const footerGap=await page.evaluate(()=>document.querySelector('body>footer').getBoundingClientRect().top-document.querySelector('.sf-bottom').getBoundingClientRect().bottom);
