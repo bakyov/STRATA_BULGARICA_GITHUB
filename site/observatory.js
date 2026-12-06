@@ -441,9 +441,14 @@ function frontEditionDevelopments(today=frontDay()){
  return out;
 }
 function frontEditionCorpus(){
+ const n=D.catalogue_index?.unique_urls,valid=Number.isSafeInteger(n)&&n>=0;
+ const max=valid?Math.max(1000,Math.pow(10,Math.ceil(Math.log10(Math.max(1,n+1))))):1000;
+ const pos=valid?Math.max(0,Math.min(1,n/max)):0,px=22+356*pos;
+ const nf=v=>v.toLocaleString('bg-BG'),tick=v=>v>=1000?nf(v/1000)+' хил.':nf(v);
+ const ticks=[0,.25,.5,.75,1].map(f=>{const x=22+356*f;return '<g><path d="M'+x+' 57v7" stroke="#7999aa"/><text x="'+x+'" y="79" fill="#c1d4df" font-size="10" text-anchor="'+(f===0?'start':f===1?'end':'middle')+'">'+E(tick(max*f))+'</text></g>';}).join('');
+ const scale=valid?'<div class="sf-corpus-count"><strong data-corpus-volume="'+n+'">'+nf(n)+'</strong><span>Уникални документални източници</span></div><svg class="sf-corpus-scale" viewBox="0 0 400 87" role="img" aria-label="'+E('Текущ обем: '+nf(n)+' уникални адреса към документални материали. Скала до '+nf(max))+'"><defs><linearGradient id="corpusGold"><stop stop-color="#557e91"/><stop offset="1" stop-color="#edce86"/></linearGradient></defs><path d="M22 48H378L378 21L22 40Z" fill="#ffffff0c" stroke="#819daa44"/><path d="M22 48H'+px+'V'+(40-19*pos)+'L22 40Z" fill="url(#corpusGold)"/><path d="M'+px+' '+(40-19*pos)+'V57" stroke="#f0cf88" stroke-width="1.5"/><circle cx="'+px+'" cy="'+(40-19*pos)+'" r="4" fill="#ffe2a1"/><path d="M22 57H378" stroke="#7999aa"/>'+ticks+'</svg>':'';
  const links=[['doc','Документи','catalogue.html'],['brief','Анализи','analyses.html'],['forecast','Прогнози','index.html?view=horizon']];
- const lines=Array.from({length:10},(_,i)=>'<path d="M-20 '+(55+i*3)+' Q65 '+(17+i*4)+' 128 '+(43+i*2)+' T255 '+(36+i*3)+' T420 '+(3+i*3)+'" fill="none" stroke="'+(i%3===0?'#d8b369':'#64859a')+'" stroke-opacity="'+(.38+i*.035)+'" stroke-width=".7"/>').join('');
- return '<section class="sf-card sf-corpus"><div class="sf-corpus-heading">'+icon('doc')+'<div><h2>Емпирична база</h2><p>Данни, документи и анализи за обосновани стратегически решения</p></div></div><div class="sf-corpus-links">'+links.map(([i,label,url])=>'<a href="'+url+'">'+icon(i)+'<strong>'+label+'</strong></a>').join('')+'</div><svg class="sf-corpus-art" viewBox="0 0 400 80" aria-hidden="true" preserveAspectRatio="none">'+lines+'</svg></section>';
+ return '<section class="sf-card sf-corpus"><div class="sf-corpus-heading">'+icon('doc')+'<div><h2>Емпирична база</h2><p>Натрупване на документално знание</p></div></div>'+scale+'<div class="sf-corpus-links">'+links.map(([i,label,url])=>'<a href="'+url+'">'+icon(i)+'<strong>'+label+'</strong></a>').join('')+'</div></section>';
 }
 function overview(){
  const all=frontRisks().filter(m=>m.id!=='fiscal'),today=frontDay(),current=all.filter(m=>PCT_BANDS[m.likelihood]&&dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30);
