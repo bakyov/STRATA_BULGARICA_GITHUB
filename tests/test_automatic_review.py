@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"engine"))
 import automatic_review as ar
@@ -41,5 +42,41 @@ class AutomaticReviewTests(unittest.TestCase):
             self.assertEqual(new["facts"][0]["date"],"2026-12-05")
             self.assertFalse(new["evidence_reviews"][0]["human_review"])
             self.assertEqual(ar.read(root/"engine/national_risk_model.json"),model)
+
+
+    def test_explicit_probability_only(self):
+        src="The official forecast estimates a 67% probability of the event."
+        p={"rating_evidence":{"anchor":"a 67% probability of the event","percent":67,"rationale":"Съпоставим въпрос и хоризонт."}}
+        self.assertEqual(ar.rating_level(p,src),5)
+        self.assertIsNone(ar.rating_level(dict(p,rating_evidence=dict(p["rating_evidence"],percent=95)),src))
+        for anchor in ["between 55–80% probability","at least 67% probability","a 67% probability not in the source"]:
+            self.assertIsNone(ar.rating_level({"rating_evidence":{"anchor":anchor,"percent":67,"rationale":"Основание."}},src+" "+anchor if "source" not in anchor else src))
+        self.assertIsNone(ar.rating_level({},src))
+
+    def test_rating_revision_shared_forecast(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"site").mkdir();(root/"engine").mkdir()
+            dossier={"asof":"2026-12-03","sources":{},"cases":[{"id":"x","asof":"2026-12-03","facts":[],"source_ids":[],"analysis":"Стара оценка.","implications":"Последици.","forecast":"Условна прогноза.","scenarios":[{"condition":"Условие."}]}]}
+            model={"asof":"2026-12-03","risks":{k:{"forecast_id":"shared","question":"Същият въпрос?","likelihood":5,"impact":4,"rationale":"Стара основа."} for k in ("x","y")}}
+            (root/"site/thematic-assessments.json").write_text(json.dumps(dossier),encoding="utf-8")
+            (root/"engine/national_risk_model.json").write_text(json.dumps(model),encoding="utf-8")
+            p=dict(self.p,rating_evidence={"anchor":"an 87% probability","percent":87,"rationale":"Същият прогнозен въпрос."})
+            risk=dict(self.risk,id="nat-x",likelihood=5)
+            self.assertTrue(ar.revise(root,risk,p,{"url":"https://example.org/decision","title":"Decision"},"abc",self.today,6))
+            updated=ar.read(root/"engine/national_risk_model.json")
+            self.assertEqual([x["likelihood"] for x in updated["risks"].values()],[6,6])
+            self.assertEqual(updated["risks"]["x"]["impact"],4)
+            self.assertEqual(updated["risks"]["x"]["rating_asof"],"2026-12-06")
+
+    def test_multi_source_and_partial_coverage(self):
+        import time
+        urls=[{"url":"https://example.org/a","title":"A"},{"url":"https://example.org/b","title":"B"}]
+        with patch.object(ar.mi,"follow",side_effect=["A "*200,"B "*10000]):
+            result=ar.source_bundle(urls,{"example.org"},{},time.monotonic()+10)
+        self.assertEqual(len(result),2)
+        self.assertTrue(result[0]["complete"])
+        self.assertFalse(result[1]["complete"])
+        self.assertEqual(result[1]["url"],urls[1]["url"])
+        self.assertEqual(ar.source_bundle(urls,set(),{},time.monotonic()+10),[])
 
 if __name__=="__main__":unittest.main()
