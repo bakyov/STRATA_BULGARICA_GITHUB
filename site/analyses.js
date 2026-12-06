@@ -12,7 +12,7 @@ function render(){
   for(const x of matches.slice(page*SIZE,(page+1)*SIZE)){
     const card=make('article','',$('rows'));card.className='doc obs-doc';
     make('small',(x.mass_type?(x.entities||[]).map(k=>manifest.entities[k]||k).join(' · ')||'Международен обхват':manifest.entities[x.entity])+' · '+x.date,card);
-    make('h3',x.availability==='bibliography_only'?(x.source_titles?.[0]?'Библиографски запис: '+x.source_titles[0]:'Библиографски материал'):x.title,card);make('p',x.availability==='bibliography_only'?'Библиография · свързани източници':(x.mass_type==='document'?'STRATA BULGARICA AI · Документален анализ':x.mass_type==='synthesis'?'STRATA BULGARICA AI · Сравнителен анализ':'STRATA BULGARICA AI · Аналитична оценка'),card);
+    make('h3',x.availability==='bibliography_only'?(x.source_titles?.[0]?'Библиографски запис: '+x.source_titles[0]:'Библиографски материал'):x.title,card);make('p',x.availability==='bibliography_only'?'Библиография · свързани източници':(x.mass_type==='document'?'STRATA BULGARICA.AI · Документален анализ':x.mass_type==='synthesis'?'STRATA BULGARICA AI · Сравнителен анализ':'STRATA BULGARICA AI · Аналитична оценка'),card);
     if(x.availability==='bibliography_only'&&x.source_titles.length)make('p',x.source_titles.slice(0,3).join(' · '),card);
     make('a',x.availability==='bibliography_only'?'Разгледай източниците →':'Прочети анализа →',card).href='analyses.html?id='+encodeURIComponent(x.id);
   }
@@ -40,7 +40,7 @@ async function massDetail(entry){
   $('filters').hidden=true;$('status').textContent=(doc?'Документален анализ':'Сравнителен анализ')+' · '+entry.date;
   const card=make('article','',$('rows'));card.className='panel obs-brief';
   make('h2',entry.title,card);
-  make('p','STRATA BULGARICA AI · '+(doc?'Анализ на извлечения текст':'Синтез на свързани източници'),card);
+  make('p','STRATA BULGARICA AI · '+(doc?'Документален анализ':'Синтез на свързани източници'),card);
   if(doc){
     for(const [i,p] of x.parts.entries()){
       if(x.parts.length>1)make('h3','Част '+(i+1),card);
@@ -48,7 +48,7 @@ async function massDetail(entry){
       if(p.facts.length){const ul=make('ul','',card);for(const f of p.facts)make('li',f.statement,ul);}
     }
     make('h3','Първоизточник',card);sourceLink(card,x.title,x.url);
-    make('small','Извлечени части: '+x.part_count+' · Изводите отразяват съдържанието на достъпния текст.',card);
+    make('small','Обхват на анализа: достъпният текст на източника.',card);
   }else{
     for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
     make('h3','Доказателствена основа',card);
@@ -70,7 +70,7 @@ async function detail(id){
   make('h3','Доказателствена основа',card);
   const ul=make('ul','',card);
   for(const s of x.sources){const li=make('li','',ul);const a=make('a',s.title,li);try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}if(s.source)make('small',' · '+s.source,li);const cls={institutional:'Институционален източник',media:'Медийна публикация',research:'Научна доктрина и експертиза',forum:'Форум',dataset:'Данни'};if(cls[s.source_class])make('small',' · '+cls[s.source_class],li);if(s.in_catalogue){make('span',' · ',li);make('a','Запис в архива →',li).href='catalogue.html?entity='+encodeURIComponent(x.entity)+'&id='+encodeURIComponent(s.id);}}
-  make('p','Посочените източници са свързани с анализа. Проверката на препратките не заменя независимата оценка на изводите.',card);
+  make('p','Аналитичните изводи се основават на посочените източници и се разглеждат в техния контекст.',card);
   make('a','Още анализи за тази държава или организация →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
   document.title='STRATA BULGARICA · '+x.title;
 }
@@ -86,7 +86,6 @@ async function init(){
   }
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
   try{massIndex=await fetchJSON('data/mass/index.json',true);if(massIndex.schema==='strata.mass/1'){manifest.entities={...manifest.entities,...massIndex.entities};manifest.entries=[...manifest.entries,...(massIndex.entries||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}else{massUnavailable=true;}}catch{massUnavailable=true;}
-  if(massIndex?.analysed_documents>0){const line=make('p','Документални анализи: '+massIndex.analysed_documents.toLocaleString('bg-BG')+' · Сравнителни анализи: '+massIndex.syntheses.toLocaleString('bg-BG')+' · Обработени през последните 24 часа: '+massIndex.analysed_24h.toLocaleString('bg-BG'),$('filters').parentNode);$('filters').before(line);line.className='archive-intro';}
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
   $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
