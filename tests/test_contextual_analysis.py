@@ -15,8 +15,8 @@ const a={id:'a'.repeat(16),availability:'analysis',entity:'BGR',date:'2026-12-05
 const b={id:'b'.repeat(64),availability:'analysis',entity:'MKD',entities:['MKD'],mass_type:'document',topics:['regional'],title:'Разширяване на ЕС и Северна Македония',date:'2026-12-06'};
 const c={id:'c'.repeat(64),availability:'analysis',entity:'GRC',entities:['GRC'],mass_type:'document',topics:['regional'],title:'Регионални търговски отношения',date:'2026-12-06'};
 const d={...a,id:'d'.repeat(16),availability:'bibliography_only'};
-const e={id:'e'.repeat(64),availability:'analysis',entity:'BGR',entities:['BGR'],mass_type:'document',topics:['regional','energy'],title:'Инвестиции в България',date:'2026-12-06'};
-const topics=[{id:'regional',terms:['македония']},{id:'energy',terms:['енерг']}];
+const e={id:'e'.repeat(64),availability:'analysis',entity:'BGR',entities:['BGR'],mass_type:'document',topics:['regional','energy'],title:'Енергийни инвестиции в България',date:'2026-12-06'};
+const topics=[{id:'regional',terms:['македония','инвестиции']},{id:'energy',terms:['енерг','инвестиции']}];
 const risks=[{id:'nat-regional',kind:'national',topic_ids:['regional'],score:12},{id:'nat-energy',kind:'national',topic_ids:['energy'],score:9},{id:'north-macedonia',kind:'event',score:12},{id:'unknown',kind:'event'}];
 const entries=[a,b,c,d,e,a,{...a,id:'bad'}];
 const before=JSON.stringify([entries,topics,risks]);
@@ -30,6 +30,8 @@ assert.equal(selectEntries(index,['nat-regional','nat-energy','north-macedonia']
 assert.equal(JSON.stringify([entries,topics,risks]),before);
 assert.equal(buildIndex([],topics,risks).metrics.links,0);
 assert.equal(buildIndex([d],topics,risks).metrics.links,0);
+const noisy={...e,id:'f'.repeat(64),title:'Observatory programmes',search_text:'General policy',topics:['energy','regional']};
+assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
 """
         run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
