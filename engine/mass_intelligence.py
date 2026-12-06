@@ -817,20 +817,22 @@ def synthesis_queue(records,old,active_topics=None):
         if len(rows)<2:continue
         # Reuse extracted knowledge: reserve context for strategic anchors and external assessments.
         recent=sorted(rows,key=lambda x:(x['analysed_at'],x['id']),reverse=True)
+        # Broader context for multilateral and thematic questions; keep bilateral tasks compact.
+        capacity=16 if group.startswith(('topic:','multi:')) else 12
         selected=[]; seen=set(); publishers=collections.Counter()
         def add(candidates,limit):
             added=0
             for r in candidates:
-                if added>=limit or len(selected)>=12:break
+                if added>=limit or len(selected)>=capacity:break
                 if r['body_hash'] in seen:continue
                 selected.append(r);seen.add(r['body_hash']);publishers[host(r.get('url') or '')]+=1;added+=1
         add((r for r in recent if 'strategy' in r.get('source_categories',[])),3)
-        add((r for r in recent if 'external_analysis' in r.get('source_categories',[])),3)
+        add((r for r in recent if 'external_analysis' in r.get('source_categories',[])),4 if capacity==16 else 3)
         # Prefer publisher diversity before filling remaining context with recent evidence.
         for r in recent:
-            if len(selected)>=12:break
+            if len(selected)>=capacity:break
             if publishers[host(r.get('url') or '')]<2:add([r],1)
-        add(recent,12)
+        add(recent,capacity)
         if len(selected)<2:continue
         fingerprint=digest(sorted((r['id'],signatures[r['id']]) for r in selected))
         previous_hash=old.get(group,{}).get('hash')
