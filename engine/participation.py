@@ -60,10 +60,13 @@ def refresh(out=OUT,force=False):
     index=out/'index.json'
     old=json.loads(index.read_text()) if index.exists() else {'schema':'strata.project-index/1','datasets':{}}
     updated=dict(old['datasets'])
+    if not force and old.get('last_attempt')==str(today):return
     errors={}
+    attempted=False
     for programme,filename in DATASETS.items():
         previous=updated.get(programme,{})
         if not force and previous.get('retrieved') and (today-dt.date.fromisoformat(previous['retrieved'])).days<7:continue
+        attempted=True
         url=BASE+filename
         try:
             req=urllib.request.Request(url,headers={'User-Agent':'STRATAResearchBot/1.0'})
@@ -78,5 +81,6 @@ def refresh(out=OUT,force=False):
         except Exception as exc:
             errors[programme]=str(exc)[:220]
             print(programme,'retained previous data:',exc)
+    if not attempted:return
     write(index,{'schema':'strata.project-index/1','datasets':updated,'last_attempt':str(today),'errors':errors,'note':'Project-level metadata; not analytical findings. Partner countries are counted once per project; only identified Bulgarian organisations are counted.'})
 if __name__=='__main__':refresh()

@@ -8,7 +8,9 @@ const read=p=>{const bytes=readFileSync(resolve(root,p));return {data:JSON.parse
 const obs=read('site/data/observatory.json'),cfg=read('site/strategic-topics.json'),
   core=read('site/data/analyses/index.json'),mass=read('site/data/mass/index.json');
 if(core.data.schema!=='strata.analyses/1'||mass.data.schema!=='strata.mass/1'||!Array.isArray(cfg.data.topics))throw Error('invalid analytical input');
-const a=obs.data.analysis||{},risks=Array.isArray(a.risk_register)&&a.risk_register.length?a.risk_register:a.monitors;
+const a=obs.data.analysis||{},allRisks=Array.isArray(a.risk_register)&&a.risk_register.length?a.risk_register:a.monitors;
+const activeIds=new Set(cfg.data.topics.flatMap(t=>t.monitors||[]));
+const risks=Array.isArray(cfg.data.groups)&&cfg.data.groups.some(g=>g.id==='participation')?allRisks.filter(m=>activeIds.has(m.id)):allRisks;
 if(!Array.isArray(risks)||!Array.isArray(core.data.entries)||!Array.isArray(mass.data.entries))throw Error('missing analytical input');
 const index=buildIndex([...core.data.entries,...mass.data.entries],cfg.data.topics,risks);
 // Exact content and assessment fingerprints; a shard filename alone is not a revision.

@@ -52,6 +52,9 @@ assert.equal(buildIndex([],topics,risks).metrics.links,0);
 assert.equal(buildIndex([d],topics,risks).metrics.links,0);
 const noisy={...e,id:'f'.repeat(64),title:'Observatory programmes',search_text:'General policy',topics:['energy','regional']};
 assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
+const newTopic={id:'horizon',terms:['horizon europe'],discovery_only:true};
+const historical={...e,title:'Horizon Europe — участие на България',topics:['science']};
+assert.deepEqual(selectScope(buildIndex([historical],[newTopic],[]),{topicIds:['horizon']}).map(x=>x.id),[e.id]);
 """
         run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)

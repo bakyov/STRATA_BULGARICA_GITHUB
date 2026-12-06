@@ -68,7 +68,7 @@ const mons = () => {
  if(LAB)return ar(A().monitors);
  const ts=ar(D.strategic_topics?.topics);
  if(!ts.length)return allMons();
- return allMons().map(m=>{const linked=ts.filter(t=>ar(t.monitors).includes(m.id));return linked.length?{...m,topic_ids:linked.map(t=>t.id),group_ids:[...new Set(linked.map(t=>t.group))],directions:[...new Set(linked.flatMap(t=>t.directions))]}:null;}).filter(Boolean);
+ return allMons().map(m=>{const linked=ts.filter(t=>ar(t.monitors).includes(m.id));return linked.length?{...m,group_ids:[...new Set(linked.map(t=>t.group))],directions:[...new Set(linked.flatMap(t=>t.directions))]}:null;}).filter(Boolean);
 };
 const scoredMons=()=>mons().filter(m=>Number.isInteger(m.band)&&Number.isInteger(m.impact));
 const mon = id => mons().find(m => m.id === id)||allMons().find(m=>m.id===id);
@@ -149,7 +149,7 @@ const geoEntities = () => obj(D.public_scope?.entities);
 const geoGroups = () => [...new Set(Object.values(geoEntities()).map(e=>e.group).filter(Boolean))];
 const archiveCounts = () => ar(D.catalogue_index?.shards).reduce((a,s)=>(a[s.entity]=(a[s.entity]||0)+s.count,a),{});
 const analysisEntries = () => [...ar(D.analysis_index?.entries),...ar(D.mass_index?.entries)];
-const topicMatches = (t,e) => e.mass_type&&ar(e.topics).includes(t.id)||ar(t.terms).some(k=>norm([e.title,e.search_text,...ar(e.source_titles)].join(' ')).includes(norm(k)));
+const topicMatches = (t,e) => contextualAnalysis?contextualAnalysis.topicIds(e,[t]).includes(t.id):ar(e.topics).includes(t.id)||ar(t.terms).some(k=>norm(e.title).includes(norm(k)));
 const arrowLink = (url, label, cls='') => '<a class="context-link '+cls+'" href="'+E(url)+'">'+E(label)+' <span aria-hidden="true">→</span></a>';
 const topicLinks = t => arrowLink('analyses.html?topic='+encodeURIComponent(t.id),'Анализи по темата')+arrowLink('catalogue.html?topic='+encodeURIComponent(t.id),'Документи');
 
