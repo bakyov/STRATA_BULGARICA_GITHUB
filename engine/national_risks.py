@@ -67,6 +67,9 @@ def integrate(root, analysis, intel, tools):
     register.sort(key=lambda m:(m['score'] is None,-(m['score'] or 0),m['title']))
     analysis['risk_register']=register
     analysis['asof']=max([analysis['asof']]+[m['updated'] for m in register if m.get('updated')])
+    from forecast_lifecycle import overlay
+    registry=root/'engine/forecast_registry.json'
+    if registry.is_file():overlay(list(forecasts.values()),load(registry),date.today())
     analysis['forecast_register']=list(forecasts.values())
     analysis['scenario_register']=[dict(s,risk_id=m['id']) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
