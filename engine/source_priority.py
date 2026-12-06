@@ -2,8 +2,8 @@
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 
-WEIGHTS={'law':5,'intl':5,'strategy':5,'exec':4,'statements':4,'data':4,
-         'doctrine':4,'parliament':4,'persons':3,'media':3,'forum':2}
+WEIGHTS={'strategy':16,'doctrine':15,'external_analysis':14,'intl':10,'law':9,
+         'exec':7,'statements':7,'data':6,'parliament':5,'persons':3,'media':1,'forum':2}
 DAY=86400
 
 def prioritise(due, registry, now):
@@ -22,7 +22,7 @@ def prioritise(due, registry, now):
                 delta=(now-datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp())/DAY
                 if 0<=delta<=7:recency=2
             except (ValueError,TypeError):pass
-        score=weight+tier+recency+age/7
+        score=weight+3*tier+recency+age/7
         lanes[lane].append((-score,record.get('last_attempt',0),key,record))
     queues={c:deque(sorted(rows,key=lambda x:x[:3])) for c,rows in lanes.items() if rows}
     # Oldest neglected lane first; every nonempty lane gets a turn.
