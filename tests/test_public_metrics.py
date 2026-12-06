@@ -46,9 +46,12 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertIn('home-analytical-findings',home)
         self.assertIn('PCT_BANDS[m.likelihood]',s)
         corpus=s[s.index('function frontEditionCorpus()'):s.index('function overview(){')]
-        for forbidden in ('unique_urls','analysisEntries()','premiumCorpus()','sf-metrics'):
+        for forbidden in ('analysisEntries()','premiumCorpus()','sf-metrics'):
             self.assertNotIn(forbidden,corpus)
         self.assertIn('catalogue.html',corpus)
+        self.assertIn('D.catalogue_index?.unique_urls',corpus)
+        self.assertIn('data-corpus-volume',corpus)
+        self.assertIn('sf-corpus-scale',corpus)
         self.assertIn('analyses.html',corpus)
         self.assertIn('sf-mobile-nav',home)
         self.assertIn('ci.unique_urls',s)
