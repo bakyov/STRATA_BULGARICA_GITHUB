@@ -962,11 +962,15 @@ def main(root=ROOT):
     validation=read(state/'host_validation.json',{})
     redirect_targets=set(read(state/'redirect_targets.json',[]))
     weights=collections.Counter(host(r['meta']['url']) for r in records.values() if r.get('current'))
+    # Validate strategic external publishers early, even before document discovery.
+    for source in registry.get('sources',[]):
+        if source.get('category')=='external_analysis' and source.get('url'):
+            weights[host(source['url'])]+=25
     for h in redirect_targets:weights[h]+=1
     pool={h:n for h,n in weights.items() if h and h not in official and h!='doi.org' and h not in denied}
-    if key and process:
+    if process:
         hv.refresh(pool,validation,lambda u,l:fetch(iri(u),l),AGENT,
-                   max(0,min(300,int(os.environ.get('STRATA_MASS_VALIDATE_HOSTS') or 15))),
+                   max(0,min(300,int(os.environ.get('STRATA_MASS_VALIDATE_HOSTS') or 40))),
                    time.monotonic()+min(300,budget*0.2))
         write(state/'host_validation.json',validation)
     # doi.org is only a resolver: a document is read only if the publisher host is approved too.
