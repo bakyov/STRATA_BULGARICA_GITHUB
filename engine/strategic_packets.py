@@ -18,7 +18,7 @@ def load(path=CONFIG):
     assert cfg['schema'] == 'strata.strategic-topics/1'
     groups = {g['id'] for g in cfg['groups']}
     topics = {t['id']: t for t in cfg['topics']}
-    if len(groups) != 6 or len(topics) != 25 or len(cfg['topics']) != len(topics):
+    if not groups or not topics or len(cfg['groups']) != len(groups) or len(cfg['topics']) != len(topics):
         raise ValueError('invalid strategic agenda')
     for t in topics.values():
         if (t['group'] not in groups or not t['terms'] or not t['question']
