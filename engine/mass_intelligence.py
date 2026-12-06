@@ -847,10 +847,22 @@ def synthesis_queue(records,old,active_topics=None):
             if lanes[kind]:result.append(lanes[kind].popleft())
     return result
 
-def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None):
-    queue=synthesis_queue(records,old,active_topics)
+def synthesis_batches(queue,pack=3):
+    """Share identical evidence sets, never expand a group's allowed evidence."""
+    batches=[];open_batches={}
+    for task in queue:
+        key=tuple(sorted(r['id'] for r in task[2]))
+        batch=open_batches.get(key)
+        if batch is None:
+            batch=[];batches.append(batch);open_batches[key]=batch
+        batch.append(task)
+        if len(batch)>=pack:del open_batches[key]
+    return collections.deque(batches)
+
+def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None,pack=1):
+    queue=synthesis_batches(synthesis_queue(records,old,active_topics),max(1,min(3,int(pack))))
     lock=threading.Lock();halt=threading.Event()
-    def one(group,rows,fingerprint):
+    def prepare(group,rows):
         aliases={r['id']:'d'+str(i+1) for i,r in enumerate(rows)}
         originals={v:k for k,v in aliases.items()}
         payload={'group':group,'documents':[{'id':aliases[r['id']],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
@@ -890,7 +902,9 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             if related:
                 payload['related_assessments']=[{'group':k,'analysis':a['analysis'][:1800],
                     'evidence_ids':[aliases[i] for i in sorted(a['versions'])]} for _,k,a in related[:3]]
-        obj,model=router(SYN_PROMPT+' Предходната и свързаните оценки, ако са предоставени, са хипотези за критична проверка, не самостоятелни доказателства. Синтезирай пресечните зависимости между тях, без да броиш общите източници като независими потвърждения. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. При наличие на relation_evidence разгледай преки и косвени отношения, предмет, посока, промяна във времето и значение за България, само доколкото фактите ги подкрепят. Графът показва аналитичен обхват, не сила на зависимостта. Не извеждай причинност от съвместно споменаване. В evidence_ids използвай кратките идентификатори d1, d2 и т.н. от documents. Цитирай само предоставените документи.',payload,1800)
+        return payload,aliases,originals
+    prompt=SYN_PROMPT+' Предходната и свързаните оценки, ако са предоставени, са хипотези за критична проверка, не самостоятелни доказателства. Синтезирай пресечните зависимости между тях, без да броиш общите източници като независими потвърждения. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. При наличие на relation_evidence разгледай преки и косвени отношения, предмет, посока, промяна във времето и значение за България, само доколкото фактите ги подкрепят. Графът показва аналитичен обхват, не сила на зависимостта. Не извеждай причинност от съвместно споменаване. В evidence_ids използвай кратките идентификатори d1, d2 и т.н. от documents. Цитирай само предоставените документи.'
+    def persist(group,rows,fingerprint,obj,model,aliases,originals):
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed=set(aliases)
@@ -903,17 +917,56 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
                 bounded(analysis,8000)
                 if len(ids)<2:raise ValueError('insufficient_sources')
                 status='analysed'
-        except (ValueError,TypeError,KeyError):return
+        except (ValueError,TypeError,KeyError):return False
         with lock:
             old[group]={'hash':fingerprint,'updated':time.time(),'status':status,'analysis':analysis,
                         'evidence_ids':ids,'versions':{r['id']:r['body_hash'] for r in rows if r['id'] in ids},'model':model}
             save()
+        return True
+    def one(group,rows,fingerprint):
+        payload,aliases,originals=prepare(group,rows)
+        obj,model=router(prompt,payload,1800)
+        return persist(group,rows,fingerprint,obj,model,aliases,originals)
+    def packed(batch):
+        # Common ordering ensures identical short IDs across all tasks.
+        prepared=[]
+        for _,group,rows,fingerprint in batch:
+            rows=sorted(rows,key=lambda r:r['id'])
+            payload,aliases,originals=prepare(group,rows)
+            prepared.append((group,rows,fingerprint,payload,aliases,originals))
+        docs=prepared[0][3]['documents']
+        tasks=[{k:v for k,v in p.items() if k!='documents'} for _,_,_,p,_,_ in prepared]
+        batch_prompt=prompt+' За този пакет замени единичния JSON формат с {"results":[{"group":"точният group от tasks","analysis":"...","evidence_ids":["d1","d2"]}]}. Изготви отделен анализ за всяка задача, без сливане на темите. Общите documents са единствената доказателствена основа. До 1800 токена на резултат.'
+        try:
+            obj,model=router(batch_prompt,{'documents':docs,'tasks':tasks},1800*len(tasks))
+        except (ValueError,HTTPError,TimeoutError,OSError):
+            return batch
+        results=collections.defaultdict(list)
+        if isinstance(obj,dict) and isinstance(obj.get('results'),list):
+            for result in obj['results']:
+                if isinstance(result,dict) and isinstance(result.get('group'),str):
+                    results[result['group']].append(result)
+        missing=[]
+        for task,(group,rows,fingerprint,_,aliases,originals) in zip(batch,prepared):
+            matches=results[group]
+            if len(matches)!=1 or not persist(group,rows,fingerprint,matches[0],model,aliases,originals):
+                missing.append(task)
+        return missing
     def worker():
         while not halt.is_set() and (deadline is None or time.monotonic()<deadline):
             with lock:
                 if not queue:return
-                _,group,rows,fingerprint=queue.popleft()
-            try:one(group,rows,fingerprint)
+                batch=queue.popleft()
+            try:
+                if len(batch)==1:
+                    _,group,rows,fingerprint=batch[0]
+                    one(group,rows,fingerprint)
+                else:
+                    missing=packed(batch)
+                    if missing:
+                        # Retry only missing/invalid results individually, not successful siblings.
+                        with lock:
+                            queue.extend([task] for task in missing)
             except Quota:halt.set()
             except (ValueError,HTTPError,TimeoutError,OSError):continue
     workers=max(1,int(workers))
@@ -1056,7 +1109,7 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics)
+            try:synthesise(rows,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics,pack=3)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
@@ -1082,7 +1135,7 @@ def main(root=ROOT):
     published=available_records()
     router.deadline=start+budget
     if can_dispatch and any(not p.exhausted() for p in analysis.routers) and time.monotonic()-start<budget:
-        try:synthesise(published,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics)
+        try:synthesise(published,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics,pack=3)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
