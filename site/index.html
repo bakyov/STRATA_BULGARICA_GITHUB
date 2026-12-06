@@ -212,6 +212,22 @@ body.strata-shell #results .search-no-results{font:400 13px/1.5 system-ui,sans-s
 .sf-corpus-scale{display:block;width:100%;height:auto;max-height:92px;overflow:visible}
 .strategic-front .sf-corpus-links{margin-top:0;padding-top:10px}
 @media(max-width:680px){.strategic-front .sf-corpus{padding:14px!important}.sf-corpus-count strong{font-size:38px}.sf-corpus-count span{font-size:11px;max-width:none}.sf-corpus-scale{max-height:76px}}
+
+/* Lighthouse of knowledge: a live metric, not a fictional historical series. */
+.strategic-front .sf-knowledge{background:radial-gradient(ellipse at 30% 52%,#284b60 0%,#142f45 48%,#0b263a 100%)!important;border-color:#26485c!important;isolation:isolate;gap:7px;min-height:0;padding:16px 18px!important}
+.sf-knowledge .sf-corpus-heading{position:relative;z-index:1}
+.sf-knowledge .sf-corpus-heading p{color:#d8e2e7}
+.sf-knowledge-scene{position:relative;isolation:isolate;min-width:0;min-height:130px;display:grid;align-items:center;margin:0 -7px}
+.sf-knowledge .sf-lighthouse{display:block;width:100%;height:auto;max-height:none;min-height:130px;pointer-events:none}
+.sf-knowledge .sf-corpus-count{position:absolute;inset:15% 3% auto 38%;margin:0;padding:0;display:grid;gap:4px;justify-items:start;min-width:0;text-shadow:0 2px 6px #0a233a99}
+.sf-knowledge .sf-corpus-count strong{font:700 clamp(28px,3vw,49px)/1 Georgia,serif;color:#ffdfa0;letter-spacing:-.03em;white-space:nowrap;max-width:100%}
+.sf-knowledge .sf-corpus-count span{font:500 11px/1.35 system-ui,sans-serif;max-width:22ch;color:#edf2f3}
+.sf-knowledge .sf-corpus-links{position:relative;z-index:1;padding-top:10px;margin-top:0;border-color:#bcaa7c65}
+.sf-knowledge .sf-corpus-links a{border-color:#bcaa7c65}
+.sf-knowledge .sf-light-ray{animation:sf-knowledge-glow 9s ease-in-out infinite alternate}
+@keyframes sf-knowledge-glow{0%{opacity:.82}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sf-knowledge .sf-light-ray{animation:none}}
+@media(max-width:680px){.strategic-front .sf-knowledge{padding:14px!important}.sf-knowledge .sf-corpus-count{inset:16% 3% auto 39%}.sf-knowledge .sf-corpus-count strong{font-size:clamp(28px,8vw,40px)}.sf-knowledge .sf-corpus-count span{font-size:10px}.sf-knowledge-scene,.sf-knowledge .sf-lighthouse{min-height:120px}}
 </style></head><body class="strata-shell">
 <header><div class="head-inner"><button id="brand" class="brand" aria-label="Начало"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"><path d="M3 11 20 3 37 11 20 19Z M3 20 20 28 37 20 M3 29 20 37 37 29"/></svg><span>STRATA<b>BULGARICA.AI</b></span></button><div class="search"><label class="sr" for="search">Търси риск, индикатор, държава или източник</label><input id="search" type="search" placeholder="Търсене в STRATA BULGARICA.AI…" autocomplete="off" aria-controls="results"><div id="results" hidden></div></div><button id="info" class="quiet" hidden>За проекта</button></div><nav id="nav" aria-label="Основно меню"></nav></header>
-<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=country-profiles-volume-20261206"></script></body></html>
+<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=knowledge-lighthouse-20261206"></script></body></html>
