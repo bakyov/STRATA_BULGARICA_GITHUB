@@ -1067,6 +1067,20 @@ def main(root=ROOT):
     active={r['id']:r['body_hash'] for r in published}
     syntheses=[{'group':k,**v} for k,v in syn.items() if v['status']=='analysed' and all(active.get(i)==v.get('versions',{}).get(i) and i in active for i in v['evidence_ids'])]
     write(out/'syntheses.json',syntheses)
+    # Deterministic evidence graph: only validated pair syntheses, not raw co-mentions.
+    # Edges are analytical coverage, not measured strength, causality or dependency.
+    edges=[]
+    for assessment in syntheses:
+        codes=assessment['group'].split(':')
+        if len(codes)!=3 or codes[0]!='pair':continue
+        a,b=codes[1:]
+        if a not in entities or b not in entities or a==b:continue
+        edges.append({'source':a,'target':b,'group':assessment['group'],
+                      'evidence_ids':assessment['evidence_ids'],
+                      'updated':assessment['updated']})
+    write(out/'relation-evidence.json',{'schema':'strata.relation-evidence/1',
+          'kind':'analytical_coverage_not_dependency_strength',
+          'edges':sorted(edges,key=lambda e:(e['source'],e['target']))})
     for p in out.glob('documents-*.json'):
         if p.name not in {m['file'] for m in manifest}:p.unlink()
     current=[r for r in records.values() if r.get('current')]
