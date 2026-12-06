@@ -40,7 +40,7 @@ def rating_level(proposal, source):
     if type(p) not in (int,float) or not 0<=p<=100:return None
     matches=re.findall(r"(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)\s*%",rating["anchor"])
     if len(matches)!=1 or float(matches[0].replace(",","."))!=p:return None
-    if re.search(r"\d\s*[-–—]\s*\d|\b(?:to|bis|до)\s+\d",rating["anchor"],re.I):return None
+    if re.search(r"\d\s*[-–—]\s*\d|\b(?:to|bis|до)\s+\d|\b(?:at least|at most|more than|less than|up to|най-малко|най-много|над|под)\b|[<>≤≥]",rating["anchor"],re.I):return None
     return 1 if p<5 else 2 if p<20 else 3 if p<45 else 4 if p<55 else 5 if p<80 else 6 if p<=95 else 7
 
 def check(proposal, source, risk, today, primary):
@@ -216,6 +216,9 @@ def run(root=ROOT, budget=180):
                 if proposal["decision"]=="revise":
                     if not revise(root,risk,proposal,src,candidate["id"],now().date(),rating_level(proposal,source)):counts["deferred"]+=1;continue
                     changed.add(risk["id"]);counts["revised"]+=1;outcome="revised"
+                    if rating_level(proposal,source) is not None and risk.get("forecast"):
+                        fid=risk["forecast"]["id"]
+                        changed.update(m["id"] for m in risks.values() if m.get("forecast",{}).get("id")==fid)
                 reason=proposal["reason"]+" Източник: "+url+"; аналитичен запис: "+candidate["id"]+". Двуетапна машинна проверка на извлечения текст."
                 ledger["receipts"].append({"risk_id":risk["id"],"assessment_fingerprint":review["assessment_fingerprint"],
                     "analysis_id":candidate["id"],"analysis_fingerprint":candidate["fingerprint"],"outcome":outcome,"reason":reason,"reviewed_at":now().isoformat()})
