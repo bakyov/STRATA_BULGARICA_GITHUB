@@ -105,6 +105,17 @@ async function init(){
     heading.textContent=(chosen.length===1?'Свързани анализи: '+chosen[0].title:'Свързани анализи по '+chosen.length+' наблюдавани риска')+' · Тематичен подбор, не промяна на оценките.';
     $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
   }
+  if(!params.has('risks')&&(params.has('context_entities')||params.has('context_topics'))){
+    const kind=params.has('context_entities')?'entity':'topic';
+    const keys=[...new Set((params.get(kind==='entity'?'context_entities':'context_topics')||'').split(',').filter(Boolean))];
+    if(!keys.length||keys.length>300||keys.some(k=>!(/^[A-Za-z0-9-]{1,64}$/).test(k)))throw Error('invalid context');
+    const [context,cfg]=await Promise.all([import('./analysis-context.mjs'),fetchJSON('strategic-topics.json',true)]);
+    const index=context.buildIndex(manifest.entries,cfg.topics,[]);
+    contextualIds=new Set(context.selectContext(index,kind,keys).map(e=>e.id));
+    const heading=document.createElement('p');
+    heading.textContent=kind==='entity'?'Свързани анализи по държави и организации':'Свързани анализи по тематични направления';
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
   $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});
   $('next').addEventListener('click',()=>{if((page+1)*SIZE<matches.length){page++;render();}});

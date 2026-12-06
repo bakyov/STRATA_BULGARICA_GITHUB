@@ -82,7 +82,15 @@ export function buildIndex(entries, topics, risks) {
   const sort=(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
     Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id);
   for(const list of byRisk.values()) list.sort(sort);
-  return {rows,byRisk,metrics:{eligible:rows.size,excluded,duplicates,
+  const byEntity=new Map(),byTopic=new Map();
+  for(const row of rows.values()){
+    for(const [map,keys] of [[byEntity,entities(row.entry)],[byTopic,row.topics]]) for(const key of keys){
+      if(!map.has(key))map.set(key,[]);
+      map.get(key).push(row.entry);
+    }
+  }
+  for(const map of [byEntity,byTopic]) for(const list of map.values()) list.sort(sort);
+  return {rows,byRisk,byEntity,byTopic,metrics:{eligible:rows.size,excluded,duplicates,
     linked:[...rows.values()].filter(r=>r.risks.length).length,
     links:[...byRisk.values()].reduce((s,v)=>s+v.length,0)}};
 }
@@ -91,4 +99,13 @@ export function selectEntries(index,riskIds){
   for(const id of array(riskIds)) for(const entry of index.byRisk.get(id)||[]) found.set(entry.id,entry);
   return [...found.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
     Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id));
+}
+
+// Exact entity metadata and conservative thematic classification; no assessment writes.
+export function selectContext(index,kind,keys){
+  const map=kind==='entity'?index.byEntity:kind==='topic'?index.byTopic:null;
+  if(!map)return [];
+  const found=new Map();
+  for(const key of array(keys)) for(const entry of map.get(key)||[]) found.set(entry.id,entry);
+  return [...found.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id));
 }
