@@ -396,13 +396,22 @@ function frontEditionForecast(rows){
  return '<section class="sf-card sf-forecast"><div class="sf-card-title"><h2>Прогностичен хоризонт</h2><p class="sf-caption">Вероятни развития и стратегически последици</p></div>'+(m?'<div class="sf-forecast-body">'+ring+'<div><a class="sf-forecast-title" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'">'+E(m.short||m.title)+'</a><p class="sf-caption">'+E(m.question)+'</p><small>'+E(m.horizon||'')+'</small></div></div>':'<p class="sf-caption">Прогнози по наблюдаваните развития.</p>')+'<div class="sf-card-link">'+frontLink('horizon','Всички прогнози')+'</div><a class="sf-mobile-tool" href="index.html?view=horizon">'+icon('forecast')+'<span><strong>Прогностичен хоризонт</strong><small>Сценарии и вероятни развития</small></span><b>›</b></a></section>';
 }
 /* Illustrative editorial vignettes, not photographs of reported events. */
-function frontEditionArt(title){
- const t=norm(title),kind=/украйн|ukrain|войн|war|руси|russia/.test(t)?'ukraine':/газ|gas|energ|енерг/.test(t)?'energy':/черно море|черномор|black sea|морск|maritime/.test(t)?'sea':/европ|europe|\bес\b|\beu\b|македони/.test(t)?'eu':'world';
+function frontEditionArt(title,excerpt=''){
+ const t=norm(title+' '+excerpt),kind=/черно море|черномор|black sea|морск|maritime/.test(t)?'sea':/украйн|ukrain|войн|war|руси|russia/.test(t)?'ukraine':/газ|gas|energ|енерг|2026\/261/.test(t)?'energy':/европ|europe|\bес\b|\beu\b|македони/.test(t)?'eu':'world';
+ if(kind!=='world')return '<div class="sf-story-art sf-editorial-image sf-art-'+kind+'" role="img" aria-label="Тематична илюстрация, не документална снимка"></div>';
  const motifs={ukraine:'<path d="M0 83 105 53 187 90 300 44V140H0Z" fill="#263f50"/><path d="M55 111V25" stroke="#c1d0d5" stroke-width="3"/><path d="M57 27Q94 15 137 29V51Q100 36 57 49Z" fill="#417eaf"/><path d="M57 49Q100 36 137 51V73Q98 58 57 72Z" fill="#d8b653"/>',energy:'<g fill="none" stroke="#bd9b59" stroke-width="11"><path d="M-20 128 111 68H300"/><path d="M0 145 137 85H300"/></g><circle cx="195" cy="49" r="27" fill="#b7c8ce" stroke="#b48b49" stroke-width="4"/><path d="M195 49 209 35" stroke="#18354b" stroke-width="3"/>',sea:'<path d="M0 83Q75 75 150 83T300 83V140H0Z" fill="#2b5b72"/><path d="M36 94 252 94 223 111H63Z" fill="#172f40"/><path d="M105 75H205V94H105Z M146 46H173V75H146Z" fill="#a5b8bf"/><path d="M159 26V50" stroke="#d0d6d7" stroke-width="2"/><path d="M0 123Q75 109 150 123T300 123" fill="none" stroke="#87abbc"/>',eu:'<path d="M187 0 300 0V140H187Z" fill="#5a798b"/><g stroke="#c5d1d6" stroke-opacity=".5"><path d="M200 0V140M225 0V140M250 0V140M275 0V140M187 28H300M187 56H300M187 84H300M187 112H300"/></g><path d="M32 120V21" stroke="#cfdae0" stroke-width="3"/><path d="M35 23Q100 4 175 24V91Q100 72 35 91Z" fill="#164a8a"/>'+Array.from({length:12},(_,i)=>'<circle cx="'+(106+23*Math.sin(i*Math.PI/6))+'" cy="'+(55-23*Math.cos(i*Math.PI/6))+'" r="2.8" fill="#f2ce65"/>').join(''),world:'<circle cx="150" cy="70" r="53" fill="#2d526a" stroke="#9db8c6"/><ellipse cx="150" cy="70" rx="26" ry="53" fill="none" stroke="#9db8c6"/><path d="M97 70H203M105 43H195M105 97H195M150 17V123" fill="none" stroke="#9db8c6"/><path d="M10 122 90 96 151 107 225 55 300 24" fill="none" stroke="#d5b66b" stroke-width="2"/>'};
  return '<div class="sf-story-art"><svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Тематична илюстрация"><rect width="300" height="140" fill="#26465d"/><path d="M0 0H300V140H0Z" fill="#638193" opacity=".22"/>'+motifs[kind]+'</svg></div>';
 }
+function frontEditionHeadline(title){
+ const t=norm(title);
+ if(t.includes('конституционния съд')&&t.includes('съвета за мира'))return 'Международните договори и Уставът на Съвета за мира';
+ if(t.includes('северна македония')&&t.includes('позиция'))return 'България и Северна Македония: устойчивост на позицията за членство в ЕС';
+ if(t.includes('регламент')&&t.includes('2026/261'))return 'Руският природен газ: правни и стратегически последици за България';
+ return title;
+}
 function frontEditionRow(n,title,excerpt,meta,href,monId){
- return '<article class="sf-story">'+frontEditionArt(title)+'<div class="sf-story-copy"><span class="sf-story-number">'+String(n).padStart(2,'0')+'</span><div class="sf-story-text"><h3>'+(href?'<a href="'+E(href)+'">'+E(title)+'</a>':'<button data-mon="'+E(monId)+'">'+E(title)+'</button>')+'</h3><small>'+E(meta)+'</small></div></div><p>'+E(excerpt)+'</p></article>';
+ const headline=frontEditionHeadline(title);
+ return '<article class="sf-story">'+frontEditionArt(title,excerpt)+'<div class="sf-story-copy"><span class="sf-story-number">'+String(n).padStart(2,'0')+'</span><div class="sf-story-text"><h3>'+(href?'<a title="'+E(title)+'" href="'+E(href)+'">'+E(headline)+'</a>':'<button title="'+E(title)+'" data-mon="'+E(monId)+'">'+E(headline)+'</button>')+'</h3><small>'+E(meta)+'</small></div></div><p>'+E(excerpt)+'</p></article>';
 }
 function frontEditionCorpus(){
  const links=[['doc','Документи','catalogue.html'],['brief','Анализи','analyses.html'],['forecast','Прогнози','index.html?view=horizon']];
