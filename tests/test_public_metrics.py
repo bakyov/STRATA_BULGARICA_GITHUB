@@ -27,23 +27,23 @@ class PublicMetricsTest(unittest.TestCase):
     def test_home_international_focus(self):
         s=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
         home=s[s.index('function overview(){'):s.index('function topicsPage()')]
-        # The former instrument grid remains available as an explicit legacy view.
-        legacy=s[s.index('function legacyOverview(){'):s.index('function frontEditionMap()')]
-        self.assertIn('selected=priorityDevelopments()',legacy)
-        self.assertIn('directionBoard(rated,5)',legacy)
-        self.assertIn('frontRiskTable(rated)',legacy)
-        self.assertIn('frontForecast(current',legacy)
-        self.assertIn('premiumCorpus()',legacy)
-        # The compact public frontpage uses the same evidence and assessment models.
-        self.assertIn("P.get('layout')==='legacy'",home)
+        self.assertNotIn('function legacyOverview()',s)
+        self.assertNotIn('layout=legacy',home)
+        self.assertNotIn('Предишен изглед',home)
+        # New editorial layout retains the same assessment models and public links.
         self.assertIn('priorityDevelopments()',home)
         self.assertIn('frontRisks()',home)
         self.assertIn('frontEditionWarning(current)',home)
         self.assertIn('frontEditionForecast(current)',home)
         self.assertIn('frontEditionCorpus()',home)
         self.assertIn('home-analytical-findings',home)
-        self.assertIn('PCT_BANDS[forecast.likelihood]',s)
-        self.assertIn('premiumCorpus()',s[s.index('function frontEditionCorpus()'):s.index('function overview(){')])
+        self.assertIn('PCT_BANDS[m.likelihood]',s)
+        corpus=s[s.index('function frontEditionCorpus()'):s.index('function overview(){')]
+        for forbidden in ('unique_urls','analysisEntries()','premiumCorpus()','sf-metrics'):
+            self.assertNotIn(forbidden,corpus)
+        self.assertIn('catalogue.html',corpus)
+        self.assertIn('analyses.html',corpus)
+        self.assertIn('sf-mobile-nav',home)
         self.assertIn('ci.unique_urls',s)
         for sector in ('demography','education','poverty','digital','gdp','road'):
             self.assertNotIn("card('"+sector+"')",home)
