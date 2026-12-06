@@ -845,7 +845,15 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
         payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
                     'summaries':[p['summary'] for p in r['parts']][:4],
                     'facts':[f['statement'] for p in r['parts'] for f in p['facts']][:12]} for r in rows]}
-        obj,model=router(SYN_PROMPT,payload,1800)
+        # Prior syntheses are hypotheses, never additional primary evidence.
+        # Only reuse assessments whose cited document versions are still present.
+        current={r['id']:r['body_hash'] for r in rows}
+        with lock:
+            previous=old.get(group,{})
+            versions=previous.get('versions',{})
+            if previous.get('status')=='analysed' and versions and all(current.get(k)==v for k,v in versions.items()):
+                payload['previous_assessment']=previous.get('analysis','')[:6000]
+        obj,model=router(SYN_PROMPT+' Предходната оценка, ако е предоставена, е хипотеза за критична проверка, не самостоятелно доказателство. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. Цитирай само предоставените документи.',payload,1800)
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed={r['id'] for r in rows}
