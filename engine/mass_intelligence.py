@@ -447,6 +447,79 @@ class Router:
             if model in self.models:self.models.remove(model);self.models.insert(0,model)
         return parsed,used
 
+STRATEGIC_MODEL='deepseek/deepseek-v4.1-flash-1017'
+
+def strategic_key_budget(key,fetcher=None):
+    """Fail closed unless the separate key has a verified monthly cap of at most $20."""
+    try:
+        if fetcher:data=fetcher()
+        else:
+            req=Request('https://openrouter.ai/api/v1/key',headers={'Authorization':'Bearer '+key})
+            with urlopen(req,timeout=20) as resp:data=json.loads(resp.read(200_000))
+        d=data['data']
+        if d.get('limit_reset')!='monthly' or not 0<float(d['limit'])<=20:return 0
+        remaining=float(d['limit_remaining'])
+        return remaining if 0<remaining<=20 else 0
+    except Exception:return 0
+
+class StrategicRouter(Router):
+    """Paid synthesis-only router. Never passed to document extraction."""
+    def __init__(self,key,ledger,save):
+        super().__init__(key,ledger,save,None,run_limit=float('inf'),models=[STRATEGIC_MODEL])
+        self.budget_remaining=strategic_key_budget(key) if key else 0
+        self.spacing=0.5
+        self.reserved=0
+    def exhausted(self):
+        return super().exhausted() or self.budget_remaining<=0
+    def attempt(self,model,prompt,payload,max_tokens):
+        if model!=STRATEGIC_MODEL or not isinstance(payload,dict) or not ('group' in payload or 'tasks' in payload) or not payload.get('documents'):
+            raise Quota()
+        encoded=json.dumps(payload,ensure_ascii=False)
+        # Conservative reservation in USD, using UTF-8 bytes as an upper-bound proxy for input tokens.
+        estimate=(len((prompt+encoded).encode('utf-8'))+512)*0.00000010+max_tokens*0.00000040
+        day=dt.datetime.now(dt.timezone.utc).date().isoformat()
+        with self.lock:
+            if self.exhausted() or self.budget_remaining-self.reserved<estimate:raise Quota()
+            self.reserved+=estimate
+            self.calls+=1
+            stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
+            stat['requests']+=1;self.save()
+        cost=estimate
+        try:
+            body={'model':STRATEGIC_MODEL,'messages':[{'role':'system','content':prompt},{'role':'user','content':encoded}],
+                  'max_tokens':max_tokens,'temperature':0.2,'response_format':{'type':'json_object'},
+                  'provider':{'max_price':{'prompt':0.10,'completion':0.40},'require_parameters':True}}
+            req=Request(self.endpoint,data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
+            with urlopen(req,timeout=90) as resp:answer=json.loads(resp.read(2_000_000))
+            usage=answer.get('usage') or {}
+            if usage.get('cost') is not None:cost=max(0,float(usage['cost']))
+            with self.lock:
+                stat['input_tokens']+=int(usage.get('prompt_tokens') or 0)
+                stat['output_tokens']+=int(usage.get('completion_tokens') or 0)
+            if answer.get('error'):raise ModelFailure('strategic_response_error')
+            used=str(answer.get('model') or '')
+            if used!=STRATEGIC_MODEL:raise ModelFailure('unexpected_strategic_model')
+            choice=(answer.get('choices') or [{}])[0]
+            if choice.get('finish_reason') not in ('stop',None):raise ModelFailure('strategic_incomplete')
+            parsed=json_answer((choice.get('message') or {}).get('content'))
+            with self.lock:self.successes+=1
+            return parsed,used
+        except HTTPError as exc:
+            with self.lock:
+                self.errors['http_'+str(exc.code)]+=1
+                if exc.code in (401,402,403):self.remaining=0
+                if exc.code==429:self.cooldown[model]=time.monotonic()+120
+            if exc.code in (401,402,403):raise Quota() from None
+            raise ModelFailure('strategic_http_'+str(exc.code),exc.code==429) from None
+        except (OSError,ValueError,TypeError) as exc:
+            raise ModelFailure('strategic_'+type(exc).__name__) from None
+        finally:
+            with self.lock:
+                self.reserved-=estimate
+                self.budget_remaining-=cost
+                stat['cost_usd']+=cost
+                self.save()
+
 class ModelFailure(Exception):
     # Transient failures (throttling, routing) are handled by the cooldown, not by exclusion for the run.
     def __init__(self,message,transient=False):super().__init__(message);self.transient=transient
@@ -1105,11 +1178,17 @@ def main(root=ROOT):
     openrouter_open=bool(key and router.remaining!=0 and ledger.get(today,{}).get('cost_usd',0)==0)
     groq_open=bool(groq and not groq_ledger.get(today,{}).get('paid_tier_detected') and groq_ledger.get(today,{}).get('cost_usd',0)==0)
     can_dispatch=bool(process and (openrouter_open or groq_open))
+    strategic_key=os.environ.get('STRATA_STRATEGIC_KEY','') if process else ''
+    strategic_ledger=read(state/'quota-strategic.json',{})
+    strategic=StrategicRouter(strategic_key,strategic_ledger,lambda:write(state/'quota-strategic.json',strategic_ledger))
+    strategic.deadline=start+budget
+    paid_open=not strategic.exhausted()
+    synthesis_router=strategic if paid_open else analysis
     if not openrouter_open:router.remaining=0
     if groq and not groq_open:groq.remaining=0
     def available_records():
         return [public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
-    if can_dispatch:
+    if can_dispatch or paid_open:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         previous=available_records()
         router.deadline=start+budget
@@ -1117,12 +1196,21 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics,pack=3)
+            try:synthesise(rows,syn,synthesis_router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics,pack=3)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
         pending_groups=synthesis_queue(previous,syn,topics)
-        if pending_groups and workers>1 and due:
+        if paid_open and pending_groups:
+            # Independent paid synthesis lane and unchanged free document lane.
+            with ThreadPoolExecutor(max_workers=2,thread_name_prefix='strategic-lanes') as lanes:
+                st=lanes.submit(syntheses,previous,2)
+                if can_dispatch and due:
+                    dtask=lanes.submit(documents,workers);dtask.result()
+                st.result()
+        elif not can_dispatch:
+            pass
+        elif pending_groups and workers>1 and due:
             # Allocate by outstanding work; preserve a live lane for each workload.
             synthesis_workers=max(1,min(workers-1,round(workers*len(pending_groups)/(len(pending_groups)+len(due)))))
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='mass-lanes') as lanes:
@@ -1144,8 +1232,8 @@ def main(root=ROOT):
         write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
     published=available_records()
     router.deadline=start+budget
-    if can_dispatch and any(not p.exhausted() for p in analysis.routers) and time.monotonic()-start<budget:
-        try:synthesise(published,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics,pack=3)
+    if (not strategic.exhausted() or (can_dispatch and any(not p.exhausted() for p in analysis.routers))) and time.monotonic()-start<budget:
+        try:synthesise(published,syn,strategic if not strategic.exhausted() else analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics,pack=3)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
@@ -1202,6 +1290,7 @@ def main(root=ROOT):
                      'full_documents':sum(1 for r in published if r.get('depth')!='triage'),
                      'awaiting_full_analysis':sum(1 for r in current if r.get('state') in ('pending','retry','partial') and (r.get('triage') or {}).get('relevance',-1)>=DEEP_RELEVANCE),
                      'skip_reasons':dict(collections.Counter(r.get('skip_reason') for r in current if r.get('state') in ('skipped','indexed') and r.get('skip_reason')))},
+       'strategic_provider':{'configured':bool(strategic_key),'model':STRATEGIC_MODEL,'enabled':paid_open,'requests':strategic.calls,'successful_responses':strategic.successes,'errors':dict(strategic.errors),'usage_utc':strategic_ledger.get(today,{})},
        'secondary_provider':{'name':'groq','configured':bool(groq_key),'models':groq_list[:4],'paid_routes_enabled':False,
                              'usage_utc':groq_ledger.get(today,{}),
                              'last_run':{'requests':groq.calls,'successful_responses':groq.successes,'provider_errors':dict(groq.errors),
@@ -1217,6 +1306,7 @@ def main(root=ROOT):
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
     more=bool(process and (router.remaining!=0 and openrouter_open or (groq is not None and not groq.exhausted() and groq_open))
               and (status['eligible_pending']>0 or status['pending_synthesis_groups']>0) and analysis.successes>0)
+    more=more or bool(paid_open and strategic.remaining!=0 and strategic.budget_remaining>0 and strategic.successes>0 and status['pending_synthesis_groups']>0)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
         with open(target,'a',encoding='utf-8') as fh:fh.write('continue='+('true' if more else 'false')+'\n')
