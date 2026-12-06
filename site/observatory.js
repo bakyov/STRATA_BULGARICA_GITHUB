@@ -1030,8 +1030,9 @@ function appendFindingCards(){
     if($('home-analytical-findings')?.classList.contains('sf-finding-host')){
       const events=frontEditionDevelopments(),seen=new Set(events.map(e=>norm(e.title)));
       const recent=findings.filter(f=>{const d=f.sourceDates.slice().sort().at(-1);const age=dayDistance(frontDay(),d);const key=norm(f.title);if(!d||age<0||age>30||!key||!/[А-Яа-я]{3}/.test(f.title)||seen.has(key))return false;seen.add(key);return true;});
-      // Prioritize actual recent developments; add analyses only when a slot is unfilled.
-      const stories=events.concat(recent.map(f=>({title:f.title,excerpt:f.excerpt,meta:'Анализ · '+fmt(f.date),href:'analyses.html?id='+encodeURIComponent(f.id)}))).slice(0,3);
+      // Preserve a place for a recent source-grounded analysis alongside current developments.
+      const analyses=recent.map(f=>({title:f.title,excerpt:f.excerpt,meta:'Анализ · '+fmt(f.date),href:'analyses.html?id='+encodeURIComponent(f.id)}));
+      const stories=events.slice(0,2).concat(analyses.slice(0,1),events.slice(2),analyses.slice(1)).slice(0,3);
       if(stories.length===3)make($('home-analytical-findings'),stories.map((f,i)=>frontEditionRow(i+1,f.title,f.excerpt,f.meta,f.href,f.id)).join(''));
     }
   }
