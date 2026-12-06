@@ -1,7 +1,7 @@
-import {readFileSync,writeFileSync,renameSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,renameSync,mkdirSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
-import {buildIndex,reviewQueue} from '../site/analysis-context.mjs';
+import {buildIndex} from '../site/analysis-context.mjs';
 
 const root=resolve(process.argv[2]||'.');
 const read=p=>{const bytes=readFileSync(resolve(root,p));return {data:JSON.parse(bytes.toString('utf8')),sha256:createHash('sha256').update(bytes).digest('hex')};};
@@ -11,9 +11,35 @@ if(core.data.schema!=='strata.analyses/1'||mass.data.schema!=='strata.mass/1'||!
 const a=obs.data.analysis||{},risks=Array.isArray(a.risk_register)&&a.risk_register.length?a.risk_register:a.monitors;
 if(!Array.isArray(risks)||!Array.isArray(core.data.entries)||!Array.isArray(mass.data.entries))throw Error('missing analytical input');
 const index=buildIndex([...core.data.entries,...mass.data.entries],cfg.data.topics,risks);
-const reviews=reviewQueue(index,risks);
-const result={schema:'strata.context-review/1',source_revisions:{observatory:obs.sha256,topics:cfg.sha256,strategic:core.sha256,mass:mass.sha256},
-  analysis_snapshot:mass.data.generated||null,metrics:index.metrics,review_count:reviews.length,reviews};
+// Exact content and assessment fingerprints; a shard filename alone is not a revision.
+const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const fingerprint=e=>hash([e.id,e.file,e.date,e.analysed_at,e.title,e.search_text,e.finding_preview,e.source_dates,e.source_ids,e.source_url,e.source_titles]);
+const basis=m=>hash([m.id,m.updated,m.question,m.judgment,m.likelihood,m.impact,m.trend,m.confidence,m.indicators,m.scenarios,m.forecast?.id,m.forecast?.criteria,m.forecast?.event_end]);
+const receiptPath=resolve(root,'engine/assessment-review-receipts.json');
+const ledger=existsSync(receiptPath)?read('engine/assessment-review-receipts.json').data:{schema:'strata.assessment-receipts/1',receipts:[]};
+if(ledger.schema!=='strata.assessment-receipts/1'||!Array.isArray(ledger.receipts))throw Error('invalid assessment review ledger');
+const receiptKey=(risk,base,id,rev)=>[risk,base,id,rev].join(':');
+const closed=new Set();
+for(const r of ledger.receipts){
+  if(typeof r.risk_id!=='string'||!r.risk_id||!(/^[a-f0-9]{64}$/.test(r.assessment_fingerprint))||
+    !(/^(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(r.analysis_id))||!(/^[a-f0-9]{64}$/.test(r.analysis_fingerprint))||
+    !['retain','revised'].includes(r.outcome)||typeof r.reason!=='string'||!r.reason.trim()||
+    typeof r.reviewed_at!=='string'||!Number.isFinite(Date.parse(r.reviewed_at)))throw Error('invalid assessment review receipt');
+  closed.add(receiptKey(r.risk_id,r.assessment_fingerprint,r.analysis_id,r.analysis_fingerprint));
+}
 const out=resolve(root,'github-state/context-review.json');
+const previous=existsSync(out)?read('github-state/context-review.json').data:{reviews:[]};
+if(!Array.isArray(previous.reviews))throw Error('invalid previous review queue');
+const carry=new Map(previous.reviews.map(r=>[r.risk_id,new Set((r.candidates||[]).map(c=>c.id))]));
+const reviews=risks.map(m=>{
+  const base=basis(m),entries=index.byRisk.get(m.id)||[],day=m.updated;
+  // Include same-day analyses; retain the actual assessment date on a no-change decision.
+  const eligible=entries.filter(e=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&(e.date>=day||carry.get(m.id)?.has(e.id)));
+  const candidates=eligible.map(e=>({id:e.id,date:e.date,revision:e.file,kind:e.mass_type||'strategic',fingerprint:fingerprint(e)}))
+    .filter(e=>!closed.has(receiptKey(m.id,base,e.id,e.fingerprint)));
+  return {risk_id:m.id,assessment_date:day||null,assessment_fingerprint:base,linked_analyses:entries.length,newer_analyses:candidates.length,candidates};
+}).filter(r=>r.candidates.length).sort((a,b)=>b.candidates.length-a.candidates.length||a.risk_id.localeCompare(b.risk_id));
+const result={schema:'strata.context-review/1',source_revisions:{observatory:obs.sha256,topics:cfg.sha256,strategic:core.sha256,mass:mass.sha256},
+  analysis_snapshot:mass.data.generated||null,metrics:index.metrics,review_count:reviews.length,receipt_count:closed.size,reviews};
 mkdirSync(dirname(out),{recursive:true});writeFileSync(out+'.tmp',JSON.stringify(result,null,2)+'\n');renameSync(out+'.tmp',out);
 console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length}));

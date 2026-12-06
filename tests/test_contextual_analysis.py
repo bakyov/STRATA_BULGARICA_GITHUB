@@ -78,3 +78,37 @@ assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
             self.assertEqual(q['reviews'][0]['newer_analyses'],1)
             self.assertEqual(q['metrics']['duplicates'],1)
             self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)
+
+            # A completed review retains the actual assessment date and closes only this exact pair.
+            row=q['reviews'][0]
+            candidate=row['candidates'][0]
+            receipt={'risk_id':row['risk_id'],'assessment_fingerprint':row['assessment_fingerprint'],
+                     'analysis_id':candidate['id'],'analysis_fingerprint':candidate['fingerprint'],
+                     'outcome':'retain','reason':'No new evidence for the event criterion.',
+                     'reviewed_at':'2026-12-06T09:30:00Z'}
+            ledger=root/'engine/assessment-review-receipts.json'
+            ledger.parent.mkdir(parents=True,exist_ok=True)
+            ledger.write_text(json.dumps({'schema':'strata.assessment-receipts/1','receipts':[receipt]}))
+            def rebuild():
+                run=subprocess.run(['node',str(ROOT/'engine/contextual_review.mjs'),str(root)],capture_output=True,text=True)
+                self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+                return json.loads((root/'github-state/context-review.json').read_text())
+            self.assertEqual(rebuild()['review_count'],0)
+            self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)
+            # Same shard and ID but revised content must re-enter the queue.
+            mass=files['site/data/mass/index.json']
+            mass['entries']=[dict(entry,search_text='Revised evidence')]
+            (root/'site/data/mass/index.json').write_text(json.dumps(mass))
+            self.assertEqual(rebuild()['review_count'],1)
+            # A same-day analysis cannot silently disappear.
+            files['site/data/observatory.json']['analysis']['risk_register'][0]['updated']='2026-12-06'
+            (root/'site/data/observatory.json').write_text(json.dumps(files['site/data/observatory.json']))
+            self.assertEqual(rebuild()['review_count'],1)
+            # Receipt for a different assessment version is insufficient.
+            self.assertNotEqual(rebuild()['reviews'][0]['assessment_fingerprint'],row['assessment_fingerprint'])
+            # Still-open evidence survives an assessment date advancing past its date.
+            files['site/data/observatory.json']['analysis']['risk_register'][0]['updated']='2026-12-07'
+            (root/'site/data/observatory.json').write_text(json.dumps(files['site/data/observatory.json']))
+            self.assertEqual(rebuild()['review_count'],1)
+
+
