@@ -10,7 +10,7 @@ class ContextualAnalysisTests(unittest.TestCase):
     def test_readonly_context(self):
         script = r"""
 import assert from 'node:assert/strict';
-import {buildIndex, selectEntries} from './site/analysis-context.mjs';
+import {buildIndex, selectEntries, selectScope} from './site/analysis-context.mjs';
 const a={id:'a'.repeat(16),availability:'analysis',entity:'BGR',date:'2026-12-05',title:'Присъединяване на Северна Македония',search_text:'Конституционни изменения'};
 const b={id:'b'.repeat(64),availability:'analysis',entity:'MKD',entities:['MKD'],mass_type:'document',topics:['regional'],title:'Разширяване на ЕС и Северна Македония',date:'2026-12-06'};
 const c={id:'c'.repeat(64),availability:'analysis',entity:'GRC',entities:['GRC'],mass_type:'document',topics:['regional'],title:'Регионални търговски отношения',date:'2026-12-06'};
@@ -27,6 +27,11 @@ assert.deepEqual(index.byRisk.get('nat-energy').map(x=>x.id),[e.id]);
 assert.equal(index.byRisk.get('unknown').length,0);
 assert.deepEqual(index.metrics,{eligible:4,excluded:2,duplicates:1,linked:3,links:5});
 assert.equal(selectEntries(index,['nat-regional','nat-energy','north-macedonia']).length,3);
+assert.deepEqual(selectScope(index,{entityIds:['BGR','MKD','BGR']}).map(x=>x.id),[b.id,e.id,a.id]);
+assert.deepEqual(selectScope(index,{entityIds:['BGR'],topicIds:['energy']}).map(x=>x.id),[e.id]);
+assert.deepEqual(selectScope(index,{topicIds:['regional']}).map(x=>x.id),[b.id,e.id,a.id]);
+assert.deepEqual(selectScope(index,{entityIds:['USA']}),[]);
+assert.deepEqual(selectScope(index,{}),[]);
 assert.equal(JSON.stringify([entries,topics,risks]),before);
 assert.equal(buildIndex([],topics,risks).metrics.links,0);
 assert.equal(buildIndex([d],topics,risks).metrics.links,0);
