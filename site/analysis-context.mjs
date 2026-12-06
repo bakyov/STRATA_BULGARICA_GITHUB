@@ -103,3 +103,29 @@ export function selectScope(index,{entityIds=[],topicIds=[]}={}){
     .map(r=>r.entry).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||
       Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type))||a.id.localeCompare(b.id));
 }
+
+ // Findings are evidence candidates, never observed triggers or revised probabilities.
+export function findingPreview(entry){
+  if(!valid(entry))return null;
+  const previews=array(entry.finding_preview).filter(v=>typeof v==='string'&&v.trim());
+  const fallback=entry.mass_type==='synthesis'?entry.search_text:'';
+  const excerpt=previews[0]||fallback;
+  if(typeof excerpt!=='string'||!excerpt.trim())return null;
+  const date=typeof entry.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)?entry.date:'';
+  const timestamp=typeof entry.analysed_at==='string'&&Number.isFinite(Date.parse(entry.analysed_at))?entry.analysed_at:date;
+  return {id:entry.id,title:entry.title,excerpt:excerpt.slice(0,900),date,timestamp,
+    sourceDates:array(entry.source_dates).filter(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)),
+    count:Number.isInteger(entry.finding_count)?entry.finding_count:previews.length,
+    kind:entry.mass_type==='synthesis'?'synthesis':'document'};
+}
+export function riskEvidence(index,risk){
+  const entries=index.byRisk.get(risk.id)||[];
+  const assessmentDate=typeof risk.updated==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(risk.updated)?risk.updated:'';
+  const newer=assessmentDate?entries.filter(e=>typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>assessmentDate):[];
+  return {total:entries.length,newerCount:newer.length,assessmentDate,findings:entries.map(findingPreview).filter(Boolean)
+    .sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))||a.id.localeCompare(b.id))};
+}
+export function recentEvidence(index,riskIds){
+  return selectEntries(index,riskIds).map(findingPreview).filter(Boolean)
+    .sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))||a.id.localeCompare(b.id));
+}
