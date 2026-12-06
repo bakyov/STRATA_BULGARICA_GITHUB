@@ -35,3 +35,9 @@ class ParticipationTests(unittest.TestCase):
     def test_funding_pagination_fails_closed(self):
         import funding_projects as f
         with self.assertRaises(ValueError):f.collect('CERV','43251589',fetch=lambda pid,page:{'totalResults':100,'results':[]},pause=lambda _:None)
+
+    def test_postal_address_country(self):
+        import funding_projects as f
+        self.assertEqual(f.country_code({'postalAddress':{'countryCode':{'abbreviation':'BG'}}}),'BG')
+        self.assertEqual(f.country_code({'postalAddress':{'country':'Bulgaria'}}),'BG')
+        self.assertEqual(f.country_code({'legalName':'Bulgaria'}),'')

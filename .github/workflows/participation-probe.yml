@@ -29,7 +29,8 @@ jobs:
                       print('selected',json.dumps({k:m.get(k) for k in ('programId','programmeId','frameworkProgramme','projectId','countries','title')},ensure_ascii=False)[:1500]);print('url',r.get('url'))
                       try:
                           p=f.participant_list(m)
-                          print('participant keys',sorted(p[0]),'countries',[x.get('countryCode') for x in p][:20])
+                          print('participant keys',sorted(p[0]),'countries',[f.country_code(x) for x in p][:20])
+                          a=p[0].get('postalAddress'); print('address schema', sorted(a) if isinstance(a,dict) else type(a).__name__); print('country fields',json.dumps({k:v for k,v in a.items() if 'country' in k.lower()},ensure_ascii=False)[:1000] if isinstance(a,dict) else '')
                       except Exception as exc:print('participant parse',str(exc))
               except Exception as exc:print(name,str(exc))
           PY

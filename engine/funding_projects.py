@@ -7,7 +7,7 @@ API='https://api.tech.ec.europa.eu/search-api/prod/rest/search'
 DOCS='https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis'
 PROGRAMMES={'CERV':'43251589','Erasmus+ (Funding & Tenders)':'43353764','Digital Europe':'43152860'}
 BG='20000841'
-PAGE=100
+PAGE=1000
 def first(meta,key):
     v=meta.get(key)
     return v[0] if isinstance(v,list) and v else v
@@ -20,6 +20,17 @@ def participant_list(meta):
     if not isinstance(v,list) or not v or any(not isinstance(x,dict) for x in v):
         raise ValueError('Missing structured participants')
     return v
+def country_code(o):
+    address=o.get('postalAddress')
+    address=address if isinstance(address,dict) else {}
+    for value in (o.get('countryCode'),address.get('countryCode'),address.get('country'),address.get('countryAbbreviation')):
+        if isinstance(value,dict):
+            value=value.get('abbreviation') or value.get('code') or value.get('isoCode')
+        if isinstance(value,str):
+            code=value.strip().upper()
+            if code in ('BG','BGR','BULGARIA','20000841'):return 'BG'
+            if re.fullmatch(r'[A-Z]{2}',code):return code
+    return ''
 def parse_result(row,programme,pid):
     m=row.get('metadata')
     if not isinstance(m,dict):raise ValueError('Missing metadata')
@@ -29,10 +40,8 @@ def parse_result(row,programme,pid):
     if not re.fullmatch(r'\d{5,20}',ident) or not title:raise ValueError('Missing project identity')
     countries=set(); orgs={}
     for o in participant_list(m):
-        code=o.get('countryCode')
-        code=code.get('abbreviation') if isinstance(code,dict) else code
-        if not isinstance(code,str) or not re.fullmatch(r'[A-Z]{2}',code.upper()):continue
-        code=code.upper()
+        code=country_code(o)
+        if not code:continue
         if code!='BG':
             countries.add('GR' if code=='EL' else code);continue
         name=o.get('legalName')
@@ -40,7 +49,7 @@ def parse_result(row,programme,pid):
         oid=str(o.get('pic') or '')
         role=str(o.get('role') or '').lower()
         key=oid or name.strip()
-        org={'id':oid,'name':name.strip(),'role':role,'type':''}
+        org={'id':oid,'name':name.strip(),'role':role,'type':str(o.get('organizationType') or '')[:100] if isinstance(o.get('organizationType'),str) else ''}
         if key not in orgs or role=='coordinator':orgs[key]=org
     if not orgs:raise ValueError('Country filter not confirmed by participant metadata')
     url=row.get('url','')
@@ -58,12 +67,12 @@ def request_page(pid,page):
     for name,ctype,value in [('query','application/json',json.dumps(query)),('languages','application/json','["en"]'),('displayLanguage','text/plain','en')]:
         chunks.append('--'+boundary+'\r\nContent-Disposition: form-data; name="'+name+'"\r\nContent-Type: '+ctype+'\r\n\r\n'+value+'\r\n')
     body=(''.join(chunks)+'--'+boundary+'--\r\n').encode()
-    url=API+'?'+urllib.parse.urlencode({'apiKey':'SEDIA_NONH2020_PROD','text':'*','pageSize':PAGE,'pageNumber':page,'sortBy':'es_SortDate','orderBy':'DESC'})
+    url=API+'?'+urllib.parse.urlencode({'apiKey':'SEDIA_NONH2020_PROD','text':'*','pageSize':PAGE,'pageNumber':page,'sortBy':'projectId','orderBy':'ASC'})
     req=urllib.request.Request(url,data=body,headers={'User-Agent':'STRATAResearchBot/1.0','Accept':'application/json','Content-Type':'multipart/form-data; boundary='+boundary,'Origin':'https://ec.europa.eu','Referer':DOCS})
     with urllib.request.urlopen(req,timeout=30) as resp:
         if urllib.parse.urlsplit(resp.geturl()).netloc!='api.tech.ec.europa.eu':raise ValueError('Unexpected API redirect')
-        raw=resp.read(25_000_001)
-    if len(raw)>25_000_000:raise ValueError('Response too large')
+        raw=resp.read(100_000_001)
+    if len(raw)>100_000_000:raise ValueError('Response too large')
     return json.loads(raw)
 def collect(programme,pid,fetch=request_page,pause=time.sleep):
     projects={}; rejected=collections.Counter();page=1;seen=0;total=None;refs=set()
