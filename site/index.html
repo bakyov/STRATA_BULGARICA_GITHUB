@@ -176,6 +176,17 @@ body.strata-shell.strategic-front-active #search::placeholder{color:#d8e2eb!impo
 .strategic-front .sf-story-secondary h3{font-size:15px!important}
 .sf-story-excerpt{font-size:12px}.sf-story-secondary .sf-story-excerpt{-webkit-line-clamp:2}
 }
+
+/* Keep the closing analytical links and author credit together, even on tall screens. */
+body.strata-shell.strategic-front-active{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.strata-shell.strategic-front-active>main{display:flex;flex-direction:column;flex:1 0 auto;min-height:0!important;margin-bottom:0!important;padding-bottom:0!important}
+body.strata-shell.strategic-front-active .strategic-front{flex:1 0 auto;display:flex;flex-direction:column}
+body.strata-shell.strategic-front-active .sf-bottom{margin-top:auto;margin-bottom:0!important}
+body.strata-shell.strategic-front-active>footer{flex:0 0 auto;margin-top:0!important;margin-bottom:0!important;padding:8px 16px!important;border-top:0}
+@media(max-width:680px){
+ body.strata-shell.strategic-front-active>main{padding-bottom:0!important}
+ body.strata-shell.strategic-front-active>footer{padding:7px 13px calc(62px + env(safe-area-inset-bottom))!important}
+}
 </style></head><body class="strata-shell">
 <header><div class="head-inner"><button id="brand" class="brand" aria-label="Начало"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"><path d="M3 11 20 3 37 11 20 19Z M3 20 20 28 37 20 M3 29 20 37 37 29"/></svg><span>STRATA<b>BULGARICA.AI</b></span></button><div class="search"><label class="sr" for="search">Търси риск, индикатор, държава или източник</label><input id="search" type="search" placeholder="Търсене в STRATA BULGARICA.AI…" autocomplete="off" aria-controls="results"><div id="results" hidden></div></div><button id="info" class="quiet" hidden>За проекта</button></div><nav id="nav" aria-label="Основно меню"></nav></header>
 <div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-signal-20261206"></script></body></html>
