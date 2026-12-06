@@ -632,11 +632,17 @@ def archive_entries(documents,syntheses,entities,topics):
     day=lambda value:dt.datetime.fromtimestamp(value,dt.timezone.utc).date().isoformat()
     for r in documents:
         es=sorted(set(r['entities']+r['source_entities'])&set(entities))
+        # A small display preview, not a limit on the complete validated findings in each shard.
+        facts=[f for p in r['parts'] for f in p.get('facts',[]) if f.get('anchor_hash') and f.get('statement')]
+        preview=list(dict.fromkeys(f['statement'] for f in facts))[:3]
         entries.append({'id':r['id'],'mass_type':'document','file':'documents-'+r['id'][:2]+'.json',
           'title':r['title'],'date':day(r['analysed_at']),'entity':es[0] if es else '',
           'entities':es,'topics':r['topics'],'availability':'analysis',
           'search_text':' '.join(p['summary'] for p in r['parts'])[:1500],
-          'source_titles':[r['title']],'source_ids':r.get('source_ids',[])})
+          'source_titles':[r['title']],'source_ids':r.get('source_ids',[]),
+          'source_dates':r.get('dates',[]),'source_url':r.get('url',''),
+          'analysed_at':dt.datetime.fromtimestamp(r['analysed_at'],dt.timezone.utc).isoformat(),
+          'finding_preview':preview,'finding_count':len(facts)})
     for r in syntheses:
         kind,*codes=r['group'].split(':');docs=[by[i] for i in r['evidence_ids']]
         es=codes if kind in ('entity','pair','multi') else sorted(set(x for d in docs for x in d['entities']))
@@ -647,7 +653,10 @@ def archive_entries(documents,syntheses,entities,topics):
           'title':title,'date':day(r['updated']),'entity':es[0] if es else '',
           'entities':es,'topics':ts,'availability':'analysis','search_text':r['analysis'][:2000],
           'source_titles':[d['title'] for d in docs],'source_ids':sorted(set(x for d in docs for x in d.get('source_ids',[]))),
-          'sources':[{'title':d['title'],'url':d['url']} for d in docs]})
+          'sources':[{'title':d['title'],'url':d['url']} for d in docs],
+          'source_dates':sorted(set(v for d in docs for v in d.get('dates',[]) if isinstance(v,str))),
+          'analysed_at':dt.datetime.fromtimestamp(r['updated'],dt.timezone.utc).isoformat(),
+          'finding_preview':[r['analysis'][:900]],'finding_count':1})
     return sorted(entries,key=lambda r:(r['date'],r['id']),reverse=True)
 
 def main(root=ROOT):
