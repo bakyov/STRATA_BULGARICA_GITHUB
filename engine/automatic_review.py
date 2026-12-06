@@ -160,7 +160,7 @@ def run(root=ROOT, budget=180):
                 # Do not silently use a truncated text for a no-change conclusion.
                 if len(body)>18000 or len(body)<250:counts["deferred"]+=1;continue
                 source=mi.flat(body)
-                primary=mi.host(url) in official and ("media" not in src.get("categories",[]) or src.get("source_class")=="institutional")
+                primary=mi.host(url) in official and (src.get("source_class")=="institutional" or (bool(set(src.get("categories",[])) & {"law","exec","statements","parliament","intl","data"}) and "media" not in src.get("categories",[])))
                 payload={"risk":risk,"analysis":detail,"source":source,"source_url":url}
                 proposal,_=router(PROMPT,payload,max_tokens=2200)
                 if not check(proposal,source,risk,now().date(),primary):counts["deferred"]+=1;continue
