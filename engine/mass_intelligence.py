@@ -821,13 +821,13 @@ def synthesis_queue(records,old,active_topics=None):
             for r in candidates:
                 if added>=limit or len(selected)>=12:break
                 if r['body_hash'] in seen:continue
-                selected.append(r);seen.add(r['body_hash']);publishers[host(r['url'])]+=1;added+=1
+                selected.append(r);seen.add(r['body_hash']);publishers[host(r.get('url') or '')]+=1;added+=1
         add((r for r in recent if 'strategy' in r.get('source_categories',[])),3)
         add((r for r in recent if 'external_analysis' in r.get('source_categories',[])),3)
         # Prefer publisher diversity before filling remaining context with recent evidence.
         for r in recent:
             if len(selected)>=12:break
-            if publishers[host(r['url'])]<2:add([r],1)
+            if publishers[host(r.get('url') or '')]<2:add([r],1)
         add(recent,12)
         if len(selected)<2:continue
         fingerprint=digest([(r['id'],r['body_hash']) for r in selected])
