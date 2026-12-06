@@ -44,4 +44,22 @@ const reviews=risks.map(m=>{
 const result={schema:'strata.context-review/1',source_revisions:{observatory:obs.sha256,topics:cfg.sha256,strategic:core.sha256,mass:mass.sha256},
   analysis_snapshot:mass.data.generated||null,metrics:index.metrics,review_count:reviews.length,receipt_count:closed.size,reviews};
 mkdirSync(dirname(out),{recursive:true});writeFileSync(out+'.tmp',JSON.stringify(result,null,2)+'\n');renameSync(out+'.tmp',out);
+ // Every eligible analysis receives a routing receipt, including unmatched cases.
+ // Contextual links are not changes to measured indicators or forecast probabilities.
+ const routing=[...index.rows.values()].map(({entry,topics,risks})=>({
+   id:entry.id,kind:entry.mass_type||'strategic',archive:true,
+   entities:[...new Set([entry.entity,...(Array.isArray(entry.entities)?entry.entities:[])].filter(Boolean))],
+   topics,risks,review_pending:reviews.filter(r=>r.candidates.some(c=>c.id===entry.id)).map(r=>r.risk_id)
+ }));
+ const summary={schema:'strata.analysis-routing/1',source_revisions:result.source_revisions,
+   total:routing.length,archived:routing.length,
+   entity_linked:routing.filter(r=>r.entities.length).length,
+   topic_linked:routing.filter(r=>r.topics.length).length,
+   risk_linked:routing.filter(r=>r.risks.length).length,
+   review_pending:routing.filter(r=>r.review_pending.length).length,
+   archive_only:routing.filter(r=>!r.entities.length&&!r.topics.length&&!r.risks.length).length,
+   rows:routing};
+ const routePath=resolve(root,'site/data/analysis-routing.json');
+ writeFileSync(routePath+'.tmp',JSON.stringify(summary)+'\n');renameSync(routePath+'.tmp',routePath);
+
 console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length}));
