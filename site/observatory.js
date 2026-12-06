@@ -22,7 +22,7 @@ const ICON = {
  forecast:'<path d="M3 19V5 M3 19h18 M6 15l5-5 4 2"/><path d="m15 12 6-7" stroke-dasharray="2 2"/><path d="M17 5h4v4"/>',
  scenarios:'<path d="M5 12h5m0 0 6-7m-6 7 6 7"/><circle cx="4" cy="12" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="18" cy="20" r="2"/>',
  overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
- flag:'<path d="M5 22V3h14l-2 5 2 5H5"/>', globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ institution:'<path d="m3 8 9-5 9 5M3 9h18M5 19h14M3 22h18M6 9v10m6-10v10m6-10v10"/>', network:'<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3m4 4 3 3m0-10-3 3m-4 4-3 3"/>', flag:'<path d="M5 22V3h14l-2 5 2 5H5"/>', globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
  scale:'<path d="M12 3v17m-6 1h12M4 7h16M7 7l-4 8h8Zm10 0-4 8h8Z"/>', doc:'<path d="M6 3h9l4 4v14H6Z M14 3v5h5 M9 13h7 M9 17h7"/>',
  brief:'<path d="M4 4h16v13H9l-5 4Z M8 8h8m-8 4h6"/>', radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', alert:'<path d="M12 3 2 20h20Z M12 10v4 M12 17v.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7v.5"/>'};
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.info}</svg>`;
@@ -440,13 +440,23 @@ function frontEditionCorpus(){
  const lines=Array.from({length:10},(_,i)=>'<path d="M-20 '+(55+i*3)+' Q65 '+(17+i*4)+' 128 '+(43+i*2)+' T255 '+(36+i*3)+' T420 '+(3+i*3)+'" fill="none" stroke="'+(i%3===0?'#d8b369':'#64859a')+'" stroke-opacity="'+(.38+i*.035)+'" stroke-width=".7"/>').join('');
  return '<section class="sf-card sf-corpus"><div class="sf-corpus-heading">'+icon('doc')+'<div><h2>Емпирична база</h2><p>Данни, документи и анализи за обосновани стратегически решения</p></div></div><div class="sf-corpus-links">'+links.map(([i,label,url])=>'<a href="'+url+'">'+icon(i)+'<strong>'+label+'</strong></a>').join('')+'</div><svg class="sf-corpus-art" viewBox="0 0 400 80" aria-hidden="true" preserveAspectRatio="none">'+lines+'</svg></section>';
 }
+function frontArchitecture(){
+ const items=[
+  ['globe','Международна среда','Държави, региони и сигурност','index.html?view=zones'],
+  ['institution','България в институциите','ЕС, ЕЦБ, ООН, НАТО и органи','participation.html#institutions'],
+  ['network','Програми и инициативи','Horizon, Erasmus+, CERV и други','participation.html#programmes'],
+  ['scale','Международно право','Договори, практика и ангажименти','index.html?view=treaties'],
+  ['forecast','Стратегическа перспектива','Рискове, зависимости и прогнози','index.html?view=topics&group=perspective']
+ ];
+ return '<nav class="sf-architecture" aria-label="Основни области на наблюдение">'+items.map(([i,title,detail,url])=>'<a class="sf-area-link" href="'+E(url)+'">'+icon(i)+'<span><strong>'+E(title)+'</strong><small>'+E(detail)+'</small></span><b aria-hidden="true">→</b></a>').join('')+'</nav>';
+}
 function overview(){
  const all=frontRisks().filter(m=>m.id!=='fiscal'),today=frontDay(),current=all.filter(m=>PCT_BANDS[m.likelihood]&&dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30);
  const developments=frontEditionDevelopments(today),picked=new Set(developments.map(x=>x.id));
  const fallback=developments.concat(current.filter(m=>m.judgment&&!picked.has(m.id)).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||(b.score||0)-(a.score||0)).map(m=>({title:m.title,excerpt:m.judgment,meta:'Оценка · '+fmt(m.updated),id:m.id}))).slice(0,3);
- return '<div class="strategic-front"><div class="sf-grid"><section class="sf-map"><div class="sf-map-copy"><h1>Стратегическа картина</h1><p>Международната среда от българска перспектива</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
+ return '<div class="strategic-front"><div class="sf-grid">'+frontArchitecture()+'<section class="sf-map"><div class="sf-map-copy"><h1>Стратегическа картина</h1><p>България в европейската и международната среда</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
  '<div class="sf-tools">'+frontEditionWarning(current)+frontEditionForecast(current)+'</div><section class="sf-stories"><div class="sf-story-heading"><h2>Какво се променя в света</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,m.href||'',m.id)).join('')+'</div></div></section>'+frontEditionCorpus()+'</div>'+
- '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="index.html?view=topics">'+icon('flag')+'България в международните институции <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><button data-go="horizon">'+icon('forecast')+'Прогнози</button><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
+ '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="participation.html#institutions">'+icon('flag')+'България в международните институции <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><a href="participation.html">'+icon('institution')+'Участие</a><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
 }
 
 function topicsPage() {
@@ -1140,9 +1150,9 @@ function render() {
   const front=page==='overview';
   document.body.classList.toggle('strategic-front-active',front);
   const navButton=([k,t,i])=>`<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${icon(i)}${E(t)}</button>`;
-  const primary=['overview','briefs','horizon','risk','documents'];
-  const compact=NAV.map(([k,t,i])=>[k,({briefs:'Анализи',risk:'Рискове и ранно предупреждение',documents:'Библиотека',topics:'България'})[k]||t,i]);
-  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'</div></details>':NAV.map(navButton).join('');
+  const primary=['zones','topics','briefs','risk','documents'];
+  const compact=NAV.map(([k,t,i])=>[k,({zones:'Международна среда',briefs:'Анализи',risk:'Рискове',documents:'Библиотека',topics:'България'})[k]||t,i]);
+  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'<a class="sf-menu-link" href="participation.html">'+icon('institution')+'Институции и програми</a></div></details>':NAV.map(navButton).join('');
   const back=page==='overview'?'':'<div class="scope-breadcrumb"><button data-go="overview">Начало</button><span aria-hidden="true">/</span><span>'+E(NAV.find(x=>x[0]===active)?.[1]||'Преглед')+'</span>'+(history.length?'<button data-back="1" class="scope-back">← Назад</button>':'')+'</div>';
   const modules=[['risk','Оценки на риска'],['intel','Ранно предупреждение'],['horizon','Прогнози'],['decide','Сценарии']];
   const subnav=['risk','riskmatrix','monitor','intel','horizon','decide'].includes(page)?'<div class="scope-module-tabs" aria-label="Аналитични инструменти">'+modules.map(([k,t])=>P.get('focus')?'<a href="index.html?view='+k+'&focus='+encodeURIComponent(P.get('focus'))+'" '+(active===k?'aria-current="page"':'')+'>'+t+'</a>':'<button data-go="'+k+'" '+(active===k?'aria-current="page"':'')+'>'+t+'</button>').join('')+'</div>':'';
