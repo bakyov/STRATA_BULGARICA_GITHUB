@@ -983,9 +983,20 @@ function appendAnalyticalContext(){
       }
     }else if(['keyfindings','developments'].includes(page))rows=mons();
     else if(page==='treaties')rows=mons().filter(m=>m.id==='nat-obligations');
-    else return;
-    if(!rows.length)return;
-    const ids=rows.map(m=>m.id),items=contextualAnalysis.selectEntries(contextualIndex,ids);
+    else if(!['entity','zones','topics'].includes(page))return;
+    const ids=rows.map(m=>m.id);
+    let kind='risk',keys=ids;
+    if(page==='entity'){kind='entity';keys=[ent];}
+    if(page==='zones'){
+      const region=ar(D.public_scope?.regions).find(r=>r.id===P.get('region')),zone=P.get('zone');
+      kind='entity';keys=region?ar(region.members):zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):[];
+    }
+    if(page==='topics'){
+      const group=P.get('group'),direction=P.get('direction');
+      kind='topic';keys=ar(scopeCfg().topics).filter(t=>(!group||t.group===group)&&(!direction||ar(t.directions).includes(direction))).map(t=>t.id);
+    }
+    if(!keys.length)return;
+    const items=kind==='risk'?contextualAnalysis.selectEntries(contextualIndex,keys):contextualAnalysis.selectContext(contextualIndex,kind,keys);
     if(!items.length)return;
     const panel=document.createElement('details');panel.id='analysis-context-panel';panel.className='panel scope-disclosure';
     panel.open=page==='monitor'||page==='intel';
@@ -998,7 +1009,7 @@ function appendAnalyticalContext(){
       const a=make('a',entry.title,line);a.className='context-link';a.href='analyses.html?id='+encodeURIComponent(entry.id);
       make('small',fmt(entry.date)+' · '+(entry.mass_type==='document'?'Документален анализ':entry.mass_type==='synthesis'?'Сравнителен анализ':'Стратегически анализ'),line);
     }
-    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href='analyses.html?risks='+encodeURIComponent(ids.join(','));
+    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href='analyses.html?'+(kind==='risk'?'risks':kind==='entity'?'context_entities':'context_topics')+'='+encodeURIComponent(keys.join(','));
     $('main').append(panel);
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
