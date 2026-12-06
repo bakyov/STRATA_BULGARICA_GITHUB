@@ -11,7 +11,10 @@ def coverage(records, approved, host):
         meta=r['meta']
         domain=host(meta['url'])
         status=('analysed' if r.get('state')=='analysed' and domain in approved
-                else 'skipped_navigation' if r.get('state')=='skipped' and domain in approved
+                else 'skipped_navigation' if r.get('state')=='skipped' and domain in approved and (r.get('skip_reason') or r.get('error'))=='navigation_page'
+                # Screened without a full-text request (out of scope, not relevant, retry limit) or left in the metadata index.
+                else 'screened_out' if r.get('state')=='skipped' and domain in approved
+                else 'aged_out' if r.get('state')=='indexed' and domain in approved
                 else 'eligible_pending' if domain in approved else 'permission_pending')
         totals[status]+=1
         for key in set(meta.get('categories') or ['unclassified']):

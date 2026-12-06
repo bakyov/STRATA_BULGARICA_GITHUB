@@ -110,6 +110,10 @@ jobs:
           STRATA_MASS_WORKERS: ${{ steps.mode.outputs.mode == 'mass' && '6' || '2' }}
           STRATA_MASS_PROCESS: ${{ steps.mode.outputs.mode == 'collect' || steps.mode.outputs.mode == 'full' || steps.mode.outputs.mode == 'mass' || github.event_name == 'push' }}
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
+          # Optional second free provider (Groq Free plan, organisation without billing); unused when the secret is absent.
+          STRATA_GROQ_KEY: ${{ secrets.GROQ_API_KEY }}
+          # Packed screening before the full analysis; set the repository variable to 'false' to return to one part per request.
+          STRATA_MASS_TWO_STAGE: ${{ vars.STRATA_MASS_TWO_STAGE || 'true' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: python engine/mass_intelligence.py
       - name: Import anchored document findings without additional AI requests
