@@ -98,6 +98,41 @@ class MassTests(unittest.TestCase):
         q=m.free_quota('k',fetcher=lambda:{'data':{'free_model_daily_requests':{'limit':1000,'remaining':990,'used':10}}})
         self.assertEqual(q,{'limit':1000,'remaining':990,'used':10})
         self.assertIsNone(m.free_quota('k',fetcher=lambda:{'data':{}}))
+    def test_provider_allowance_overrides_local_attempt_count(self):
+        day=m.dt.datetime.now(m.dt.timezone.utc).date().isoformat()
+        ledger={day:{'requests':1000,'input_tokens':0,'output_tokens':0,'cost_usd':0}}
+        router=m.Router('k',ledger,lambda:None,1000,run_limit=10,models=['a:free'],remaining=142)
+        self.assertEqual(router.quota_remaining(),142)
+        self.assertEqual(router.reserve_model([]),'a:free')
+        from unittest.mock import patch, MagicMock
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=json.dumps({
+            'model':'a:free','usage':{'cost':0},'choices':[{'finish_reason':'stop','message':{'content':'{"ok":1}'}}]
+        }).encode()
+        with patch.object(m,'urlopen',return_value=response) as mock:
+            self.assertEqual(router.attempt('a:free','p',{},100),({'ok':1},'a:free'))
+            self.assertEqual(mock.call_count,1)
+            sent=json.loads(mock.call_args.args[0].data)
+            self.assertEqual(sent['provider']['max_price'],{'prompt':0,'completion':0})
+        self.assertEqual(router.quota_remaining(),141)
+        self.assertEqual(ledger[day]['requests'],1001)
+
+    def test_provider_exhaustion_and_missing_telemetry_remain_bounded(self):
+        day=m.dt.datetime.now(m.dt.timezone.utc).date().isoformat()
+        ledger={day:{'requests':1000,'input_tokens':0,'output_tokens':0,'cost_usd':0}}
+        for remaining in (0,None):
+            router=m.Router('k',ledger,lambda:None,1000,models=['a:free'],remaining=remaining)
+            self.assertEqual(router.quota_remaining(),0)
+            with self.assertRaises(m.Quota):router.reserve_model([])
+            with self.assertRaises(m.Quota):router.attempt('a:free','p',{},100)
+            self.assertEqual(router.calls,0)
+        self.assertEqual(m.Router('k',ledger,lambda:None,2000,remaining=1500).quota_remaining(),1500)
+
+    def test_invalid_quota_telemetry_is_rejected(self):
+        for limit,remaining,used in ((1000,-1,0),(1000,1001,0),(-1,0,0),(1000,900,-1)):
+            data={'data':{'free_model_daily_requests':{'limit':limit,'remaining':remaining,'used':used}}}
+            self.assertIsNone(m.free_quota('k',fetcher=lambda:data))
+
     def test_error_text_is_redacted(self):
         self.assertNotIn('sk-or-v1-secret',m.safe_error(ValueError('bad sk-or-v1-secret here')))
     def test_navigation_and_failure_isolation(self):
