@@ -850,22 +850,26 @@ def synthesis_queue(records,old,active_topics=None):
     return result
 
 def synthesis_batches(queue,pack=3):
-    """Share identical evidence sets, never expand a group's allowed evidence."""
-    batches=[];open_batches={}
+    """Reuse overlapping context; each task retains its own citation whitelist."""
+    batches=[]
     for task in queue:
-        key=tuple(sorted(r['id'] for r in task[2]))
-        batch=open_batches.get(key)
+        ids={r['id'] for r in task[2]}
+        batch=None
+        for candidate in reversed(batches[-32:]):
+            if len(candidate)>=pack:continue
+            union={r['id'] for t in candidate for r in t[2]}
+            if len(ids|union)<=20 and len(ids&union)>=0.7*max(len(ids),len(union)):
+                batch=candidate;break
         if batch is None:
-            batch=[];batches.append(batch);open_batches[key]=batch
+            batch=[];batches.append(batch)
         batch.append(task)
-        if len(batch)>=pack:del open_batches[key]
     return collections.deque(batches)
 
 def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None,pack=1):
     queue=synthesis_batches(synthesis_queue(records,old,active_topics),max(1,min(3,int(pack))))
     lock=threading.Lock();halt=threading.Event()
-    def prepare(group,rows):
-        aliases={r['id']:'d'+str(i+1) for i,r in enumerate(rows)}
+    def prepare(group,rows,shared_aliases=None):
+        aliases={r['id']:shared_aliases[r['id']] if shared_aliases else 'd'+str(i+1) for i,r in enumerate(rows)}
         originals={v:k for k,v in aliases.items()}
         payload={'group':group,'documents':[{'id':aliases[r['id']],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
                     'summaries':[p['summary'] for p in r['parts']][:4],
@@ -932,13 +936,15 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
     def packed(batch):
         # Common ordering ensures identical short IDs across all tasks.
         prepared=[]
+        union_ids=sorted({r['id'] for task in batch for r in task[2]})
+        shared_aliases={k:'d'+str(i+1) for i,k in enumerate(union_ids)}
         for _,group,rows,fingerprint in batch:
             rows=sorted(rows,key=lambda r:r['id'])
-            payload,aliases,originals=prepare(group,rows)
+            payload,aliases,originals=prepare(group,rows,shared_aliases)
             prepared.append((group,rows,fingerprint,payload,aliases,originals))
-        docs=prepared[0][3]['documents']
-        tasks=[{k:v for k,v in p.items() if k!='documents'} for _,_,_,p,_,_ in prepared]
-        batch_prompt=prompt+' За този пакет замени единичния JSON формат с {"results":[{"group":"точният group от tasks","analysis":"...","evidence_ids":["d1","d2"]}]}. Изготви отделен анализ за всяка задача, без сливане на темите. Общите documents са единствената доказателствена основа. До 1800 токена на резултат.'
+        docs=list({d['id']:d for _,_,_,p,_,_ in prepared for d in p['documents']}.values())
+        tasks=[dict({k:v for k,v in p.items() if k!='documents'},allowed_evidence_ids=[d['id'] for d in p['documents']]) for _,_,_,p,_,_ in prepared]
+        batch_prompt=prompt+' За този пакет замени единичния JSON формат с {"results":[{"group":"точният group от tasks","analysis":"...","evidence_ids":["d1","d2"]}]}. Изготви отделен анализ за всяка задача, без сливане на темите. За всяка задача използвай единствено documents с идентификатори от нейния allowed_evidence_ids. Не използвай другите документи дори косвено. До 1800 токена на резултат.'
         try:
             obj,model=router(batch_prompt,{'documents':docs,'tasks':tasks},1800*len(tasks))
         except (ValueError,HTTPError,TimeoutError,OSError):
