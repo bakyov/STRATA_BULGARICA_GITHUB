@@ -97,6 +97,34 @@ body.strata-shell.strategic-front-active #search::placeholder{color:#d8e2eb!impo
 .sf-art-ukraine{background-position:center 0%}.sf-art-eu{background-position:center 33.333333%}.sf-art-sea{background-position:center 66.666667%}.sf-art-energy{background-position:center 100%}
 @media(min-width:1001px){.sf-map{min-height:330px}.sf-map-svg svg{transform:scale(1.05);transform-origin:73% 60%}.sf-story-copy{gap:7px}.sf-corpus{margin-top:42px}}
 @media(max-width:680px){.strategic-front .sf-editorial-image{aspect-ratio:180/64;min-height:0}.sf-story-art{align-self:start}}
+
+/* Final visual refinements: no translucent seam, no transformed map, clear risk panels. */
+.strategic-front .sf-map{background:#102e43;display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;min-height:320px;overflow:hidden}
+.strategic-front .sf-map-copy{width:auto;min-width:0;padding:24px 12px 24px clamp(20px,3vw,48px)}
+.strategic-front .sf-map-copy h1{font-size:clamp(23px,2.4vw,40px)!important;max-width:none;overflow-wrap:normal;word-break:normal;text-shadow:none}
+.strategic-front .sf-map-copy p{font-size:clamp(15px,1.4vw,21px)}
+.strategic-front .sf-map-svg{position:relative;inset:auto;min-width:0;width:100%;height:auto;background:none;overflow:visible}
+.strategic-front .sf-map-svg:before{display:none!important}
+.strategic-front .sf-map-svg svg{display:block;width:100%;height:auto;min-width:0;transform:none!important;filter:none!important;opacity:1!important;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.strategic-front .sf-map-svg svg>rect{fill:#102e43}
+.strategic-front .sf-map-svg svg a{text-decoration:none}
+.strategic-front .sf-warning-body{grid-template-columns:minmax(0,1fr);gap:10px}
+.strategic-front .sf-warning-scale{margin:8px 0 25px;height:10px}
+.strategic-front .sf-warning-scale>span small{font:500 11px/1.1 system-ui,sans-serif;overflow-wrap:normal}
+.strategic-front .sf-current-level{border-left:0;border-top:1px solid #d5c9b3;padding:8px 0 0;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:6px 12px}
+.strategic-front .sf-current-level>strong{font:700 16px/1.25 Georgia,serif;text-align:right}
+.strategic-front .sf-current-level .sf-lead-link{grid-column:1/-1}
+.strategic-front .sf-forecast-body .sf-donut text:last-child{font-size:17px}
+.risk-editorial-overview{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:16px}
+.risk-editorial-overview>.viz-panel{min-width:0;overflow:hidden}
+.risk-editorial-overview .instrument-directions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.risk-editorial-overview .instrument-direction{display:grid;grid-template-columns:36px minmax(0,1fr) 12px;align-items:center;gap:10px;padding:12px;min-width:0;min-height:65px;text-decoration:none}
+.risk-editorial-overview .instrument-direction strong,.risk-editorial-overview .instrument-direction small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.risk-editorial-overview .instrument-direction small{font-size:12px}
+.risk-editorial-overview .instrument-spectrum-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}
+.risk-editorial-overview .instrument-spectrum-label strong{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px){.strategic-front .sf-map{grid-template-columns:minmax(0,1fr);align-content:start}.strategic-front .sf-map-copy{padding:18px 20px 6px}.strategic-front .sf-map-svg{width:100%;height:auto}.strategic-front .sf-map-svg svg{max-height:290px}}
+@media(max-width:680px){.strategic-front .sf-map{background:none;min-height:0;overflow:visible;gap:9px}.strategic-front .sf-map-copy{padding:0 1px}.strategic-front .sf-map-copy h1{font-size:clamp(22px,6vw,30px)!important}.strategic-front .sf-map-copy p{font-size:13px}.strategic-front .sf-map-svg{background:#102e43;overflow:hidden;aspect-ratio:600/324;height:auto;border-radius:8px}.strategic-front .sf-map-svg svg{height:100%;max-height:none;object-fit:contain}.risk-editorial-overview{grid-template-columns:minmax(0,1fr)!important;gap:10px}.strategic-front .sf-warning-body{display:none}}
 </style></head><body class="strata-shell">
 <header><div class="head-inner"><button id="brand" class="brand" aria-label="Начало"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"><path d="M3 11 20 3 37 11 20 19Z M3 20 20 28 37 20 M3 29 20 37 37 29"/></svg><span>STRATA<b>BULGARICA.AI</b></span></button><div class="search"><label class="sr" for="search">Търси риск, индикатор, държава или източник</label><input id="search" type="search" placeholder="Търсене в STRATA BULGARICA.AI…" autocomplete="off" aria-controls="results"><div id="results" hidden></div></div><button id="info" class="quiet" hidden>За проекта</button></div><nav id="nav" aria-label="Основно меню"></nav></header>
-<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-language-20261206"></script></body></html>
+<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-polish-20261206"></script></body></html>
