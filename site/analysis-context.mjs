@@ -136,7 +136,7 @@ export function recentEvidence(index,riskIds){
 export function reviewQueue(index,risks){
   return array(risks).map(risk=>{
     const v=riskEvidence(index,risk);
-    const candidates=v.assessmentDate?(index.byRisk.get(risk.id)||[]).filter(e=>e.date>v.assessmentDate):[];
+    const candidates=v.assessmentDate?(index.byRisk.get(risk.id)||[]).filter(e=>typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>v.assessmentDate):[];
     return {risk_id:risk.id,assessment_date:v.assessmentDate||null,
       linked_analyses:v.total,newer_analyses:v.newerCount,
       candidates:candidates.map(e=>({id:e.id,date:e.date,revision:e.file,
