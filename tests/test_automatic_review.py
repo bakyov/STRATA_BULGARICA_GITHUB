@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"engine"))
 import automatic_review as ar
@@ -66,5 +67,16 @@ class AutomaticReviewTests(unittest.TestCase):
             self.assertEqual([x["likelihood"] for x in updated["risks"].values()],[6,6])
             self.assertEqual(updated["risks"]["x"]["impact"],4)
             self.assertEqual(updated["risks"]["x"]["rating_asof"],"2026-12-06")
+
+    def test_multi_source_and_partial_coverage(self):
+        import time
+        urls=[{"url":"https://example.org/a","title":"A"},{"url":"https://example.org/b","title":"B"}]
+        with patch.object(ar.mi,"follow",side_effect=["A "*200,"B "*10000]):
+            result=ar.source_bundle(urls,{"example.org"},{},time.monotonic()+10)
+        self.assertEqual(len(result),2)
+        self.assertTrue(result[0]["complete"])
+        self.assertFalse(result[1]["complete"])
+        self.assertEqual(result[1]["url"],urls[1]["url"])
+        self.assertEqual(ar.source_bundle(urls,set(),{},time.monotonic()+10),[])
 
 if __name__=="__main__":unittest.main()
