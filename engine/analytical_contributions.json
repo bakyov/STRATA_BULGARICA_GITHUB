@@ -1,0 +1,318 @@
+{
+  "schema": "strata.analytical-contributions/1",
+  "asof": "2026-12-06",
+  "method": "Предложения за наблюдение и контекст, извлечени от конкретни версии на публикувани анализи. Не са независимо потвърдени нови факти, приети преоценки или числови прогнози.",
+  "records": [
+    {
+      "id": "contribution-324402f67eb6ea28",
+      "analysis_id": "324402f67eb6ea28",
+      "analysis_file": "324402f67eb6ea28-4d844039ec9448084d374baed346ffa95c263b33b4f0b3723b914d9009c19597.json",
+      "risk_ids": [
+        "nat-obligations",
+        "nat-governance"
+      ],
+      "modules": [
+        "monitor",
+        "treaties",
+        "keyfindings"
+      ],
+      "kind": "legal_context",
+      "title": "Решение № 9/2026 и правомощията по ратификацията",
+      "anchor": "Решение № 9/2026 установява три правила",
+      "question": "Да се проследи внасяне на законопроект за ратифициране на Устава на Съвета за мира и евентуално сезиране на Конституционния съд.",
+      "criterion": "Проверка на актовете на Народното събрание, Министерския съвет и Конституционния съд.",
+      "limitation": "Конституционният съд не се е произнесъл по съдържанието на Устава; липсват актуални доказателства за ратификация.",
+      "source_ids": [
+        "9edd46b1d183369f859c2f42",
+        "d579df75c693bb123bbfc95e"
+      ],
+      "deadline": null,
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-3e8d096570dbc84d",
+      "analysis_id": "3e8d096570dbc84d",
+      "analysis_file": "3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json",
+      "risk_ids": [
+        "north-macedonia",
+        "nat-regional",
+        "nat-eu"
+      ],
+      "modules": [
+        "monitor",
+        "keyfindings",
+        "intel",
+        "decide"
+      ],
+      "kind": "context",
+      "title": "Устойчивост на българската позиция за присъединяването на Северна Македония",
+      "anchor": "се запазват три елемента",
+      "question": "Да се проверява дали последващи официални позиции изменят договорената през 2022 г. основа или въвеждат нови условия.",
+      "criterion": "Официални позиции на МВнР, решения на Народното събрание и документи на Съвета на ЕС.",
+      "limitation": "Историческата устойчивост на българската позиция не определя сама по себе си вероятността за конституционни изменения в Северна Македония.",
+      "source_ids": [
+        "235b8895bdabd81946728d46",
+        "b5a7498572a73d470f160788",
+        "5434160a4636c31406670f46"
+      ],
+      "deadline": null,
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-7a5fc80d62cc8483",
+      "analysis_id": "7a5fc80d62cc8483",
+      "analysis_file": "7a5fc80d62cc8483-f67c8488dccde29a814c059aff4e7634e8c745af50ebc76e8474e363deaaaeda.json",
+      "risk_ids": [
+        "nat-rule-of-law",
+        "nat-obligations"
+      ],
+      "modules": [
+        "monitor",
+        "intel",
+        "horizon",
+        "decide"
+      ],
+      "kind": "monitoring_question",
+      "title": "Предметна компетентност на Европейската прокуратура",
+      "anchor": "Обсъждането не поражда нова компетентност.",
+      "question": "Ще бъде ли публикуван официален проект за предоставяне на компетентност по нарушения на ограничителните мерки на ЕС?",
+      "criterion": "Изрична разпоредба в официално предложение на компетентна институция.",
+      "limitation": "Обсъждането не е приемане на акт; няма основание за оценка на национален риск.",
+      "source_ids": [
+        "c0a841289d861b0cf8b47a3f"
+      ],
+      "deadline": "2027-12-05",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-f7a07860099e4308",
+      "analysis_id": "f7a07860099e4308",
+      "analysis_file": "f7a07860099e4308-70257f5e294fcd75ec144eab3202c287c86bd3ec91bd705581e797d25536bc73.json",
+      "risk_ids": [
+        "nat-investment",
+        "nat-science",
+        "nat-governance"
+      ],
+      "modules": [
+        "monitor",
+        "horizon",
+        "decide",
+        "keyfindings"
+      ],
+      "kind": "monitoring_question",
+      "title": "Българска процедура за регулаторни лаборатории",
+      "anchor": "Препоръката няма обвързваща сила",
+      "question": "Ще публикува ли компетентен български орган акт, проект или план за регулаторна лаборатория, позоваващ се на препоръката?",
+      "criterion": "Официален документ с условия за участие; общо изявление за иновации не е достатъчно.",
+      "limitation": "Не е установена конкретна национална процедура или бюджет; липсва числова вероятност.",
+      "source_ids": [
+        "cdaff16244a0b2e23430e703"
+      ],
+      "deadline": "2027-06-05",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-67b9d1588b35ba00",
+      "analysis_id": "67b9d1588b35ba00",
+      "analysis_file": "67b9d1588b35ba00-47c8c5d3e72681753b2ec21d911004afc1dc8756bc627e06c6c905e2ca830ce0.json",
+      "risk_ids": [
+        "migration",
+        "nat-public-safety",
+        "nat-obligations"
+      ],
+      "modules": [
+        "monitor",
+        "intel",
+        "horizon",
+        "developments"
+      ],
+      "kind": "monitoring_question",
+      "title": "Формално приемане на годишния механизъм за солидарност",
+      "anchor": "Политическото споразумение не замества предстоящите формални решения.",
+      "question": "Да се провери дали двете решения са формално приети и дали окончателният текст запазва заявения български принос.",
+      "criterion": "Официално публикувани окончателни решения на ЕС.",
+      "limitation": "Заявените премествания не доказват фактическо приемане или увеличение на миграционния натиск.",
+      "source_ids": [
+        "2e15a4c5b78e95b5a6a7f37d"
+      ],
+      "deadline": "2026-12-31",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-875a6a094742bd96",
+      "analysis_id": "875a6a094742bd96",
+      "analysis_file": "875a6a094742bd96-d09d5be5fa12555029b4425fdb741131dfa06fd52a19f4568dd19e6e7c16ccff.json",
+      "risk_ids": [
+        "nat-digital",
+        "nat-infrastructure",
+        "nat-investment"
+      ],
+      "modules": [
+        "monitor",
+        "intel",
+        "horizon",
+        "decide",
+        "keyfindings"
+      ],
+      "kind": "monitoring_question",
+      "title": "Цифрови мрежи, облачни услуги и изчислителна мощност",
+      "anchor": "Свързаността, изчислителната мощност и сигурността са взаимнодопълващи се, но не взаимозаменяеми.",
+      "question": "Да се провери развитието на преговорите и публикуването на критерии за достъп и географско разпределение на изчислителните ресурси.",
+      "criterion": "Официални текстове на Съвета и данни за националното покритие, прекъсванията и разходите.",
+      "limitation": "Не са налични измерени национални ефекти или окончателни законодателни текстове.",
+      "source_ids": [
+        "870f952b1cd8693a4a37b685"
+      ],
+      "deadline": "2027-03-05",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-b0a310f517c7942c",
+      "analysis_id": "b0a310f517c7942c",
+      "analysis_file": "b0a310f517c7942c-7df89775589f98eb621b9c4a53d4287af5687f12ae15790a537f82e9e19b177c.json",
+      "risk_ids": [
+        "nat-infrastructure",
+        "nat-regional"
+      ],
+      "modules": [
+        "monitor",
+        "horizon",
+        "decide",
+        "keyfindings"
+      ],
+      "kind": "monitoring_question",
+      "title": "Единни билети и трансгранична железопътна свързаност",
+      "anchor": "Единният билет не създава сам по себе си нови влакове или по-надеждна инфраструктура.",
+      "question": "Да се проследи появата на нов компромисен текст за данните, отговорността между операторите и сроковете.",
+      "criterion": "Официални законодателни текстове, съпоставени с действителните международни разписания.",
+      "limitation": "Не са налични измерени разходи или данни за готовността на националните системи.",
+      "source_ids": [
+        "f117a297403e0bbfa2c61e2b"
+      ],
+      "deadline": "2027-03-05",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-b935966a0a6af14c",
+      "analysis_id": "b935966a0a6af14c",
+      "analysis_file": "b935966a0a6af14c-3108c73521bab5606e66eca5f4512afe2d1dd1c7ac01a56c6689812f95964bbb.json",
+      "risk_ids": [
+        "nat-digital",
+        "nat-rights",
+        "nat-public-safety"
+      ],
+      "modules": [
+        "monitor",
+        "intel",
+        "horizon",
+        "decide"
+      ],
+      "kind": "monitoring_question",
+      "title": "Цифрови документи за пътуване и права на ползвателите",
+      "anchor": "Използването е доброволно",
+      "question": "Да се провери окончателният акт, техническите изисквания, отговорните органи и гаранциите за недигитален достъп.",
+      "criterion": "Официален окончателен акт и технически спецификации.",
+      "limitation": "Предварителният компромис не доказва действаща услуга или намалено време за проверка.",
+      "source_ids": [
+        "b5ff4c03a82255eea02c9d51"
+      ],
+      "deadline": "2027-03-05",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-3a6596861fc7fab3",
+      "analysis_id": "3a6596861fc7fab3",
+      "analysis_file": "3a6596861fc7fab3-474601df2337fe113d53956e2eda34a7527aaeb45720825e01c4f28e6321323b.json",
+      "risk_ids": [
+        "nat-eu",
+        "fiscal",
+        "nat-energy",
+        "black-sea"
+      ],
+      "modules": [
+        "developments",
+        "horizon",
+        "intel",
+        "keyfindings"
+      ],
+      "kind": "calendar_question",
+      "title": "Предстоящи решения на ЕС през декември 2026 г.",
+      "anchor": "Събитията са бъдещи, а не установени решения.",
+      "question": "Да се проверят резултатите по мрежови такси, ETS, черноморските риболовни възможности, МФР и подкрепата за Украйна.",
+      "criterion": "Официалните резултати от съответните заседания, а не предварителният календар.",
+      "limitation": "Не е установена бъдеща позиция на България, решение или числова вероятност.",
+      "source_ids": [
+        "3cd7e027051fccdf2d7503a5"
+      ],
+      "deadline": "2026-12-20",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-52e2bd154a8c39ea",
+      "analysis_id": "52e2bd154a8c39ea",
+      "analysis_file": "52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json",
+      "risk_ids": [
+        "nat-energy",
+        "nat-infrastructure",
+        "nat-obligations"
+      ],
+      "modules": [
+        "monitor",
+        "horizon",
+        "decide",
+        "intel"
+      ],
+      "kind": "monitoring_question",
+      "title": "Европейски пакет за енергийните мрежи",
+      "anchor": "предварителният компромис сам по себе си не поражда новите задължения.",
+      "question": "Публикуван ли е поне един окончателен акт от пакета в Официален вестник на ЕС?",
+      "criterion": "Проверка по заглавие и CELEX; след приемане — сравнение на националните процедури и проекти.",
+      "limitation": "Не са установени национален бюджет, одобрени проекти или намаление на крайната цена.",
+      "source_ids": [
+        "6d208a3dbf8b4c59df5e1169",
+        "18ff0c77d315b996185e5788"
+      ],
+      "deadline": "2027-03-04",
+      "status": "candidate",
+      "assessment_change": false
+    },
+    {
+      "id": "contribution-fd64d85b6a042300",
+      "analysis_id": "fd64d85b6a042300",
+      "analysis_file": "fd64d85b6a042300-0810ba0fadd30a1acf148832ddf5069be7bcb959bab4e710f62c7adb63120437.json",
+      "risk_ids": [
+        "energy",
+        "nat-energy",
+        "nat-obligations"
+      ],
+      "modules": [
+        "monitor",
+        "intel",
+        "decide",
+        "keyfindings"
+      ],
+      "kind": "legal_context",
+      "title": "Правен режим за постепенно прекратяване на вноса на руски природен газ",
+      "anchor": "Наличието на правен срок не доказва фактическо прекратяване на доставките.",
+      "question": "Да се разграничат договорните изключения, националните мерки, действителните газови потоци и транзитът.",
+      "criterion": "Данни за потоци, национални планове, решения на Комисията и ACER.",
+      "limitation": "Не може да се преоцени вероятността за прекъсване на доставки само въз основа на нормативния срок.",
+      "source_ids": [
+        "c7fc49fe30274f939020a6f7",
+        "3e270fd9ab56d80695c4e403"
+      ],
+      "deadline": null,
+      "status": "candidate",
+      "assessment_change": false
+    }
+  ]
+}
