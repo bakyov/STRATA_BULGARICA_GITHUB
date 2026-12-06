@@ -99,7 +99,7 @@ jobs:
           python engine/observatory.py
           python engine/forecast_lifecycle.py
           python engine/observatory.py
-      - name: Mass document intelligence (free only)
+      - name: Free document intelligence and capped DeepSeek strategic synthesis
         id: mass
         if: steps.mode.outputs.publish == 'true'
         env:
@@ -112,6 +112,7 @@ jobs:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           # Optional second free provider (Groq Free plan, organisation without billing); unused when the secret is absent.
           STRATA_GROQ_KEY: ${{ secrets.GROQ_API_KEY }}
+          STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
           # Packed screening before the full analysis; set the repository variable to 'false' to return to one part per request.
           STRATA_MASS_TWO_STAGE: ${{ vars.STRATA_MASS_TWO_STAGE || 'true' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
@@ -157,7 +158,7 @@ jobs:
             git pull --rebase origin "${{ github.event.repository.default_branch }}"
             git push
           fi
-      - name: Continue mass analysis while free quota and due work remain
+      - name: Continue analysis while permitted quota and due work remain
         if: steps.mass.outputs.continue == 'true' && fromJSON(inputs.chain || '0') < 30
         env:
           GH_TOKEN: ${{ github.token }}
