@@ -2,7 +2,7 @@
 (() => {
 const $=id=>document.getElementById(id);
 const make=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
-let strategicTopic=null;
+let strategicTopic=null, contextualIds=null;
 const norm=s=>String(s??'').toLocaleLowerCase('bg').normalize('NFC');
 const params=new URLSearchParams(location.search);
 const fetchJSON=async(path,fresh=false)=>{const r=await fetch(path,fresh?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);return r.json();};
@@ -22,7 +22,7 @@ function render(){
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value,availability=$('availability')?.value||'';
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!availability||x.availability===availability||x.mass_type===availability||(availability==='strategic'&&!x.mass_type&&x.availability==='analysis'))&&(!strategicTopic||(x.mass_type?(x.topics||[]).includes(strategicTopic.id):strategicTopic.terms.some(t=>norm([x.title,x.search_text,...x.source_titles].join(' ')).includes(norm(t)))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
+  matches=manifest.entries.filter(x=>(!contextualIds||contextualIds.has(x.id))&&(!availability||x.availability===availability||x.mass_type===availability||(availability==='strategic'&&!x.mass_type&&x.availability==='analysis'))&&(!strategicTopic||(x.mass_type?(x.topics||[]).includes(strategicTopic.id):strategicTopic.terms.some(t=>norm([x.title,x.search_text,...x.source_titles].join(' ')).includes(norm(t)))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
   page=0;$('status').textContent='Резултати: '+matches.length+(massUnavailable?' · Част от документалната база временно не е достъпна.':'');render();
 }
 function sourceLink(parent,title,url){
@@ -92,6 +92,19 @@ async function init(){
   $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
   const type=params.get('type')||'';if([...$('availability').options].some(o=>o.value===type))$('availability').value=type;
   if(params.get('id')){await detail(params.get('id'));return;}
+  if(params.has('risks')){
+    const ids=[...new Set((params.get('risks')||'').split(',').filter(Boolean))];
+    if(!ids.length||ids.length>100||ids.some(id=>!(/^[a-z0-9-]{1,64}$/).test(id)))throw Error('invalid risk context');
+    const [context,cfg,obs]=await Promise.all([import('./analysis-context.mjs'),fetchJSON('strategic-topics.json',true),fetchJSON('data/observatory.json',true)]);
+    const risks=obs.analysis?.risk_register||obs.analysis?.monitors||[];
+    const chosen=risks.filter(m=>ids.includes(m.id));
+    if(chosen.length!==ids.length)throw Error('unknown risk context');
+    const index=context.buildIndex(manifest.entries,cfg.topics,chosen);
+    contextualIds=new Set(context.selectEntries(index,ids).map(e=>e.id));
+    const heading=document.createElement('p');
+    heading.textContent=(chosen.length===1?'Свързани анализи: '+chosen[0].title:'Свързани анализи по '+chosen.length+' наблюдавани риска')+' · Тематичен подбор, не промяна на оценките.';
+    $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
+  }
   $('filters').addEventListener('submit',e=>{e.preventDefault();search();});
   $('prev').addEventListener('click',()=>{if(page>0){page--;render();}});
   $('next').addEventListener('click',()=>{if((page+1)*SIZE<matches.length){page++;render();}});

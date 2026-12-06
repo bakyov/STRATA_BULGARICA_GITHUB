@@ -1,0 +1,37 @@
+import unittest
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+@unittest.skipUnless(shutil.which('node'), 'Node.js required for JavaScript tests')
+class ContextualAnalysisTests(unittest.TestCase):
+    def test_readonly_context(self):
+        script = r"""
+import assert from 'node:assert/strict';
+import {buildIndex, selectEntries} from './site/analysis-context.mjs';
+const a={id:'a'.repeat(16),availability:'analysis',entity:'BGR',date:'2026-12-05',title:'Присъединяване на Северна Македония',search_text:'Конституционни изменения'};
+const b={id:'b'.repeat(64),availability:'analysis',entity:'MKD',entities:['MKD'],mass_type:'document',topics:['regional'],title:'Разширяване на ЕС и Северна Македония',date:'2026-12-06'};
+const c={id:'c'.repeat(64),availability:'analysis',entity:'GRC',entities:['GRC'],mass_type:'document',topics:['regional'],title:'Регионални търговски отношения',date:'2026-12-06'};
+const d={...a,id:'d'.repeat(16),availability:'bibliography_only'};
+const e={id:'e'.repeat(64),availability:'analysis',entity:'BGR',entities:['BGR'],mass_type:'document',topics:['regional','energy'],title:'Енергийни инвестиции в България',date:'2026-12-06'};
+const topics=[{id:'regional',terms:['македония','инвестиции']},{id:'energy',terms:['енерг','инвестиции']}];
+const risks=[{id:'nat-regional',kind:'national',topic_ids:['regional'],score:12},{id:'nat-energy',kind:'national',topic_ids:['energy'],score:9},{id:'north-macedonia',kind:'event',score:12},{id:'unknown',kind:'event'}];
+const entries=[a,b,c,d,e,a,{...a,id:'bad'}];
+const before=JSON.stringify([entries,topics,risks]);
+const index=buildIndex(entries,topics,risks);
+assert.deepEqual(index.byRisk.get('north-macedonia').map(x=>x.id),[b.id,a.id]);
+assert.deepEqual(index.byRisk.get('nat-regional').map(x=>x.id),[e.id,a.id]);
+assert.deepEqual(index.byRisk.get('nat-energy').map(x=>x.id),[e.id]);
+assert.equal(index.byRisk.get('unknown').length,0);
+assert.deepEqual(index.metrics,{eligible:4,excluded:2,duplicates:1,linked:3,links:5});
+assert.equal(selectEntries(index,['nat-regional','nat-energy','north-macedonia']).length,3);
+assert.equal(JSON.stringify([entries,topics,risks]),before);
+assert.equal(buildIndex([],topics,risks).metrics.links,0);
+assert.equal(buildIndex([d],topics,risks).metrics.links,0);
+const noisy={...e,id:'f'.repeat(64),title:'Observatory programmes',search_text:'General policy',topics:['energy','regional']};
+assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
+"""
+        run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)

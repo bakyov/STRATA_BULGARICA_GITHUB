@@ -1,0 +1,94 @@
+// Read-only contextual links. Neither a thematic match nor a source count changes an assessment.
+const array = x => Array.isArray(x) ? x : [];
+const norm = x => String(x ?? '').normalize('NFC').toLocaleLowerCase('bg');
+const valid = x => x && x.availability === 'analysis' &&
+  typeof x.id === 'string' && /^(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(x.id) &&
+  typeof x.title === 'string' && x.title.trim();
+const entities = e => new Set([e.entity, ...array(e.entities)].filter(Boolean));
+const text = e => norm([e.title,e.search_text].join(' '));
+const eventRules = {
+  'ukraine-talks': [/украйн|ukrain/, /преговор|примир|ceasefire|negotiat|peace talk|мирн.*(процес|споразум)/],
+  'black-sea': [/черно море|черномор|black sea/, /кораб|ship|naval|дрон|drone|морск|maritime|сигурност|security/],
+  'energy': [/газ|natural gas|turkstream|lng|турски поток/, /руси|russia|транзит|transit|доставк|suppl|2026\/261/],
+  'north-macedonia': [/македони|macedonia|скопие|skopje/, /присъедин|accession|разшир|enlargement|конституц|constitution/],
+  'fiscal': [/българ|bulgaria/, /бюджет|budget|дефицит|deficit|фискал|fiscal|дълг|debt/],
+  'bg-orientation': [/българ|bulgaria/, /санкци|sanction|външнополит|foreign policy|обща външна политика|съвет за мира|board of peace/],
+  'migration': [/миграц|migration|frontex|убежищ|asylum/, /границ|border|солидарност|solidarity|натиск|pressure/],
+  'eu-us-trade': [/съединените американски|съединени американски|сша|united states|\bu\.s\.|\busa\b/, /европейски съюз|европейския съюз|\bес\b|european union|\beu\b/, /мит[ао]|tariff|търгов|trade/]
+};
+const eventEntities = {
+  'ukraine-talks':['UKR','RUS'], 'black-sea':['BGR','UKR','RUS','ROU','TUR'],
+  'energy':['BGR','EUR','RUS','TUR','SRB','HUN','SVK'],
+  'north-macedonia':['BGR','MKD'], 'fiscal':['BGR'], 'bg-orientation':['BGR'],
+  'migration':['BGR','EUR','TUR','GRC'], 'eu-us-trade':['USA','EUR','BGR']
+};
+// Explicit contextual classifications of the published strategic analyses examined
+// on 6 December 2026. Bind the classification to the indexed content revision.
+// On a changed revision fall back to conservative title-based matching.
+const coreContexts = new Map([
+ ['324402f67eb6ea28',['obligations','multilateral','governance','rule-of-law']],
+ ['3e8d096570dbc84d',['regional','eu']],
+ ['7a5fc80d62cc8483',['rule-of-law','obligations','eu']],
+ ['f7a07860099e4308',['investment','science','governance','eu']],
+ ['67b9d1588b35ba00',['public-safety','eu','obligations']],
+ ['875a6a094742bd96',['digital','infrastructure','investment','eu']],
+ ['b0a310f517c7942c',['infrastructure','regional']],
+ ['b935966a0a6af14c',['digital','public-safety','rights','eu']],
+ ['3a6596861fc7fab3',['eu']],
+ ['52e2bd154a8c39ea',['energy','infrastructure','eu']],
+ ['fd64d85b6a042300',['energy','obligations','eu']]
+]);
+const coreRevisions=new Map([["324402f67eb6ea28","324402f67eb6ea28-4d844039ec9448084d374baed346ffa95c263b33b4f0b3723b914d9009c19597.json"],["3e8d096570dbc84d","3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json"],["7a5fc80d62cc8483","7a5fc80d62cc8483-f67c8488dccde29a814c059aff4e7634e8c745af50ebc76e8474e363deaaaeda.json"],["f7a07860099e4308","f7a07860099e4308-70257f5e294fcd75ec144eab3202c287c86bd3ec91bd705581e797d25536bc73.json"],["67b9d1588b35ba00","67b9d1588b35ba00-47c8c5d3e72681753b2ec21d911004afc1dc8756bc627e06c6c905e2ca830ce0.json"],["875a6a094742bd96","875a6a094742bd96-d09d5be5fa12555029b4425fdb741131dfa06fd52a19f4568dd19e6e7c16ccff.json"],["b0a310f517c7942c","b0a310f517c7942c-7df89775589f98eb621b9c4a53d4287af5687f12ae15790a537f82e9e19b177c.json"],["b935966a0a6af14c","b935966a0a6af14c-3108c73521bab5606e66eca5f4512afe2d1dd1c7ac01a56c6689812f95964bbb.json"],["3a6596861fc7fab3","3a6596861fc7fab3-474601df2337fe113d53956e2eda34a7527aaeb45720825e01c4f28e6321323b.json"],["52e2bd154a8c39ea","52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json"],["fd64d85b6a042300","fd64d85b6a042300-0810ba0fadd30a1acf148832ddf5069be7bcb959bab4e710f62c7adb63120437.json"]]);
+const genericTerms=new Set(['мрежи','управление','устойчивост','технолог','science','migration','migration policy','научн','криза','кризи','children','детск','съдебн','trade','търгов','investment','инвестици','accession','конвенция','convention']);
+const directBG=/българ|bulgar|bulgarien|bulgarie|bulgaristan|българија|бугар|bălgari/;
+function termHit(hay,k){
+  return typeof k==='string' && k.trim().length>=4 && !genericTerms.has(norm(k)) && hay.includes(norm(k));
+}
+export function topicIds(entry, topics) {
+  const known = new Set(array(topics).map(t=>t.id));
+  if(!entry.mass_type&&coreContexts.has(entry.id)&&coreRevisions.get(entry.id)===entry.file)
+    return coreContexts.get(entry.id).filter(t=>known.has(t));
+  const title=norm(entry.title), hay=text(entry);
+  if(entry.mass_type) return array(entry.topics).filter(id=>{
+    const t=array(topics).find(x=>x.id===id);
+    if(!t)return false;
+    const terms=array(t.terms);
+    return terms.some(k=>termHit(title,k)) || terms.filter(k=>termHit(hay,k)).length>=2;
+  });
+  return array(topics).filter(t=>array(t.terms).some(k=>termHit(title,k))).map(t=>t.id);
+}
+export function riskMatches(entry, risk, topics, classified=topicIds(entry,topics)) {
+  if(!valid(entry) || !risk || typeof risk.id!=='string') return false;
+  const es=entities(entry), hay=text(entry);
+  if(risk.kind==='national' || risk.id.startsWith('nat-')) {
+    if(!es.has('BGR') || (entry.mass_type&&!directBG.test(hay))) return false;
+    return classified.some(t=>array(risk.topic_ids).includes(t));
+  }
+  const rule=eventRules[risk.id];
+  // An unknown specialised monitor must receive an explicit rule, never a generic keyword fallback.
+  return Boolean(rule && eventEntities[risk.id].some(k=>es.has(k)) && rule.every(p=>p.test(hay)));
+}
+export function buildIndex(entries, topics, risks) {
+  const rows=new Map(), seen=new Set(), byRisk=new Map(array(risks).map(m=>[m.id,[]]));
+  let excluded=0, duplicates=0;
+  for(const entry of array(entries)){
+    if(!valid(entry)){excluded++;continue;}
+    if(seen.has(entry.id)){duplicates++;continue;}
+    seen.add(entry.id);rows.set(entry.id,{entry,topics:[...new Set(topicIds(entry,topics))],risks:[]});
+  }
+  for(const row of rows.values()) for(const risk of array(risks)){
+    if(riskMatches(row.entry,risk,topics,row.topics)){row.risks.push(risk.id);byRisk.get(risk.id).push(row.entry);}
+  }
+  const sort=(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
+    Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id);
+  for(const list of byRisk.values()) list.sort(sort);
+  return {rows,byRisk,metrics:{eligible:rows.size,excluded,duplicates,
+    linked:[...rows.values()].filter(r=>r.risks.length).length,
+    links:[...byRisk.values()].reduce((s,v)=>s+v.length,0)}};
+}
+export function selectEntries(index,riskIds){
+  const found=new Map();
+  for(const id of array(riskIds)) for(const entry of index.byRisk.get(id)||[]) found.set(entry.id,entry);
+  return [...found.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
+    Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id));
+}
