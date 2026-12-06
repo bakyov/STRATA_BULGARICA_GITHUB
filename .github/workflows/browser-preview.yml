@@ -98,6 +98,12 @@ jobs:
               const volumeIndex=await page.evaluate(()=>fetch('data/catalogue/index.json').then(r=>r.json()));
               assert.equal(Number(volume),volumeIndex.unique_urls);
               assert.equal(await page.locator('.sf-corpus-scale:visible').count(),1);
+              assert.equal(await page.locator('.sf-knowledge .sf-lighthouse:visible').count(),1);
+              assert.equal(await page.locator('.sf-knowledge #knowledgeBeam path').count(),1);
+              assert.ok(await page.locator('.sf-knowledge-scene').evaluate(e=>{const box=e.getBoundingClientRect(),value=e.querySelector('[data-corpus-volume]').getBoundingClientRect();return value.right<=box.right+1&&value.left>=box.left&&value.bottom<=box.bottom+1}),'Empirical count must remain inside lighthouse scene');
+              await page.emulateMedia({reducedMotion:'reduce'});
+              assert.equal(await page.locator('.sf-light-ray').evaluate(e=>getComputedStyle(e).animationName),'none');
+              await page.emulateMedia({reducedMotion:'no-preference'});
               assert.equal(await page.locator('.sf-mobile-nav').isVisible(),viewport.width===390);
               assert.equal(await page.locator('.sf-mobile-tool:visible').count(),viewport.width===390?1:0);
               assert.equal(await page.locator('.sf-signal-value:visible').count(),1);
