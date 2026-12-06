@@ -55,7 +55,13 @@ export function topicIds(entry, topics) {
   // Additional contextual tags remain candidates subject to textual corroboration.
   const explicit=entry.mass_type==='synthesis'&&String(entry.group||'').startsWith('topic:')
     ? String(entry.group).split(':').slice(1).filter(id=>known.has(id)) : [];
-  if(entry.mass_type) return [...new Set([...explicit,...discovered,...array(entry.topics).filter(id=>{
+  // Independently discover well-supported subjects even if the extraction missed a tag.
+  // This is contextual classification, never a new factual finding.
+  const corroborated=array(topics).filter(t=> {
+    const terms=[...new Set(array(t.terms).map(norm))];
+    return terms.some(k=>termHit(title,k)) || terms.filter(k=>termHit(hay,k)).length>=2;
+  }).map(t=>t.id);
+  if(entry.mass_type) return [...new Set([...explicit,...discovered,...corroborated,...array(entry.topics).filter(id=>{
     const t=array(topics).find(x=>x.id===id);
     if(!t)return false;
     const terms=array(t.terms);
