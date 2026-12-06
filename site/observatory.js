@@ -387,8 +387,12 @@ function frontEditionMap(){
  return map.replace('</svg>',pins+'</svg>');
 }
 function frontEditionWarning(rows){
- const sorted=rows.filter(m=>warnLevel(m)!=null).sort((a,b)=>warnLevel(b)-warnLevel(a)||(b.score||0)-(a.score||0)),lead=sorted[0],n=lead?warnLevel(lead):null;
- return '<section class="sf-card sf-warning"><div class="sf-card-title"><h2>Ранно предупреждение</h2><p class="sf-caption">Оценка на международните рискове за България и региона</p></div><div class="sf-warning-body"><div class="sf-warning-instrument"><div class="sf-warning-scale" role="img" aria-label="'+E(n==null?'Няма актуална оценка':WL(n))+'">'+[1,2,3,4].map(i=>'<span class="sf-level-'+i+(n===i?' sf-level-active':'')+'"><i></i><small>'+E(WL(i))+'</small></span>').join('')+'</div></div><div class="sf-current-level"><small>'+E(lead?.warning?.basis==='baseline_only'?'Изходна оценка':'Текущо ниво')+'</small><strong>'+E(n==null?'Без оценка':WL(n))+'</strong>'+(lead?'<button class="sf-lead-link" data-mon="'+E(lead.id)+'">'+E(lead.short||lead.title)+' →</button>':'')+'</div></div><div class="sf-card-link">'+frontLink('intel','Ранно предупреждение')+'</div><a class="sf-mobile-tool" href="index.html?view=intel">'+icon('alert')+'<span><strong>Ранно предупреждение</strong><small>'+(n==null?'Наблюдавани сигнали':E(WL(n))+' · '+E(lead.short||lead.title))+'</small></span><b>›</b></a></section>';
+ const sorted=rows.filter(m=>Number.isInteger(warnLevel(m))).sort((a,b)=>warnLevel(b)-warnLevel(a)||(b.score||0)-(a.score||0)),lead=sorted[0],n=lead?warnLevel(lead):null;
+ const trend=lead&&TREND[lead.trend],basis=lead?.warning?.basis==='baseline_only'?'Изходна оценка':'Най-високо ниво';
+ const scale='<div class="sf-signal-steps" aria-label="'+E(n==null?'Няма оценка':'Ниво '+n+' от 4')+'">'+[1,2,3,4].map(i=>'<span class="sf-signal-step sf-step-'+i+(n===i?' is-current':'')+'" title="'+E(WL(i))+'"></span>').join('')+'</div>';
+ return '<section class="sf-card sf-warning sf-signal"><div class="sf-signal-header"><h2>Ранно предупреждение</h2><a href="index.html?view=intel&focus=external" aria-label="Всички предупреждения">↗</a></div>'+
+ '<div class="sf-signal-main"><div class="sf-signal-value sf-signal-value-'+(n||0)+'"><strong>'+E(n==null?'—':n)+'</strong><span>/ 4</span><small>'+E(basis)+'</small></div><div class="sf-signal-content"><strong class="sf-signal-label">'+E(n==null?'Няма актуална оценка':WL(n))+'</strong>'+(lead?'<button class="sf-signal-risk" data-mon="'+E(lead.id)+'">'+E(lead.title)+'</button>':'')+scale+'</div></div>'+
+ (lead?'<div class="sf-signal-footer"><span class="sf-signal-trend '+E(lead.trend||'')+'">'+(trend?E(trend[0]+' '+trend[1]):'')+'</span><time>'+fmt(lead.updated)+'</time><a href="index.html?view=intel&focus=external">Към оценките →</a></div>':'')+'</section>';
 }
 function frontEditionForecast(rows){
  const m=rows.filter(m=>m.question&&PCT_BANDS[m.likelihood]).sort((a,b)=>(b.score||0)-(a.score||0)||a.id.localeCompare(b.id))[0],interval=m?PCT_BANDS[m.likelihood]:null;
@@ -410,8 +414,20 @@ function frontEditionHeadline(title){
  return title;
 }
 function frontEditionRow(n,title,excerpt,meta,href,monId){
- const headline=frontEditionHeadline(title);
- return '<article class="sf-story">'+frontEditionArt(title,excerpt)+'<div class="sf-story-copy"><span class="sf-story-number">'+String(n).padStart(2,'0')+'</span><div class="sf-story-text"><h3>'+(href?'<a title="'+E(title)+'" href="'+E(href)+'">'+E(headline)+'</a>':'<button title="'+E(title)+'" data-mon="'+E(monId)+'">'+E(headline)+'</button>')+'</h3><small>'+E(meta)+'</small></div></div><p>'+E(excerpt)+'</p></article>';
+ const headline=frontEditionHeadline(title),clean=String(excerpt||'').replace(/^(?:Установено|Ключов извод|Основен извод|Заключение)\s*[.:–-]\s*/i,'').replace(/\s+/g,' ').trim();
+ const target=href?'href="'+E(href)+'"':'data-mon="'+E(monId)+'"';
+ const tag=href?'a':'button';
+ return '<article class="sf-story '+(n===1?'sf-story-lead':'sf-story-secondary')+'">'+frontEditionArt(title,excerpt)+'<div class="sf-story-copy"><div class="sf-story-text"><small>'+E(meta)+'</small><h3><'+tag+' '+target+' title="'+E(title)+'">'+E(headline)+'</'+tag+'></h3><p class="sf-story-excerpt">'+E(clean)+'</p><'+tag+' class="sf-story-more" '+target+'>Прочети повече →</'+tag+'></div></div></article>';
+}
+function frontEditionDevelopments(today=frontDay()){
+ const map=new Map(frontRisks().filter(m=>m.id!=='fiscal').map(m=>[m.id,m])),used=new Set();
+ const events=ar(A().timeline).filter(t=>map.has(t.monitor)&&t.text&&/^https:\/\//.test(t.source?.url||'')&&dayDistance(today,t.date)>=0&&dayDistance(today,t.date)<=30)
+ .sort((a,b)=>String(b.date).localeCompare(String(a.date))||(map.get(b.monitor).impact||0)-(map.get(a.monitor).impact||0));
+ const out=[];
+ for(const event of events){if(used.has(event.monitor))continue;used.add(event.monitor);const m=map.get(event.monitor);
+ out.push({title:m.title,excerpt:event.text,meta:'Развитие · '+fmt(event.date),id:m.id,href:'index.html?view=monitor&id='+encodeURIComponent(m.id)});
+ if(out.length===3)break;}
+ return out;
 }
 function frontEditionCorpus(){
  const links=[['doc','Документи','catalogue.html'],['brief','Анализи','analyses.html'],['forecast','Прогнози','index.html?view=horizon']];
@@ -420,11 +436,10 @@ function frontEditionCorpus(){
 }
 function overview(){
  const all=frontRisks().filter(m=>m.id!=='fiscal'),today=frontDay(),current=all.filter(m=>PCT_BANDS[m.likelihood]&&dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30);
- const developments=priorityDevelopments().filter(x=>x.m.id!=='fiscal'&&x.event);
- const picked=new Set(developments.map(x=>x.m.id));
- const fallback=developments.map(x=>({title:x.m.title,excerpt:x.event.text,meta:x.m.area+' · '+fmt(x.event.date),id:x.m.id})).concat(current.filter(m=>m.judgment&&!picked.has(m.id)).sort((a,b)=>(b.score||0)-(a.score||0)||String(b.updated).localeCompare(String(a.updated))).map(m=>({title:m.title,excerpt:m.judgment,meta:m.area+' · '+fmt(m.updated),id:m.id}))).slice(0,3);
+ const developments=frontEditionDevelopments(today),picked=new Set(developments.map(x=>x.id));
+ const fallback=developments.concat(current.filter(m=>m.judgment&&!picked.has(m.id)).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))||(b.score||0)-(a.score||0)).map(m=>({title:m.title,excerpt:m.judgment,meta:'Оценка · '+fmt(m.updated),id:m.id}))).slice(0,3);
  return '<div class="strategic-front"><div class="sf-grid"><section class="sf-map"><div class="sf-map-copy"><h1>Стратегическа картина</h1><p>Международната среда от българска перспектива</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
- '<div class="sf-tools">'+frontEditionWarning(current)+frontEditionForecast(current)+'</div><section class="sf-stories"><div class="sf-story-heading"><h2>Какво се променя в света</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,'',m.id)).join('')+'</div></div></section>'+frontEditionCorpus()+'</div>'+
+ '<div class="sf-tools">'+frontEditionWarning(current)+frontEditionForecast(current)+'</div><section class="sf-stories"><div class="sf-story-heading"><h2>Какво се променя в света</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,m.href||'',m.id)).join('')+'</div></div></section>'+frontEditionCorpus()+'</div>'+
  '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="index.html?view=topics">'+icon('flag')+'Стратегическо развитие на България <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><button data-go="horizon">'+icon('forecast')+'Прогнози</button><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
 }
 
@@ -1012,12 +1027,12 @@ function appendFindingCards(){
   if(page==='overview'){
     const ids=frontRisks().filter(m=>m.id!=='fiscal').map(m=>m.id);
     const findings=contextualAnalysis.recentEvidence(contextualIndex,ids);
-    if(findings.length&&$('home-analytical-findings')?.classList.contains('sf-finding-host')){
-      const seen=new Set(),recent=findings.filter(f=>{const d=f.timestamp?.slice(0,10)||f.date;const age=dayDistance(frontDay(),d);const key=norm(f.title);if(age<0||age>30||!key||!/[А-Яа-я]{3}/.test(f.title)||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>Number(b.kind==='strategic')-Number(a.kind==='strategic')||String(b.timestamp).localeCompare(String(a.timestamp))).slice(0,3);
-      if(recent.length===3)make($('home-analytical-findings'),recent.map((f,i)=>frontEditionRow(i+1,f.title,f.excerpt,fmt(f.timestamp?.slice(0,10)||f.date),'analyses.html?id='+encodeURIComponent(f.id))).join(''));
-    }else if(findings.length){
-      make($('home-analytical-findings'),'<section class="panel"><div class="scope-section-heading"><div><h2>Последни аналитични находки</h2><p>Нови аналитични разработки по международните рискове; датата на анализа не е дата на събитието.</p></div></div>'+
-        findings.slice(0,3).map(findingHtml).join('')+arrowLink('analyses.html?risks='+encodeURIComponent(ids.join(',')),'Всички свързани анализи')+'</section>');
+    if($('home-analytical-findings')?.classList.contains('sf-finding-host')){
+      const events=frontEditionDevelopments(),seen=new Set(events.map(e=>norm(e.title)));
+      const recent=findings.filter(f=>{const d=f.sourceDates.slice().sort().at(-1);const age=dayDistance(frontDay(),d);const key=norm(f.title);if(!d||age<0||age>30||!key||!/[А-Яа-я]{3}/.test(f.title)||seen.has(key))return false;seen.add(key);return true;});
+      // Prioritize actual recent developments; add analyses only when a slot is unfilled.
+      const stories=events.concat(recent.map(f=>({title:f.title,excerpt:f.excerpt,meta:'Анализ · '+fmt(f.date),href:'analyses.html?id='+encodeURIComponent(f.id)}))).slice(0,3);
+      if(stories.length===3)make($('home-analytical-findings'),stories.map((f,i)=>frontEditionRow(i+1,f.title,f.excerpt,f.meta,f.href,f.id)).join(''));
     }
   }
   if(page==='monitor'||page==='intel'){
