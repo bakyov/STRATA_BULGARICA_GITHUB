@@ -2,8 +2,10 @@
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 
-WEIGHTS={'strategy':16,'doctrine':5,'external_analysis':14,'intl':10,'law':9,
-         'exec':7,'statements':7,'data':6,'parliament':5,'persons':3,'media':10,'forum':2}
+# Relative scheduling weights, not quotas. Shared categories map to the agreed analytical priorities.
+WEIGHTS={'strategy':25,'external_analysis':20,'exec':15,'statements':15,
+         'parliament':15,'persons':10,'forum':10,'intl':10,'law':10,
+         'media':10,'data':5,'doctrine':5}
 DAY=86400
 
 def prioritise(due, registry, now):
