@@ -459,11 +459,14 @@ function frontRiskInstrument(rows){
 }
 function frontArchitecture(){
  const items=[
-  ['globe','Международна среда','Държави, региони и сигурност','index.html?view=zones'],
-  ['institution','България в институциите','ЕС, ЕЦБ, ООН, НАТО и органи','participation.html#institutions'],
-  ['network','Програми и инициативи','Horizon, Erasmus+, CERV и други','participation.html#programmes'],
-  ['scale','Международно право','Договори, практика и ангажименти','index.html?view=treaties'],
-  ['forecast','Стратегическа перспектива','Рискове, зависимости и прогнози','index.html?view=topics&group=perspective']
+  ['radar','Рискове','Оценки и матрица на риска','index.html?view=risk'],
+  ['alert','Ранно предупреждение','Сигнали и изменения','index.html?view=intel'],
+  ['forecast','Прогнози','Стратегически хоризонт','index.html?view=horizon'],
+  ['scenarios','Сценарии','Възможни развития','index.html?view=decide'],
+  ['globe','Международна среда','Държави и региони','index.html?view=zones'],
+  ['institution','България в институциите','ЕС, ЕЦБ, ООН, НАТО','participation.html#institutions'],
+  ['scale','Международно право','Договори и практика','index.html?view=treaties'],
+  ['brief','Анализи','Стратегически изводи','analyses.html']
  ];
  return '<nav class="sf-architecture" aria-label="Основни области на наблюдение">'+items.map(([i,title,detail,url])=>'<a class="sf-area-link" href="'+E(url)+'">'+icon(i)+'<span><strong>'+E(title)+'</strong><small>'+E(detail)+'</small></span><b aria-hidden="true">→</b></a>').join('')+'</nav>';
 }
@@ -472,7 +475,7 @@ function overview(){
  const fallback=current.filter(m=>m.judgment).sort((a,b)=>(b.score??-1)-(a.score??-1)||String(b.updated).localeCompare(String(a.updated))).slice(0,3).map(m=>({title:m.title,excerpt:m.judgment,meta:'Оценка · '+fmt(m.updated),id:m.id}));
  return '<div class="strategic-front"><div class="sf-grid">'+frontArchitecture()+'<section class="sf-control"><div class="sf-control-head"><div><h1>Стратегическа картина</h1><p>България в европейската и международната среда</p></div><a href="index.html?view=decide">'+icon('scenarios')+' Сценарии →</a></div><div class="sf-control-grid">'+frontEditionWarning(current)+frontRiskInstrument(current)+frontEditionForecast(scored)+'</div><p class="sf-control-note">Международни оценки, актуализирани през последните 30 дни.</p></section><section class="sf-map"><div class="sf-map-copy"><h2>Международна среда</h2><p>Географски контекст на стратегическите оценки</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
  frontEditionCorpus()+'<section class="sf-stories"><div class="sf-story-heading"><h2>Ключови аналитични изводи</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,m.href||'',m.id)).join('')+'</div></div></section></div>'+
- '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="participation.html#institutions">'+icon('flag')+'България в международните институции <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><a href="participation.html">'+icon('institution')+'Участие</a><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
+ '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="participation.html#institutions">'+icon('flag')+'България в международните институции <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><a href="participation.html#institutions">'+icon('institution')+'Участие</a><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
 }
 
 function topicsPage() {
@@ -1187,9 +1190,9 @@ function render() {
   const front=page==='overview';
   document.body.classList.toggle('strategic-front-active',front);
   const navButton=([k,t,i])=>`<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${icon(i)}${E(t)}</button>`;
-  const primary=['zones','briefs','intel','risk','horizon'];
+  const primary=['risk','intel','horizon','decide','zones'];
   const compact=NAV.map(([k,t,i])=>[k,({zones:'Международна среда',briefs:'Анализи',risk:'Рискове',documents:'Библиотека',topics:'България'})[k]||t,i]);
-  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'<a class="sf-menu-link" href="participation.html">'+icon('institution')+'Институции и програми</a></div></details>':NAV.map(navButton).join('')+'<a class="scope-participation-link" href="participation.html">'+icon('institution')+'Институции и програми</a>';
+  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'<a class="sf-menu-link" href="participation.html#institutions">'+icon('institution')+'България в институциите</a><a class="sf-menu-link" href="participation.html#programmes">'+icon('network')+'Програми и проекти</a></div></details>':NAV.map(navButton).join('')+'<a class="scope-participation-link" href="participation.html#institutions">'+icon('institution')+'България в институциите</a>';
   const back=page==='overview'?'':'<div class="scope-breadcrumb"><button data-go="overview">Начало</button><span aria-hidden="true">/</span><span>'+E(NAV.find(x=>x[0]===active)?.[1]||'Преглед')+'</span>'+(history.length?'<button data-back="1" class="scope-back">← Назад</button>':'')+'</div>';
   const modules=[['risk','Оценки на риска'],['intel','Ранно предупреждение'],['horizon','Прогнози'],['decide','Сценарии']];
   const subnav=['risk','riskmatrix','monitor','intel','horizon','decide'].includes(page)?'<div class="scope-module-tabs" aria-label="Аналитични инструменти">'+modules.map(([k,t])=>{const q=new URLSearchParams({view:k});for(const key of ['focus','group','direction','risk'])if(P.get(key))q.set(key,P.get(key));return '<a href="index.html?'+E(q.toString())+'" '+(active===k?'aria-current="page"':'')+'>'+E(t)+'</a>';}).join('')+'</div>':'';
