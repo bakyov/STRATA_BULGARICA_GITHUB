@@ -86,7 +86,14 @@ jobs:
               assert.deepEqual(sprite,[180,256]);
               assert.equal(await page.locator('.sf-corpus-links a').count(),3);
               assert.equal(await page.locator('.sf-mobile-nav').isVisible(),viewport.width===390);
-              assert.equal(await page.locator('.sf-mobile-tool:visible').count(),viewport.width===390?2:0);
+              assert.equal(await page.locator('.sf-mobile-tool:visible').count(),viewport.width===390?1:0);
+              assert.equal(await page.locator('.sf-signal-value:visible').count(),1);
+              assert.equal(await page.locator('.sf-signal-step:visible').count(),4);
+              assert.equal(await page.locator('.sf-warning-scale').count(),0);
+              assert.equal(await page.locator('.sf-story-lead:visible').count(),1);
+              assert.equal(await page.locator('.sf-story-secondary:visible').count(),2);
+              assert.ok(await page.locator('.sf-signal-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Warning instrument does not overflow');
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Editorial homepage does not overflow');
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
               await page.goto('http://127.0.0.1:8765/?view=riskmatrix&focus=priority&band=5&impact=4',{waitUntil:'networkidle'});
