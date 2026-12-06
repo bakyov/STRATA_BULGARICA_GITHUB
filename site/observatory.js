@@ -32,8 +32,9 @@ let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'al
 
 const scope = () => obj(D.scope);
 const entities = () => obj(scope().entities);
-const name = k => entities()[k]?.short || k;
-const fullName = k => entities()[k]?.name || k;
+const countryRecord = k => ar(D?.world_coverage?.profiles).find(p=>p.iso3===k);
+const name = k => entities()[k]?.short || countryRecord(k)?.country || k;
+const fullName = k => entities()[k]?.name || countryRecord(k)?.country || k;
 const T = () => obj(D.treaties);
 const instruments = () => ar(T().instruments);
 const inst = id => instruments().find(i => i.id === id) || (T().icj_instrument?.id === id ? T().icj_instrument : null);
@@ -386,11 +387,11 @@ function frontEditionMap(){
  const labels=[['УКРАЙНА','UA','UKR'],['РУСИЯ','RU','RUS'],['ТУРЦИЯ','TR','TUR'],['БЪЛГАРИЯ','BG','BGR']];
  labels.forEach(([old,short,id])=>{
    const re=new RegExp('(<text [^>]+>)'+old+'(<\\/text>)');
-   map=map.replace(re,(_,open,close)=>'<a href="index.html?view=zones&country='+id+'" aria-label="'+E(old)+'">'+open+short+close+'</a>');
+   map=map.replace(re,(_,open,close)=>'<a href="index.html?view=entity&id='+id+'" aria-label="'+E(old)+'">'+open+short+close+'</a>');
  });
  map=map.replace('<text x="215" y="116">ЕС</text>','');
  const extra=[['PL','POL',310,110],['RO','ROU',367,185],['HU','HUN',299,169],['RS','SRB',322,202],['GR','GRC',346,260],['DE','DEU',220,139],['FR','FRA',139,183],['IT','ITA',241,219],['MD','MDA',399,168]];
- const pins=extra.map(([label,id,x,y])=>'<a href="index.html?view=zones&country='+id+'" aria-label="'+id+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#f1f3f4" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+'</text></a>').join('');
+ const pins=extra.map(([label,id,x,y])=>'<a href="index.html?view=entity&id='+id+'" aria-label="'+id+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#f1f3f4" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+'</text></a>').join('');
  return map.replace('</svg>',pins+'</svg>');
 }
 function frontEditionWarning(rows){
@@ -486,7 +487,7 @@ function topicPage() {
 }
 function zonesPage() {
  const ge=geoEntities(),groups=geoGroups(),zone=P.get('zone'),region=P.get('region'),counts=archiveCounts(),profiles=ar(D.world_coverage?.profiles),analysis=analysisEntries(),regions=ar(D.public_scope?.regions),countries=Object.fromEntries(profiles.map(p=>[p.iso3,{name:p.country}]));
- const entityRow=(k,e)=>'<article class="scope-country" data-country-search="'+E(norm(e.name+' '+k))+'"><div><strong>'+E(e.name)+'</strong></div><div class="scope-links">'+(entities()[k]?'<button class="context-link" data-entity="'+E(k)+'">Правен профил →</button>':'')+(ge[k]?arrowLink('live.html?entity='+encodeURIComponent(k),'Наблюдение'):'')+arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Документи')+arrowLink('analyses.html?entity='+encodeURIComponent(k),'Анализи')+'</div></article>';
+ const entityRow=(k,e)=>'<article class="scope-country" data-country-search="'+E(norm(e.name+' '+k))+'"><div><strong>'+arrowLink('index.html?view=entity&id='+encodeURIComponent(k),e.name)+'</strong></div><div class="scope-links">'+arrowLink('index.html?view=entity&id='+encodeURIComponent(k),'Държавен профил')+(ge[k]?arrowLink('live.html?entity='+encodeURIComponent(k),'Наблюдение'):'')+arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Документи')+arrowLink('analyses.html?entity='+encodeURIComponent(k),'Анализи')+'</div></article>';
  const cards=(entries)=>'<div class="scope-country-list">'+entries.sort((a,b)=>a[1].name.localeCompare(b[1].name,'bg')).map(([k,e])=>entityRow(k,e)).join('')+'</div>';
  const zoneNav='<div class="scope-region-directory">'+groups.map(g=>'<a href="'+E(hrefZone(g))+'" '+(g===zone?'aria-current="page"':'')+'><strong>'+E(g)+'</strong><span aria-hidden="true">→</span></a>').join('')+'</div>';
  const regionNav='<div class="scope-region-directory">'+regions.map(r=>'<a href="index.html?view=zones&region='+encodeURIComponent(r.id)+'" '+(r.id===region?'aria-current="page"':'')+'><strong>'+E(r.title)+'</strong><span aria-hidden="true">→</span></a>').join('')+'</div>';
@@ -842,7 +843,9 @@ function registrySection() {
 
 function entityPage(k) {
   const isBG = k === 'BGR', isEU = k === 'EUR';
-  const list = instruments().filter(i => eligible(i, k));
+  const profile=countryRecord(k);
+  if(!profile&&!entities()[k])return empty('Държавният профил не е намерен.');
+  const list = instruments().filter(i => eligible(i, k)&&(entities()[k]||obsFor(i.id,k)));
   const rows = list.map(i => { const o = obsFor(i.id, k), b = obsFor(i.id, 'BGR');
     const cell = o ? `${o.signature ? `<small>Подпис: ${fmt(o.signature)}</small>` : ''}${o.action !== 'signature_only' ? `<strong>${E(ACTION[o.action] || o.action)}</strong> · ${fmt(o.date)}` : '<strong>Само подпис</strong>'}` : '<span class="muted">Няма депозитарно действие</span>';
     const extra = actsFor(k).filter(a => a.instrument === i.id).map(a => `<small class="obs-note">${E(ACT[a.kind] || a.kind)} · ${fmt(a.date)}</small>`).join('');
@@ -857,10 +860,11 @@ function entityPage(k) {
   const groups = ar(scope().groups).filter(g => ar(g.members).includes(k)).map(g => g.name).join(' · ');
   const related = mons().filter(m => ar(m.entities).includes(k));
   return `${title(isBG ? 'Национален профил' : groups, fullName(k), isEU ? 'Участие на Европейския съюз в многостранните международни договори, открити за регионални организации за икономическа интеграция.' : 'Свързани рискове, участие в многостранните международни договори, депозитарни действия, гласувания и официални документи.')}${statusStrip()}
+  <section class="panel"><h2>Държавно досие</h2><div class="scope-links">${arrowLink('analyses.html?entity='+encodeURIComponent(k),'Всички анализи')}${arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Официални документи')}${arrowLink('live.html?entity='+encodeURIComponent(k),'Наблюдение')}${arrowLink('index.html?view=zones','Всички държави')}</div>${profile&&ar(profile.sources).length?'<h3>Източници за наблюдение</h3><ul>'+ar(profile.sources).map(x=>'<li>'+ext(x.url,x.title)+'</li>').join('')+'</ul>':''}${!related.length&&!rel.length&&!dd.length?'<p class="muted">В този профил все още няма свързани оценки или документи от основната аналитична извадка. Проверете пълния архив чрез връзките по-горе.</p>':''}</section>
   ${!LAB?'<div class="viz-overview instrument-grid">'+treatyCircle(k)+votingAffinity(k)+'</div>':''}
   ${related.length ? `<section class="public-section"><h2 class="obs-sec">Свързани рискове</h2><div class="obs-top">${related.map(m => LAB?monCard(m):compactRisk(m)).join('')}</div></section>` : ''}
   <section class="panel"><div class="heading"><div><h2>Участие в многостранните международни договори</h2><p class="muted">Подбрана извадка от ${list.length} договора, депозирани при Генералния секретар на Организацията на обединените нации. Проверено към ${fmt(T().checked)}</p></div>${link('data-go="treaties"', 'Таблица за всички субекти →')}</div>
-   <div class="tablewrap"><table class="obs-table"><thead><tr><th>Международен договор</th><th>${E(name(k))}</th>${!isBG && !isEU ? '<th>България</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+   ${!list.length?'<p class="muted">Няма налични проверени записи за договорно участие в тази извадка.</p>':''}<div class="tablewrap"><table class="obs-table"><thead><tr><th>Международен договор</th><th>${E(name(k))}</th>${!isBG && !isEU ? '<th>България</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
    ${notes.length ? `<details class="obs-details"><summary>Бележки за правоприемството</summary>${notes.map(n => `<p>${E(n.text)}</p>`).join('')}</details>` : ''}</section>
   ${acts.length ? `<section class="panel"><h2>Резерви, декларации и уведомления</h2><p class="muted">Избрани депозитарни действия; не изчерпателен списък.</p>${acts.map(a => `<div class="obs-act"><div><strong>${E(ACT[a.kind] || a.kind)}</strong><small>${E(inst(a.instrument)?.title || a.instrument)}</small><p>${E(a.description)}</p></div><div class="obs-act-side">${fmt(a.date)}<br>${ext(a.source, 'Депозитар')}</div></div>`).join('')}</section>` : ''}
   ${ballots.length ? `<section class="panel"><h2>Гласувания в Общото събрание на ООН</h2><p class="muted">Пилотна извадка от три резолюции (март и април 2022 г.); не измерва обща външнополитическа ориентация.</p><div class="tablewrap"><table class="obs-table"><thead><tr><th>Резолюция</th><th>Дата</th><th>${E(name(k))}</th>${!isBG ? '<th>България</th>' : ''}<th>Общ резултат (за · против · въздържали се)</th></tr></thead><tbody>${ballots.map(b => `<tr><th scope="row">${ext(b.url, b.symbol)}<small>${E(b.title)}</small></th><td>${fmt(b.date)}</td><td><span class="vote-chip ${E(b.votes[k])}">${E(VOTE[b.votes[k]] || '—')}</span></td>${!isBG ? `<td><span class="vote-chip ${E(b.votes.BGR)}">${E(VOTE[b.votes.BGR] || '—')}</span></td>` : ''}<td>${E(b.global_totals.Y)} · ${E(b.global_totals.N)} · ${E(b.global_totals.A)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
@@ -999,7 +1003,7 @@ function searchResults() {
   if (q.length < 2) { box.hidden = true; return; }
   const hits = [
     ...ar(scopeCfg().topics).filter(t=>norm(t.title+' '+t.question).includes(q)).map(t=>['data-topic="'+E(t.id)+'"',t.title,'Предмет на наблюдение']),
-    ...Object.entries({...Object.fromEntries(ar(D.world_coverage?.profiles).map(p=>[p.iso3,{name:p.country}])),...geoEntities()}).filter(([k,e])=>!entities()[k]&&norm(e.name+' '+k).includes(q)).map(([k,e])=>['data-country="'+E(e.name)+'"',e.name,'Географски профил']),
+    ...Object.entries({...Object.fromEntries(ar(D.world_coverage?.profiles).map(p=>[p.iso3,{name:p.country}])),...geoEntities()}).filter(([k,e])=>!entities()[k]&&norm(e.name+' '+k).includes(q)).map(([k,e])=>['data-entity="'+E(k)+'"',e.name,'Държавен профил']),
     ...Object.keys(entities()).filter(k => norm(fullName(k) + ' ' + name(k) + ' ' + k).includes(q)).map(k => [`data-entity="${E(k)}"`, fullName(k), 'Държава или организация']),
     ...mons().filter(m => norm(m.title + ' ' + m.area + ' ' + m.question).includes(q)).map(m => [`data-mon="${E(m.id)}"`, m.title, 'Наблюдение на рисковете · ' + m.area]),
     ...instruments().filter(i => norm(i.title + ' ' + i.ref).includes(q)).map(i => [`data-inst="${E(i.id)}"`, i.title, 'Международен договор']),
