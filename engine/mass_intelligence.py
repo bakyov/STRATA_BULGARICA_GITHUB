@@ -1025,7 +1025,7 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics)
+            try:synthesise(rows,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
@@ -1039,6 +1039,7 @@ def main(root=ROOT):
         elif synthesis_queue(previous,syn,topics):
             if due:
                 router.deadline=start+budget*0.4
+                if groq:groq.deadline=router.deadline
                 syntheses(previous,workers)
                 router.deadline=start+budget
                 if groq:groq.deadline=router.deadline
@@ -1049,8 +1050,8 @@ def main(root=ROOT):
         write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
     published=available_records()
     router.deadline=start+budget
-    if can_dispatch and router.calls<router.run_limit and (router.remaining is None or router.remaining>0) and time.monotonic()-start<budget:
-        try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics)
+    if can_dispatch and any(not p.exhausted() for p in analysis.routers) and time.monotonic()-start<budget:
+        try:synthesise(published,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
