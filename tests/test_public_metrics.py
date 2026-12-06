@@ -19,7 +19,8 @@ class PublicMetricsTest(unittest.TestCase):
         home=s[s.index('function overview(){'):s.index('function topicsPage()')]
         for forbidden in ('activityChart(', 'riskParts(', 'forecastParts(', 'scenarioParts(', 'archiveCounts(', 'rows.length', 'sum(sp)'):
             self.assertNotIn(forbidden,home)
-        self.assertIn('frontEditionDevelopments(today)',home)
+        self.assertNotIn('frontEditionDevelopments(today)',home)
+        self.assertIn('frontRiskInstrument(current)',home)
         self.assertNotIn("card('trade')",home)
         self.assertNotIn("card('energy-vote')",home)
         self.assertNotIn("'+pending+' без оценена вероятност",s)
@@ -30,10 +31,12 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertNotIn('function legacyOverview()',s)
         self.assertNotIn('layout=legacy',home)
         self.assertNotIn('Предишен изглед',home)
-        # New editorial layout retains the same assessment models and public links.
-        self.assertIn('frontEditionDevelopments(today)',home)
-        self.assertIn('frontRisks()',home)
-        self.assertIn('frontEditionWarning(current)',home)
+        # Instrument-first layout retains the same assessment models and public links.
+        self.assertNotIn('frontEditionDevelopments(today)',home)
+        self.assertIn('frontRiskInstrument(current)',home)
+        self.assertIn('frontCurrentRisks()',home)
+        self.assertIn('frontRisks().filter',s)
+        self.assertIn('frontEditionWarning(scored)',home)
         warning=s[s.index('function frontEditionWarning('):s.index('function frontEditionForecast(')]
         self.assertIn('warnLevel(lead)',warning)
         self.assertIn('sf-signal-steps',warning)
@@ -41,11 +44,12 @@ class PublicMetricsTest(unittest.TestCase):
         developments=s[s.index('function frontEditionDevelopments('):s.index('function frontEditionCorpus(')]
         self.assertIn('dayDistance(today,t.date)',developments)
         self.assertIn('used.has(event.monitor)',developments)
-        self.assertIn('frontEditionForecast(current)',home)
+        self.assertIn('frontEditionForecast(scored)',home)
+        self.assertLess(home.index('frontRiskInstrument(current)'),home.index('frontArchitecture()'))
         self.assertIn('frontEditionCorpus()',home)
         self.assertIn('home-analytical-findings',home)
         self.assertIn('PCT_BANDS[m.likelihood]',s)
-        corpus=s[s.index('function frontEditionCorpus()'):s.index('function overview(){')]
+        corpus=s[s.index('function frontEditionCorpus()'):s.index('function frontRiskInstrument(')]
         for forbidden in ('unique_urls','analysisEntries()','premiumCorpus()','sf-metrics'):
             self.assertNotIn(forbidden,corpus)
         self.assertIn('catalogue.html',corpus)
