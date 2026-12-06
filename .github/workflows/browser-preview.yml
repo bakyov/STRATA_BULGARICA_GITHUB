@@ -54,6 +54,10 @@ jobs:
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
               await page.locator('.strategic-front').waitFor();
               assert.equal(await page.locator('.sf-map-svg svg').count(),1);
+              assert.equal(await page.locator('.sf-map-svg svg').evaluate(e=>getComputedStyle(e).transform),'none','Map must not be scaled by CSS');
+              assert.equal(await page.locator('.sf-map-svg').evaluate(e=>getComputedStyle(e,'::before').display),'none','No translucent seam over map');
+              assert.ok(!(await page.locator('main').innerText()).includes('Географска карта на Европа. България е подчертана в златисто.'));
+              assert.ok(!(await page.locator('main').innerText()).includes('Предишен изглед'));
               assert.equal(await page.locator('.sf-warning').count(),1);
               assert.equal(await page.locator('.sf-forecast').count(),1);
               assert.equal(await page.locator('.sf-corpus').count(),1);
@@ -93,6 +97,12 @@ jobs:
                 await page.locator('main h1').waitFor();
                 assert.ok(await page.locator('#nav button').count()>=10,'One consistent navigation');
                 assert.ok(!(await page.locator('.premium-heading').count()),route+' did not navigate');
+                if(route==='risk'){
+                  assert.equal(await page.locator('.risk-editorial-overview').count(),1);
+                  assert.ok(!(await page.locator('main').innerText()).includes('Съпоставка на аналитичните оценки'));
+                  assert.ok(await page.locator('.risk-editorial-overview .instrument-direction').count()<=4);
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Risk overview must fit viewport');
+                }
                 if(route==='risk'||route==='riskmatrix'){
                   const mx=page.locator('.mx-refined');
                   assert.equal(await mx.locator('.mx-legend > div').count(),3,'Three visible risk categories');
@@ -214,7 +224,7 @@ jobs:
               const evidence=riskEvidence(context,risk);
               const attached=page.locator('#detail-assessment [data-context-findings]');
               await attached.waitFor();
-              assert.ok((await attached.innerText()).includes('Нова аналитична основа'));
+              assert.ok((await attached.innerText()).includes('Аналитична основа'));
               assert.equal(await attached.locator('.strata-finding').count(),Math.min(3,evidence.findings.length));
               assert.ok(await attached.locator('a[href*="risks="]').count());
               assert.equal(await page.locator('#detail-assessment .viz-scale').count(),2,'Probability and impact remain intact');
