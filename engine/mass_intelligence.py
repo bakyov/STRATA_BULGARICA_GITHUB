@@ -246,8 +246,11 @@ def free_quota(key,fetcher=None):
     body=data.get('data',data) if isinstance(data,dict) else {}
     q=body.get('free_model_daily_requests') if isinstance(body,dict) else None
     if not isinstance(q,dict):return None
-    try:return {'limit':int(q.get('limit')),'remaining':int(q.get('remaining')),'used':int(q.get('used') or 0)}
-    except (TypeError,ValueError):return None
+    try:
+        limit=int(q.get('limit'));remaining=int(q.get('remaining'));used=int(q.get('used') or 0)
+        if not (0<=remaining<=limit and 0<=used):return None
+        return {'limit':limit,'remaining':remaining,'used':used}
+    except (TypeError,ValueError,OverflowError):return None
 
 def safe_error(exc):
     text=re.sub(r'(sk-or-[A-Za-z0-9_-]+|Bearer\s+\S+)','[redacted]',str(exc))
@@ -280,6 +283,13 @@ class Router:
         self.lock=threading.RLock();self.spacing=3.2
         self.inflight=collections.Counter();self.model_successes=collections.Counter();self.model_attempts=collections.Counter()
         self.available=threading.Condition(self.lock);self.deadline=None
+    def quota_remaining(self):
+        # A fresh provider allowance is authoritative. The local ledger counts attempts,
+        # including failed requests, and is only a conservative fallback without telemetry.
+        with self.lock:
+            if self.remaining is not None:return max(0,self.remaining)
+            day=dt.datetime.now(dt.timezone.utc).date().isoformat()
+            return max(0,self.rpd-self.ledger.get(day,{}).get('requests',0))
     def candidates(self):
         with self.lock:
             now=time.monotonic()
@@ -291,7 +301,7 @@ class Router:
         with self.available:
             while True:
                 if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
-                if self.calls>=self.run_limit or (self.remaining is not None and self.remaining<=0):raise Quota()
+                if self.calls>=self.run_limit or self.quota_remaining()<=0:raise Quota()
                 live=[m for m in self.candidates() if m not in tried]
                 ready=[m for m in live if self.inflight[m]<2]
                 if ready:
@@ -322,8 +332,7 @@ class Router:
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
         with self.lock:
             stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
-            if not self.key or self.calls>=self.run_limit or stat['requests']>=self.rpd or stat['cost_usd']>0:raise Quota()
-            if self.remaining is not None and self.remaining<=0:raise Quota()
+            if not self.key or self.calls>=self.run_limit or self.quota_remaining()<=0 or stat['cost_usd']>0:raise Quota()
             if self.deadline is not None and time.monotonic()>=self.deadline:raise Quota()
             # At most one dispatch every 3.2 s (under 20 per minute) across all workers.
             time.sleep(max(0,self.spacing-(time.monotonic()-self.last)))
@@ -684,7 +693,7 @@ def main(root=ROOT):
     limit=max(1,min(1000,int(os.environ.get('STRATA_MASS_FREE_RPD') or 50)))
     process=os.environ.get('STRATA_MASS_PROCESS','true').lower()=='true'
     provider=free_quota(key) if key and process else None
-    if provider:limit=min(limit,provider['limit'])
+    if provider is not None:limit=provider['limit']
     models=free_text_models(key) if key and process else ['openrouter/free']
     budget=max(60,min(2700,int(os.environ.get('STRATA_MASS_SECONDS') or 360)))
     per_run=max(1,min(1000,int(os.environ.get('STRATA_MASS_RUN_REQUESTS') or 9)))
@@ -710,8 +719,7 @@ def main(root=ROOT):
     due=prioritise(((k,r) for k,r in records.items() if r.get('current') and r.get('due',0)<=at and host(r['meta']['url']) in approved),registry,at)
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
-    used=ledger.get(today,{}).get('requests',0)
-    if key and process and used<limit:
+    if key and process and router.quota_remaining()>0:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         # Reserve a quarter of the cycle for multi-document syntheses, both time and requests.
         router.run_limit=max(1,int(per_run*0.75))
@@ -746,7 +754,7 @@ def main(root=ROOT):
        'analysed_24h':sum(r['analysed_at']>=at-DAY for r in published),
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
        'provider_configured':bool(key),'daily_free_request_cap':limit,'paid_routes_enabled':False,
-       'provider_quota':provider,'provider_quota_sample':'before_run','estimated_remaining_after_run':router.remaining,'models':models[:4],
+       'provider_quota':provider,'provider_quota_sample':'before_run','quota_source':'provider' if provider is not None else 'local_fallback','estimated_remaining_after_run':router.quota_remaining(),'models':models[:4],
        'approved_hosts':len(approved),'official_hosts':len(official),'validated_hosts':hv.summary(validation),
        'last_run':{'requests':router.calls,'successful_responses':router.successes,
                    'provider_errors':dict(router.errors),'document_errors':dict(stats),'seconds':round(time.monotonic()-start),'workers':workers,
@@ -761,7 +769,7 @@ def main(root=ROOT):
     write(out/'index.json',status)
     print(json.dumps({k:v for k,v in status.items() if k not in ('entries','entities','shards')},ensure_ascii=False))
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
-    remaining=max(0,min(router.remaining if router.remaining is not None else limit,limit-ledger.get(today,{}).get('requests',0)))
+    remaining=router.quota_remaining()
     more=bool(key and process and remaining>0 and status['eligible_pending']>0 and router.successes>0)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
