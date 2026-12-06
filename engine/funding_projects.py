@@ -89,5 +89,5 @@ def collect(programme,pid,fetch=request_page,pause=time.sleep):
         page+=1
         if page>1000:raise ValueError('Pagination safety guard reached')
         pause(.2)
-    if seen!=total or not projects:raise ValueError('No verified project records or incomplete result count')
+    if seen!=total or not projects:raise ValueError('No verified project records or incomplete result count: '+str(dict(rejected))[:170])
     return sorted(projects.values(),key=lambda p:(p['start'],p['id']),reverse=True),{'api_results':total,'verified_results':len(projects),'rejected':dict(rejected),'coverage':'funding_tenders_index_only'}
