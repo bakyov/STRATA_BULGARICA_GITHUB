@@ -225,6 +225,13 @@ class MassTests(unittest.TestCase):
         self.assertEqual(m.error_code('ValueError: insufficient_extracted_text'),'insufficient_extracted_text')
         self.assertEqual(m.error_code("UnicodeEncodeError: 'ascii' codec"),'UnicodeEncodeError')
         self.assertIn('robots',m.PERMANENT)
+    def test_synthesis_queue_interleaves_types(self):
+        docs=[{'id':str(i),'body_hash':str(i),'analysed_at':i,'entities':['BGR','EUR','UN'],'topics':['energy','rights']} for i in range(2)]
+        queued=list(m.synthesis_queue(docs,{}))
+        self.assertEqual([x[1].split(':')[0] for x in queued[:4]],['topic','pair','multi','entity'])
+        old={x[1]:{'hash':x[3]} for x in queued}
+        self.assertEqual(len(m.synthesis_queue(docs,old)),0)
+
     def test_synthesis_respects_deadline(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],'analysed_at':1,
                'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']

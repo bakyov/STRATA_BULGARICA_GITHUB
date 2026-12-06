@@ -43,6 +43,17 @@ class PublicAnalysesTests(unittest.TestCase):
                 self.assertNotIn('Broken evidence',json.dumps(row))
             self.assertNotIn('internal',row)
         self.assertNotIn('Internal task',json.dumps(m))
+    def test_registered_research_and_media_with_anchors(self):
+        for i,category in enumerate(('doctrine','media','data','forum')):
+            ident=str(i+1)*24
+            self.reg['sources'].append({'entity':'BGR','category':category,'url':'https://registered.example'})
+            self.c.execute('INSERT INTO items VALUES(?,?,?,?,?,?)',(ident,'BGR','Material','https://registered.example/'+category,category,'link'))
+            self.c.execute('INSERT INTO evidence_notes VALUES(?,?,?)',('BGR',ident,'Section 1'))
+            self.insert('Analysis '+category,ids=[ident])
+        self.assertEqual(a.build(self.c,self.reg,self.tmp.name)['published_analyses'],4)
+        self.c.execute("DELETE FROM evidence_notes WHERE evidence_id=?",('1'*24,))
+        self.assertEqual(a.build(self.c,self.reg,self.tmp.name)['published_analyses'],3)
+
     def test_no_locator_no_publication(self):
         self.insert('Scoped')
         self.c.execute('DELETE FROM evidence_notes')
