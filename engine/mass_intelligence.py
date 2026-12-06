@@ -990,18 +990,18 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n)
+            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
-        if synthesis_queue(previous,syn) and workers>1 and due:
+        if synthesis_queue(previous,syn,topics) and workers>1 and due:
             synthesis_workers=max(1,workers//2)
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='mass-lanes') as lanes:
                 synthesis_task=lanes.submit(syntheses,previous,synthesis_workers)
                 document_task=lanes.submit(documents,workers-synthesis_workers)
                 synthesis_task.result()
                 document_task.result()
-        elif synthesis_queue(previous,syn):
+        elif synthesis_queue(previous,syn,topics):
             if due:
                 router.deadline=start+budget*0.4
                 syntheses(previous,workers)

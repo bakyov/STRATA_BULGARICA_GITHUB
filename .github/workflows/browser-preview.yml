@@ -137,7 +137,7 @@ jobs:
                   assert.ok(await row.locator('.viz-scale strong').count()===2,'Probability and impact labels');
                 }
                 if(route==='horizon'){
-                  assert.ok(await page.locator('.external-line').count());
+                  assert.ok(await page.locator('.viz-forecast-detail').count(),'Registered forecasts must remain accessible; a legacy domestic graph is not required');
                   await page.locator('.viz-forecast-detail summary').first().click();
                   assert.ok(await page.locator('.native-forecast:visible').count());
                 }

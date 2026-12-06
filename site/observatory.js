@@ -314,7 +314,7 @@ function nationalAnalyticalPicture(){
  return '<section class="scope-block national-picture"><div class="scope-section-heading"><div><h2>Стратегическа картина по области</h2><p>Общ регистър на рисковете, прогнозите и сценариите.</p></div>'+link('data-go="risk"','Матрица на риска')+'</div><div class="national-picture-grid">'+groups.map(g=>{const ms=rows.filter(m=>ar(m.group_ids).includes(g.id)),valid=ms.filter(m=>m.score!=null).sort((a,b)=>b.score-a.score),top=valid[0];return '<article class="national-picture-card"><h3>'+E(g.title)+'</h3>'+(top?'<div class="national-picture-lead"><small>Най-висок индекс сред оценените в областта</small><button data-mon="'+E(top.id)+'">'+E(top.title)+'</button><p>'+E(top.likelihood_term)+' · '+E(top.impact_term)+' въздействие</p>'+(top.assessment_status==='expert_provisional'?'<small>Предварителна експертна оценка</small>':'')+'</div>':'<p class="muted">Вероятността все още не е оценена.</p>')+'<div class="scope-links">'+arrowLink('index.html?view=risk&group='+encodeURIComponent(g.id),'Рискове')+arrowLink('index.html?view=intel&group='+encodeURIComponent(g.id),'Сигнали')+arrowLink('index.html?view=horizon&group='+encodeURIComponent(g.id),'Прогнози')+arrowLink('index.html?view=decide&group='+encodeURIComponent(g.id),'Сценарии')+'</div></article>'}).join('')+'</div><p class="scope-meta">Рисковете могат да засягат повече от една стратегическа област.</p></section>';
 }
 
-const externalMetrics=()=>ar(D.external_indicators?.metrics);
+const externalMetrics=()=>ar(D.external_indicators?.metrics).filter(m=>ar(m.topics).some(id=>ar(scopeCfg().topics).some(t=>t.id===id)));
 function externalSource(m){return '<div class="external-source">'+ar(m.source_ids).map(id=>{const s=D.external_indicators?.sources?.[id];return s?ext(s.url,s.name):'';}).join(' · ')+'</div>';}
 const metricNum=n=>Number(n).toLocaleString('bg-BG',{maximumFractionDigits:2});
 function externalChart(m){
@@ -327,7 +327,7 @@ function externalChart(m){
 }
 function externalCard(m,route=true){return vizPanel(m.title,'<span class="external-period">'+E(m.period)+'</span><div class="external-value">'+E(m.headline)+'</div>'+externalChart(m)+'<p class="external-context">'+E(m.context)+'</p>'+(m.note?'<small class="viz-note">'+E(m.note)+'</small>':'')+externalSource(m),route?arrowLink(hrefTopic(m.topics[0]),'Аналитичен контекст'):'');}
 function externalSection(rows,kind){
- const ids=new Set(rows.flatMap(m=>ar(m.topic_ids))),g=P.get('group'),selected=externalMetrics().filter(m=>(!g||m.groups.includes(g))&&m.topics.some(id=>ids.has(id))&&(kind!=='horizon'||m.forecast));
+ const ids=new Set(rows.flatMap(m=>ar(m.topic_ids))),g=P.get('group'),selected=externalMetrics().filter(m=>(!g||ar(scopeCfg().topics).some(t=>t.group===g&&ar(m.topics).includes(t.id)))&&m.topics.some(id=>ids.has(id))&&(kind!=='horizon'||m.forecast));
  if(!selected.length)return '';
  return '<div class="external-grid">'+selected.map(m=>externalCard(m)).join('')+'</div>';
 }
@@ -770,7 +770,7 @@ function scenarioWorkspace() {
 }
 function horizonPage() {
  if(LAB)return legacyHorizonPage();
- const cal=ar(A().calendar).filter(t=>(P.get('focus')==='priority'?priorityRisks().some(m=>m.id===t.monitor)&&dayDistance(t.date,frontDay())>=0&&dayDistance(t.date,frontDay())<=30:P.get('focus')!=='external'||frontRisks().some(m=>m.id===t.monitor))).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))),selected=analyticalSelection(),seen=new Set(),distinct=selected.filter(m=>{if(!m.forecast)return true;if(seen.has(m.forecast.id))return false;seen.add(m.forecast.id);return true;}),groups=[...new Set(distinct.map(m=>m.horizon))];
+ const cal=ar(A().calendar).filter(t=>mons().some(m=>m.id===t.monitor)).filter(t=>(P.get('focus')==='priority'?priorityRisks().some(m=>m.id===t.monitor)&&dayDistance(t.date,frontDay())>=0&&dayDistance(t.date,frontDay())<=30:P.get('focus')!=='external'||frontRisks().some(m=>m.id===t.monitor))).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))),selected=analyticalSelection(),seen=new Set(),distinct=selected.filter(m=>{if(!m.forecast)return true;if(seen.has(m.forecast.id))return false;seen.add(m.forecast.id);return true;}),groups=[...new Set(distinct.map(m=>m.horizon))];
  const linked=m=>ar(m.forecast?.risk_ids).filter(id=>id!==m.id).map(id=>link('data-mon="'+E(id)+'"',mon(id)?.title||id)).join('');
  return title('','Прогнози','Времеви хоризонти на наличните оценки и събития, които могат да променят очакванията.')+statusStrip()+
  '<div class="scope-module-note"><strong>Времеви хоризонт и основание</strong><p>Всяка оценка се отнася до определено развитие. Прогнозният период не е дата на изготвяне на оценката. Общ прогнозен въпрос за няколко риска се представя веднъж.</p></div>'+
@@ -1128,7 +1128,7 @@ async function loadAnalyticalContext(){
   try{
     if(!D.analysis_index&&!D.mass_index)return;
     const mod=await import('./analysis-context.mjs');
-    contextualIndex=mod.buildIndex(analysisEntries(),ar(scopeCfg().topics),mons());
+    contextualIndex=mod.buildIndex(analysisEntries(),ar(scopeCfg().topics),allMons());
     contextualAnalysis=mod;
     appendAnalyticalContext();
     appendFindingCards();
