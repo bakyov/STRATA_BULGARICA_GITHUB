@@ -1001,7 +1001,7 @@ function appendAnalyticalContext(){
       const a=make('a',entry.title,line);a.className='context-link';a.href='analyses.html?id='+encodeURIComponent(entry.id);
       make('small',fmt(entry.date)+' · '+(entry.mass_type==='document'?'Документален анализ':entry.mass_type==='synthesis'?'Сравнителен анализ':'Стратегически анализ'),line);
     }
-    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=page==='entity'?'analyses.html?entity='+encodeURIComponent(ent)+'&availability=analysis':'analyses.html?risks='+encodeURIComponent(ids.join(','));
+    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=page==='entity'?'analyses.html?entity='+encodeURIComponent(ent)+'&type=analysis':'analyses.html?risks='+encodeURIComponent(ids.join(','));
     $('main').append(panel);
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
