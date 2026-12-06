@@ -70,6 +70,12 @@ jobs:
               assert.equal(await page.locator('.sf-architecture a[href="participation.html#programmes"]').count(),1);
               const footerGap=await page.evaluate(()=>document.querySelector('body>footer').getBoundingClientRect().top-document.querySelector('.sf-bottom').getBoundingClientRect().bottom);
               assert.ok(footerGap>=-1&&footerGap<=8,'Footer must follow bottom navigation directly, gap='+footerGap);
+              if(viewport.width===390){
+                await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+                await page.waitForTimeout(100);
+                assert.ok(await page.evaluate(()=>document.querySelector('body>footer span').getBoundingClientRect().bottom<=document.querySelector('.sf-mobile-nav').getBoundingClientRect().top+1),'Author credit must not be hidden behind mobile navigation');
+                await page.evaluate(()=>window.scrollTo(0,0));
+              }
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Home architecture does not overflow');
               await page.screenshot({path:'preview/strategic-home-'+viewport.width+'.png',fullPage:true});
               await page.screenshot({path:'preview/strategic-first-screen-'+viewport.width+'.png'});
