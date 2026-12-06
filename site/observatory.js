@@ -974,6 +974,7 @@ function findingHtml(f){
 }
 function appendFindingCards(){
   if(LAB||!contextualAnalysis||!contextualIndex)return;
+  try {
   document.querySelectorAll('[data-context-findings]').forEach(n=>n.remove());
   const make=(host,html)=>{if(!host||!html)return;const node=document.createElement('div');node.dataset.contextFindings='1';node.innerHTML=html;host.append(node);};
   if(page==='overview'){
@@ -1004,6 +1005,7 @@ function appendFindingCards(){
     const v=contextualAnalysis.riskEvidence(contextualIndex,m);
     if(v.newerCount){const note=document.createElement('small');note.dataset.contextFindings='1';note.textContent=v.newerCount+' анализа след оценката';button.children[1]?.append(note);}
   }
+  }catch(err){console.warn('STRATA finding presentation unavailable',err);}
 }
 
 function appendAnalyticalContext(){
@@ -1143,6 +1145,29 @@ function wire() {
     const ds = ar(TL().decisions), d = ds.find(x => x.id === decId) || ds[0]; if (d) $('decResult').innerHTML = decisionResult(d); });
 }
 
+// The site is static; refresh after a new verified Pages publication without reloading the page.
+const snapshotInputs=[['external_indicators','external-indicators.json'],['thematic_assessments','thematic-assessments.json'],['public_scope','observation-zones.json'],['world_coverage','data/coverage.json'],['catalogue_index','data/catalogue/index.json'],['analysis_index','data/analyses/index.json'],['mass_index','data/mass/index.json'],['strategic_topics','strategic-topics.json']];
+let publishedRevision=null,refreshBusy=false;
+const getFresh=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json();};
+async function refreshPublishedAnalyses(){
+  if(LAB||$('observatoryData')||refreshBusy||document.visibilityState==='hidden')return;
+  refreshBusy=true;
+  try{
+    const before=await getFresh('revision.json');
+    if(typeof before.revision!=='string'||before.revision===publishedRevision)return;
+    const [snapshot,...extras]=await Promise.all([getFresh('data/observatory.json'),...snapshotInputs.map(([,path])=>getFresh(path))]);
+    const after=await getFresh('revision.json');
+    if(before.revision!==after.revision)return;
+    const next={...snapshot,...Object.fromEntries(snapshotInputs.map(([key],i)=>[key,extras[i]]))};
+    if(next.analysis_index?.schema!=='strata.analyses/1'||next.mass_index?.schema!=='strata.mass/1'||next.strategic_topics?.schema!=='strata.strategic-topics/1'||!Array.isArray(next.analysis?.risk_register||next.analysis?.monitors))return;
+    const mod=contextualAnalysis||await import('./analysis-context.mjs');
+    const risks=next.analysis.risk_register?.length?next.analysis.risk_register:next.analysis.monitors;
+    const index=mod.buildIndex([...next.analysis_index.entries,...next.mass_index.entries],next.strategic_topics.topics,risks);
+    const y=window.scrollY;
+    D=next;contextualAnalysis=mod;contextualIndex=index;publishedRevision=after.revision;render();window.scrollTo(0,y);
+  }catch(err){/* A publication in progress or offline browser leaves the previous complete view intact. */}
+  finally{refreshBusy=false;}
+}
 async function init() {
   try {
     const emb = $('observatoryData');
@@ -1164,6 +1189,10 @@ async function init() {
     if(route==='entity')ent=P.get('id')||'BGR';
     if (LAB) wsLoad(); wire(); render();
     void loadAnalyticalContext();
+    if(!LAB&&!$('observatoryData')){
+      setInterval(refreshPublishedAnalyses,60000);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void refreshPublishedAnalyses();});
+    }
     if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({block:'start'});}
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }
