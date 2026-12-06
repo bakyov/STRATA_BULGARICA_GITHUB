@@ -474,6 +474,8 @@ class StrategicRouter(Router):
     def attempt(self,model,prompt,payload,max_tokens):
         if model!=STRATEGIC_MODEL or not isinstance(payload,dict) or not ('group' in payload or 'tasks' in payload) or not payload.get('documents'):
             raise Quota()
+        # Reserve enough completion space for Bulgarian text and possible reasoning tokens.
+        max_tokens=max(max_tokens,4000*(len(payload.get('tasks',[])) or 1))
         encoded=json.dumps(payload,ensure_ascii=False)
         # Conservative reservation in USD, using UTF-8 bytes as an upper-bound proxy for input tokens.
         estimate=(len((prompt+encoded).encode('utf-8'))+512)*0.00000010+max_tokens*0.00000040
@@ -488,6 +490,7 @@ class StrategicRouter(Router):
         try:
             body={'model':STRATEGIC_MODEL,'messages':[{'role':'system','content':prompt},{'role':'user','content':encoded}],
                   'max_tokens':max_tokens,'temperature':0.2,'response_format':{'type':'json_object'},
+                  'reasoning':{'enabled':False},
                   'provider':{'max_price':{'prompt':0.10,'completion':0.40},'require_parameters':True}}
             req=Request(self.endpoint,data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
             with urlopen(req,timeout=90) as resp:answer=json.loads(resp.read(2_000_000))
@@ -500,7 +503,7 @@ class StrategicRouter(Router):
             used=str(answer.get('model') or '')
             if used!=STRATEGIC_MODEL:raise ModelFailure('unexpected_strategic_model')
             choice=(answer.get('choices') or [{}])[0]
-            if choice.get('finish_reason') not in ('stop',None):raise ModelFailure('strategic_incomplete')
+            if choice.get('finish_reason') not in ('stop',None):raise ModelFailure('strategic_finish_'+str(choice.get('finish_reason')))
             parsed=json_answer((choice.get('message') or {}).get('content'))
             with self.lock:self.successes+=1
             return parsed,used
@@ -511,7 +514,11 @@ class StrategicRouter(Router):
                 if exc.code==429:self.cooldown[model]=time.monotonic()+120
             if exc.code in (401,402,403):raise Quota() from None
             raise ModelFailure('strategic_http_'+str(exc.code),exc.code==429) from None
+        except ModelFailure as exc:
+            with self.lock:self.errors[str(exc)[:100]]+=1
+            raise
         except (OSError,ValueError,TypeError) as exc:
+            with self.lock:self.errors['strategic_'+type(exc).__name__]+=1
             raise ModelFailure('strategic_'+type(exc).__name__) from None
         finally:
             with self.lock:
