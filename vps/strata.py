@@ -124,8 +124,19 @@ def check(s):
  if s['depth']==0:discovered.extend((x,'sitemap') for x in r.site_maps() or [])
  return dict(digest=sha(b),etag=etag,modified=modified,items=items,discovered=discovered)
 
+# Polling cadence is independent of analytical importance.
+def source_interval(s):
+ base={'media':300,'exec':900,'statements':900,'external_analysis':1800,
+       'intl':3600,'law':3600,'parliament':3600,'persons':3600,
+       'strategy':3600,'data':21600,'doctrine':86400,'forum':21600}
+ interval=base.get(s['category'],3600)
+ return interval if s['tier']=='A' else interval*2
+
 def store(c,s,result):
- interval=3600 if s['tier']=='A' else 21600
+ interval=source_interval(s)
+ # Unchanged strategic documents need less frequent rechecking; discovery pages stay active.
+ if s['category']=='strategy' and s['depth']>0 and (result.get('unchanged') or result.get('digest')==s['digest']):
+  interval=max(interval,21600)
  if 'error' in result:
   fails=s['fails']+1
   # Queue www/non-www redirect targets for an independent robots check.
@@ -173,7 +184,7 @@ def tick(c,reg,limit):
  def work(s):
   try:return check(s)
   except Exception as e:return {'error':f'{type(e).__name__}: {e}'}
- with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
   for s,result in zip(selected,pool.map(work,selected)):
    store(c,s,result);c.commit();print(s['entity'],s['url'],result.get('error','ok'),flush=True)
  # One pending automatic analysis per entity; coalesce arrivals until it is processed.
