@@ -176,6 +176,58 @@ body.strata-shell.strategic-front-active #search::placeholder{color:#d8e2eb!impo
 .strategic-front .sf-story-secondary h3{font-size:15px!important}
 .sf-story-excerpt{font-size:12px}.sf-story-secondary .sf-story-excerpt{-webkit-line-clamp:2}
 }
+
+/* Consistent search and country navigation, independent of the home colour scheme. */
+body.strata-shell #results{position:absolute!important;top:calc(100% + 8px)!important;right:0!important;left:auto!important;display:block!important;width:min(420px,calc(100vw - 28px))!important;max-height:min(65vh,480px)!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:100!important;background:#fff!important;color:#163248!important;border:1px solid #d5dee4!important;border-radius:10px!important;padding:5px!important;box-shadow:0 12px 32px #102e4328!important;box-sizing:border-box!important}
+body.strata-shell #results[hidden]{display:none!important}
+body.strata-shell #results button.search-result-row{display:grid!important;grid-template-columns:minmax(0,1fr) 18px;gap:4px 10px!important;align-items:center!important;justify-content:initial!important;width:100%!important;min-width:0!important;margin:0!important;padding:12px!important;background:#fff!important;color:#17364b!important;border:0!important;border-bottom:1px solid #e6eaed!important;border-radius:4px!important;box-shadow:none!important;text-align:left!important;white-space:normal!important}
+body.strata-shell #results button.search-result-row:hover,body.strata-shell #results button.search-result-row:focus-visible{background:#edf3f7!important;color:#17364b!important}
+body.strata-shell #results .search-result-title{grid-column:1;display:block!important;font:600 14px/1.35 system-ui,sans-serif!important;color:#17364b!important;overflow-wrap:anywhere}
+body.strata-shell #results button small{grid-column:1;display:block!important;font:400 11px/1.3 system-ui,sans-serif!important;color:#667987!important;background:none!important;margin:0!important}
+body.strata-shell #results .search-result-arrow{grid-column:2;grid-row:1/3;align-self:center;color:#56788d!important;font-size:19px}
+body.strata-shell #results .search-result-footer{display:flex;gap:12px;flex-wrap:wrap;padding:11px 12px;background:#f5f7f8!important;border-radius:4px}
+body.strata-shell #results .search-result-footer a{font:600 12px/1.3 system-ui,sans-serif!important;color:#274f6b!important;background:none!important;text-decoration:none!important}
+body.strata-shell #results .search-no-results{font:400 13px/1.5 system-ui,sans-serif;color:#445b69!important;margin:12px}
+.strategic-front .sf-map-link{cursor:pointer;outline-offset:-3px;text-decoration:none}
+.strategic-front .sf-map-link:hover svg{opacity:.94!important}
+.country-directory{padding:18px!important}.country-directory .scope-search{margin:8px 0 14px}
+.country-directory-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.country-directory-filters a{display:inline-flex;align-items:center;border:1px solid #d8e1e6;border-radius:6px;padding:7px 10px;font-size:12px;text-decoration:none;color:#315368;background:#fff}
+.country-directory-filters a[aria-current]{background:#18374e;color:#fff;border-color:#18374e}
+.country-directory .scope-country-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:7px}
+.country-directory .country-directory-row{padding:0!important}
+.country-profile-link{display:grid!important;grid-template-columns:20px minmax(0,1fr) 14px;align-items:center;gap:9px;padding:12px;color:#18384d;text-decoration:none!important;min-height:44px}
+.country-profile-link:hover{background:#edf3f6}.country-profile-link svg{width:18px;height:18px}.country-profile-link strong{font:550 14px/1.25 system-ui,sans-serif!important;overflow-wrap:anywhere}.country-profile-link>span:last-child{color:#7b8d99}
+.country-profile-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.country-profile-actions a{display:grid;grid-template-columns:22px minmax(0,1fr) 14px;gap:8px;align-items:center;border:1px solid #d5e0e6;border-radius:8px;padding:13px;text-decoration:none!important;color:#18374e;background:#f7f9fa}
+.country-profile-actions a:hover{background:#edf3f6}.country-profile-actions svg{width:20px;height:20px}.country-profile-actions strong{font:600 14px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+.country-profile-analyses{display:grid;gap:8px;margin:12px 0 18px}.country-profile-analyses a{display:grid;gap:4px;padding:10px;border-bottom:1px solid #e0e6e9;color:#24465b;text-decoration:none}.country-profile-analyses small{font-size:11px;color:#697b88}.country-profile-analyses strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:680px){body.strata-shell #results{width:100%!important;min-width:0!important;left:0!important;right:0!important}.country-directory{padding:12px!important}.country-directory .scope-country-list{grid-template-columns:repeat(2,minmax(0,1fr))}.country-profile-link{grid-template-columns:16px minmax(0,1fr) 10px;padding:9px;gap:5px}.country-profile-link strong{font-size:12px!important}.country-profile-link svg{width:15px;height:15px}.country-profile-actions{grid-template-columns:minmax(0,1fr);gap:7px}}
+
+/* Empirical volume: a single live number and a graduated volume scale. */
+.strategic-front .sf-corpus{padding-bottom:18px!important;gap:8px;min-height:0}
+.sf-corpus-count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:5px 0 0;padding-left:4px}
+.sf-corpus-count strong{font:700 clamp(32px,3.8vw,56px)/1 Georgia,serif;color:#f5d894;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sf-corpus-count span{font:500 12px/1.4 system-ui,sans-serif;color:#d9e5ed;max-width:16ch}
+.sf-corpus-scale{display:block;width:100%;height:auto;max-height:92px;overflow:visible}
+.strategic-front .sf-corpus-links{margin-top:0;padding-top:10px}
+@media(max-width:680px){.strategic-front .sf-corpus{padding:14px!important}.sf-corpus-count strong{font-size:38px}.sf-corpus-count span{font-size:11px;max-width:none}.sf-corpus-scale{max-height:76px}}
+
+/* Lighthouse of knowledge: a live metric, not a fictional historical series. */
+.strategic-front .sf-knowledge{background:radial-gradient(ellipse at 30% 52%,#284b60 0%,#142f45 48%,#0b263a 100%)!important;border-color:#26485c!important;isolation:isolate;gap:7px;min-height:0;padding:16px 18px!important}
+.sf-knowledge .sf-corpus-heading{position:relative;z-index:1}
+.sf-knowledge .sf-corpus-heading p{color:#d8e2e7}
+.sf-knowledge-scene{position:relative;isolation:isolate;min-width:0;min-height:130px;display:grid;align-items:center;margin:0 -7px}
+.sf-knowledge .sf-lighthouse{display:block;width:100%;height:auto;max-height:none;min-height:130px;pointer-events:none}
+.sf-knowledge .sf-corpus-count{position:absolute;inset:15% 3% auto 38%;margin:0;padding:0;display:grid;gap:4px;justify-items:start;min-width:0;text-shadow:0 2px 6px #0a233a99}
+.sf-knowledge .sf-corpus-count strong{font:700 clamp(28px,3vw,49px)/1 Georgia,serif;color:#ffdfa0;letter-spacing:-.03em;white-space:nowrap;max-width:100%}
+.sf-knowledge .sf-corpus-count span{font:500 11px/1.35 system-ui,sans-serif;max-width:22ch;color:#edf2f3}
+.sf-knowledge .sf-corpus-links{position:relative;z-index:1;padding-top:10px;margin-top:0;border-color:#bcaa7c65}
+.sf-knowledge .sf-corpus-links a{border-color:#bcaa7c65}
+.sf-knowledge .sf-light-ray{animation:sf-knowledge-glow 9s ease-in-out infinite alternate}
+@keyframes sf-knowledge-glow{0%{opacity:.82}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sf-knowledge .sf-light-ray{animation:none}}
+@media(max-width:680px){.strategic-front .sf-knowledge{padding:14px!important}.sf-knowledge .sf-corpus-count{inset:16% 3% auto 39%}.sf-knowledge .sf-corpus-count strong{font-size:clamp(28px,8vw,40px)}.sf-knowledge .sf-corpus-count span{font-size:10px}.sf-knowledge-scene,.sf-knowledge .sf-lighthouse{min-height:120px}}
 </style></head><body class="strata-shell">
 <header><div class="head-inner"><button id="brand" class="brand" aria-label="Начало"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"><path d="M3 11 20 3 37 11 20 19Z M3 20 20 28 37 20 M3 29 20 37 37 29"/></svg><span>STRATA<b>BULGARICA.AI</b></span></button><div class="search"><label class="sr" for="search">Търси риск, индикатор, държава или източник</label><input id="search" type="search" placeholder="Търсене в STRATA BULGARICA.AI…" autocomplete="off" aria-controls="results"><div id="results" hidden></div></div><button id="info" class="quiet" hidden>За проекта</button></div><nav id="nav" aria-label="Основно меню"></nav></header>
-<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-signal-20261206"></script></body></html>
+<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=knowledge-lighthouse-20261206"></script></body></html>
