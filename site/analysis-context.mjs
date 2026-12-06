@@ -5,7 +5,7 @@ const valid = x => x && x.availability === 'analysis' &&
   typeof x.id === 'string' && /^(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(x.id) &&
   typeof x.title === 'string' && x.title.trim();
 const entities = e => new Set([e.entity, ...array(e.entities)].filter(Boolean));
-const text = e => norm([e.title,e.search_text].join(' '));
+const text = e => norm([e.title,e.search_text,...array(e.finding_preview)].join(' '));
 const eventRules = {
   'ukraine-talks': [/украйн|ukrain/, /преговор|примир|ceasefire|negotiat|peace talk|мирн.*(процес|споразум)/],
   'black-sea': [/черно море|черномор|black sea/, /кораб|ship|naval|дрон|drone|морск|maritime|сигурност|security/],
@@ -51,7 +51,11 @@ export function topicIds(entry, topics) {
   const discovered=array(topics).filter(t=>t.discovery_only&&array(t.terms).some(k=>termHit(title,k))).map(t=>t.id);
   if(!entry.mass_type&&coreContexts.has(entry.id)&&coreRevisions.get(entry.id)===entry.file)
     return [...new Set([...coreContexts.get(entry.id).filter(t=>known.has(t)),...discovered])];
-  if(entry.mass_type) return [...new Set([...discovered,...array(entry.topics).filter(id=>{
+  // A synthesis explicitly commissioned for a topic has an authoritative scope.
+  // Additional contextual tags remain candidates subject to textual corroboration.
+  const explicit=entry.mass_type==='synthesis'&&String(entry.group||'').startsWith('topic:')
+    ? String(entry.group).split(':').slice(1).filter(id=>known.has(id)) : [];
+  if(entry.mass_type) return [...new Set([...explicit,...discovered,...array(entry.topics).filter(id=>{
     const t=array(topics).find(x=>x.id===id);
     if(!t)return false;
     const terms=array(t.terms);
