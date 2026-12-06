@@ -34,6 +34,8 @@ jobs:
               print(build_analyses(c,json.loads(Path('vps/registry.json').read_text()),'site/data/analyses'))
           PY
           STRATA_MASS_PROCESS=false python3 engine/mass_intelligence.py
+          python3 engine/analytical_contributions.py --summary
+          node --check site/analytical-contributions.mjs
           node --check site/observatory.js
           node --check site/catalogue.js
           node --check site/analyses.js
@@ -213,6 +215,26 @@ jobs:
               assert.ok(await isolated.locator('#detail-assessment').count());
               assert.equal(await isolated.locator('#analysis-context-panel').count(),0);
               await isolated.close();
+              const registry=JSON.parse(fs.readFileSync('site/analytical-contributions.json','utf8'));
+              const {buildContributions,selectContributions}=await import('./site/analytical-contributions.mjs');
+              const candidates=buildContributions(registry,analyses.entries,risks);
+              assert.ok(candidates.length>0,'Current corpus contains at least one valid contribution');
+              const candidate=candidates.find(c=>c.modules.includes('monitor'));
+              assert.ok(candidate);
+              const candidateRisk=candidate.risk_ids[0];
+              await page.goto('http://127.0.0.1:8765/?view=monitor&id='+candidateRisk,{waitUntil:'networkidle'});
+              await page.locator('#analytical-contributions-panel').waitFor();
+              assert.equal(await page.locator('#analytical-contributions-panel [data-contribution]').count(),selectContributions(candidates,'monitor',[candidateRisk]).length);
+              assert.ok((await page.locator('#analytical-contributions-panel').innerText()).includes('Критерий за проверка'));
+              assert.ok(await page.locator('#analytical-contributions-panel a[href="analyses.html?id='+candidate.analysis_id+'"]').count());
+              assert.ok(await page.locator('#detail-assessment').count());
+              const failedContributions=await browser.newPage({viewport});
+              await failedContributions.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
+              await failedContributions.route('**/analytical-contributions.json',route=>route.abort());
+              await failedContributions.goto('http://127.0.0.1:8765/?view=monitor&id='+candidateRisk,{waitUntil:'networkidle'});
+              await failedContributions.locator('#detail-assessment').waitFor();
+              assert.equal(await failedContributions.locator('#analytical-contributions-panel').count(),0);
+              await failedContributions.close();
               assert.deepEqual(errors,[]);
               await page.close();
             }
