@@ -115,6 +115,23 @@ def inspect_analysis_indexes(loaded):
    for group,row in groups.items():
     require(bool(row.get('analysis')) and bool(row.get('evidence_ids')) and all(i in documents and row.get('versions',{}).get(i)==documents[i].get('body_hash') for i in row.get('evidence_ids',[])),'stale or missing synthesis evidence '+group)
  except (KeyError,TypeError,AttributeError,ValueError) as exc:errors.append('analyses: invalid index '+str(exc))
+ routing=loaded.get('analysis-routing.json')
+ if routing is not None:
+  try:
+   rows=routing['rows']
+   expected={e['id'] for idx in (a,m) if idx for e in idx['entries'] if e['availability']=='analysis'}
+   actual={r['id'] for r in rows}
+   require(routing['schema']=='strata.analysis-routing/1','routing schema')
+   require(len(rows)==len(actual)==routing['total']==routing['archived'],'routing count mismatch')
+   require(actual==expected,'missing or unexpected analysis routing receipts')
+   for row in rows:
+    require(row['archive'] is True,'analysis absent from archive '+row['id'])
+    require(all(isinstance(row[k],list) for k in ('entities','topics','risks','review_pending')),'invalid routing destinations '+row['id'])
+    require(set(row['review_pending'])<=set(row['risks']),'review outside linked risks '+row['id'])
+   for field,key in [('entity_linked','entities'),('topic_linked','topics'),('risk_linked','risks'),('review_pending','review_pending')]:
+    require(routing[field]==sum(bool(r[key]) for r in rows),'routing metric mismatch '+field)
+   require(routing['archive_only']==sum(not any(r[k] for k in ('entities','topics','risks')) for r in rows),'archive-only routing count mismatch')
+  except (KeyError,TypeError,AttributeError,ValueError) as exc:errors.append('analyses: invalid routing '+str(exc))
  return errors
 
 def inspect(root=ROOT):
