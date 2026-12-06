@@ -46,7 +46,7 @@ def integrate(root, analysis, intel, tools):
         sources=[dict(id=k,title=dossiers['sources'][k]['name'],url=dossiers['sources'][k]['url'],period=dossiers['sources'][k]['period']) for k in srcids]
         byid={s['id']:s for s in sources}
         for s in sources:s['grade'],s['grade_label']=source_grade(s['url'],icfg['source_classes'])
-        facts=[dict(text=f['text'],sources=f['source_ids'],date=None) for f in c['facts']]
+        facts=[dict(text=f['text'],sources=f['source_ids'],date=f.get('date')) for f in c['facts']]
         if spec.get('baseline'):facts.append(dict(text=spec['baseline'],sources=[spec['resolution_source']],date=None))
         for f in facts:f['grade']=fact_grade(f,byid,icfg['source_classes'])
         indicators=[dict(text=i['text'],status='unknown',direction='watch',note='Изисква съпоставима серия и проверка.') for i in c['indicators']]
