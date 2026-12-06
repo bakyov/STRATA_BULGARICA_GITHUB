@@ -8784,6 +8784,206 @@
       "url": "https://www.consilium.europa.eu/en/meetings/calendar/",
       "origin": "international_participation",
       "tier": "A"
+    },
+    {
+      "entity": "USA",
+      "category": "external_analysis",
+      "name": "RAND",
+      "url": "https://www.rand.org/pubs.html",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "ECFR",
+      "url": "https://ecfr.eu/publications/",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "Bruegel",
+      "url": "https://www.bruegel.org/publications",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "HCSS",
+      "url": "https://hcss.nl/research/",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "EUISS",
+      "url": "https://www.iss.europa.eu/publications",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "ESPAS",
+      "url": "https://espas.eu/",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "EUR",
+      "category": "external_analysis",
+      "name": "JRC",
+      "url": "https://joint-research-centre.ec.europa.eu/",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "SIPRI",
+      "url": "https://www.sipri.org/publications",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "International Crisis Group",
+      "url": "https://www.crisisgroup.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "CHN",
+      "category": "external_analysis",
+      "name": "MERICS",
+      "url": "https://merics.org/en",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "RUS",
+      "category": "external_analysis",
+      "name": "OSW",
+      "url": "https://www.osw.waw.pl/en",
+      "origin": "candidate",
+      "tier": "A"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "VIEWS",
+      "url": "https://viewsforecasting.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "International Futures",
+      "url": "https://pardee.du.edu/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "Metaculus",
+      "url": "https://www.metaculus.com/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "Good Judgment Open",
+      "url": "https://www.gjopen.com/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "GDELT",
+      "url": "https://www.gdeltproject.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "ACLED",
+      "url": "https://acleddata.com/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "UCDP",
+      "url": "https://ucdp.uu.se/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "V-Dem",
+      "url": "https://www.v-dem.net/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "AidData",
+      "url": "https://www.aiddata.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "Lowy Institute",
+      "url": "https://www.lowyinstitute.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "Freedom House",
+      "url": "https://freedomhouse.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "IMF",
+      "url": "https://www.imf.org/en/Publications",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "UN",
+      "category": "external_analysis",
+      "name": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "origin": "candidate",
+      "tier": "B"
+    },
+    {
+      "entity": "OECD",
+      "category": "external_analysis",
+      "name": "OECD",
+      "url": "https://www.oecd.org/en/publications.html",
+      "origin": "candidate",
+      "tier": "B"
     }
   ],
   "categories": {
@@ -8797,6 +8997,7 @@
     "parliament": "Парламент и опозиция",
     "persons": "Публични длъжностни лица",
     "intl": "Международноправна практика",
-    "data": "Данни"
+    "data": "Данни",
+    "external_analysis": "Външни стратегически оценки и прогнози"
   }
 }
