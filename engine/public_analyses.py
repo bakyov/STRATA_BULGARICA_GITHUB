@@ -47,8 +47,12 @@ def build(c, registry, output):
                 title,url,category,kind=row
                 h=host(url)
                 official=category in OFFICIAL and h in allowed
-                if not official:
-                    issues.add('source_outside_official_gate')
+                # Accept registered research, data, media and forum sources as evidence of their
+                # own content, not as proof of official acts. The strategic review gate stays separate.
+                if not official and (category,h) not in registered:
+                    issues.add('source_outside_registered_gate')
+                if kind not in KINDS:
+                    issues.add('unknown_source_kind')
                 if not c.execute('SELECT 1 FROM evidence_notes WHERE entity=? AND evidence_id=? AND length(trim(locator))>0',(entity,i)).fetchone():
                     issues.add('missing_anchored_note')
                 if official or (category,h) in registered:

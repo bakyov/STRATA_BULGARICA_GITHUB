@@ -582,8 +582,8 @@ SYN_PROMPT=('Състави кратък сравнителен анализ н�
  'Върни JSON {"analysis":"...","evidence_ids":["..."]}. Използвай поне два различни действително относими документа; '
  'ако няма основание за съпоставка, върни {"analysis":"","evidence_ids":[]}. Сведенията са за извлечен текст, не независима проверка.')
 
-def synthesise(records,old,router,save,deadline=None,workers=1):
-    # Revisit changed evidence; bounded per cycle, never cap total groups.
+def synthesis_queue(records,old):
+    # Interleave topics, relations and country profiles; alphabetical groups must not starve other lanes.
     queue=[]
     for group,rows in groups(records).items():
         if len(rows)<2:continue
@@ -591,8 +591,17 @@ def synthesise(records,old,router,save,deadline=None,workers=1):
         fingerprint=digest([(r['id'],r['body_hash']) for r in selected])
         if old.get(group,{}).get('hash')==fingerprint:continue
         queue.append((old.get(group,{}).get('updated',0),group,selected,fingerprint))
-    # Oldest first; several groups in flight at once, each saved as soon as it is checked.
-    queue=collections.deque(sorted(queue,key=lambda x:(x[0],x[1])))
+    lanes=collections.defaultdict(collections.deque)
+    for row in sorted(queue,key=lambda x:(x[0],x[1])):
+        lanes[row[1].split(':',1)[0]].append(row)
+    result=collections.deque()
+    while any(lanes.values()):
+        for kind in ('topic','pair','multi','entity'):
+            if lanes[kind]:result.append(lanes[kind].popleft())
+    return result
+
+def synthesise(records,old,router,save,deadline=None,workers=1):
+    queue=synthesis_queue(records,old)
     lock=threading.Lock();halt=threading.Event()
     def one(group,rows,fingerprint):
         payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
@@ -721,13 +730,37 @@ def main(root=ROOT):
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     can_dispatch=bool(key and process and router.remaining!=0 and ledger.get(today,{}).get('cost_usd',0)==0)
+    def available_records():
+        return [public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
     if can_dispatch:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
-        # Reserve time, not an arbitrary number of requests, for strategic syntheses.
-        router.deadline=start+budget*0.75
-        process_due(due,router,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=workers,retriever=retriever)
+        previous=available_records()
+        router.deadline=start+budget
+        def documents(n):
+            process_due(due,router,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever)
+        def syntheses(rows,n):
+            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n)
+            except (Quota,ValueError,HTTPError,TimeoutError):pass
+        # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
+        # The synthesis lane reads a stable snapshot, not records being modified by document workers.
+        if synthesis_queue(previous,syn) and workers>1 and due:
+            synthesis_workers=max(1,workers//2)
+            with ThreadPoolExecutor(max_workers=2,thread_name_prefix='mass-lanes') as lanes:
+                synthesis_task=lanes.submit(syntheses,previous,synthesis_workers)
+                document_task=lanes.submit(documents,workers-synthesis_workers)
+                synthesis_task.result()
+                document_task.result()
+        elif synthesis_queue(previous,syn):
+            if due:
+                router.deadline=start+budget*0.4
+                syntheses(previous,workers)
+                router.deadline=start+budget
+                documents(workers)
+            else:syntheses(previous,workers)
+        else:
+            documents(workers)
         write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
-    published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
+    published=available_records()
     router.deadline=start+budget
     if can_dispatch and router.calls<router.run_limit and (router.remaining is None or router.remaining>0) and time.monotonic()-start<budget:
         try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers)
@@ -753,6 +786,7 @@ def main(root=ROOT):
        'approved_host_documents':sum(host(r['meta']['url']) in approved for r in current),
        'analysed_24h':sum(r['analysed_at']>=at-DAY for r in published),
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
+       'pending_synthesis_groups':len(synthesis_queue(published,syn)),
        'provider_configured':bool(key),'daily_free_request_cap':provider['limit'] if provider else None,'paid_routes_enabled':False,
        'provider_quota':provider,'provider_quota_sample':'before_run',
        'estimated_remaining_after_run':0 if router.remaining==0 else None,'models':models[:4],
@@ -776,7 +810,7 @@ def main(root=ROOT):
     print(json.dumps({k:v for k,v in status.items() if k not in ('entries','entities','shards')},ensure_ascii=False))
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
     more=bool(key and process and router.remaining!=0 and ledger.get(today,{}).get('cost_usd',0)==0
-              and status['eligible_pending']>0 and router.successes>0)
+              and (status['eligible_pending']>0 or status['pending_synthesis_groups']>0) and router.successes>0)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
         with open(target,'a',encoding='utf-8') as fh:fh.write('continue='+('true' if more else 'false')+'\n')

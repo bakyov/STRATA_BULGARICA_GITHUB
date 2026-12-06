@@ -115,6 +115,15 @@ jobs:
       - name: Build analytical review queue
         if: steps.mode.outputs.publish == 'true'
         run: node engine/contextual_review.mjs
+      - name: Review newly integrated evidence in the same cycle (free only)
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
+          STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
+        run: |
+          python engine/automatic_review.py
+          python engine/observatory.py
+          node engine/contextual_review.mjs
       - name: Validate application before publication
         if: steps.mode.outputs.publish == 'true'
         run: |
