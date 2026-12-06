@@ -857,6 +857,22 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             versions=previous.get('versions',{})
             if previous.get('status')=='analysed' and versions and all(current.get(k)==v for k,v in versions.items()):
                 payload['previous_assessment']=previous.get('analysis','')[:6000]
+            # Evidence graph context: only edges supported by the selected current documents.
+            subjects=set(group.split(':')[1:]) if group.startswith(('entity:','pair:','multi:')) else set()
+            if group.startswith('topic:'):
+                subjects={e for r in rows for e in r.get('entities',[])}
+            graph=[]
+            for edge,assessment in old.items():
+                codes=edge.split(':')
+                if len(codes)!=3 or codes[0]!='pair' or assessment.get('status')!='analysed':continue
+                refs=assessment.get('versions',{})
+                if len(refs)<2 or not all(current.get(k)==v for k,v in refs.items()):continue
+                overlap=len(subjects.intersection(codes[1:]))
+                if not overlap:continue
+                graph.append((overlap,int('BGR' in codes),edge,sorted(refs)))
+            graph.sort(key=lambda x:(-x[0],-x[1],x[2]))
+            if graph:
+                payload['relation_evidence']=[{'pair':e.split(':')[1:],'evidence_ids':ids} for _,_,e,ids in graph[:12]]
             related=[]
             for other,assessment in old.items():
                 if other==group or assessment.get('status')!='analysed':continue
@@ -867,7 +883,7 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             if related:
                 payload['related_assessments']=[{'group':k,'analysis':a['analysis'][:1800],
                     'evidence_ids':sorted(a['versions'])} for _,k,a in related[:3]]
-        obj,model=router(SYN_PROMPT+' Предходната и свързаните оценки, ако са предоставени, са хипотези за критична проверка, не самостоятелни доказателства. Синтезирай пресечните зависимости между тях, без да броиш общите източници като независими потвърждения. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. Цитирай само предоставените документи.',payload,1800)
+        obj,model=router(SYN_PROMPT+' Предходната и свързаните оценки, ако са предоставени, са хипотези за критична проверка, не самостоятелни доказателства. Синтезирай пресечните зависимости между тях, без да броиш общите източници като независими потвърждения. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. При наличие на relation_evidence разгледай преки и косвени отношения, предмет, посока, промяна във времето и значение за България, само доколкото фактите ги подкрепят. Графът показва аналитичен обхват, не сила на зависимостта. Не извеждай причинност от съвместно споменаване. Цитирай само предоставените документи.',payload,1800)
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed={r['id'] for r in rows}
