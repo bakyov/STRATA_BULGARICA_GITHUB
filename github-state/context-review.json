@@ -1,0 +1,374 @@
+{
+  "schema": "strata.context-review/1",
+  "source_revisions": {
+    "observatory": "5880aead936c2e6623c8887dab80171766875681e1fcc2f59f4f80990b39c684",
+    "topics": "fdacda0bc7adf6133c3560aef1fc692ffe52bd3f9bacd5ced26d48a0daab2b35",
+    "strategic": "83216041c2b96ce7446e4a0b2d81725479d1487fc676439efd7e3d84b6a762d8",
+    "mass": "045c7042b23d7ed2b7e5f52bfc8762fd160e3a2543861627c575ad7689fb67d3"
+  },
+  "analysis_snapshot": "2026-12-06T09:35:47.928882+00:00",
+  "metrics": {
+    "eligible": 999,
+    "excluded": 13,
+    "duplicates": 0,
+    "linked": 47,
+    "links": 82
+  },
+  "review_count": 12,
+  "reviews": [
+    {
+      "risk_id": "ukraine-talks",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 10,
+      "newer_analyses": 10,
+      "candidates": [
+        {
+          "id": "0d4eb73cc5fd2eee3e3c1bb9d69aca008462be3b73e56f127cee4c79fa6702ae",
+          "date": "2026-12-06",
+          "revision": "documents-0d.json",
+          "kind": "document"
+        },
+        {
+          "id": "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+          "date": "2026-12-06",
+          "revision": "documents-1a.json",
+          "kind": "document"
+        },
+        {
+          "id": "5dc20ab12ac21e15f3d4782550d592edc0198d93265ef38f7ac63890de14acfc",
+          "date": "2026-12-06",
+          "revision": "documents-5d.json",
+          "kind": "document"
+        },
+        {
+          "id": "8ce1fede8662cc5379d7ae3350031b488add50d9630c2401a48bbc61f3a83b40",
+          "date": "2026-12-06",
+          "revision": "documents-8c.json",
+          "kind": "document"
+        },
+        {
+          "id": "f5fd9704a288e0c0930f0642a1c3e1db1a76dcac2485dfbf7d14264542e1ecd1",
+          "date": "2026-12-06",
+          "revision": "documents-f5.json",
+          "kind": "document"
+        },
+        {
+          "id": "019f7b0e7da75efb4a34664036f73718f8d89d22aa1ab87093a1bdd7c1edc07b",
+          "date": "2026-12-05",
+          "revision": "documents-01.json",
+          "kind": "document"
+        },
+        {
+          "id": "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
+          "date": "2026-12-05",
+          "revision": "documents-1e.json",
+          "kind": "document"
+        },
+        {
+          "id": "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
+          "date": "2026-12-05",
+          "revision": "documents-20.json",
+          "kind": "document"
+        },
+        {
+          "id": "3978db164e78fdb950889713366ea6388d844c2f934e1f7bc535461819f79a5e",
+          "date": "2026-12-05",
+          "revision": "documents-39.json",
+          "kind": "document"
+        },
+        {
+          "id": "3ba43b6d6e6fc5b61f8b5de2d38cf288a89c21bb4ae3984f1f8a35832e560318",
+          "date": "2026-12-05",
+          "revision": "documents-3b.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "fiscal",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 8,
+      "newer_analyses": 8,
+      "candidates": [
+        {
+          "id": "332e68166e350428a9a47cf8d78a0afd916c36faa954e3aa6b6632ba32cc9559",
+          "date": "2026-12-06",
+          "revision": "documents-33.json",
+          "kind": "document"
+        },
+        {
+          "id": "9baa6d5af06ecab8c87dd3cdcde8a72952d4b45979ee000959855c58e732671f",
+          "date": "2026-12-06",
+          "revision": "documents-9b.json",
+          "kind": "document"
+        },
+        {
+          "id": "324402f67eb6ea28",
+          "date": "2026-12-05",
+          "revision": "324402f67eb6ea28-4d844039ec9448084d374baed346ffa95c263b33b4f0b3723b914d9009c19597.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "3a6596861fc7fab3",
+          "date": "2026-12-05",
+          "revision": "3a6596861fc7fab3-474601df2337fe113d53956e2eda34a7527aaeb45720825e01c4f28e6321323b.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "52e2bd154a8c39ea",
+          "date": "2026-12-05",
+          "revision": "52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "f7a07860099e4308",
+          "date": "2026-12-05",
+          "revision": "f7a07860099e4308-70257f5e294fcd75ec144eab3202c287c86bd3ec91bd705581e797d25536bc73.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "0151ba3534962ded8e20cb65d2a1103e9c9278c1293cc94bfc401fbf1df95280",
+          "date": "2026-12-05",
+          "revision": "documents-01.json",
+          "kind": "document"
+        },
+        {
+          "id": "7da20ce2202037aec333f0997fea8dffb71c2d7da46aee164fde412349c88d90",
+          "date": "2026-12-05",
+          "revision": "documents-7d.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "energy",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 6,
+      "newer_analyses": 6,
+      "candidates": [
+        {
+          "id": "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
+          "date": "2026-12-06",
+          "revision": "documents-21.json",
+          "kind": "document"
+        },
+        {
+          "id": "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
+          "date": "2026-12-06",
+          "revision": "documents-21.json",
+          "kind": "document"
+        },
+        {
+          "id": "6f91789d68239f8ca323343beb1ab535fce80b3cb83459f40ea0d26f68f151b2",
+          "date": "2026-12-06",
+          "revision": "documents-6f.json",
+          "kind": "document"
+        },
+        {
+          "id": "fd64d85b6a042300",
+          "date": "2026-12-05",
+          "revision": "fd64d85b6a042300-0810ba0fadd30a1acf148832ddf5069be7bcb959bab4e710f62c7adb63120437.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
+          "date": "2026-12-05",
+          "revision": "documents-1e.json",
+          "kind": "document"
+        },
+        {
+          "id": "dc0b1cc92a9beda81027b0cc281d84adac5ef9f1e88eafb778110c52133cac0f",
+          "date": "2026-12-05",
+          "revision": "documents-dc.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "north-macedonia",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 5,
+      "newer_analyses": 5,
+      "candidates": [
+        {
+          "id": "402457e07c25c1a2b4c8a02b73db0765a11623297505b568964838cca1bd1fc3",
+          "date": "2026-12-06",
+          "revision": "documents-40.json",
+          "kind": "document"
+        },
+        {
+          "id": "8d440fa404741e4827241e7b0a9b6c62e2e98d956bee6e0c1815baeee4044763",
+          "date": "2026-12-06",
+          "revision": "documents-8d.json",
+          "kind": "document"
+        },
+        {
+          "id": "c3fa0052b2e84c2e3891d46a663bb7db5b782d81da6a87e396b25875948630da",
+          "date": "2026-12-06",
+          "revision": "documents-c3.json",
+          "kind": "document"
+        },
+        {
+          "id": "3e8d096570dbc84d",
+          "date": "2026-12-05",
+          "revision": "3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "f5dea68e6e686e233a4f1b9c3d06c6b6831cb69691268ac7d80c94171c561140",
+          "date": "2026-12-05",
+          "revision": "documents-f5.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "black-sea",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 3,
+      "newer_analyses": 3,
+      "candidates": [
+        {
+          "id": "17febae6e2f161ce0e732db20b56f8475219ed90a7e21fb8c342974b46532263",
+          "date": "2026-12-06",
+          "revision": "documents-17.json",
+          "kind": "document"
+        },
+        {
+          "id": "2460ed76c23ccdf45a1828c320889c876398d049711f5b21b1307294f01b2ef2",
+          "date": "2026-12-06",
+          "revision": "documents-24.json",
+          "kind": "document"
+        },
+        {
+          "id": "3a6596861fc7fab3",
+          "date": "2026-12-05",
+          "revision": "3a6596861fc7fab3-474601df2337fe113d53956e2eda34a7527aaeb45720825e01c4f28e6321323b.json",
+          "kind": "strategic"
+        }
+      ]
+    },
+    {
+      "risk_id": "migration",
+      "assessment_date": "2026-12-03",
+      "linked_analyses": 3,
+      "newer_analyses": 3,
+      "candidates": [
+        {
+          "id": "67b9d1588b35ba00",
+          "date": "2026-12-05",
+          "revision": "67b9d1588b35ba00-47c8c5d3e72681753b2ec21d911004afc1dc8756bc627e06c6c905e2ca830ce0.json",
+          "kind": "strategic"
+        },
+        {
+          "id": "10a9208d5ac6f113984a5cc1b0f99f0255ea5127be50f279964d9cd75c2b84ad",
+          "date": "2026-12-05",
+          "revision": "documents-10.json",
+          "kind": "document"
+        },
+        {
+          "id": "5b409c245816c8681ee558e101d3de422d971ccc5912cc2d47783afa09cd8462",
+          "date": "2026-12-05",
+          "revision": "documents-5b.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-fiscal-economy",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 5,
+      "newer_analyses": 3,
+      "candidates": [
+        {
+          "id": "332e68166e350428a9a47cf8d78a0afd916c36faa954e3aa6b6632ba32cc9559",
+          "date": "2026-12-06",
+          "revision": "documents-33.json",
+          "kind": "document"
+        },
+        {
+          "id": "3f80ea2f10bc2d06fff5d185959be77edf3bf6d928e03f7621986d538ab06c58",
+          "date": "2026-12-06",
+          "revision": "documents-3f.json",
+          "kind": "document"
+        },
+        {
+          "id": "9baa6d5af06ecab8c87dd3cdcde8a72952d4b45979ee000959855c58e732671f",
+          "date": "2026-12-06",
+          "revision": "documents-9b.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-demography",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 1,
+      "newer_analyses": 1,
+      "candidates": [
+        {
+          "id": "1bcaae2cb9f5480da5a2e54386c0d8125a33680b61b156c92830fc5e4a5eaceb",
+          "date": "2026-12-06",
+          "revision": "documents-1b.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-digital",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 3,
+      "newer_analyses": 1,
+      "candidates": [
+        {
+          "id": "259db53b7c7bdadfd60de4da77cca0a0c03ddf8034e4a8aada33b29850ca086a",
+          "date": "2026-12-06",
+          "revision": "documents-25.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-energy",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 4,
+      "newer_analyses": 1,
+      "candidates": [
+        {
+          "id": "7c133e37f97a62a519f5d95fe111028a255b3df2f6a7f7ba8b8d84a68279a9e5",
+          "date": "2026-12-06",
+          "revision": "documents-7c.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-health",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 3,
+      "newer_analyses": 1,
+      "candidates": [
+        {
+          "id": "9f505a4df2d6f6c6b5b45d4442521031e6e4c8fd07358028e3d5846eec22e0d3",
+          "date": "2026-12-06",
+          "revision": "documents-9f.json",
+          "kind": "document"
+        }
+      ]
+    },
+    {
+      "risk_id": "nat-investment",
+      "assessment_date": "2026-12-05",
+      "linked_analyses": 3,
+      "newer_analyses": 1,
+      "candidates": [
+        {
+          "id": "09982d6158c7e0468e0a3e90c356c9e48781570c7d3dbb8d92d8dadbd555766a",
+          "date": "2026-12-06",
+          "revision": "documents-09.json",
+          "kind": "document"
+        }
+      ]
+    }
+  ]
+}
