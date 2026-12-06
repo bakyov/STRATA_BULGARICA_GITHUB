@@ -853,7 +853,17 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             versions=previous.get('versions',{})
             if previous.get('status')=='analysed' and versions and all(current.get(k)==v for k,v in versions.items()):
                 payload['previous_assessment']=previous.get('analysis','')[:6000]
-        obj,model=router(SYN_PROMPT+' Предходната оценка, ако е предоставена, е хипотеза за критична проверка, не самостоятелно доказателство. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. Цитирай само предоставените документи.',payload,1800)
+            related=[]
+            for other,assessment in old.items():
+                if other==group or assessment.get('status')!='analysed':continue
+                refs=assessment.get('versions',{})
+                if len(refs)<2 or not all(current.get(k)==v for k,v in refs.items()):continue
+                related.append((len(refs),other,assessment))
+            related.sort(key=lambda x:(-x[0],x[1]))
+            if related:
+                payload['related_assessments']=[{'group':k,'analysis':a['analysis'][:1800],
+                    'evidence_ids':sorted(a['versions'])} for _,k,a in related[:3]]
+        obj,model=router(SYN_PROMPT+' Предходната и свързаните оценки, ако са предоставени, са хипотези за критична проверка, не самостоятелни доказателства. Синтезирай пресечните зависимости между тях, без да броиш общите източници като независими потвърждения. Установи какво се потвърждава, променя или опровергава; разгледай алтернативни обяснения и ограничения. Цитирай само предоставените документи.',payload,1800)
         try:
             analysis=obj['analysis'];ids=obj['evidence_ids']
             allowed={r['id'] for r in rows}
