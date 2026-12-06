@@ -108,7 +108,10 @@ export function selectScope(index,{entityIds=[],topicIds=[]}={}){
 export function findingPreview(entry){
   if(!valid(entry))return null;
   const previews=array(entry.finding_preview).filter(v=>typeof v==='string'&&v.trim());
-  const fallback=entry.mass_type==='synthesis'?entry.search_text:'';
+  // A strategic text may have a labelled conclusion; use an excerpt, not a new inference.
+  const strategic=typeof entry.search_text==='string'&&!entry.mass_type
+    ? entry.search_text.split(/\n\s*\n/).find(p=>/^(?:Ключов извод|Основен извод|Изводи?|Заключение|Установено|Основни заключения)[.:\s]/i.test(p.trim())) : '';
+  const fallback=entry.mass_type==='synthesis'?entry.search_text:strategic;
   const excerpt=previews[0]||fallback;
   if(typeof excerpt!=='string'||!excerpt.trim())return null;
   const date=typeof entry.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)?entry.date:'';
@@ -116,7 +119,7 @@ export function findingPreview(entry){
   return {id:entry.id,title:entry.title,excerpt:excerpt.slice(0,900),date,timestamp,
     sourceDates:array(entry.source_dates).filter(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)),
     count:Number.isInteger(entry.finding_count)?entry.finding_count:previews.length,
-    kind:entry.mass_type==='synthesis'?'synthesis':'document'};
+    kind:entry.mass_type==='synthesis'?'synthesis':entry.mass_type==='document'?'document':'strategic'};
 }
 export function riskEvidence(index,risk){
   const entries=index.byRisk.get(risk.id)||[];
