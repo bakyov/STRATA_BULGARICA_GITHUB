@@ -103,3 +103,43 @@ export function selectScope(index,{entityIds=[],topicIds=[]}={}){
     .map(r=>r.entry).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||
       Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type))||a.id.localeCompare(b.id));
 }
+
+ // Findings are evidence candidates, never observed triggers or revised probabilities.
+export function findingPreview(entry){
+  if(!valid(entry))return null;
+  const previews=array(entry.finding_preview).filter(v=>typeof v==='string'&&v.trim());
+  // A strategic text may have a labelled conclusion; use an excerpt, not a new inference.
+  const strategic=typeof entry.search_text==='string'&&!entry.mass_type
+    ? entry.search_text.split(/\n\s*\n/).find(p=>/^(?:Ключов извод|Основен извод|Изводи?|Заключение|Установено|Основни заключения)[.:\s]/i.test(p.trim())) : '';
+  const fallback=entry.mass_type==='synthesis'?entry.search_text:strategic;
+  const excerpt=previews[0]||fallback;
+  if(typeof excerpt!=='string'||!excerpt.trim())return null;
+  const date=typeof entry.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)?entry.date:'';
+  const timestamp=typeof entry.analysed_at==='string'&&Number.isFinite(Date.parse(entry.analysed_at))?entry.analysed_at:date;
+  return {id:entry.id,title:entry.title,excerpt:excerpt.slice(0,900),date,timestamp,
+    sourceDates:array(entry.source_dates).filter(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)),
+    count:Number.isInteger(entry.finding_count)?entry.finding_count:previews.length,
+    kind:entry.mass_type==='synthesis'?'synthesis':entry.mass_type==='document'?'document':'strategic'};
+}
+export function riskEvidence(index,risk){
+  const entries=index.byRisk.get(risk.id)||[];
+  const assessmentDate=typeof risk.updated==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(risk.updated)?risk.updated:'';
+  const newer=assessmentDate?entries.filter(e=>typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>assessmentDate):[];
+  return {total:entries.length,newerCount:newer.length,assessmentDate,findings:entries.map(findingPreview).filter(Boolean)
+    .sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))||a.id.localeCompare(b.id))};
+}
+export function recentEvidence(index,riskIds){
+  return selectEntries(index,riskIds).map(findingPreview).filter(Boolean)
+    .sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))||a.id.localeCompare(b.id));
+}
+
+export function reviewQueue(index,risks){
+  return array(risks).map(risk=>{
+    const v=riskEvidence(index,risk);
+    const candidates=v.assessmentDate?(index.byRisk.get(risk.id)||[]).filter(e=>typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>v.assessmentDate):[];
+    return {risk_id:risk.id,assessment_date:v.assessmentDate||null,
+      linked_analyses:v.total,newer_analyses:v.newerCount,
+      candidates:candidates.map(e=>({id:e.id,date:e.date,revision:e.file,
+        kind:e.mass_type||'strategic'}))};
+  }).filter(r=>r.newer_analyses>0).sort((a,b)=>b.newer_analyses-a.newer_analyses||a.risk_id.localeCompare(b.risk_id));
+}

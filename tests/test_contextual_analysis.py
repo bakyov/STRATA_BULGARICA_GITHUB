@@ -1,4 +1,6 @@
 import unittest
+import json
+import tempfile
 import shutil
 import subprocess
 from pathlib import Path
@@ -10,7 +12,7 @@ class ContextualAnalysisTests(unittest.TestCase):
     def test_readonly_context(self):
         script = r"""
 import assert from 'node:assert/strict';
-import {buildIndex, selectEntries, selectScope} from './site/analysis-context.mjs';
+import {buildIndex, selectEntries, selectScope, findingPreview, riskEvidence, recentEvidence, reviewQueue} from './site/analysis-context.mjs';
 const a={id:'a'.repeat(16),availability:'analysis',entity:'BGR',date:'2026-12-05',title:'Присъединяване на Северна Македония',search_text:'Конституционни изменения'};
 const b={id:'b'.repeat(64),availability:'analysis',entity:'MKD',entities:['MKD'],mass_type:'document',topics:['regional'],title:'Разширяване на ЕС и Северна Македония',date:'2026-12-06'};
 const c={id:'c'.repeat(64),availability:'analysis',entity:'GRC',entities:['GRC'],mass_type:'document',topics:['regional'],title:'Регионални търговски отношения',date:'2026-12-06'};
@@ -32,6 +34,19 @@ assert.deepEqual(selectScope(index,{entityIds:['BGR'],topicIds:['energy']}).map(
 assert.deepEqual(selectScope(index,{topicIds:['regional']}).map(x=>x.id),[b.id,e.id,a.id]);
 assert.deepEqual(selectScope(index,{entityIds:['USA']}),[]);
 assert.deepEqual(selectScope(index,{}),[]);
+const newDoc={...b,finding_preview:['Извлечена находка'],source_dates:['2026-11-25','invalid'],finding_count:4,analysed_at:'2026-12-06T09:00:00Z'};
+const risk={...risks[2],updated:'2026-12-05',warning:{level:3},indicators:[{status:'unknown'}]};
+const original=JSON.stringify(risk);
+const live=buildIndex([a,newDoc,d,newDoc],topics,[risk]);
+assert.equal(findingPreview(d),null);
+assert.equal(findingPreview(newDoc).excerpt,'Извлечена находка');
+assert.deepEqual(findingPreview(newDoc).sourceDates,['2026-11-25']);
+assert.equal(riskEvidence(live,risk).newerCount,1);
+assert.equal(riskEvidence(live,risk).total,2);
+assert.equal(recentEvidence(live,[risk.id,risk.id]).length,1);
+assert.equal(reviewQueue(live,[risk])[0].candidates[0].id,b.id);
+assert.equal(reviewQueue(live,[{...risk,updated:'2026-12-06'}]).length,0);
+assert.equal(JSON.stringify(risk),original);
 assert.equal(JSON.stringify([entries,topics,risks]),before);
 assert.equal(buildIndex([],topics,risks).metrics.links,0);
 assert.equal(buildIndex([d],topics,risks).metrics.links,0);
@@ -40,3 +55,26 @@ assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
 """
         run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+
+    def test_persisted_review_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            risk={'id':'north-macedonia','kind':'event','updated':'2026-12-05','score':12}
+            entry={'id':'a'*64,'availability':'analysis','entity':'MKD','title':'Присъединяване на Северна Македония','date':'2026-12-06','file':'documents-aa.json','mass_type':'document','topics':[]}
+            files={'site/data/observatory.json':{'analysis':{'risk_register':[risk]}},
+                   'site/strategic-topics.json':{'topics':[]},
+                   'site/data/analyses/index.json':{'schema':'strata.analyses/1','entries':[]},
+                   'site/data/mass/index.json':{'schema':'strata.mass/1','entries':[entry,entry],'generated':'2026-12-06'}}
+            for name,value in files.items():
+                p=root/name
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_text(json.dumps(value),encoding='utf-8')
+            before=(root/'site/data/observatory.json').read_bytes()
+            run=subprocess.run(['node',str(ROOT/'engine/contextual_review.mjs'),str(root)],capture_output=True,text=True)
+            self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+            q=json.loads((root/'github-state/context-review.json').read_text())
+            self.assertEqual(q['review_count'],1)
+            self.assertEqual(q['reviews'][0]['candidates'][0]['id'],entry['id'])
+            self.assertEqual(q['reviews'][0]['newer_analyses'],1)
+            self.assertEqual(q['metrics']['duplicates'],1)
+            self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)

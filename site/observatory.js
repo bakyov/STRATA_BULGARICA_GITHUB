@@ -184,7 +184,7 @@ function forecastDetail(m){
 function scenarioProbability(sc){return sc.likelihood==null?'Условен сценарий · неоценена вероятност':(lterm(sc.likelihood)+' · '+lrange(sc.likelihood));}
 
 function scopeRisk(m) {
- return '<article class="scope-risk"><div class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</div><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3><p class="assessment-question">'+E(m.question)+'</p><dl class="assessment-grid scope-assessment"><div><dt>Вероятност за посоченото развитие</dt><dd>'+E(lrange(m.likelihood)||lterm(m.likelihood)||'Неоценена')+'</dd></div><div><dt>Въздействие върху България</dt><dd>'+E(m.impact_term||'Не е посочено')+'</dd></div></dl>'+(m.kind==='national'?'<p class="scope-meta">'+E(m.assessment_status==='expert_provisional'?'Предварителна експертна оценка':'Вероятност: изисква данни')+' · '+E(m.assessment_basis)+'</p>':'')+'<p class="scope-meaning"><strong>Ключов извод</strong> '+E(m.judgment||'')+'</p><p class="scope-meaning"><strong>Значение за България</strong> '+E(m.implications||'')+'</p>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';
+ return '<article class="scope-risk" data-risk-id="'+E(m.id)+'"><div class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</div><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3><p class="assessment-question">'+E(m.question)+'</p><dl class="assessment-grid scope-assessment"><div><dt>Вероятност за посоченото развитие</dt><dd>'+E(lrange(m.likelihood)||lterm(m.likelihood)||'Неоценена')+'</dd></div><div><dt>Въздействие върху България</dt><dd>'+E(m.impact_term||'Не е посочено')+'</dd></div></dl>'+(m.kind==='national'?'<p class="scope-meta">'+E(m.assessment_status==='expert_provisional'?'Предварителна експертна оценка':'Вероятност: изисква данни')+' · '+E(m.assessment_basis)+'</p>':'')+'<p class="scope-meaning"><strong>Ключов извод</strong> '+E(m.judgment||'')+'</p><p class="scope-meaning"><strong>Значение за България</strong> '+E(m.implications||'')+'</p>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';
 }
 function scopeTools() {
  return '<div class="scope-tool-list">'+[
@@ -287,7 +287,7 @@ function visualOverview(kind,rows){
  return '<div class="viz-overview instrument-grid">'+panel('Съпоставка на аналитичните оценки',sp)+panel('Посоки на развитие',dir)+'</div>'+externalSection(rows,'briefs');
 }
 function probabilityScale(m){const n=m.likelihood;return '<div class="viz-scale '+(n==null?'unrated':'')+'" aria-label="'+E(n==null?'Вероятност не е оценена':lterm(n))+'"><span>Вероятност</span><div>'+[1,2,3,4,5,6,7].map(i=>'<i class="'+(n!=null&&i<=n?'filled':'')+'"></i>').join('')+'</div><strong>'+E(n==null?'Неоценена':lterm(n)+' · '+lrange(n))+'</strong></div><div class="viz-scale impact"><span>Въздействие</span><div>'+[1,2,3,4,5].map(i=>'<i class="'+(m.impact!=null&&i<=m.impact?'filled':'')+'"></i>').join('')+'</div><strong>'+E(m.impact_term||'Неоценено')+'</strong></div>'+(m.assessment_status==='expert_provisional'?'<small class="viz-note">Предварителна експертна оценка</small>':'');}
-function compactRisk(m){return '<article class="viz-risk-row"><div><span class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</span><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3>'+probabilityScale(m)+'</div><details><summary>Аналитичен извод и последици</summary><p>'+E(m.question)+'</p><p>'+E(m.judgment)+'</p><p>'+E(m.implications)+'</p></details>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';}
+function compactRisk(m){return '<article class="viz-risk-row" data-risk-id="'+E(m.id)+'"><div><span class="scope-meta">'+E(m.area)+' · '+E(m.horizon)+'</span><h3><button data-mon="'+E(m.id)+'">'+E(m.title)+'</button></h3>'+probabilityScale(m)+'</div><details><summary>Аналитичен извод и последици</summary><p>'+E(m.question)+'</p><p>'+E(m.judgment)+'</p><p>'+E(m.implications)+'</p></details>'+link('data-mon="'+E(m.id)+'"','Пълна оценка →')+'</article>';}
 
 function miniMatrix(rows,focus=P.get('focus')||''){
  const valid=rows.filter(m=>Number.isInteger(m.band)&&Number.isInteger(m.impact)),pending=rows.length-valid.length;
@@ -381,12 +381,12 @@ function overview(){
   const events=ar(A().timeline).filter(t=>ids.has(t.monitor)&&t.text&&/^https:\/\//.test(t.source?.url||'')&&dayDistance(today,t.date)>=0&&dayDistance(today,t.date)<=30).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
   const signals=events.length?'<div class="premium-signals">'+events.map(t=>'<article><time>'+fmt(t.date)+'</time><p>'+E(t.text)+'</p>'+ext(t.source.url,t.source.title||'Източник')+'</article>').join('')+'</div>':'';
   const findings=all.filter(m=>recent(m)&&m.judgment&&PCT_BANDS[m.likelihood]).sort((a,b)=>(b.score||0)-(a.score||0)||(warnLevel(b)??0)-(warnLevel(a)??0)||String(b.updated).localeCompare(String(a.updated))||a.id.localeCompare(b.id)).slice(0,3);
-  const featured=findings.map(m=>'<article class="home-finding"><span class="scope-meta">'+E(m.area)+' · '+fmt(m.updated)+'</span><h3>'+E(m.title)+'</h3><p class="home-judgment">'+E(m.judgment)+'</p>'+link('data-mon="'+E(m.id)+'"','Пълен анализ →')+'</article>').join('');
+  const featured=findings.map(m=>'<article class="home-finding" data-risk-id="'+E(m.id)+'"><span class="scope-meta">'+E(m.area)+' · '+fmt(m.updated)+'</span><h3>'+E(m.title)+'</h3><p class="home-judgment">'+E(m.judgment)+'</p>'+link('data-mon="'+E(m.id)+'"','Пълен анализ →')+'</article>').join('');
   const panel=(name,body,foot='')=>body?vizPanel(name,body,foot):'';
   const grid=(...items)=>items.filter(Boolean).length?'<div class="premium-grid">'+items.filter(Boolean).join('')+'</div>':'';
   return '<div class="premium-home"><section class="premium-heading"><div><span class="premium-eyebrow">Международни отношения · Стратегически анализ</span><h1>Международната среда</h1><p>Ключови аналитични изводи, рискове и прогнози от българска перспектива.</p></div></section>'+
   '<div class="premium-hero">'+panel('Водещи аналитични изводи',featured,frontLink('briefs','Международни анализи'))+panel('Международни рискове · Ниво на предупреждение',warn.length?gauge(warn):rated.length?gauge(rated)+'<p class="instrument-note">Последни налични оценки; не непременно актуални.</p>':'',frontLink('intel','Ранно предупреждение'))+'</div>'+
-  grid(panel('Прогнози',forecast||spectrum(current,3),frontLink('horizon','Прогностичен хоризонт')),panel('Ключови международни рискове',risk,frontLink('risk','Оценки на риска')),panel('Водещи развития',selected.length?'<div class="front-development-list">'+selected.map(currentDevelopment).join('')+'</div>':'',frontLink('briefs','Анализи')))+premiumCorpus()+
+  '<div id="home-analytical-findings"></div>'+grid(panel('Прогнози',forecast||spectrum(current,3),frontLink('horizon','Прогностичен хоризонт')),panel('Ключови международни рискове',risk,frontLink('risk','Оценки на риска')),panel('Водещи развития',selected.length?'<div class="front-development-list">'+selected.map(currentDevelopment).join('')+'</div>':'',frontLink('briefs','Анализи')))+premiumCorpus()+
   grid(panel('Динамика на международните рискове',trend,frontLink('risk','Оценки на риска')),panel('Последни международни сигнали',signals,visualLink('developments','Последни развития')),panel('Стратегически календар',due,frontLink('horizon','Събития и срокове')))+
   grid(panel('Международна среда','<div class="instrument-map">'+dashboardMap()+'</div><div class="instrument-map-links">'+visualLink('zones','Държави и региони')+visualLink('treaties','Международно право')+visualLink('topics','Теми и въпроси')+'</div>'))+'</div>';
 }
@@ -966,6 +966,48 @@ function contextualDashboard(){
 /* Optional analytical context: existing assessments and navigation stay authoritative.
    A failed import or missing index must never prevent the original page from rendering. */
 let contextualAnalysis=null,contextualIndex=null;
+function findingHtml(f){
+  const kind=f.kind==='synthesis'?'Сравнителен анализ':f.kind==='strategic'?'Стратегически анализ':'Документална находка';
+  const date=f.date?' · анализ от '+fmt(f.date):'';
+  const sourceDates=f.sourceDates.length?' · дата на източник: '+fmt(f.sourceDates.slice().sort().at(-1)):'';
+  return '<div class="scope-evidence-row strata-finding"><small>'+E(kind+date+sourceDates)+'</small><p>'+E(f.excerpt)+'</p>'+arrowLink('analyses.html?id='+encodeURIComponent(f.id),f.title)+'</div>';
+}
+function appendFindingCards(){
+  if(LAB||!contextualAnalysis||!contextualIndex)return;
+  try {
+  document.querySelectorAll('[data-context-findings]').forEach(n=>n.remove());
+  const make=(host,html)=>{if(!host||!html)return;const node=document.createElement('div');node.dataset.contextFindings='1';node.innerHTML=html;host.append(node);};
+  if(page==='overview'){
+    const ids=frontRisks().filter(m=>m.id!=='fiscal').map(m=>m.id);
+    const findings=contextualAnalysis.recentEvidence(contextualIndex,ids);
+    if(findings.length){
+      make($('home-analytical-findings'),'<section class="panel"><div class="scope-section-heading"><div><h2>Последни аналитични находки</h2><p>Нови аналитични разработки по международните рискове; датата на анализа не е дата на събитието.</p></div></div>'+
+        findings.slice(0,3).map(findingHtml).join('')+arrowLink('analyses.html?risks='+encodeURIComponent(ids.join(',')),'Всички свързани анализи')+'</section>');
+    }
+  }
+  if(page==='monitor'||page==='intel'){
+    const sorted=page==='intel'?analyticalSelection().slice().sort((a,b)=>(warnLevel(b)??-1)-(warnLevel(a)??-1)||(b.score||0)-(a.score||0)):[];
+    const m=page==='monitor'?mon(monId):(sorted.find(x=>x.id===warnSel)||sorted[0]);
+    if(m){
+      const v=contextualAnalysis.riskEvidence(contextualIndex,m);
+      if(v.total)make(page==='monitor'?$('detail-assessment'):$('indEditor'),
+        '<div class="scope-module-note"><strong>Нова аналитична основа</strong><p>'+E(v.assessmentDate?'Оценка от '+fmt(v.assessmentDate)+' · '+v.newerCount+' свързани анализа от по-късна дата.':'Дата на оценката не е установена.')+' Свързаните находки са основание за преглед, не автоматично установени индикатори.</p>'+
+        v.findings.slice(0,3).map(findingHtml).join('')+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Пълна аналитична основа')+'</div>');
+    }
+  }
+  for(const card of document.querySelectorAll('article[data-risk-id],section.scope-scenario-case[data-risk-id]')){
+    const m=mon(card.dataset.riskId);if(!m)continue;
+    const v=contextualAnalysis.riskEvidence(contextualIndex,m);if(!v.total)continue;
+    make(card,'<div class="scope-links"><small class="scope-meta">'+E(v.newerCount?v.newerCount+' анализа след оценката':v.total+' свързани анализа')+'</small>'+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Аналитична основа')+'</div>');
+  }
+  for(const button of document.querySelectorAll('button.scope-warning-choice[data-wsel]')){
+    const m=mon(button.dataset.wsel);if(!m)continue;
+    const v=contextualAnalysis.riskEvidence(contextualIndex,m);
+    if(v.newerCount){const note=document.createElement('small');note.dataset.contextFindings='1';note.textContent=v.newerCount+' анализа след оценката';button.children[1]?.append(note);}
+  }
+  }catch(err){console.warn('STRATA finding presentation unavailable',err);}
+}
+
 function appendAnalyticalContext(){
   if(LAB||!contextualAnalysis||!contextualIndex)return;
   try {
@@ -1016,6 +1058,7 @@ function appendAnalyticalContext(){
       const line=make('div','',list);line.className='scope-evidence-row';
       const a=make('a',entry.title,line);a.className='context-link';a.href='analyses.html?id='+encodeURIComponent(entry.id);
       make('small',fmt(entry.date)+' · '+(entry.mass_type==='document'?'Документален анализ':entry.mass_type==='synthesis'?'Сравнителен анализ':'Стратегически анализ'),line);
+      const finding=contextualAnalysis.findingPreview(entry);if(finding)make('p',finding.excerpt,line);
     }
     const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=scopeSelection?'analyses.html?'+new URLSearchParams(scopeSelection.entityIds?{contextEntities:scopeSelection.entityIds.join(',')}:{contextTopics:scopeSelection.topicIds.join(',')}).toString():'analyses.html?risks='+encodeURIComponent(ids.join(','));
     const fallback=page==='topic'?$('topic-analysis-fallback'):null;
@@ -1031,6 +1074,7 @@ async function loadAnalyticalContext(){
     contextualIndex=mod.buildIndex(analysisEntries(),ar(scopeCfg().topics),mons());
     contextualAnalysis=mod;
     appendAnalyticalContext();
+    appendFindingCards();
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
 
@@ -1046,6 +1090,7 @@ function render() {
   document.body.classList.remove('approved-home-active');
   $('main').innerHTML = back + subnav + view() + contextualDashboard();
   appendAnalyticalContext();
+  appendFindingCards();
   if(page==='zones'&&P.get('country'))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
   document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
@@ -1100,6 +1145,29 @@ function wire() {
     const ds = ar(TL().decisions), d = ds.find(x => x.id === decId) || ds[0]; if (d) $('decResult').innerHTML = decisionResult(d); });
 }
 
+// The site is static; refresh after a new verified Pages publication without reloading the page.
+const snapshotInputs=[['external_indicators','external-indicators.json'],['thematic_assessments','thematic-assessments.json'],['public_scope','observation-zones.json'],['world_coverage','data/coverage.json'],['catalogue_index','data/catalogue/index.json'],['analysis_index','data/analyses/index.json'],['mass_index','data/mass/index.json'],['strategic_topics','strategic-topics.json']];
+let publishedRevision=null,refreshBusy=false;
+const getFresh=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json();};
+async function refreshPublishedAnalyses(){
+  if(LAB||$('observatoryData')||refreshBusy||document.visibilityState==='hidden')return;
+  refreshBusy=true;
+  try{
+    const before=await getFresh('revision.json');
+    if(typeof before.revision!=='string'||before.revision===publishedRevision)return;
+    const [snapshot,...extras]=await Promise.all([getFresh('data/observatory.json'),...snapshotInputs.map(([,path])=>getFresh(path))]);
+    const after=await getFresh('revision.json');
+    if(before.revision!==after.revision)return;
+    const next={...snapshot,...Object.fromEntries(snapshotInputs.map(([key],i)=>[key,extras[i]]))};
+    if(next.analysis_index?.schema!=='strata.analyses/1'||next.mass_index?.schema!=='strata.mass/1'||next.strategic_topics?.schema!=='strata.strategic-topics/1'||!Array.isArray(next.analysis?.risk_register||next.analysis?.monitors))return;
+    const mod=contextualAnalysis||await import('./analysis-context.mjs');
+    const risks=next.analysis.risk_register?.length?next.analysis.risk_register:next.analysis.monitors;
+    const index=mod.buildIndex([...next.analysis_index.entries,...next.mass_index.entries],next.strategic_topics.topics,risks);
+    const y=window.scrollY;
+    D=next;contextualAnalysis=mod;contextualIndex=index;publishedRevision=after.revision;render();window.scrollTo(0,y);
+  }catch(err){/* A publication in progress or offline browser leaves the previous complete view intact. */}
+  finally{refreshBusy=false;}
+}
 async function init() {
   try {
     const emb = $('observatoryData');
@@ -1121,6 +1189,10 @@ async function init() {
     if(route==='entity')ent=P.get('id')||'BGR';
     if (LAB) wsLoad(); wire(); render();
     void loadAnalyticalContext();
+    if(!LAB&&!$('observatoryData')){
+      setInterval(refreshPublishedAnalyses,60000);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void refreshPublishedAnalyses();});
+    }
     if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({block:'start'});}
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
 }

@@ -188,7 +188,7 @@ jobs:
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
               if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
               // The contextual layer must show the exact same candidate set as the library filter.
-              const {buildIndex,selectEntries}=await import('./site/analysis-context.mjs');
+              const {buildIndex,selectEntries,riskEvidence}=await import('./site/analysis-context.mjs');
               const cfg=JSON.parse(fs.readFileSync('site/strategic-topics.json','utf8'));
               const obs=JSON.parse(fs.readFileSync('site/data/observatory.json','utf8'));
               const risks=obs.analysis.risk_register||obs.analysis.monitors||[];
@@ -198,6 +198,13 @@ jobs:
               const expected=selectEntries(context,[risk.id]);
               await page.goto('http://127.0.0.1:8765/?view=monitor&id='+risk.id,{waitUntil:'networkidle'});
               await page.locator('#analysis-context-panel').waitFor();
+              const evidence=riskEvidence(context,risk);
+              const attached=page.locator('#detail-assessment [data-context-findings]');
+              await attached.waitFor();
+              assert.ok((await attached.innerText()).includes('Нова аналитична основа'));
+              assert.equal(await attached.locator('.strata-finding').count(),Math.min(3,evidence.findings.length));
+              assert.ok(await attached.locator('a[href*="risks="]').count());
+              assert.equal(await page.locator('#detail-assessment .viz-scale').count(),2,'Probability and impact remain intact');
               assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').count(),Math.min(6,expected.length));
               assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').first().getAttribute('href'),'analyses.html?id='+expected[0].id);
               await page.locator('#analysis-context-panel a[href*="risks="]').click();

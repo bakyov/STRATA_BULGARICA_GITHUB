@@ -99,6 +99,9 @@ jobs:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: python engine/mass_intelligence.py
+      - name: Build analytical review queue
+        if: steps.mode.outputs.publish == 'true'
+        run: node engine/contextual_review.mjs
       - name: Validate application before publication
         if: steps.mode.outputs.publish == 'true'
         run: |
@@ -112,7 +115,7 @@ jobs:
         run: |
           git config user.name 'STRATA Engine'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add github-state/strata.sqlite site/data engine/state.json
+          git add github-state/strata.sqlite github-state/context-review.json site/data engine/state.json
           if [ -d github-state/mass ]; then git add github-state/mass; fi
           if [ -f engine/treaty_online.json ]; then git add engine/treaty_online.json; fi
           if ! git diff --cached --quiet; then
@@ -141,7 +144,7 @@ jobs:
           import hashlib,json,subprocess,re
           from pathlib import Path
           site=Path("site")
-          names=["index.html","observatory.js","observatory.css","approved-home.png","analyses.html","analyses.js","catalogue.html","catalogue.js","data/analyses/index.json","data/mass/index.json","data/catalogue/index.json"]
+          names=["index.html","observatory.js","observatory.css","approved-home.png","analyses.html","analyses.js","catalogue.html","catalogue.js","data/analyses/index.json","data/mass/index.json","data/catalogue/index.json","data/observatory.json","strategic-topics.json","analysis-context.mjs"]
           html=(site/"index.html").read_text()
           assets={}
           for name in names:
