@@ -91,6 +91,14 @@ jobs:
               assert.equal(await page.locator('a[href*="layout=legacy"]').count(),0);
               assert.equal(await page.locator('.sf-control-grid>.sf-card:visible').count(),3,'Three prominent analytical instruments');
               assert.equal(await page.locator('.sf-matrix-cell').count(),25,'Live 5x5 risk matrix');
+              const mini=page.locator('.sf-matrix-cell.has-risk').first();
+              if(await mini.count()){
+                const href=await mini.getAttribute('href'),n=Number(await mini.innerText());
+                await page.goto('http://127.0.0.1:8765/'+href,{waitUntil:'networkidle'});
+                assert.ok((await page.locator('.scope-filter').innerText()).includes(n+' риска'),'Mini matrix and detail contain same count');
+                await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+                await page.locator('.sf-control-grid').waitFor();
+              }
               assert.equal(await page.locator('.sf-story-art:visible').count(),0,'No editorial imagery on homepage');
               assert.ok(await page.evaluate(()=>document.querySelector('.sf-control').getBoundingClientRect().bottom<=document.querySelector('.sf-architecture').getBoundingClientRect().top),'Instruments precede thematic navigation');
               assert.ok(await page.locator('.sf-forecast-body:visible').count(),'Probability instrument visible on desktop and phone');
