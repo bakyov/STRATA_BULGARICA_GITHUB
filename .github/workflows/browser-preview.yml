@@ -65,6 +65,14 @@ jobs:
               assert.ok(await page.locator('.sf-map-svg a[href*="country=BGR"]').count());
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New home horizontal overflow');
               assert.equal(await page.locator('.sf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),viewport.width===390?1:2);
+              const footerLayout=await page.evaluate(()=>{
+                const nav=document.querySelector('.sf-bottom').getBoundingClientRect();
+                const foot=document.querySelector('body>footer').getBoundingClientRect();
+                const credit=document.querySelector('body>footer span').getBoundingClientRect();
+                return {gap:foot.top-nav.bottom,creditGap:credit.top-nav.bottom};
+              });
+              assert.ok(Math.abs(footerLayout.gap)<=2,'Analytical links must meet the footer without blank space');
+              assert.ok(footerLayout.creditGap>=0&&footerLayout.creditGap<=16,'Author credit must sit immediately below analytical links');
               await page.screenshot({path:'preview/strategic-home-'+viewport.width+'.png',fullPage:true});
               await page.screenshot({path:'preview/strategic-first-screen-'+viewport.width+'.png'});
               await page.locator('#nav .sf-menu summary').click();
