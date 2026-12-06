@@ -1115,14 +1115,16 @@ def main(root=ROOT):
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
-        if synthesis_queue(previous,syn,topics) and workers>1 and due:
-            synthesis_workers=max(1,workers//2)
+        pending_groups=synthesis_queue(previous,syn,topics)
+        if pending_groups and workers>1 and due:
+            # Allocate by outstanding work; preserve a live lane for each workload.
+            synthesis_workers=max(1,min(workers-1,round(workers*len(pending_groups)/(len(pending_groups)+len(due)))))
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='mass-lanes') as lanes:
                 synthesis_task=lanes.submit(syntheses,previous,synthesis_workers)
                 document_task=lanes.submit(documents,workers-synthesis_workers)
                 synthesis_task.result()
                 document_task.result()
-        elif synthesis_queue(previous,syn,topics):
+        elif pending_groups:
             if due:
                 router.deadline=start+budget*0.4
                 if groq:groq.deadline=router.deadline
