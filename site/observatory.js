@@ -717,7 +717,7 @@ function wsImport(file) {
 function intelClick(d) {
   const y = window.scrollY, keep = () => { render(); window.scrollTo(0, y); };
   if (d.intel) { intelTab = d.intel; wsMsg = ''; render(); }
-  else if (d.wsel) { warnSel = d.wsel; render(); if(window.innerWidth<900)$('indEditor')?.scrollIntoView({block: 'start'}); }
+  else if (d.wsel) { warnSel = d.wsel; if(publicNavigation()&&page==='intel'){P.set('selection',warnSel);savePublicRoute('replaceState');}render(); if(window.innerWidth<900)$('indEditor')?.scrollIntoView({block: 'start'}); }
   else if (d.print) printDoc(d.print === 'bulletin' ? bulletinHTML() : productHTML(mon(d.print)));
   else if (d.wsexport) wsExport();
   else if (d.indreset) { Object.keys(WS.indicators).filter(k => k.startsWith(d.indreset + ':')).forEach(k => delete WS.indicators[k]); wsSave(); keep(); }
@@ -1193,19 +1193,46 @@ function render() {
   if(page==='zones'&&P.get('country')&&!countryKey(P.get('country')))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
   document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
+const publicNavigation=()=>!LAB&&!$('observatoryData');
+const publicRoutes=new Set(['overview','risk','intel','decide','treaties','briefs','brief','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon','topics','topic','zones','monitor','entity']);
+function readPublicRoute(){
+ const route=P.get('view');
+ page=publicRoutes.has(route)?route:'overview';
+ if(page==='monitor')monId=P.get('id');
+ if(page==='entity')ent=P.get('id')||'BGR';
+ if(page==='brief')briefId=P.get('id');
+ if(page==='intel')warnSel=P.get('selection')||P.get('risk')||null;
+ if(page==='documents'){docEnt=P.get('entity')||'ALL';docQ=P.get('q')||'';}
+}
+function savePublicRoute(mode='pushState'){
+ if(!publicNavigation())return;
+ const query=P.toString(),url=location.pathname+(query?'?'+query:'');
+ if(mode==='pushState'&&location.pathname+location.search===url)return;
+ window.history[mode]({strataDepth:history.length},'',url);
+}
 function go(p, opts = {}) {
-  history.push({page, ent, briefId, monId, params:P.toString()});
+  const prior={page,ent,briefId,monId,params:P.toString()};
   P=new URLSearchParams();
   if (p.startsWith('entity:')) { ent = p.slice(7); p = 'entity'; }
   if (opts.ent) ent = opts.ent; if (opts.brief) briefId = opts.brief; if (opts.mon) monId = opts.mon;
-  page = p; closeDrawer(); $('results').hidden = true; render(); window.scrollTo({top: 0, behavior: 'instant'});
+  page = p;
+  if(publicNavigation()){
+    if(p!=='overview')P.set('view',p);
+    if(p==='entity')P.set('id',ent);
+    if(p==='monitor'&&monId)P.set('id',monId);
+    if(p==='brief'&&briefId)P.set('id',briefId);
+    if(p==='intel'&&opts.selection)P.set('selection',opts.selection);
+    if(p==='documents'&&opts.entity)P.set('entity',opts.entity);
+    if(prior.params!==P.toString()){history.push(prior);savePublicRoute();}
+  }else history.push(prior);
+  closeDrawer(); $('results').hidden = true; render(); window.scrollTo({top: 0, behavior: 'instant'});
 }
 
 function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('search').focus(); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo}); if (d.searchFocus) $('search').focus(); }
     else if ((LAB || d.wsel || d.print) && intelClick(d)) {}
     else if(d.topic){location.href=hrefTopic(d.topic);}
     else if(d.country){location.href='index.html?view=zones&country='+encodeURIComponent(d.country);}
@@ -1222,13 +1249,14 @@ function wire() {
     else if (d.cell) { const [i, k] = d.cell.split('|'); cellDrawer(i, k); }
     else if (d.inst) { $('results').hidden = true; instDrawer(d.inst); }
     else if (d.doc) { const x = docs().find(z => z.id === d.doc); $('results').hidden = true; if (x) drawer(x.title, docCard(x)); }
-    else if (d.docsFor) { docEnt = d.docsFor; docQ = ''; go('documents'); }
+    else if (d.docsFor) { docEnt = d.docsFor; docQ = ''; go('documents',{entity:d.docsFor}); }
     else if (d.export) exportBrief(d.export);
-    else if (d.back) { const p = history.pop(); if (p) { ({page, ent, briefId, monId} = p); P=new URLSearchParams(p.params||''); } render(); window.scrollTo(0, 0); }
+    else if (d.back) { if(publicNavigation()){window.history.back();return;}const p = history.pop(); if (p) { ({page, ent, briefId, monId} = p); P=new URLSearchParams(p.params||''); } render(); window.scrollTo(0, 0); }
     else if (b.id === 'close') closeDrawer();
     else if (b.id === 'brand') go('overview');
     else if (b.id === 'info' || b.id === 'method') go('about');
   });
+  if(publicNavigation())window.addEventListener('popstate',e=>{P=new URLSearchParams(location.search);history.length=Number.isInteger(e.state?.strataDepth)?e.state.strataDepth:0;readPublicRoute();closeDrawer();$('results').hidden=true;render();window.scrollTo(0,0);});
   $('shade').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('results').hidden = true; } });
   $('search').addEventListener('input', searchResults);
@@ -1283,10 +1311,8 @@ async function init() {
  const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
     const route = new URLSearchParams(location.search).get('view');
-    if (['overview','risk','intel','decide','treaties','briefs','brief','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon','topics','topic','zones','monitor','entity'].includes(route)) page=route;
-    if(route==='brief')briefId=P.get('id');
-    if(route==='monitor')monId=P.get('id');
-    if(route==='entity')ent=P.get('id')||'BGR';
+    readPublicRoute();
+    if(publicNavigation()){history.length=Number.isInteger(window.history.state?.strataDepth)?window.history.state.strataDepth:0;window.history.replaceState({strataDepth:history.length},'',location.href);}
     if (LAB) wsLoad(); wire(); render();
     void loadAnalyticalContext();
     if(!LAB&&!$('observatoryData')){

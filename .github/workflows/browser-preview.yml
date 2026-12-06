@@ -83,6 +83,12 @@ jobs:
               assert.ok(await page.locator('#nav .sf-menu [data-go="decide"]').isVisible());
               await page.locator('#nav .sf-menu [data-go="decide"]').click();
               await page.locator('main h1').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'decide','Button navigation keeps shareable route');
+              await page.goBack();
+              await page.locator('.strategic-front').waitFor();
+              await page.goForward();
+              await page.locator('main h1').waitFor();
+              assert.equal(new URL(page.url()).searchParams.get('view'),'decide','Browser history restores route');
               await page.locator('#brand').click();
               await page.locator('.strategic-front').waitFor();
               await page.goto('http://127.0.0.1:8765/?layout=legacy',{waitUntil:'networkidle'});
@@ -203,6 +209,9 @@ jobs:
               assert.equal(filters.get('group'),'world');
               assert.equal(filters.get('focus'),'external-current');
               assert.equal(await page.locator('#nav a[href="participation.html"]').count(),1);
+              const homepageLinks=await page.evaluate(()=>[...document.querySelectorAll('#nav a[href]')].map(a=>a.getAttribute('href')));
+              for(const href of homepageLinks.filter(x=>x.endsWith('.html'))){const res=await page.request.get('http://127.0.0.1:8765/'+href);assert.ok(res.ok(),'Reachable navigation target: '+href);}
+
 
               await page.goto('http://127.0.0.1:8765/?view=intel&lab=1',{waitUntil:'networkidle'});
               await page.locator('main h1').waitFor();
