@@ -29,7 +29,7 @@ assert.deepEqual(index.metrics,{eligible:4,excluded:2,duplicates:1,linked:3,link
 assert.equal(selectEntries(index,['nat-regional','nat-energy','north-macedonia']).length,3);
 assert.deepEqual(selectScope(index,{entityIds:['BGR','MKD','BGR']}).map(x=>x.id),[b.id,e.id,a.id]);
 assert.deepEqual(selectScope(index,{entityIds:['BGR'],topicIds:['energy']}).map(x=>x.id),[e.id]);
-assert.deepEqual(selectScope(index,{topicIds:['regional']}).map(x=>x.id),[b.id,a.id]);
+assert.deepEqual(selectScope(index,{topicIds:['regional']}).map(x=>x.id),[b.id,e.id,a.id]);
 assert.deepEqual(selectScope(index,{entityIds:['USA']}),[]);
 assert.deepEqual(selectScope(index,{}),[]);
 assert.equal(JSON.stringify([entries,topics,risks]),before);
