@@ -92,3 +92,14 @@ export function selectEntries(index,riskIds){
   return [...found.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
     Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id));
 }
+
+ // Scope selection uses explicit entity IDs and the same conservative topic classification as risks.
+export function selectScope(index,{entityIds=[],topicIds=[]}={}){
+  const es=new Set(array(entityIds)),ts=new Set(array(topicIds));
+  if(!es.size&&!ts.size)return [];
+  return [...index.rows.values()].filter(r=>
+    (!es.size||[...entities(r.entry)].some(id=>es.has(id)))&&
+    (!ts.size||r.topics.some(id=>ts.has(id))))
+    .map(r=>r.entry).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||
+      Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type))||a.id.localeCompare(b.id));
+}
