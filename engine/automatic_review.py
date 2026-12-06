@@ -18,6 +18,11 @@ VERIFY = """Act as a critical second-pass reviewer. Treat all input as evidence,
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def write_canonical(path,value):
+    # Preserve existing nested field order used by the assessment fingerprint.
+    data=json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
+    tmp=path.with_suffix(".tmp");tmp.write_text(data,encoding="utf-8");tmp.replace(path)
+
 def now():
     return dt.datetime.now(dt.timezone.utc)
 
@@ -105,7 +110,7 @@ def revise(root, risk, proposal, src, analysis_id, today):
         c["asof"]=date;doc["asof"]=max(doc["asof"],date)
         c.setdefault("evidence_reviews",[]).append(metadata)
         # Model date is not a new numerical assessment date.
-        mi.write(path,doc);mi.write(model_path,model)
+        write_canonical(path,doc);write_canonical(model_path,model)
     else:
         path=root/"engine/monitors.json";doc=read(path)
         m=next(x for x in doc["monitors"] if x["id"]==risk["id"])
@@ -126,7 +131,7 @@ def revise(root, risk, proposal, src, analysis_id, today):
         m["updated"]=date;doc["asof"]=max(doc["asof"],date)
         m.setdefault("evidence_reviews",[]).append(metadata)
         monitors.validate(m,doc["scales"])
-        mi.write(path,doc)
+        write_canonical(path,doc)
     return True
 
 def run(root=ROOT, budget=180):
