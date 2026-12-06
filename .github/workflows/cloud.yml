@@ -133,6 +133,9 @@ jobs:
           python engine/automatic_review.py
           python engine/observatory.py
           node engine/contextual_review.mjs
+      - name: Refresh international project metadata (weekly, no AI)
+        if: steps.mode.outputs.publish == 'true'
+        run: python engine/participation.py
       - name: Validate application before publication
         if: steps.mode.outputs.publish == 'true'
         run: |
@@ -175,7 +178,7 @@ jobs:
           import hashlib,json,subprocess,re
           from pathlib import Path
           site=Path("site")
-          names=["index.html","observatory.js","observatory.css","approved-home.png","analyses.html","analyses.js","catalogue.html","catalogue.js","data/analyses/index.json","data/mass/index.json","data/catalogue/index.json","data/observatory.json","strategic-topics.json","analysis-context.mjs"]
+          names=["index.html","observatory.js","observatory.css","approved-home.png","analyses.html","analyses.js","catalogue.html","catalogue.js","data/analyses/index.json","data/mass/index.json","data/catalogue/index.json","data/observatory.json","strategic-topics.json","analysis-context.mjs","participation.html","participation.js","participation.json","data/participation/index.json"]
           html=(site/"index.html").read_text()
           assets={}
           for name in names:

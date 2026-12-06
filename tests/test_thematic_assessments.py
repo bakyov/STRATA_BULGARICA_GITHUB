@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class ThematicAssessmentTests(unittest.TestCase):
     def test_all_topics_have_analytical_dossiers(self):
-        cfg=json.loads((ROOT/'site/strategic-topics.json').read_text(encoding='utf-8'))
+        cfg=json.loads((ROOT/'engine/legacy-strategic-topics.json').read_text(encoding='utf-8'))
         d=json.loads((ROOT/'site/thematic-assessments.json').read_text(encoding='utf-8'))
         cases=d['cases']; topics={t['id']:t for t in cfg['topics']}
         self.assertEqual(len(cases),len(topics))

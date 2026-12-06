@@ -46,15 +46,17 @@ function termHit(hay,k){
 }
 export function topicIds(entry, topics) {
   const known = new Set(array(topics).map(t=>t.id));
-  if(!entry.mass_type&&coreContexts.has(entry.id)&&coreRevisions.get(entry.id)===entry.file)
-    return coreContexts.get(entry.id).filter(t=>known.has(t));
   const title=norm(entry.title), hay=text(entry);
-  if(entry.mass_type) return array(entry.topics).filter(id=>{
+  // New taxonomy discovery is explicitly separated from legacy verified classifications.
+  const discovered=array(topics).filter(t=>t.discovery_only&&array(t.terms).some(k=>termHit(title,k))).map(t=>t.id);
+  if(!entry.mass_type&&coreContexts.has(entry.id)&&coreRevisions.get(entry.id)===entry.file)
+    return [...new Set([...coreContexts.get(entry.id).filter(t=>known.has(t)),...discovered])];
+  if(entry.mass_type) return [...new Set([...discovered,...array(entry.topics).filter(id=>{
     const t=array(topics).find(x=>x.id===id);
     if(!t)return false;
     const terms=array(t.terms);
     return terms.some(k=>termHit(title,k)) || terms.filter(k=>termHit(hay,k)).length>=2;
-  });
+  })])];
   return array(topics).filter(t=>array(t.terms).some(k=>termHit(title,k))).map(t=>t.id);
 }
 export function riskMatches(entry, risk, topics, classified=topicIds(entry,topics)) {

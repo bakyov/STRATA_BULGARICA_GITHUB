@@ -22,7 +22,7 @@ function render(){
 function search(){
   const q=norm($('q').value).match(/[\p{L}\p{N}]+/gu)||[],e=$('entity').value,availability=$('availability')?.value||'';
   const evidence=params.get('evidence');
-  matches=manifest.entries.filter(x=>(!contextualIds||contextualIds.has(x.id))&&(!availability||x.availability===availability||x.mass_type===availability||(availability==='strategic'&&!x.mass_type&&x.availability==='analysis'))&&(!strategicTopic||(x.mass_type?(x.topics||[]).includes(strategicTopic.id):strategicTopic.terms.some(t=>norm([x.title,x.search_text,...x.source_titles].join(' ')).includes(norm(t)))))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
+  matches=manifest.entries.filter(x=>(!contextualIds||contextualIds.has(x.id))&&(!availability||x.availability===availability||x.mass_type===availability||(availability==='strategic'&&!x.mass_type&&x.availability==='analysis'))&&(!evidence||(x.source_ids||[]).includes(evidence))&&(!e||x.entity===e||(x.entities||[]).includes(e))&&q.every(w=>norm([x.title,x.search_text,manifest.entities[x.entity],...(x.entities||[]).map(k=>manifest.entities[k]),...x.source_titles].join(' ')).includes(w)));
   page=0;$('status').textContent='Резултати: '+matches.length+(massUnavailable?' · Част от документалната база временно не е достъпна.':'');render();
 }
 function sourceLink(parent,title,url){
@@ -91,6 +91,7 @@ async function init(){
   $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
   const type=params.get('type')||'';if([...$('availability').options].some(o=>o.value===type))$('availability').value=type;
   if(params.get('id')){await detail(params.get('id'));return;}
+  if(strategicTopic){const context=await import('./analysis-context.mjs');contextualIds=new Set(manifest.entries.filter(e=>context.topicIds(e,[strategicTopic]).includes(strategicTopic.id)).map(e=>e.id));}
   if(params.has('risks')){
     const ids=[...new Set((params.get('risks')||'').split(',').filter(Boolean))];
     if(!ids.length||ids.length>100||ids.some(id=>!(/^[a-z0-9-]{1,64}$/).test(id)))throw Error('invalid risk context');

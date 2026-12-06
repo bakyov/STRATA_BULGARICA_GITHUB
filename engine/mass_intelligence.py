@@ -806,10 +806,11 @@ SYN_PROMPT=('Състави кратък сравнителен анализ н�
  'Върни JSON {"analysis":"...","evidence_ids":["..."]}. Използвай поне два различни действително относими документа; '
  'ако няма основание за съпоставка, върни {"analysis":"","evidence_ids":[]}. Сведенията са за извлечен текст, не независима проверка.')
 
-def synthesis_queue(records,old):
+def synthesis_queue(records,old,active_topics=None):
     # Interleave topics, relations and country profiles; alphabetical groups must not starve other lanes.
     queue=[]
     for group,rows in groups(records).items():
+        if active_topics is not None and group.startswith('topic:') and group.split(':',1)[1] not in active_topics:continue
         if len(rows)<2:continue
         selected=sorted(rows,key=lambda x:(x['analysed_at'],x['id']),reverse=True)[:12]
         fingerprint=digest([(r['id'],r['body_hash']) for r in selected])
@@ -824,8 +825,8 @@ def synthesis_queue(records,old):
             if lanes[kind]:result.append(lanes[kind].popleft())
     return result
 
-def synthesise(records,old,router,save,deadline=None,workers=1):
-    queue=synthesis_queue(records,old)
+def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None):
+    queue=synthesis_queue(records,old,active_topics)
     lock=threading.Lock();halt=threading.Event()
     def one(group,rows,fingerprint):
         payload={'group':group,'documents':[{'id':r['id'],'title':r['title'],'url':r['url'],'dates':r.get('dates',[]),'source_categories':r.get('source_categories',[]),
@@ -989,18 +990,18 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n)
+            try:synthesise(rows,syn,router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
-        if synthesis_queue(previous,syn) and workers>1 and due:
+        if synthesis_queue(previous,syn,topics) and workers>1 and due:
             synthesis_workers=max(1,workers//2)
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='mass-lanes') as lanes:
                 synthesis_task=lanes.submit(syntheses,previous,synthesis_workers)
                 document_task=lanes.submit(documents,workers-synthesis_workers)
                 synthesis_task.result()
                 document_task.result()
-        elif synthesis_queue(previous,syn):
+        elif synthesis_queue(previous,syn,topics):
             if due:
                 router.deadline=start+budget*0.4
                 syntheses(previous,workers)
@@ -1014,7 +1015,7 @@ def main(root=ROOT):
     published=available_records()
     router.deadline=start+budget
     if can_dispatch and router.calls<router.run_limit and (router.remaining is None or router.remaining>0) and time.monotonic()-start<budget:
-        try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers)
+        try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
@@ -1037,7 +1038,7 @@ def main(root=ROOT):
        'approved_host_documents':sum(host(r['meta']['url']) in approved for r in current),
        'analysed_24h':sum(r['analysed_at']>=at-DAY for r in published),
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
-       'pending_synthesis_groups':len(synthesis_queue(published,syn)),
+       'pending_synthesis_groups':len(synthesis_queue(published,syn,topics)),
        'provider_configured':bool(key),'daily_free_request_cap':provider['limit'] if provider else None,'paid_routes_enabled':False,
        'provider_quota':provider,'provider_quota_sample':'before_run',
        'estimated_remaining_after_run':0 if router.remaining==0 else None,'models':models[:4],

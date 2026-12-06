@@ -10,7 +10,7 @@ def load(path):
 
 def integrate(root, analysis, intel, tools):
     root=Path(root)
-    paths=[root/'site/thematic-assessments.json',root/'site/strategic-topics.json',root/'engine/national_risk_model.json']
+    paths=[root/'site/thematic-assessments.json',root/'engine/legacy-strategic-topics.json',root/'engine/national_risk_model.json']
     if not all(p.is_file() for p in paths):
         return
     dossiers,cfg,model=map(load,paths)

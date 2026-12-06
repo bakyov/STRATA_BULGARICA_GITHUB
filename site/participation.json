@@ -1,0 +1,260 @@
+{
+  "schema": "strata.participation/1",
+  "note": "Каталог на източници; не удостоверява текущо членство или конкретно участие. Статутът, документът и датата се проверяват отделно.",
+  "programmes": [
+    {
+      "name": "Horizon Europe",
+      "scope": "Наука, технологии и иновации",
+      "source": "horizon",
+      "mode": "bulk_csv"
+    },
+    {
+      "name": "Horizon 2020",
+      "scope": "Историческа съпоставимост",
+      "source": "horizon",
+      "mode": "bulk_csv"
+    },
+    {
+      "name": "Erasmus+",
+      "scope": "Образование и мобилност",
+      "source": "erasmus",
+      "mode": "bulk_csv_planned"
+    },
+    {
+      "name": "CERV",
+      "scope": "Гражданско общество и основни права",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "COST",
+      "scope": "Научни мрежи",
+      "source": "cost",
+      "mode": "source_watch"
+    },
+    {
+      "name": "Digital Europe",
+      "scope": "Технологии и ИИ",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "Interreg",
+      "scope": "Регионални партньорства",
+      "source": "interreg",
+      "mode": "source_watch"
+    },
+    {
+      "name": "LIFE",
+      "scope": "Климат и околна среда",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "European Defence Fund",
+      "scope": "Отбранителни технологии",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "Creative Europe",
+      "scope": "Култура и медии",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "EU4Health",
+      "scope": "Здравно сътрудничество",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "Connecting Europe Facility",
+      "scope": "Свързаност",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "Justice Programme",
+      "scope": "Правосъдие",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "European Solidarity Corps",
+      "scope": "Доброволчество",
+      "source": "funding",
+      "mode": "api_planned"
+    },
+    {
+      "name": "EEA and Norway Grants",
+      "scope": "Гражданско общество и институции",
+      "source": "eea",
+      "mode": "source_watch"
+    },
+    {
+      "name": "MSCA",
+      "scope": "Научна мобилност",
+      "source": "horizon",
+      "mode": "bulk_csv"
+    },
+    {
+      "name": "ERC",
+      "scope": "Научни изследвания",
+      "source": "horizon",
+      "mode": "bulk_csv"
+    }
+  ],
+  "institutions": [
+    {
+      "name": "Европейски съвет и Съвет на ЕС",
+      "source": "council",
+      "role": "държавно представителство"
+    },
+    {
+      "name": "COREPER и работни групи",
+      "source": "council",
+      "role": "национални представители"
+    },
+    {
+      "name": "Експертни групи на ЕК",
+      "source": "expert",
+      "role": "според състава на групата"
+    },
+    {
+      "name": "Комитология",
+      "source": "comitology",
+      "role": "национални представители"
+    },
+    {
+      "name": "ЕЦБ — Управителен съвет",
+      "source": "ecb",
+      "role": "независим член; не национална позиция"
+    },
+    {
+      "name": "ЕЦБ — надзорни механизми",
+      "source": "ecb-supervision",
+      "role": "според правомощията"
+    },
+    {
+      "name": "FRA",
+      "source": "fra",
+      "role": "независими членове и национални звена"
+    },
+    {
+      "name": "ECRI",
+      "source": "ecri",
+      "role": "независим експерт и мониторинг"
+    },
+    {
+      "name": "GRECO",
+      "source": "greco",
+      "role": "делегации и мониторинг"
+    },
+    {
+      "name": "CPT",
+      "source": "cpt",
+      "role": "независими членове и мониторинг"
+    },
+    {
+      "name": "MONEYVAL",
+      "source": "moneyval",
+      "role": "делегации и мониторинг"
+    },
+    {
+      "name": "Комитет на министрите на Съвета на Европа",
+      "source": "coe",
+      "role": "държавно представителство"
+    },
+    {
+      "name": "Европейски съвет по ИИ",
+      "source": "ai-board",
+      "role": "национален представител"
+    },
+    {
+      "name": "CAI и механизми на Съвета на Европа по ИИ",
+      "source": "cai",
+      "role": "проверка на мандата и актуалния статут"
+    },
+    {
+      "name": "EDPB",
+      "source": "edpb",
+      "role": "надзорни органи"
+    },
+    {
+      "name": "ENISA",
+      "source": "enisa",
+      "role": "управление и експертни мрежи"
+    },
+    {
+      "name": "НАТО — Северноатлантически съвет и Военен комитет",
+      "source": "nato",
+      "role": "национално представителство"
+    },
+    {
+      "name": "Европейска агенция по отбрана",
+      "source": "eda",
+      "role": "участие според мандата"
+    },
+    {
+      "name": "PESCO",
+      "source": "pesco",
+      "role": "участие по конкретен проект"
+    },
+    {
+      "name": "ООН — Общо събрание и комитети",
+      "source": "un",
+      "role": "държавно представителство"
+    },
+    {
+      "name": "ООН — Шести комитет",
+      "source": "un6",
+      "role": "държавно представителство"
+    },
+    {
+      "name": "Комисия по международно право",
+      "source": "ilc",
+      "role": "независими експерти; проверка на състава"
+    },
+    {
+      "name": "ОИСР — технически комитети",
+      "source": "oecd",
+      "role": "според статута и процедурата"
+    },
+    {
+      "name": "Eurojust",
+      "source": "eurojust",
+      "role": "национални членове"
+    },
+    {
+      "name": "Европейска прокуратура",
+      "source": "eppo",
+      "role": "независима прокурорска функция"
+    },
+    {
+      "name": "ОССЕ",
+      "source": "osce",
+      "role": "държавно участие"
+    },
+    {
+      "name": "СТО",
+      "source": "wto",
+      "role": "държавно участие и обща търговска политика на ЕС"
+    },
+    {
+      "name": "ACER",
+      "source": "acer",
+      "role": "национални регулатори"
+    },
+    {
+      "name": "Черноморско икономическо сътрудничество",
+      "source": "bsec",
+      "role": "междудържавно участие"
+    },
+    {
+      "name": "Съвет за регионално сътрудничество",
+      "source": "rcc",
+      "role": "регионални инициативи"
+    }
+  ]
+}
