@@ -249,6 +249,29 @@ def free_quota(key,fetcher=None):
     try:return {'limit':int(q.get('limit')),'remaining':int(q.get('remaining')),'used':int(q.get('used') or 0)}
     except (TypeError,ValueError):return None
 
+def recovery_credit(stat, limit, provider):
+    """One bounded reconciliation per UTC day, without resetting the dispatch ledger.
+    Only a consistent authenticated provider snapshot can authorise unused free quota.
+    A lower configured local limit is never relaxed.
+    """
+    if not provider or provider.get('limit') != limit or limit != 1000:
+        return 0
+    used, remaining = provider.get('used'), provider.get('remaining')
+    if not isinstance(used,int) or not isinstance(remaining,int):
+        return 0
+    if used < 0 or remaining <= 0 or used + remaining != limit or stat.get('cost_usd',0) != 0:
+        return 0
+    dispatched = stat.get('requests',0)
+    if dispatched < limit:
+        return 0
+    if 'free_recovery_credit' not in stat:
+        # Keep a small reserve and bound additional dispatches even if the snapshot lags.
+        credit = max(0,min(150,remaining-2,dispatched-used))
+        if credit:
+            stat['free_recovery_credit'] = credit
+    return max(0,min(150,int(stat.get('free_recovery_credit',0))))
+
+
 def safe_error(exc):
     text=re.sub(r'(sk-or-[A-Za-z0-9_-]+|Bearer\s+\S+)','[redacted]',str(exc))
     text=' '.join(text.split())[:160]
@@ -689,7 +712,13 @@ def main(root=ROOT):
     budget=max(60,min(2700,int(os.environ.get('STRATA_MASS_SECONDS') or 360)))
     per_run=max(1,min(1000,int(os.environ.get('STRATA_MASS_RUN_REQUESTS') or 9)))
     workers=max(1,min(8,int(os.environ.get('STRATA_MASS_WORKERS') or 1)))
-    router=Router(key,ledger,lambda:write(state/'quota.json',ledger),limit,models=models,
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    stat=ledger.get(today,{})
+    credit=recovery_credit(stat,limit,provider) if key and process else 0
+    if credit:
+        write(state/'quota.json',ledger)
+    effective_limit=limit+credit
+    router=Router(key,ledger,lambda:write(state/'quota.json',ledger),effective_limit,run_limit=per_run,models=models,
                   remaining=provider['remaining'] if provider else None)
     stats=collections.Counter()
     # Every other host is checked automatically: public HTTPS, robots.txt, and no AI or TDM reservation.
@@ -711,7 +740,8 @@ def main(root=ROOT):
     start=time.monotonic()
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     used=ledger.get(today,{}).get('requests',0)
-    if key and process and used<limit:
+    can_dispatch=bool(key and process and used<effective_limit and (router.remaining is None or router.remaining>0) and stat.get('cost_usd',0)==0)
+    if can_dispatch:
         known={r['body_hash']:r for r in records.values() if r.get('state')=='analysed' and r.get('body_hash') and host(r['meta']['url']) in approved}
         # Reserve a quarter of the cycle for multi-document syntheses, both time and requests.
         router.run_limit=max(1,int(per_run*0.75))
@@ -721,7 +751,7 @@ def main(root=ROOT):
         router.run_limit=per_run
     published=[public_record(k,r) for k,r in records.items() if r.get('current') and r.get('state')=='analysed' and host(r['meta']['url']) in approved]
     router.deadline=start+budget
-    if key and process and time.monotonic()-start<budget:
+    if can_dispatch and router.calls<router.run_limit and (router.remaining is None or router.remaining>0) and time.monotonic()-start<budget:
         try:synthesise(published,syn,router,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
@@ -747,6 +777,13 @@ def main(root=ROOT):
        'syntheses':len(syntheses),'syntheses_24h':sum(r['updated']>=at-DAY for r in syntheses),
        'provider_configured':bool(key),'daily_free_request_cap':limit,'paid_routes_enabled':False,
        'provider_quota':provider,'provider_quota_sample':'before_run','estimated_remaining_after_run':router.remaining,'models':models[:4],
+       'local_dispatch_ceiling':effective_limit,'free_quota_recovery_credit':credit,
+       'local_dispatch_remaining':max(0,effective_limit-ledger.get(today,{}).get('requests',0)),
+       'dispatch_stop_reason':('not_configured' if not key else 'processing_disabled' if not process else
+           'cost_guard' if ledger.get(today,{}).get('cost_usd',0)>0 else
+           'provider_quota_exhausted' if router.remaining is not None and router.remaining<=0 else
+           'local_dispatch_limit' if ledger.get(today,{}).get('requests',0)>=effective_limit else
+           'run_limit' if router.calls>=per_run else 'no_successful_dispatch' if not router.successes else 'cycle_complete'),
        'approved_hosts':len(approved),'official_hosts':len(official),'validated_hosts':hv.summary(validation),
        'last_run':{'requests':router.calls,'successful_responses':router.successes,
                    'provider_errors':dict(router.errors),'document_errors':dict(stats),'seconds':round(time.monotonic()-start),'workers':workers,
@@ -761,7 +798,7 @@ def main(root=ROOT):
     write(out/'index.json',status)
     print(json.dumps({k:v for k,v in status.items() if k not in ('entries','entities','shards')},ensure_ascii=False))
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
-    remaining=max(0,min(router.remaining if router.remaining is not None else limit,limit-ledger.get(today,{}).get('requests',0)))
+    remaining=max(0,min(router.remaining if router.remaining is not None else limit,effective_limit-ledger.get(today,{}).get('requests',0)))
     more=bool(key and process and remaining>0 and status['eligible_pending']>0 and router.successes>0)
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
