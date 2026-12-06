@@ -27,16 +27,19 @@ for(const r of ledger.receipts){
     typeof r.reviewed_at!=='string'||!Number.isFinite(Date.parse(r.reviewed_at)))throw Error('invalid assessment review receipt');
   closed.add(receiptKey(r.risk_id,r.assessment_fingerprint,r.analysis_id,r.analysis_fingerprint));
 }
+const out=resolve(root,'github-state/context-review.json');
+const previous=existsSync(out)?read('github-state/context-review.json').data:{reviews:[]};
+if(!Array.isArray(previous.reviews))throw Error('invalid previous review queue');
+const carry=new Map(previous.reviews.map(r=>[r.risk_id,new Set((r.candidates||[]).map(c=>c.id))]));
 const reviews=risks.map(m=>{
   const base=basis(m),entries=index.byRisk.get(m.id)||[],day=m.updated;
   // Include same-day analyses; retain the actual assessment date on a no-change decision.
-  const eligible=entries.filter(e=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date>=day);
+  const eligible=entries.filter(e=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&(e.date>=day||carry.get(m.id)?.has(e.id)));
   const candidates=eligible.map(e=>({id:e.id,date:e.date,revision:e.file,kind:e.mass_type||'strategic',fingerprint:fingerprint(e)}))
     .filter(e=>!closed.has(receiptKey(m.id,base,e.id,e.fingerprint)));
   return {risk_id:m.id,assessment_date:day||null,assessment_fingerprint:base,linked_analyses:entries.length,newer_analyses:candidates.length,candidates};
 }).filter(r=>r.candidates.length).sort((a,b)=>b.candidates.length-a.candidates.length||a.risk_id.localeCompare(b.risk_id));
 const result={schema:'strata.context-review/1',source_revisions:{observatory:obs.sha256,topics:cfg.sha256,strategic:core.sha256,mass:mass.sha256},
   analysis_snapshot:mass.data.generated||null,metrics:index.metrics,review_count:reviews.length,receipt_count:closed.size,reviews};
-const out=resolve(root,'github-state/context-review.json');
 mkdirSync(dirname(out),{recursive:true});writeFileSync(out+'.tmp',JSON.stringify(result,null,2)+'\n');renameSync(out+'.tmp',out);
 console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length}));
