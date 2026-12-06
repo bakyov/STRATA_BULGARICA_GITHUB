@@ -57,7 +57,7 @@ jobs:
               assert.equal(await page.locator('.external-value').count(),0);
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
               assert.equal(await page.locator('.premium-corpus').count(),1);
-              assert.ok(await page.locator('.premium-metrics a').count()>0);
+              assert.equal(await page.locator('.premium-metrics a').count(),0,'Production counters are intentionally omitted from the public home');
               assert.ok(await page.locator('.instrument-map svg').count());
               assert.ok([0,25].includes(await page.locator('.viz-mini-matrix a').count()));
               if(await page.locator('.front-development').count() && await page.locator('.instrument-spectrum').count()) assert.ok(await page.locator('.viz-gauge svg').count());
@@ -187,6 +187,32 @@ jobs:
               if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
               if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
+              // The contextual layer must show the exact same candidate set as the library filter.
+              const {buildIndex,selectEntries}=await import('./site/analysis-context.mjs');
+              const cfg=JSON.parse(fs.readFileSync('site/strategic-topics.json','utf8'));
+              const obs=JSON.parse(fs.readFileSync('site/data/observatory.json','utf8'));
+              const risks=obs.analysis.risk_register||obs.analysis.monitors||[];
+              const context=buildIndex([...analyses.entries,...mass.entries],cfg.topics,risks);
+              const risk=risks.find(m=>context.byRisk.get(m.id)?.length);
+              assert.ok(risk,'Current snapshot has a contextual match');
+              const expected=selectEntries(context,[risk.id]);
+              await page.goto('http://127.0.0.1:8765/?view=monitor&id='+risk.id,{waitUntil:'networkidle'});
+              await page.locator('#analysis-context-panel').waitFor();
+              assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').count(),Math.min(6,expected.length));
+              assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').first().getAttribute('href'),'analyses.html?id='+expected[0].id);
+              await page.locator('#analysis-context-panel a[href*="risks="]').click();
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
+              assert.equal(await page.locator('#status').innerText(),'Резултати: '+expected.length);
+              assert.equal(await page.locator('#rows article').count(),Math.min(30,expected.length));
+              // Failure of the optional module must not prevent the original monitor from loading.
+              const isolated=await browser.newPage({viewport});
+              await isolated.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
+              await isolated.route('**/analysis-context.mjs',route=>route.abort());
+              await isolated.goto('http://127.0.0.1:8765/?view=monitor&id='+risk.id,{waitUntil:'networkidle'});
+              await isolated.locator('main h1').waitFor();
+              assert.ok(await isolated.locator('#detail-assessment').count());
+              assert.equal(await isolated.locator('#analysis-context-panel').count(),0);
+              await isolated.close();
               assert.deepEqual(errors,[]);
               await page.close();
             }
