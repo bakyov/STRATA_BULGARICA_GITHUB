@@ -65,6 +65,12 @@ jobs:
               assert.ok(await page.locator('.sf-map-svg a[href*="country=BGR"]').count());
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New home horizontal overflow');
               assert.equal(await page.locator('.sf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),viewport.width===390?1:2);
+              assert.equal(await page.locator('.sf-architecture .sf-area-link').count(),5,'Five architecture entry points');
+              assert.equal(await page.locator('.sf-architecture a[href="participation.html#institutions"]').count(),1);
+              assert.equal(await page.locator('.sf-architecture a[href="participation.html#programmes"]').count(),1);
+              const footerGap=await page.evaluate(()=>document.querySelector('body>footer').getBoundingClientRect().top-document.querySelector('.sf-bottom').getBoundingClientRect().bottom);
+              assert.ok(footerGap>=-1&&footerGap<=8,'Footer must follow bottom navigation directly, gap='+footerGap);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Home architecture does not overflow');
               await page.screenshot({path:'preview/strategic-home-'+viewport.width+'.png',fullPage:true});
               await page.screenshot({path:'preview/strategic-first-screen-'+viewport.width+'.png'});
               await page.locator('#nav .sf-menu summary').click();
