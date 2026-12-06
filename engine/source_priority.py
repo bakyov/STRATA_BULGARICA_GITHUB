@@ -2,8 +2,8 @@
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 
-WEIGHTS={'strategy':16,'doctrine':15,'external_analysis':14,'intl':10,'law':9,
-         'exec':7,'statements':7,'data':6,'parliament':5,'persons':3,'media':1,'forum':2}
+WEIGHTS={'strategy':16,'doctrine':5,'external_analysis':14,'intl':10,'law':9,
+         'exec':7,'statements':7,'data':6,'parliament':5,'persons':3,'media':10,'forum':2}
 DAY=86400
 
 def prioritise(due, registry, now):
