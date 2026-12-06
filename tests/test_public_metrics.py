@@ -50,7 +50,12 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertIn('home-analytical-findings',home)
         self.assertIn('PCT_BANDS[m.likelihood]',s)
         corpus=s[s.index('function frontEditionCorpus()'):s.index('function frontRiskInstrument(')]
-        for forbidden in ('unique_urls','analysisEntries()','premiumCorpus()','sf-metrics'):
+        # User-requested empirical scale is the sole public corpus counter.
+        self.assertIn('D.catalogue_index?.unique_urls',corpus)
+        self.assertIn('Number.isInteger(n)&&n>0',corpus)
+        self.assertIn('Math.log10(n)',corpus)
+        self.assertIn('не исторически растеж',corpus)
+        for forbidden in ('analysisEntries()','premiumCorpus()','sf-metrics','documents_indexed','analysed_documents'):
             self.assertNotIn(forbidden,corpus)
         self.assertIn('catalogue.html',corpus)
         self.assertIn('analyses.html',corpus)
