@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -61,3 +63,31 @@ class ContributionTests(unittest.TestCase):
     def test_deadline(self):
         self.assertEqual(self.run_candidates(dict(self.c,deadline='2027-02-31'))['rejected'][0]['reason'],'invalid_deadline')
         self.assertEqual(self.run_candidates(dict(self.c,deadline=None))['rejected'][0]['reason'],'missing_deadline')
+
+@unittest.skipUnless(shutil.which('node'), 'Node.js required for JavaScript tests')
+class PublicContributionTests(unittest.TestCase):
+    def test_browser_filter(self):
+        script=r"""
+import assert from 'node:assert/strict';
+import {buildContributions,selectContributions} from './site/analytical-contributions.mjs';
+const id='a'.repeat(16),source='b'.repeat(24),file=id+'-'+'c'.repeat(64)+'.json';
+const entry={id,file,availability:'analysis',source_ids:[source]};
+const record={id:'contribution-'+id,analysis_id:id,analysis_file:file,risk_ids:['nat-energy'],
+modules:['monitor','horizon'],source_ids:[source],kind:'monitoring_question',status:'candidate',assessment_change:false,
+title:'Title',anchor:'Anchor',question:'Question',criterion:'Criterion',limitation:'Limit',deadline:'2027-03-05'};
+const risks=[{id:'nat-energy',score:12}];
+const build=(records,entries=[entry])=>buildContributions({schema:'strata.analytical-contributions/1',records},entries,risks);
+const original=JSON.stringify([record,entry,risks]);
+assert.equal(build([record]).length,1);
+assert.equal(build([record,record]).length,1);
+assert.equal(build([record],[entry,entry]).length,0);
+for(const c of [{...record,assessment_change:true},{...record,analysis_file:'wrong'},{...record,deadline:'2027-02-31'},{...record,source_ids:['f'.repeat(24)]},{...record,risk_ids:['unknown']}])assert.equal(build([c]).length,0);
+assert.equal(build([record],[{...entry,availability:'bibliography_only'}]).length,0);
+assert.equal(selectContributions(build([record]),'monitor',['nat-energy']).length,1);
+assert.equal(selectContributions(build([record]),'riskmatrix',['nat-energy']).length,1);
+assert.equal(selectContributions(build([record]),'intel',['nat-energy']).length,0);
+assert.equal(selectContributions(build([record]),'monitor',['nat-other']).length,0);
+assert.equal(JSON.stringify([record,entry,risks]),original);
+"""
+        run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
