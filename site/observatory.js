@@ -26,7 +26,7 @@ const ICON = {
  scale:'<path d="M12 3v17m-6 1h12M4 7h16M7 7l-4 8h8Zm10 0-4 8h8Z"/>', doc:'<path d="M6 3h9l4 4v14H6Z M14 3v5h5 M9 13h7 M9 17h7"/>',
  brief:'<path d="M4 4h16v13H9l-5 4Z M8 8h8m-8 4h6"/>', radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', alert:'<path d="M12 3 2 20h20Z M12 10v4 M12 17v.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7v.5"/>'};
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.info}</svg>`;
-const NAV = [['overview','Начало','overview'],['topics','Теми и въпроси','flag'],['briefs','Анализи и политики','brief'],['risk','Рискове','radar'],['intel','Ранно предупреждение','alert'],['horizon','Прогнози','forecast'],['decide','Сценарии','scenarios'],['zones','Международна среда','globe'],['treaties','Международно право','scale'],['documents','Документи','doc'],['resources','Инструменти и ресурси','overview'],['about','За проекта','info']];
+const NAV = [['overview','Начало','overview'],['zones','Международна среда','globe'],['briefs','Анализи и политики','brief'],['risk','Рискове','radar'],['intel','Ранно предупреждение','alert'],['horizon','Прогнози','forecast'],['decide','Сценарии','scenarios'],['treaties','Международно право','scale'],['topics','Теми и въпроси','flag'],['documents','Документи','doc'],['resources','Инструменти и ресурси','overview'],['about','За проекта','info']];
 
 let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'all', toolTab = 'decisions', decId = null, weights = null, events = new Set(), navId = null, checks = new Set(), docQ = '', docEnt = 'ALL', history = [], returnFocus = null;
 
@@ -373,14 +373,22 @@ function premiumSignals(){
  return list.length?'<div class="premium-signals">'+list.map(t=>'<article><time>'+fmt(t.date)+'</time><p>'+E(t.text)+'</p>'+ext(t.source.url,t.source.title||'Източник')+'</article>').join('')+'</div>':'';
 }
 function overview(){
- const all=mons(),current=all.filter(m=>PCT_BANDS[m.likelihood]&&dayDistance(frontDay(),m.updated)>=0&&dayDistance(frontDay(),m.updated)<=30),selected=priorityDevelopments(),rated=current.length?current:all.filter(m=>PCT_BANDS[m.likelihood]),forecast=frontForecast(current,'external'),risk=frontRiskTable(rated),due=deadlineRail(all,5),trend=directionBoard(rated,5),signals=premiumSignals(),warn=all.filter(m=>warnLevel(m)!=null&&dayDistance(frontDay(),m.updated)>=0&&dayDistance(frontDay(),m.updated)<=30),dates=rated.map(m=>m.updated).filter(Boolean).sort(),last=dates[dates.length-1];
- const panel=(name,body,foot='')=>body?vizPanel(name,body,foot):'';
- const grid=(...items)=>items.filter(Boolean).length?'<div class="premium-grid">'+items.filter(Boolean).join('')+'</div>':'';
- return '<div class="premium-home"><section class="premium-heading"><div><span class="premium-eyebrow">STRATA BULGARICA AI · Стратегическа обсерватория</span><h1>България в света</h1><p>Наблюдение, анализ и прогнозиране</p></div><div>'+link('data-go="about"','Методика')+'</div></section>'+premiumMetrics()+
- '<div class="premium-hero">'+panel('Стратегически хоризонт','<div class="instrument-map">'+dashboardMap()+'</div><div class="instrument-map-links">'+visualLink('zones','Държави и региони')+visualLink('topics','Национално развитие')+visualLink('treaties','Международно право')+'</div>')+panel('Ниво на предупреждение',warn.length?gauge(warn):rated.length?gauge(rated)+'<p class="instrument-note">Последни налични оценки; не непременно актуални.</p>':'',last?'<small>Последни оценки: '+fmt(last)+'</small> '+visualLink('intel','Ранно предупреждение'):visualLink('intel','Ранно предупреждение'))+'</div>'+
- grid(panel('Прогнози',forecast||spectrum(current,3),visualLink('horizon','Прогностичен хоризонт')),panel('Динамика на рисковете',trend,visualLink('risk','Оценки на риска')),panel('Последни сигнали',signals,visualLink('developments','Последни развития')))+premiumCorpus()+
- grid(panel('Risk Monitor · Ключови рискове',risk,visualLink('riskmatrix','Матрица на риска')),panel('Стратегически календар',due,visualLink('horizon','Събития и срокове')))+
- grid(panel('Водещи развития',selected.length?'<div class="front-development-list">'+selected.map(currentDevelopment).join('')+'</div>':'',visualLink('briefs','Анализи')))+ '</div>';
+  // Public homepage only: never change the underlying register or assessment scores.
+  const all=frontRisks().filter(m=>m.id!=='fiscal'),ids=new Set(all.map(m=>m.id)),today=frontDay();
+  const recent=m=>dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30;
+  const current=all.filter(m=>PCT_BANDS[m.likelihood]&&recent(m)),rated=current.length?current:all.filter(m=>PCT_BANDS[m.likelihood]),warn=current.filter(m=>warnLevel(m)!=null);
+  const selected=priorityDevelopments().filter(x=>ids.has(x.m.id)),forecast=frontForecast(current,'external'),risk=frontRiskTable(rated),due=deadlineRail(all,5),trend=directionBoard(rated,5);
+  const events=ar(A().timeline).filter(t=>ids.has(t.monitor)&&t.text&&/^https:\/\//.test(t.source?.url||'')&&dayDistance(today,t.date)>=0&&dayDistance(today,t.date)<=30).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  const signals=events.length?'<div class="premium-signals">'+events.map(t=>'<article><time>'+fmt(t.date)+'</time><p>'+E(t.text)+'</p>'+ext(t.source.url,t.source.title||'Източник')+'</article>').join('')+'</div>':'';
+  const findings=all.filter(m=>recent(m)&&m.judgment&&PCT_BANDS[m.likelihood]).sort((a,b)=>(b.score||0)-(a.score||0)||(warnLevel(b)??0)-(warnLevel(a)??0)||String(b.updated).localeCompare(String(a.updated))||a.id.localeCompare(b.id)).slice(0,3);
+  const featured=findings.map(m=>'<article class="home-finding"><span class="scope-meta">'+E(m.area)+' · '+fmt(m.updated)+'</span><h3>'+E(m.title)+'</h3><p class="home-judgment">'+E(m.judgment)+'</p>'+link('data-mon="'+E(m.id)+'"','Пълен анализ →')+'</article>').join('');
+  const panel=(name,body,foot='')=>body?vizPanel(name,body,foot):'';
+  const grid=(...items)=>items.filter(Boolean).length?'<div class="premium-grid">'+items.filter(Boolean).join('')+'</div>':'';
+  return '<div class="premium-home"><section class="premium-heading"><div><span class="premium-eyebrow">Международни отношения · Стратегически анализ</span><h1>Международната среда</h1><p>Ключови аналитични изводи, рискове и прогнози от българска перспектива.</p></div></section>'+
+  '<div class="premium-hero">'+panel('Водещи аналитични изводи',featured,frontLink('briefs','Международни анализи'))+panel('Международни рискове · Ниво на предупреждение',warn.length?gauge(warn):rated.length?gauge(rated)+'<p class="instrument-note">Последни налични оценки; не непременно актуални.</p>':'',frontLink('intel','Ранно предупреждение'))+'</div>'+
+  grid(panel('Прогнози',forecast||spectrum(current,3),frontLink('horizon','Прогностичен хоризонт')),panel('Ключови международни рискове',risk,frontLink('risk','Оценки на риска')),panel('Водещи развития',selected.length?'<div class="front-development-list">'+selected.map(currentDevelopment).join('')+'</div>':'',frontLink('briefs','Анализи')))+premiumCorpus()+
+  grid(panel('Динамика на международните рискове',trend,frontLink('risk','Оценки на риска')),panel('Последни международни сигнали',signals,visualLink('developments','Последни развития')),panel('Стратегически календар',due,frontLink('horizon','Събития и срокове')))+
+  grid(panel('Международна среда','<div class="instrument-map">'+dashboardMap()+'</div><div class="instrument-map-links">'+visualLink('zones','Държави и региони')+visualLink('treaties','Международно право')+visualLink('topics','Теми и въпроси')+'</div>'))+'</div>';
 }
 function topicsPage() {
  const cfg=scopeCfg(),group=P.get('group'),direction=P.get('direction'),all=ar(cfg.topics), filtered=all.filter(t=>(!group||t.group===group)&&(!direction||ar(t.directions).includes(direction)));
@@ -966,7 +974,7 @@ function render() {
   document.body.classList.remove('approved-home-active');
   $('main').innerHTML = back + subnav + view() + contextualDashboard();
   if(page==='zones'&&P.get('country'))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
-  document.title = `STRATA BULGARICA · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
+  document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
 function go(p, opts = {}) {
   history.push({page, ent, briefId, monId, params:P.toString()});
@@ -1032,7 +1040,7 @@ async function init() {
   const inputs=[['external_indicators','external-indicators.json'],['thematic_assessments','thematic-assessments.json'],['public_scope','observation-zones.json'],['world_coverage','data/coverage.json'],['catalogue_index','data/catalogue/index.json'],['analysis_index','data/analyses/index.json'],['mass_index','data/mass/index.json']];
   await Promise.all(inputs.map(async ([key,path])=>{try{const r=await fetch(path,{cache:'no-cache'});if(r.ok)D[key]=await r.json();}catch{}}));
  }
- const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA · д-р Г. Бакьов · авторска научноприложна разработка';
+ const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
     const route = new URLSearchParams(location.search).get('view');
     if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon','topics','topic','zones','monitor','entity'].includes(route)) page=route;
