@@ -1,0 +1,29 @@
+name: STRATA Project Sources
+on:
+  pull_request:
+    paths: ['engine/participation.py','engine/funding_projects.py','.github/workflows/participation-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Live source test (read-only, no AI)
+        run: |
+          python - <<'PY'
+          import sys,json,tempfile
+          from pathlib import Path
+          sys.path.insert(0,'engine')
+          import participation
+          with tempfile.TemporaryDirectory() as d:
+              participation.refresh(Path(d),force=True)
+              ix=json.loads((Path(d)/'index.json').read_text())
+              print(json.dumps(ix,ensure_ascii=False,indent=2))
+              if ix['errors']: raise SystemExit('One or more sources need verification')
+          PY

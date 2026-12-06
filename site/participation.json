@@ -16,15 +16,15 @@
     },
     {
       "name": "Erasmus+",
-      "scope": "Образование и мобилност",
+      "scope": "Образование и мобилност; публичният индекс не замества пълните масиви на Erasmus+",
       "source": "erasmus",
-      "mode": "bulk_csv_planned"
+      "mode": "api_index"
     },
     {
       "name": "CERV",
       "scope": "Гражданско общество и основни права",
       "source": "funding",
-      "mode": "api_planned"
+      "mode": "api_index"
     },
     {
       "name": "COST",
@@ -36,7 +36,7 @@
       "name": "Digital Europe",
       "scope": "Технологии и ИИ",
       "source": "funding",
-      "mode": "api_planned"
+      "mode": "api_index"
     },
     {
       "name": "Interreg",
