@@ -405,7 +405,7 @@ function topicPage() {
  return title(ar(cfg.groups).find(g=>g.id===t.group)?.title||'',t.title,t.scope)+
  '<section class="panel scope-question-panel"><h2>Основен аналитичен въпрос</h2><p>'+E(t.question)+'</p><div class="scope-topic-tags">'+ar(t.directions).map(id=>'<a href="'+E(hrefDirection(id))+'">'+E(obj(cfg.directions)[id]||id)+'</a>').join('')+'</div></section>'+
  '<div class="external-grid">'+externalMetrics().filter(m=>m.topics.includes(t.id)).map(m=>externalCard(m,false)).join('')+'</div>'+ (mon('nat-'+t.id)?'<section class="panel"><h2>Аналитична оценка</h2>'+(spectrum([mon('nat-'+t.id)])||probabilityScale(mon('nat-'+t.id)))+scopeRisk(mon('nat-'+t.id))+forecastDetail(mon('nat-'+t.id))+'</section>':thematicDetail(thematicCase(t.id)))+
- '<section class="panel"><h2>Налични анализи</h2><p class="muted">Тематичният подбор е по класификация на документите и по ключови думи. Пълният архив е достъпен чрез връзката по-долу.</p>'+published.slice(0,12).map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')+(!published.length?'<p>Няма намерен публикуван тематичен анализ в този индекс.</p>':'')+'<div class="scope-links">'+topicLinks(t)+'</div></section>'+
+ '<section class="panel" id="topic-analysis-fallback"><h2>Налични анализи</h2><p class="muted">Тематичният подбор е по класификация на документите и по ключови думи. Пълният архив е достъпен чрез връзката по-долу.</p>'+published.slice(0,12).map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')+(!published.length?'<p>Няма намерен публикуван тематичен анализ в този индекс.</p>':'')+'<div class="scope-links">'+topicLinks(t)+'</div></section>'+
  (ar(t.monitors).some(id=>mon(id))?'<section class="scope-block"><div class="scope-section-heading"><h2>Свързани оценки на риска</h2></div><div class="scope-topic-grid">'+ar(t.monitors).map(id=>mon(id)).filter(Boolean).map(scopeRisk).join('')+'</div></section>':'')+
  '<section class="panel"><h2>Източници за наблюдение</h2><ul class="scope-source-list">'+ar(t.source_ids).filter(id=>cfg.sources?.[id]).map(id=>'<li>'+ext(cfg.sources[id].url,cfg.sources[id].name)+'</li>').join('')+'</ul></section>'+arrowLink('index.html?view=topics&group='+encodeURIComponent(t.group),'Назад към областта');
 }
@@ -970,7 +970,7 @@ function appendAnalyticalContext(){
   if(LAB||!contextualAnalysis||!contextualIndex)return;
   try {
     $('analysis-context-panel')?.remove();
-    let rows=[];
+    let rows=[],scopeSelection=null;
     if(page==='monitor')rows=[mon(monId)].filter(Boolean);
     else if(page==='intel'){
       const sorted=analyticalSelection().slice().sort((a,b)=>(warnLevel(b)??-1)-(warnLevel(a)??-1)||(b.score||0)-(a.score||0));
@@ -983,11 +983,27 @@ function appendAnalyticalContext(){
       }
     }else if(['keyfindings','developments'].includes(page))rows=mons();
     else if(page==='treaties')rows=mons().filter(m=>m.id==='nat-obligations');
-    else if(page==='entity')rows=[];
-    else return;
-    if(!rows.length&&page!=='entity')return;
-    const ids=rows.map(m=>m.id),items=page==='entity'
-      ? [...contextualIndex.rows.values()].map(r=>r.entry).filter(e=>e.entity===ent||ar(e.entities).includes(ent)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.id.localeCompare(b.id))
+    else if(page==='entity')scopeSelection={entityIds:[ent]};
+    else if(page==='topic'){
+      const id=P.get('topic');
+      if(!ar(scopeCfg().topics).some(t=>t.id===id))return;
+      scopeSelection={topicIds:[id]};
+    }else if(page==='topics'){
+      const group=P.get('group'),direction=P.get('direction');
+      if(!group&&!direction)return;
+      const topicIds=ar(scopeCfg().topics).filter(t=>(!group||t.group===group)&&(!direction||ar(t.directions).includes(direction))).map(t=>t.id);
+      if(!topicIds.length)return;
+      scopeSelection={topicIds};
+    }else if(page==='zones'){
+      const zone=P.get('zone'),region=P.get('region');
+      const entityIds=zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):
+        ar(ar(D.public_scope?.regions).find(r=>r.id===region)?.members);
+      if(!entityIds.length)return;
+      scopeSelection={entityIds};
+    }else return;
+    if(!rows.length&&!scopeSelection)return;
+    const ids=rows.map(m=>m.id),items=scopeSelection
+      ? contextualAnalysis.selectScope(contextualIndex,scopeSelection)
       : contextualAnalysis.selectEntries(contextualIndex,ids);
     if(!items.length)return;
     const panel=document.createElement('details');panel.id='analysis-context-panel';panel.className='panel scope-disclosure';
@@ -1001,8 +1017,10 @@ function appendAnalyticalContext(){
       const a=make('a',entry.title,line);a.className='context-link';a.href='analyses.html?id='+encodeURIComponent(entry.id);
       make('small',fmt(entry.date)+' · '+(entry.mass_type==='document'?'Документален анализ':entry.mass_type==='synthesis'?'Сравнителен анализ':'Стратегически анализ'),line);
     }
-    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=page==='entity'?'analyses.html?entity='+encodeURIComponent(ent)+'&type=analysis':'analyses.html?risks='+encodeURIComponent(ids.join(','));
-    $('main').append(panel);
+    const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=scopeSelection?'analyses.html?'+new URLSearchParams(scopeSelection.entityIds?{contextEntities:scopeSelection.entityIds.join(',')}:{contextTopics:scopeSelection.topicIds.join(',')}).toString():'analyses.html?risks='+encodeURIComponent(ids.join(','));
+    const fallback=page==='topic'?$('topic-analysis-fallback'):null;
+    if(fallback){const docs=make('a','Документи по темата →',panel);docs.className='context-link';docs.href='catalogue.html?topic='+encodeURIComponent(P.get('topic'));fallback.replaceWith(panel);}
+    else $('main').append(panel);
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
 async function loadAnalyticalContext(){
