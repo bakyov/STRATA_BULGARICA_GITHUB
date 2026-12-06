@@ -125,6 +125,57 @@ body.strata-shell.strategic-front-active #search::placeholder{color:#d8e2eb!impo
 .risk-editorial-overview .instrument-spectrum-label strong{min-width:0;overflow-wrap:anywhere}
 @media(max-width:1000px){.strategic-front .sf-map{grid-template-columns:minmax(0,1fr);align-content:start}.strategic-front .sf-map-copy{padding:18px 20px 6px}.strategic-front .sf-map-svg{width:100%;height:auto}.strategic-front .sf-map-svg svg{max-height:290px}}
 @media(max-width:680px){.strategic-front .sf-map{background:none;min-height:0;overflow:visible;gap:9px}.strategic-front .sf-map-copy{padding:0 1px}.strategic-front .sf-map-copy h1{font-size:clamp(22px,6vw,30px)!important}.strategic-front .sf-map-copy p{font-size:13px}.strategic-front .sf-map-svg{background:#102e43;overflow:hidden;aspect-ratio:600/324;height:auto;border-radius:8px}.strategic-front .sf-map-svg svg{height:100%;max-height:none;object-fit:contain}.risk-editorial-overview{grid-template-columns:minmax(0,1fr)!important;gap:10px}.strategic-front .sf-warning-body{display:none}}
+
+/* Signal instrument and editorial news hierarchy; shared at all screen sizes. */
+.strategic-front .sf-signal{background:#fff!important;padding:16px 18px;gap:12px;border:1px solid #d5dce1;box-shadow:none}
+.sf-signal-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.strategic-front .sf-signal-header h2{font-size:clamp(17px,1.5vw,24px)!important;text-transform:none}
+.sf-signal-header>a{display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid #c9d6dd;border-radius:50%;font:600 16px system-ui;text-decoration:none!important;color:#314c60!important}
+.sf-signal-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:17px;align-items:center}
+.sf-signal-value{--signal-color:#6f8998;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 3px;padding:8px 4px;border:1px solid #d9e2e7;border-radius:8px;background:#f4f6f7;color:var(--signal-color)}
+.sf-signal-value-1{--signal-color:#50786d}.sf-signal-value-2{--signal-color:#8c782d}.sf-signal-value-3{--signal-color:#a36c32}.sf-signal-value-4{--signal-color:#a44d43}
+.sf-signal-value strong{font:700 45px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.sf-signal-value>span{font:500 16px/1 Georgia,serif;color:#667785}
+.sf-signal-value>small{flex:0 0 100%;text-align:center;font:500 10px/1.3 system-ui,sans-serif;color:#596c79;margin-top:5px}
+.sf-signal-content{display:grid;gap:7px;min-width:0}
+.sf-signal-label{font:600 14px/1.25 system-ui,sans-serif;color:#895049;overflow-wrap:normal}
+.sf-signal-risk{font:700 clamp(14px,1.3vw,20px)/1.2 Georgia,serif!important;text-align:left;background:none!important;border:0!important;padding:0!important;white-space:normal!important;color:#19384e!important;text-decoration:none!important;overflow-wrap:anywhere}
+.sf-signal-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:3px 0}
+.sf-signal-step{display:block;height:7px;border-radius:4px;opacity:.5;background:#9eb9bd}.sf-step-2{background:#c9b571}.sf-step-3{background:#d69b62}.sf-step-4{background:#bd7372}.sf-signal-step.is-current{outline:2px solid #20394c;outline-offset:1px;opacity:1}
+.sf-signal-footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:9px;border-top:1px solid #e1e6e9;font:500 11px/1.3 system-ui,sans-serif;color:#566b79}
+.sf-signal-trend{font-weight:650;color:#385970}.sf-signal-trend.up{color:#92584b}.sf-signal-trend.down{color:#527c69}.sf-signal-footer a{margin-left:auto;text-decoration:none!important;font-weight:650;color:#2c536f!important}
+.strategic-front .sf-story-heading h2{font-size:clamp(22px,2.1vw,33px)!important;text-transform:none}
+.strategic-front .sf-finding-host,.strategic-front .sf-fallback,.strategic-front .sf-finding-host>[data-context-findings]{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+.strategic-front .sf-story{display:grid;min-width:0;gap:9px;padding:0!important;border:0!important;align-content:start}
+.strategic-front .sf-story-lead{grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;border-right:1px solid #d9dce0!important;padding-right:17px!important}
+.strategic-front .sf-story-secondary{grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-rows:auto;align-items:start;padding-bottom:10px!important;border-bottom:1px solid #d9dce0!important}
+.strategic-front .sf-story-secondary:last-child{padding-bottom:0!important;border-bottom:0!important}
+.strategic-front .sf-story-art{aspect-ratio:180/64;min-height:0}
+.strategic-front .sf-story-copy{display:block;min-width:0}
+.strategic-front .sf-story-text{min-width:0}
+.strategic-front .sf-story-text small{margin:0 0 5px;font:500 11px/1.3 system-ui,sans-serif;color:#6b7b85}
+.strategic-front .sf-story-text h3{display:block;overflow:visible;font:700 clamp(15px,1.25vw,20px)/1.25 Georgia,serif!important;overflow-wrap:anywhere}
+.strategic-front .sf-story-lead h3{font-size:clamp(20px,1.75vw,28px)!important}
+.sf-story-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 12px/1.5 system-ui,sans-serif;color:#40586a;margin:7px 0!important;overflow-wrap:anywhere}
+.sf-story-secondary .sf-story-excerpt{-webkit-line-clamp:2}
+.strategic-front .sf-story-more{font:650 11px/1.3 system-ui,sans-serif!important;display:inline-block;background:none!important;color:#365b76!important;text-decoration:none!important;border:0!important;padding:0!important}
+@media(max-width:1000px){.sf-signal-main{grid-template-columns:85px minmax(0,1fr);gap:11px}}
+@media(max-width:680px){
+.strategic-front .sf-tools{grid-template-columns:minmax(0,1fr);gap:9px}
+.strategic-front .sf-tools .sf-signal{display:flex;min-height:0;padding:13px!important;background:#fff!important;color:#152e43!important;border:1px solid #d5dce1!important;gap:9px}
+.strategic-front .sf-signal-header h2{font-size:18px!important}
+.sf-signal-main{grid-template-columns:76px minmax(0,1fr);gap:12px}
+.sf-signal-value strong{font-size:36px}.sf-signal-value>small{font-size:9px}.sf-signal-label{font-size:12px}.sf-signal-risk{font-size:15px!important}
+.sf-signal-footer{font-size:10px;gap:6px;padding-top:7px}.sf-signal-footer a{white-space:normal}
+.strategic-front .sf-tools .sf-forecast{min-height:0}
+.strategic-front .sf-forecast .sf-mobile-tool{grid-template-columns:23px minmax(0,1fr);align-items:center;padding:11px 13px}
+.strategic-front .sf-finding-host,.strategic-front .sf-fallback,.strategic-front .sf-finding-host>[data-context-findings]{grid-template-columns:minmax(0,1fr);gap:9px}
+.strategic-front .sf-story-lead{grid-row:auto;border-right:0!important;padding-right:0!important;gap:9px}
+.strategic-front .sf-story-lead h3{font-size:20px!important}
+.strategic-front .sf-story-secondary{grid-template-columns:30% minmax(0,1fr);gap:10px;padding-top:8px!important;border-top:1px solid #dde1e3;border-bottom:0!important}
+.strategic-front .sf-story-secondary h3{font-size:15px!important}
+.sf-story-excerpt{font-size:12px}.sf-story-secondary .sf-story-excerpt{-webkit-line-clamp:2}
+}
 </style></head><body class="strata-shell">
 <header><div class="head-inner"><button id="brand" class="brand" aria-label="Начало"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="miter"><path d="M3 11 20 3 37 11 20 19Z M3 20 20 28 37 20 M3 29 20 37 37 29"/></svg><span>STRATA<b>BULGARICA.AI</b></span></button><div class="search"><label class="sr" for="search">Търси риск, индикатор, държава или източник</label><input id="search" type="search" placeholder="Търсене в STRATA BULGARICA.AI…" autocomplete="off" aria-controls="results"><div id="results" hidden></div></div><button id="info" class="quiet" hidden>За проекта</button></div><nav id="nav" aria-label="Основно меню"></nav></header>
-<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-polish-20261206"></script></body></html>
+<div class="context" id="context" hidden></div><main id="main"><p>Зареждане…</p></main><footer><span>STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка</span><button class="quiet" id="method" hidden>Методика</button></footer><div id="shade" hidden></div><aside id="drawer" hidden role="dialog" aria-modal="true" aria-label="Подробности"><div class="drawer-head"><strong id="drawerTitle">Доказателства</strong><button id="close" aria-label="Затвори">×</button></div><div id="drawerBody"></div></aside><script src="workspace-geo.js"></script><script src="observatory.js?v=editorial-signal-20261206"></script></body></html>
