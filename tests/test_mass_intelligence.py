@@ -98,6 +98,22 @@ class MassTests(unittest.TestCase):
         q=m.free_quota('k',fetcher=lambda:{'data':{'free_model_daily_requests':{'limit':1000,'remaining':990,'used':10}}})
         self.assertEqual(q,{'limit':1000,'remaining':990,'used':10})
         self.assertIsNone(m.free_quota('k',fetcher=lambda:{'data':{}}))
+    def test_free_recovery_credit_is_bounded_and_not_replenished(self):
+        stat={'requests':1000,'cost_usd':0}
+        provider={'limit':1000,'used':858,'remaining':142}
+        self.assertEqual(m.recovery_credit(stat,1000,provider),140)
+        self.assertEqual(stat['requests'],1000)
+        stat['requests']=1140
+        self.assertEqual(m.recovery_credit(stat,1000,provider),140)
+        self.assertEqual(stat['requests'],1140)
+        self.assertEqual(m.recovery_credit(stat,1000,None),0)
+        self.assertEqual(m.recovery_credit(stat,1000,{'limit':1000,'used':1000,'remaining':0}),0)
+        self.assertEqual(m.recovery_credit({'requests':1000,'cost_usd':1},1000,provider),0)
+        self.assertEqual(m.recovery_credit({'requests':1000},1000,{'limit':1000,'used':850,'remaining':142}),0)
+        self.assertEqual(m.recovery_credit({'requests':50},50,{'limit':50,'used':25,'remaining':25}),0)
+        self.assertEqual(m.recovery_credit({'requests':999},1000,provider),0)
+        self.assertEqual(m.recovery_credit({'requests':1000},1000,{'limit':1000,'used':500,'remaining':500}),150)
+
     def test_error_text_is_redacted(self):
         self.assertNotIn('sk-or-v1-secret',m.safe_error(ValueError('bad sk-or-v1-secret here')))
     def test_navigation_and_failure_isolation(self):
