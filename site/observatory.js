@@ -33,7 +33,7 @@ let D, page = 'overview', ent = 'BGR', briefId = null, monId = null, areaF = 'al
 const scope = () => obj(D.scope);
 const entities = () => obj(scope().entities);
 const name = k => entities()[k]?.short || k;
-const fullName = k => entities()[k]?.name || k;
+const fullName = k => entities()[k]?.name || geoEntities()[k]?.name || ar(D.world_coverage?.profiles).find(p=>p.iso3===k)?.country || k;
 const T = () => obj(D.treaties);
 const instruments = () => ar(T().instruments);
 const inst = id => instruments().find(i => i.id === id) || (T().icj_instrument?.id === id ? T().icj_instrument : null);
@@ -146,6 +146,9 @@ const hrefZone = g => 'index.html?view=zones&zone='+encodeURIComponent(g);
 const hrefDirection = id => 'index.html?view=topics&direction='+encodeURIComponent(id);
 const scopeCfg = () => obj(D.strategic_topics);
 const geoEntities = () => obj(D.public_scope?.entities);
+const countryDirectory=()=>({...Object.fromEntries(ar(D.world_coverage?.profiles).map(p=>[p.iso3,{name:p.country}])),...geoEntities(),...Object.fromEntries(Object.entries(entities()).map(([k,e])=>[k,{...geoEntities()[k],name:e.name,short:e.short}]))});
+const countryKey=value=>{const dir=countryDirectory(),v=norm(value||'');return Object.keys(dir).find(k=>norm(k)===v)||Object.keys(dir).find(k=>norm(dir[k].name)===v||norm(dir[k].short||'')===v&&v)||null;};
+const countryHref=k=>'index.html?view=zones&country='+encodeURIComponent(k);
 const geoGroups = () => [...new Set(Object.values(geoEntities()).map(e=>e.group).filter(Boolean))];
 const archiveCounts = () => ar(D.catalogue_index?.shards).reduce((a,s)=>(a[s.entity]=(a[s.entity]||0)+s.count,a),{});
 const analysisEntries = () => [...ar(D.analysis_index?.entries),...ar(D.mass_index?.entries)];
@@ -335,7 +338,7 @@ function actualRisks(rows){return '<div class="actual-risk-list">'+ar(scopeCfg()
 
 // First layer: European and international affairs with direct significance for Bulgaria.
 const FRONT_CROSS_BORDER=new Set(['ukraine-talks','black-sea','energy','north-macedonia','fiscal','bg-orientation','migration','eu-us-trade','nat-energy','nat-obligations','nat-defense','nat-eu','nat-global','nat-regional','nat-multilateral']);
-function frontRisks(){return mons().filter(m=>FRONT_CROSS_BORDER.has(m.id)||ar(m.group_ids).includes('international'));}
+function frontRisks(){const groups=new Set(ar(scopeCfg().groups).map(g=>g.id));return mons().filter(m=>ar(m.group_ids).some(g=>groups.has(g))||(!groups.size&&FRONT_CROSS_BORDER.has(m.id)));}
 // Prioritize dated developments rather than internal update timestamps.
 const frontDay=()=>new Date().toISOString().slice(0,10);
 function frontCurrentRisks(today=frontDay()){return frontRisks().filter(m=>m.id!=='fiscal'&&dayDistance(today,m.updated)>=0&&dayDistance(today,m.updated)<=30);}
@@ -397,14 +400,14 @@ function frontEditionWarning(rows){
  const sorted=rows.filter(m=>Number.isInteger(warnLevel(m))).sort((a,b)=>warnLevel(b)-warnLevel(a)||(b.score||0)-(a.score||0)),lead=sorted[0],n=lead?warnLevel(lead):null;
  const trend=lead&&TREND[lead.trend],basis=lead?.warning?.basis==='baseline_only'?'Изходна оценка':'Най-високо ниво';
  const scale='<div class="sf-signal-steps" aria-label="'+E(n==null?'Няма оценка':'Ниво '+n+' от 4')+'">'+[1,2,3,4].map(i=>'<span class="sf-signal-step sf-step-'+i+(n===i?' is-current':'')+'" title="'+E(WL(i))+'"></span>').join('')+'</div>';
- return '<section class="sf-card sf-warning sf-signal"><div class="sf-signal-header"><h2>Ранно предупреждение</h2><a href="index.html?view=intel&focus=external" aria-label="Всички предупреждения">↗</a></div>'+
+ return '<section class="sf-card sf-warning sf-signal"><div class="sf-signal-header"><h2>Ранно предупреждение</h2><a href="index.html?view=intel&focus=external-current" aria-label="Актуални международни предупреждения">↗</a></div>'+
  '<div class="sf-signal-main"><div class="sf-signal-value sf-signal-value-'+(n||0)+'"><strong>'+E(n==null?'—':n)+'</strong><span>/ 4</span><small>'+E(basis)+'</small></div><div class="sf-signal-content"><strong class="sf-signal-label">'+E(n==null?'Няма актуална оценка':WL(n))+'</strong>'+(lead?'<button class="sf-signal-risk" data-mon="'+E(lead.id)+'">'+E(lead.title)+'</button>':'')+scale+'</div></div>'+
- (lead?'<div class="sf-signal-footer"><span class="sf-signal-trend '+E(lead.trend||'')+'">'+(trend?E(trend[0]+' '+trend[1]):'')+'</span><time>'+fmt(lead.updated)+'</time><a href="index.html?view=intel&focus=external">Към оценките →</a></div>':'')+'</section>';
+ (lead?'<div class="sf-signal-footer"><span class="sf-signal-trend '+E(lead.trend||'')+'">'+(trend?E(trend[0]+' '+trend[1]):'')+'</span><time>'+fmt(lead.updated)+'</time><a href="index.html?view=intel&focus=external-current">Към оценките →</a></div>':'')+'</section>';
 }
 function frontEditionForecast(rows){
  const m=rows.filter(m=>m.question&&PCT_BANDS[m.likelihood]).sort((a,b)=>(b.score||0)-(a.score||0)||a.id.localeCompare(b.id))[0],interval=m?PCT_BANDS[m.likelihood]:null;
  const ring=interval?'<svg class="sf-donut" viewBox="0 0 124 124" role="img" aria-label="Интервал на вероятността '+E(lrange(m.likelihood))+'"><circle cx="62" cy="62" r="48" fill="none" stroke="#dbe1e6" stroke-width="15"/><circle cx="62" cy="62" r="48" fill="none" stroke="#2a516c" stroke-width="15" pathLength="100" stroke-dasharray="'+interval[0]+' '+(100-interval[0])+'" transform="rotate(-90 62 62)"/><circle cx="62" cy="62" r="48" fill="none" stroke="#7ea5b8" stroke-width="15" pathLength="100" stroke-dasharray="'+(interval[1]-interval[0])+' '+(100-interval[1]+interval[0])+'" stroke-dashoffset="-'+interval[0]+'" transform="rotate(-90 62 62)"/><text x="62" y="54" text-anchor="middle" font-size="10" fill="#243f55">Вероятност</text><text x="62" y="72" text-anchor="middle" font-size="17" font-weight="bold" fill="#10293b">'+E(interval[0]+'–'+interval[1]+'%')+'</text></svg>':'';
- return '<section class="sf-card sf-forecast"><div class="sf-card-title"><h2>Прогностичен хоризонт</h2><p class="sf-caption">Вероятни развития и стратегически последици</p></div>'+(m?'<div class="sf-forecast-body">'+ring+'<div><a class="sf-forecast-title" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'">'+E(m.short||m.title)+'</a><p class="sf-caption">'+E(m.question)+'</p><small>'+E(m.horizon||'')+'</small></div></div>':'<p class="sf-caption">Прогнози по наблюдаваните развития.</p>')+'<div class="sf-card-link">'+frontLink('horizon','Всички прогнози')+' · '+frontLink('decide','Сценарии')+'</div><a class="sf-mobile-tool" href="index.html?view=horizon">'+icon('forecast')+'<span><strong>Прогностичен хоризонт</strong><small>Сценарии и вероятни развития</small></span><b>›</b></a></section>';
+ return '<section class="sf-card sf-forecast"><div class="sf-card-title"><h2>Прогностичен хоризонт</h2><p class="sf-caption">Вероятни развития и стратегически последици</p></div>'+(m?'<div class="sf-forecast-body">'+ring+'<div><a class="sf-forecast-title" href="index.html?view=monitor&id='+encodeURIComponent(m.id)+'">'+E(m.short||m.title)+'</a><p class="sf-caption">'+E(m.question)+'</p><small>'+E(m.horizon||'')+'</small></div></div>':'<p class="sf-caption">Прогнози по наблюдаваните развития.</p>')+'<div class="sf-card-link">'+frontLink('horizon','Всички прогнози','external-current')+' · '+frontLink('decide','Сценарии','external-current')+'</div><a class="sf-mobile-tool" href="index.html?view=horizon">'+icon('forecast')+'<span><strong>Прогностичен хоризонт</strong><small>Сценарии и вероятни развития</small></span><b>›</b></a></section>';
 }
 /* Illustrative editorial vignettes, not photographs of reported events. */
 function frontEditionArt(title,excerpt=''){
@@ -442,7 +445,7 @@ function frontEditionCorpus(){
  return '<section class="sf-card sf-corpus"><div class="sf-corpus-heading">'+icon('doc')+'<div><h2>Емпирична база</h2><p>Данни, документи и анализи за обосновани стратегически решения</p></div></div><div class="sf-corpus-links">'+links.map(([i,label,url])=>'<a href="'+url+'">'+icon(i)+'<strong>'+label+'</strong></a>').join('')+'</div><svg class="sf-corpus-art" viewBox="0 0 400 80" aria-hidden="true" preserveAspectRatio="none">'+lines+'</svg></section>';
 }
 function frontRiskInstrument(rows){
- const parts=riskParts(rows),scored=rows.filter(m=>Number.isInteger(m.band)&&Number.isInteger(m.impact)&&Number.isFinite(m.score)),highest=scored.slice().sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))[0];
+ const parts=riskParts(rows),scored=rows.filter(m=>Number.isInteger(m.band)&&Number.isInteger(m.impact)),highest=scored.filter(m=>Number.isFinite(m.score)).slice().sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))[0];
  const cells=Array.from({length:25},(_,i)=>{const band=5-Math.floor(i/5),impact=i%5+1,score=band*impact,n=scored.filter(m=>m.band===band&&m.impact===impact).length;
  return '<a class="sf-matrix-cell sf-matrix-'+(score>=15?'high':score>=8?'medium':'low')+(n?' has-risk':'')+'" href="index.html?view=riskmatrix&focus=external-current&band='+band+'&impact='+impact+'" aria-label="Вероятност '+band+', въздействие '+impact+': '+n+' оценки">'+(n||'')+'</a>';}).join('');
  return '<section class="sf-card sf-risk-instrument"><div class="sf-signal-header"><h2>Наблюдение на рисковете</h2><a href="index.html?view=risk&focus=external-current" aria-label="Актуални международни рискове">↗</a></div><div class="sf-risk-body"><div class="sf-mini-matrix"><span class="sf-matrix-y">Вероятност ↑</span><div class="sf-matrix-grid" aria-label="Матрица на риска">'+cells+'</div><span class="sf-matrix-x">Въздействие →</span></div><div class="sf-risk-counts">'+parts.map(p=>'<div><i style="background:'+E(p.color)+'"></i><strong>'+p.n+'</strong><span>'+E(p.label)+'</span></div>').join('')+'</div></div><p class="sf-risk-caption">'+(highest?'Най-висок индекс: <button data-mon="'+E(highest.id)+'">'+E(highest.short||highest.title)+'</button> · '+highest.score+'/25':'Няма актуална количествена оценка.')+'</p><div class="sf-card-link">'+frontLink('riskmatrix','Матрица на риска','external-current')+'</div></section>';
@@ -460,7 +463,7 @@ function frontArchitecture(){
 function overview(){
  const current=frontCurrentRisks(),scored=current.filter(m=>PCT_BANDS[m.likelihood]&&Number.isInteger(m.band)&&Number.isInteger(m.impact));
  const fallback=current.filter(m=>m.judgment).sort((a,b)=>(b.score??-1)-(a.score??-1)||String(b.updated).localeCompare(String(a.updated))).slice(0,3).map(m=>({title:m.title,excerpt:m.judgment,meta:'Оценка · '+fmt(m.updated),id:m.id}));
- return '<div class="strategic-front"><div class="sf-grid"><section class="sf-control"><div class="sf-control-head"><div><h1>Стратегическа картина</h1><p>България в европейската и международната среда</p></div><a href="index.html?view=decide">'+icon('scenarios')+' Сценарии →</a></div><div class="sf-control-grid">'+frontEditionWarning(scored)+frontRiskInstrument(current)+frontEditionForecast(scored)+'</div><p class="sf-control-note">Международни оценки, актуализирани през последните 30 дни.</p></section><section class="sf-map"><div class="sf-map-copy"><h2>Международна среда</h2><p>Географски контекст на стратегическите оценки</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
+ return '<div class="strategic-front"><div class="sf-grid"><section class="sf-control"><div class="sf-control-head"><div><h1>Стратегическа картина</h1><p>България в европейската и международната среда</p></div><a href="index.html?view=decide">'+icon('scenarios')+' Сценарии →</a></div><div class="sf-control-grid">'+frontEditionWarning(current)+frontRiskInstrument(current)+frontEditionForecast(scored)+'</div><p class="sf-control-note">Международни оценки, актуализирани през последните 30 дни.</p></section><section class="sf-map"><div class="sf-map-copy"><h2>Международна среда</h2><p>Географски контекст на стратегическите оценки</p></div><div class="sf-map-svg">'+frontEditionMap()+'</div><a class="sf-map-focus" href="index.html?view=zones">Регионален фокус →</a></section>'+
  frontEditionCorpus()+frontArchitecture()+'<section class="sf-stories"><div class="sf-story-heading"><h2>Ключови аналитични изводи</h2>'+arrowLink('analyses.html','Всички анализи')+'</div><div id="home-analytical-findings" class="sf-finding-host"><div class="sf-fallback">'+fallback.map((m,i)=>frontEditionRow(i+1,m.title,m.excerpt,m.meta,m.href||'',m.id)).join('')+'</div></div></section></div>'+
  '<nav class="sf-bottom" aria-label="Аналитични приоритети"><a href="index.html?view=zones">'+icon('globe')+'Международна среда и сигурност <span>→</span></a><a href="index.html?view=treaties">'+icon('scale')+'Международно право и практика <span>→</span></a><a href="participation.html#institutions">'+icon('flag')+'България в международните институции <span>→</span></a></nav><nav class="sf-mobile-nav" aria-label="Бърза навигация"><button data-go="overview" aria-current="page">'+icon('overview')+'Начало</button><a href="analyses.html">'+icon('brief')+'Анализи</a><a href="participation.html">'+icon('institution')+'Участие</a><a href="catalogue.html">'+icon('doc')+'База данни</a></nav></div>';
 }
@@ -479,27 +482,46 @@ function topicPage() {
  const matches=analysisEntries().filter(e=>topicMatches(t,e)), published=matches.filter(e=>e.availability==='analysis'), bibliography=matches.filter(e=>e.availability!=='analysis');
  return title(ar(cfg.groups).find(g=>g.id===t.group)?.title||'',t.title,t.scope)+
  '<section class="panel scope-question-panel"><h2>Основен аналитичен въпрос</h2><p>'+E(t.question)+'</p><div class="scope-topic-tags">'+ar(t.directions).map(id=>'<a href="'+E(hrefDirection(id))+'">'+E(obj(cfg.directions)[id]||id)+'</a>').join('')+'</div></section>'+
- '<div class="external-grid">'+externalMetrics().filter(m=>m.topics.includes(t.id)).map(m=>externalCard(m,false)).join('')+'</div>'+ (ar(t.monitors).includes('nat-'+t.id)&&mon('nat-'+t.id)?'<section class="panel"><h2>Аналитична оценка</h2>'+(spectrum([mon('nat-'+t.id)])||probabilityScale(mon('nat-'+t.id)))+scopeRisk(mon('nat-'+t.id))+forecastDetail(mon('nat-'+t.id))+'</section>':thematicDetail(thematicCase(t.id)))+
+ (externalMetrics().some(m=>m.topics.includes(t.id))?'<div class="external-grid">'+externalMetrics().filter(m=>m.topics.includes(t.id)).map(m=>externalCard(m,false)).join('')+'</div>':'')+ (ar(t.monitors).includes('nat-'+t.id)&&mon('nat-'+t.id)?'<section class="panel"><h2>Аналитична оценка</h2>'+(spectrum([mon('nat-'+t.id)])||probabilityScale(mon('nat-'+t.id)))+scopeRisk(mon('nat-'+t.id))+forecastDetail(mon('nat-'+t.id))+'</section>':thematicDetail(thematicCase(t.id)))+
  '<section class="panel" id="topic-analysis-fallback"><h2>Налични анализи</h2><p class="muted">Тематичният подбор е по класификация на документите и по ключови думи. Пълният архив е достъпен чрез връзката по-долу.</p>'+published.slice(0,12).map(e=>'<div class="scope-evidence-row">'+arrowLink('analyses.html?id='+encodeURIComponent(e.id),e.title)+'<small>'+fmt(e.date)+'</small></div>').join('')+(!published.length?'<p>Няма намерен публикуван тематичен анализ в този индекс.</p>':'')+'<div class="scope-links">'+topicLinks(t)+'</div></section>'+
  (ar(t.monitors).some(id=>mon(id))?'<section class="scope-block"><div class="scope-section-heading"><h2>Свързани оценки на риска</h2></div><div class="scope-topic-grid">'+ar(t.monitors).map(id=>mon(id)).filter(Boolean).map(scopeRisk).join('')+'</div></section>':'')+
  '<section class="panel"><h2>Източници за наблюдение</h2><ul class="scope-source-list">'+ar(t.source_ids).filter(id=>cfg.sources?.[id]).map(id=>'<li>'+ext(cfg.sources[id].url,cfg.sources[id].name)+'</li>').join('')+'</ul></section>'+arrowLink('index.html?view=topics&group='+encodeURIComponent(t.group),'Назад към областта');
 }
+function countryProfile(k){
+ const e=countryDirectory()[k],p=ar(D.world_coverage?.profiles).find(x=>x.iso3===k),related=mons().filter(m=>ar(m.entities).includes(k));
+ const links=[arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Документална база'),arrowLink('analyses.html?entity='+encodeURIComponent(k),'Свързани анализи')];
+ if(geoEntities()[k])links.push(arrowLink('live.html?entity='+encodeURIComponent(k),'Текущо наблюдение'));
+ if(entities()[k])links.push(arrowLink('index.html?view=entity&id='+encodeURIComponent(k),'Международноправен профил'));
+ if(k==='BGR')links.push(arrowLink('participation.html','Международно участие'));
+ const metrics=archiveCounts()[k],indicators=Object.keys(obj(p?.indicators)).length;
+ const stats=(Number.isInteger(metrics)&&metrics>0?'<div><strong>'+metrics.toLocaleString('bg-BG')+'</strong><span>индексирани материала</span></div>':'')+(related.length?'<div><strong>'+related.length+'</strong><span>свързани оценки</span></div>':'')+(indicators?'<div><strong>'+indicators+'</strong><span>серии от показатели</span></div>':'');
+ return title('Държави и организации',e.name,'Стратегически профил · '+k)+
+ '<div class="scope-links country-back">'+arrowLink('index.html?view=zones','Всички държави и организации')+'</div>'+
+ '<section class="panel country-profile"><h2>Профил на наблюдението</h2><p>'+E(e.group?'Приоритетна зона: '+e.group:'Световен регистър')+'</p>'+
+ (stats?'<div class="country-stats">'+stats+'</div>':'<p class="muted">Наличните източници са достъпни чрез връзките по-долу. Все още няма достатъчно структурирани показатели за самостоятелна количествена оценка.</p>')+
+ '<div class="scope-links">'+links.join('')+'</div></section>'+
+ (related.length?'<section class="scope-block"><div class="scope-section-heading"><h2>Свързани рискове</h2></div><div class="scope-topic-grid">'+related.map(scopeRisk).join('')+'</div></section>':'')+
+ (ar(p?.sources).some(s=>s&&typeof s==='object'&&s.url)?'<section class="panel"><h2>Източници за профила</h2>'+ar(p.sources).filter(s=>s&&typeof s==='object'&&s.url).map(s=>'<p>'+ext(s.url,s.title||s.name||s.url)+'</p>').join('')+'</section>':'');
+}
 function zonesPage() {
+ const requested=P.get('country'),key=countryKey(requested);
+ if(requested&&key)return countryProfile(key);
+
  const ge=geoEntities(),groups=geoGroups(),zone=P.get('zone'),region=P.get('region'),counts=archiveCounts(),profiles=ar(D.world_coverage?.profiles),analysis=analysisEntries(),regions=ar(D.public_scope?.regions),countries=Object.fromEntries(profiles.map(p=>[p.iso3,{name:p.country}]));
- const entityRow=(k,e)=>'<article class="scope-country" data-country-search="'+E(norm(e.name+' '+k))+'"><div><strong>'+E(e.name)+'</strong></div><div class="scope-links">'+(entities()[k]?'<button class="context-link" data-entity="'+E(k)+'">Правен профил →</button>':'')+(ge[k]?arrowLink('live.html?entity='+encodeURIComponent(k),'Наблюдение'):'')+arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Документи')+arrowLink('analyses.html?entity='+encodeURIComponent(k),'Анализи')+'</div></article>';
+ const entityRow=(k,e)=>'<article class="scope-country" data-country-id="'+E(k)+'" data-country-search="'+E(norm(e.name+' '+k))+'"><div><a class="country-name" href="'+E(countryHref(k))+'">'+E(e.name)+'</a></div><div class="scope-links">'+(entities()[k]?'<button class="context-link" data-entity="'+E(k)+'">Правен профил →</button>':'')+(ge[k]?arrowLink('live.html?entity='+encodeURIComponent(k),'Наблюдение'):'')+arrowLink('catalogue.html?entity='+encodeURIComponent(k),'Документи')+arrowLink('analyses.html?entity='+encodeURIComponent(k),'Анализи')+'</div></article>';
  const cards=(entries)=>'<div class="scope-country-list">'+entries.sort((a,b)=>a[1].name.localeCompare(b[1].name,'bg')).map(([k,e])=>entityRow(k,e)).join('')+'</div>';
  const zoneNav='<div class="scope-region-directory">'+groups.map(g=>'<a href="'+E(hrefZone(g))+'" '+(g===zone?'aria-current="page"':'')+'><strong>'+E(g)+'</strong><span aria-hidden="true">→</span></a>').join('')+'</div>';
  const regionNav='<div class="scope-region-directory">'+regions.map(r=>'<a href="index.html?view=zones&region='+encodeURIComponent(r.id)+'" '+(r.id===region?'aria-current="page"':'')+'><strong>'+E(r.title)+'</strong><span aria-hidden="true">→</span></a>').join('')+'</div>';
  const chosen=regions.find(r=>r.id===region);
  const selection=zone?'<section class="scope-block"><div class="scope-section-heading"><h2>'+E(zone)+'</h2></div>'+cards(Object.entries(ge).filter(([k,e])=>e.group===zone))+'</section>':chosen?'<section class="scope-block"><div class="scope-section-heading"><h2>'+E(chosen.title)+'</h2></div>'+cards(ar(chosen.members).filter(k=>countries[k]).map(k=>[k,ge[k]||countries[k]]))+'</section>':'<section class="scope-block"><div class="scope-section-heading"><h2>Профили по приоритетни зони</h2></div>'+groups.map(g=>'<details class="panel scope-world"><summary>'+E(g)+'</summary>'+cards(Object.entries(ge).filter(([k,e])=>e.group===g))+'</details>').join('')+'</section><section class="scope-block"><div class="scope-section-heading"><h2>Световен регистър</h2></div>'+regions.map(r=>'<details class="panel scope-world"><summary>'+E(r.title)+'</summary>'+cards(ar(r.members).filter(k=>countries[k]).map(k=>[k,ge[k]||countries[k]]))+'</details>').join('')+'</section>';
- return title('','Международна среда','Държави и организации по приоритетни зони и световни региони.')+(!zone&&!region?votingComparison()+'<div class="external-grid">'+externalMetrics().filter(m=>m.groups.includes('international')).map(m=>externalCard(m)).join('')+'</div>':'')+
+ return title('','Международна среда','Държави и организации по приоритетни зони и световни региони.')+(!zone&&!region?votingComparison()+(externalMetrics().some(m=>m.groups.includes('international'))?'<div class="external-grid">'+externalMetrics().filter(m=>m.groups.includes('international')).map(m=>externalCard(m)).join('')+'</div>':''):'')+
  '<div class="scope-filter"><strong>Обхват</strong>'+arrowLink('index.html?view=zones','Всички зони')+'</div><p class="muted">Изберете регион, държава или международна организация.</p>'+
  '<section class="panel scope-region-panel"><h2>Приоритетни зони и организации</h2>'+zoneNav+'</section><section class="panel scope-region-panel"><h2>Световни региони</h2>'+regionNav+'</section>'+
- '<label class="scope-search">Търсене на държава или организация <input id="scopeCountrySearch" type="search" value="'+E(P.get('country')||'')+'" placeholder="Например България, Китай, Грузия"></label>'+selection;
+ '<label class="scope-search">Търсене на държава или организация <input id="scopeCountrySearch" type="search" value="'+E(P.get('country')||'')+'" placeholder="Например България, Китай, Грузия"></label><p class="muted" id="countrySearchStatus" aria-live="polite" hidden></p>'+selection;
 }
 function keyfindingsPage() { return title('','Ключови изводи','Конкретни оценки за очаквани развития и значението им за България.')+statusStrip()+visualOverview('briefs',mons())+'<div class="viz-risk-list">'+(mons().map(compactRisk).join('')||empty('Няма публикувани оценки.'))+'</div>'; }
 function developmentsPage() {
- const tl=ar(A().timeline);
+ const activeIds=new Set(mons().map(m=>m.id)),tl=ar(A().timeline).filter(t=>activeIds.has(t.monitor));
  return `${title('','Последни развития','Събития със значение за България и региона.')}${statusStrip()}<section class="panel"><ol class="obs-feed">${tl.map(t=>`<li><span>${fmt(t.date)}</span><div><button class="quiet obs-feed-mon" data-mon="${E(t.monitor)}">${E(mon(t.monitor)?.short || t.monitor_title)}</button><p>${E(t.text)}</p></div></li>`).join('')}</ol>${tl.length?'':empty('Няма публикувани развития.')}</section>`;
 }
 function riskmatrixPage() {
@@ -695,7 +717,7 @@ function wsImport(file) {
 function intelClick(d) {
   const y = window.scrollY, keep = () => { render(); window.scrollTo(0, y); };
   if (d.intel) { intelTab = d.intel; wsMsg = ''; render(); }
-  else if (d.wsel) { warnSel = d.wsel; render(); if(window.innerWidth<900)$('indEditor')?.scrollIntoView({block: 'start'}); }
+  else if (d.wsel) { warnSel = d.wsel; if(publicNavigation()&&page==='intel'){P.set('selection',warnSel);savePublicRoute('replaceState');}render(); if(window.innerWidth<900)$('indEditor')?.scrollIntoView({block: 'start'}); }
   else if (d.print) printDoc(d.print === 'bulletin' ? bulletinHTML() : productHTML(mon(d.print)));
   else if (d.wsexport) wsExport();
   else if (d.indreset) { Object.keys(WS.indicators).filter(k => k.startsWith(d.indreset + ':')).forEach(k => delete WS.indicators[k]); wsSave(); keep(); }
@@ -857,7 +879,7 @@ function entityPage(k) {
   const groups = ar(scope().groups).filter(g => ar(g.members).includes(k)).map(g => g.name).join(' · ');
   const related = mons().filter(m => ar(m.entities).includes(k));
   return `${title(isBG ? 'Национален профил' : groups, fullName(k), isEU ? 'Участие на Европейския съюз в многостранните международни договори, открити за регионални организации за икономическа интеграция.' : 'Свързани рискове, участие в многостранните международни договори, депозитарни действия, гласувания и официални документи.')}${statusStrip()}
-  ${!LAB?'<div class="viz-overview instrument-grid">'+treatyCircle(k)+votingAffinity(k)+'</div>':''}
+  ${!LAB?(treatyCircle(k)||votingAffinity(k)?'<div class="viz-overview instrument-grid">'+treatyCircle(k)+votingAffinity(k)+'</div>':''):''}
   ${related.length ? `<section class="public-section"><h2 class="obs-sec">Свързани рискове</h2><div class="obs-top">${related.map(m => LAB?monCard(m):compactRisk(m)).join('')}</div></section>` : ''}
   <section class="panel"><div class="heading"><div><h2>Участие в многостранните международни договори</h2><p class="muted">Подбрана извадка от ${list.length} договора, депозирани при Генералния секретар на Организацията на обединените нации. Проверено към ${fmt(T().checked)}</p></div>${link('data-go="treaties"', 'Таблица за всички субекти →')}</div>
    <div class="tablewrap"><table class="obs-table"><thead><tr><th>Международен договор</th><th>${E(name(k))}</th>${!isBG && !isEU ? '<th>България</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -998,9 +1020,8 @@ function searchResults() {
   const q = norm($('search').value.trim()); const box = $('results');
   if (q.length < 2) { box.hidden = true; return; }
   const hits = [
+    ...Object.entries(countryDirectory()).filter(([k,e])=>norm(e.name+' '+(e.short||'')+' '+k).includes(q)).sort(([ka,a],[kb,b])=>Number(norm(b.name)===q||norm(kb)===q)-Number(norm(a.name)===q||norm(ka)===q)||a.name.localeCompare(b.name,'bg')).map(([k,e])=>['data-country="'+E(k)+'"',e.name,'Държава или организация']),
     ...ar(scopeCfg().topics).filter(t=>norm(t.title+' '+t.question).includes(q)).map(t=>['data-topic="'+E(t.id)+'"',t.title,'Предмет на наблюдение']),
-    ...Object.entries({...Object.fromEntries(ar(D.world_coverage?.profiles).map(p=>[p.iso3,{name:p.country}])),...geoEntities()}).filter(([k,e])=>!entities()[k]&&norm(e.name+' '+k).includes(q)).map(([k,e])=>['data-country="'+E(e.name)+'"',e.name,'Географски профил']),
-    ...Object.keys(entities()).filter(k => norm(fullName(k) + ' ' + name(k) + ' ' + k).includes(q)).map(k => [`data-entity="${E(k)}"`, fullName(k), 'Държава или организация']),
     ...mons().filter(m => norm(m.title + ' ' + m.area + ' ' + m.question).includes(q)).map(m => [`data-mon="${E(m.id)}"`, m.title, 'Наблюдение на рисковете · ' + m.area]),
     ...instruments().filter(i => norm(i.title + ' ' + i.ref).includes(q)).map(i => [`data-inst="${E(i.id)}"`, i.title, 'Международен договор']),
     ...briefs().filter(b => norm(b.title + ' ' + b.fact?.text).includes(q)).map(b => [`data-brief="${E(b.id)}"`, b.title, 'Аналитична справка']),
@@ -1022,7 +1043,7 @@ function contextualDashboard(){
  let rows=[];
  if(page==='topic'&&t) rows=mons().filter(m=>m.id==='nat-'+t.id||ar(t.monitors).includes(m.id));
  else if(page==='topics'){const group=P.get('group'),direction=P.get('direction'),ts=ar(cfg.topics).filter(t=>(!group||t.group===group)&&(!direction||ar(t.directions).includes(direction))); const ids=new Set(ts.flatMap(t=>['nat-'+t.id,...ar(t.monitors)]));rows=mons().filter(m=>ids.has(m.id));}
- else if(page==='zones'){const region=ar(D.public_scope?.regions).find(r=>r.id===P.get('region')),zone=P.get('zone'),country=P.get('country'),keys=country?[country]:region?ar(region.members):zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):[];rows=keys.length?mons().filter(m=>ar(m.entities).some(k=>keys.includes(k))):frontRisks();}
+ else if(page==='zones'){const region=ar(D.public_scope?.regions).find(r=>r.id===P.get('region')),zone=P.get('zone'),country=countryKey(P.get('country')),keys=country?[country]:region?ar(region.members):zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):[];rows=keys.length?mons().filter(m=>ar(m.entities).some(k=>keys.includes(k))):frontRisks();}
  else return '';
  const panels=[], add=(title,body)=>{if(body)panels.push(vizPanel(title,body));};
  if(page==='topics')add('Съпоставка на тематичните рискове',frontRiskTable(rows));
@@ -1110,8 +1131,8 @@ function appendAnalyticalContext(){
       if(!topicIds.length)return;
       scopeSelection={topicIds};
     }else if(page==='zones'){
-      const zone=P.get('zone'),region=P.get('region');
-      const entityIds=zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):
+      const zone=P.get('zone'),region=P.get('region'),country=countryKey(P.get('country'));
+      const entityIds=country?[country]:zone?Object.entries(geoEntities()).filter(([k,e])=>e.group===zone).map(([k])=>k):
         ar(ar(D.public_scope?.regions).find(r=>r.id===region)?.members);
       if(!entityIds.length)return;
       scopeSelection={entityIds};
@@ -1156,12 +1177,12 @@ function render() {
   const front=page==='overview';
   document.body.classList.toggle('strategic-front-active',front);
   const navButton=([k,t,i])=>`<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${icon(i)}${E(t)}</button>`;
-  const primary=['zones','topics','briefs','risk','documents'];
+  const primary=['zones','briefs','intel','risk','horizon'];
   const compact=NAV.map(([k,t,i])=>[k,({zones:'Международна среда',briefs:'Анализи',risk:'Рискове',documents:'Библиотека',topics:'България'})[k]||t,i]);
-  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'<a class="sf-menu-link" href="participation.html">'+icon('institution')+'Институции и програми</a></div></details>':NAV.map(navButton).join('');
+  $('nav').innerHTML=front?'<div class="sf-primary-nav">'+primary.map(k=>navButton(compact.find(x=>x[0]===k))).join('')+'</div><details class="sf-menu"><summary aria-label="Всички раздели">☰ <span>Меню</span></summary><div>'+compact.map(navButton).join('')+'<a class="sf-menu-link" href="participation.html">'+icon('institution')+'Институции и програми</a></div></details>':NAV.map(navButton).join('')+'<a class="scope-participation-link" href="participation.html">'+icon('institution')+'Институции и програми</a>';
   const back=page==='overview'?'':'<div class="scope-breadcrumb"><button data-go="overview">Начало</button><span aria-hidden="true">/</span><span>'+E(NAV.find(x=>x[0]===active)?.[1]||'Преглед')+'</span>'+(history.length?'<button data-back="1" class="scope-back">← Назад</button>':'')+'</div>';
   const modules=[['risk','Оценки на риска'],['intel','Ранно предупреждение'],['horizon','Прогнози'],['decide','Сценарии']];
-  const subnav=['risk','riskmatrix','monitor','intel','horizon','decide'].includes(page)?'<div class="scope-module-tabs" aria-label="Аналитични инструменти">'+modules.map(([k,t])=>P.get('focus')?'<a href="index.html?view='+k+'&focus='+encodeURIComponent(P.get('focus'))+'" '+(active===k?'aria-current="page"':'')+'>'+t+'</a>':'<button data-go="'+k+'" '+(active===k?'aria-current="page"':'')+'>'+t+'</button>').join('')+'</div>':'';
+  const subnav=['risk','riskmatrix','monitor','intel','horizon','decide'].includes(page)?'<div class="scope-module-tabs" aria-label="Аналитични инструменти">'+modules.map(([k,t])=>{const q=new URLSearchParams({view:k});for(const key of ['focus','group','direction','risk'])if(P.get(key))q.set(key,P.get(key));return '<a href="index.html?'+E(q.toString())+'" '+(active===k?'aria-current="page"':'')+'>'+E(t)+'</a>';}).join('')+'</div>':'';
   const view = {overview,topics:topicsPage,topic:topicPage,zones:zonesPage, keyfindings:keyfindingsPage, developments:developmentsPage, riskmatrix:riskmatrixPage, resources:resourcesPage, risk: riskPage, monitor: () => monitorPage(monId), horizon: horizonPage, decide: decidePage, intel: intelPage, entities: entitiesPage, entity: () => entityPage(ent), treaties: treatiesPage, briefs: briefsPage, brief: () => briefPage(briefId), documents: documentsPage, about: aboutPage}[page] || overview;
   document.body.dataset.view=page;
   document.body.classList.toggle('strata-home', page === 'overview');
@@ -1169,22 +1190,49 @@ function render() {
   $('main').innerHTML = back + subnav + view() + contextualDashboard();
   appendAnalyticalContext();
   appendFindingCards();
-  if(page==='zones'&&P.get('country'))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
+  if(page==='zones'&&P.get('country')&&!countryKey(P.get('country')))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
   document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
+const publicNavigation=()=>!LAB&&!$('observatoryData');
+const publicRoutes=new Set(['overview','risk','intel','decide','treaties','briefs','brief','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon','topics','topic','zones','monitor','entity']);
+function readPublicRoute(){
+ const route=P.get('view');
+ page=publicRoutes.has(route)?route:'overview';
+ if(page==='monitor')monId=P.get('id');
+ if(page==='entity')ent=P.get('id')||'BGR';
+ if(page==='brief')briefId=P.get('id');
+ if(page==='intel')warnSel=P.get('selection')||P.get('risk')||null;
+ if(page==='documents'){docEnt=P.get('entity')||'ALL';docQ=P.get('q')||'';}
+}
+function savePublicRoute(mode='pushState'){
+ if(!publicNavigation())return;
+ const query=P.toString(),url=location.pathname+(query?'?'+query:'');
+ if(mode==='pushState'&&location.pathname+location.search===url)return;
+ window.history[mode]({strataDepth:history.length},'',url);
+}
 function go(p, opts = {}) {
-  history.push({page, ent, briefId, monId, params:P.toString()});
+  const prior={page,ent,briefId,monId,params:P.toString()};
   P=new URLSearchParams();
   if (p.startsWith('entity:')) { ent = p.slice(7); p = 'entity'; }
   if (opts.ent) ent = opts.ent; if (opts.brief) briefId = opts.brief; if (opts.mon) monId = opts.mon;
-  page = p; closeDrawer(); $('results').hidden = true; render(); window.scrollTo({top: 0, behavior: 'instant'});
+  page = p;
+  if(publicNavigation()){
+    if(p!=='overview')P.set('view',p);
+    if(p==='entity')P.set('id',ent);
+    if(p==='monitor'&&monId)P.set('id',monId);
+    if(p==='brief'&&briefId)P.set('id',briefId);
+    if(p==='intel'&&opts.selection)P.set('selection',opts.selection);
+    if(p==='documents'&&opts.entity)P.set('entity',opts.entity);
+    if(prior.params!==P.toString()){history.push(prior);savePublicRoute();}
+  }else history.push(prior);
+  closeDrawer(); $('results').hidden = true; render(); window.scrollTo({top: 0, behavior: 'instant'});
 }
 
 function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go); if (d.searchFocus) $('search').focus(); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo}); if (d.searchFocus) $('search').focus(); }
     else if ((LAB || d.wsel || d.print) && intelClick(d)) {}
     else if(d.topic){location.href=hrefTopic(d.topic);}
     else if(d.country){location.href='index.html?view=zones&country='+encodeURIComponent(d.country);}
@@ -1201,17 +1249,18 @@ function wire() {
     else if (d.cell) { const [i, k] = d.cell.split('|'); cellDrawer(i, k); }
     else if (d.inst) { $('results').hidden = true; instDrawer(d.inst); }
     else if (d.doc) { const x = docs().find(z => z.id === d.doc); $('results').hidden = true; if (x) drawer(x.title, docCard(x)); }
-    else if (d.docsFor) { docEnt = d.docsFor; docQ = ''; go('documents'); }
+    else if (d.docsFor) { docEnt = d.docsFor; docQ = ''; go('documents',{entity:d.docsFor}); }
     else if (d.export) exportBrief(d.export);
-    else if (d.back) { const p = history.pop(); if (p) { ({page, ent, briefId, monId} = p); P=new URLSearchParams(p.params||''); } render(); window.scrollTo(0, 0); }
+    else if (d.back) { if(publicNavigation()){window.history.back();return;}const p = history.pop(); if (p) { ({page, ent, briefId, monId} = p); P=new URLSearchParams(p.params||''); } render(); window.scrollTo(0, 0); }
     else if (b.id === 'close') closeDrawer();
     else if (b.id === 'brand') go('overview');
     else if (b.id === 'info' || b.id === 'method') go('about');
   });
+  if(publicNavigation())window.addEventListener('popstate',e=>{P=new URLSearchParams(location.search);history.length=Number.isInteger(e.state?.strataDepth)?e.state.strataDepth:0;readPublicRoute();closeDrawer();$('results').hidden=true;render();window.scrollTo(0,0);});
   $('shade').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); $('results').hidden = true; } });
   $('search').addEventListener('input', searchResults);
-  document.addEventListener('input', e => { if(e.target.id==='scopeCountrySearch'){const q=norm(e.target.value);document.querySelectorAll('[data-country-search]').forEach(x=>{x.hidden=!x.dataset.countrySearch.includes(q);if(q&&!x.hidden){const d=x.closest('details');if(d)d.open=true;}});} if (e.target.id === 'docQ') { docQ = e.target.value; const pos = e.target.selectionStart; render(); const el = $('docQ'); el.focus(); el.setSelectionRange(pos, pos); } });
+  document.addEventListener('input', e => { if(e.target.id==='scopeCountrySearch'){const q=norm(e.target.value),seen=new Set();document.querySelectorAll('[data-country-search]').forEach(x=>{const id=x.dataset.countryId,match=x.dataset.countrySearch.includes(q)&&(!q||!seen.has(id));x.hidden=!match;if(q&&match){seen.add(id);const d=x.closest('details');if(d)d.open=true;}});document.querySelectorAll('.scope-world').forEach(d=>{d.hidden=!!q&&![...d.querySelectorAll('[data-country-search]')].some(x=>!x.hidden);});const status=$('countrySearchStatus');if(status){status.hidden=!q;status.textContent=seen.size?'Намерени държави и организации: '+seen.size:'Няма съвпадения. Променете търсенето.';}} if (e.target.id === 'docQ') { docQ = e.target.value; const pos = e.target.selectionStart; render(); const el = $('docQ'); el.focus(); el.setSelectionRange(pos, pos); } });
   document.addEventListener('submit', e => { if (LAB && e.target.dataset?.form) { e.preventDefault(); intelSubmit(e.target); } });
   document.addEventListener('change', e => { const t = e.target, y = window.scrollY;
     if (t.id === 'docEnt') { docEnt = t.value; render(); }
@@ -1262,9 +1311,8 @@ async function init() {
  const footer = document.querySelector('footer span'); if (footer) footer.textContent = 'STRATA BULGARICA.AI · д-р Г. Бакьов · авторска научноприложна разработка';
   try {
     const route = new URLSearchParams(location.search).get('view');
-    if (['risk','intel','decide','treaties','briefs','resources','about','keyfindings','developments','riskmatrix','entities','documents','horizon','topics','topic','zones','monitor','entity'].includes(route)) page=route;
-    if(route==='monitor')monId=P.get('id');
-    if(route==='entity')ent=P.get('id')||'BGR';
+    readPublicRoute();
+    if(publicNavigation()){history.length=Number.isInteger(window.history.state?.strataDepth)?window.history.state.strataDepth:0;window.history.replaceState({strataDepth:history.length},'',location.href);}
     if (LAB) wsLoad(); wire(); render();
     void loadAnalyticalContext();
     if(!LAB&&!$('observatoryData')){
