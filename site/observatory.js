@@ -1013,6 +1013,47 @@ async function loadAnalyticalContext(){
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
 
+
+/* Additional candidate contributions: independently loaded, never change an assessment. */
+let contributionModule=null,contributionRows=null,contributionLoading=null;
+function contributionRiskIds(){
+  let rows=[];
+  if(page==='monitor')rows=[mon(monId)].filter(Boolean);
+  else if(page==='intel'){
+    const selected=analyticalSelection().slice().sort((a,b)=>(warnLevel(b)??-1)-(warnLevel(a)??-1)||(b.score||0)-(a.score||0));
+    rows=[selected.find(m=>m.id===warnSel)||selected[0]].filter(Boolean);
+  }else if(['risk','riskmatrix','horizon','decide'].includes(page)){
+    rows=analyticalSelection();
+    if(page==='riskmatrix'){
+      const band=Number(P.get('band')),impact=Number(P.get('impact'));
+      if(band>=1&&band<=5&&impact>=1&&impact<=5)rows=rows.filter(m=>m.band===band&&m.impact===impact);
+    }
+  }else if(['keyfindings','developments'].includes(page))rows=mons();
+  else if(page==='treaties')rows=mons().filter(m=>m.id==='nat-obligations');
+  return rows.map(m=>m.id);
+}
+function appendContributions(){
+  if(LAB||$('observatoryData'))return;
+  try{
+    const riskIds=contributionRiskIds();
+    if(!riskIds.length)return;
+    if(contributionModule&&contributionRows!==null){
+      contributionModule.renderContributions(contributionRows,{route:page,riskIds,container:$('main'),formatDate:fmt,asof:frontDay()});
+      return;
+    }
+    if(!D.analysis_index||contributionLoading)return;
+    contributionLoading=(async()=>{
+      try{
+        const [mod,response]=await Promise.all([import('./analytical-contributions.mjs'),fetch('analytical-contributions.json',{cache:'no-cache'})]);
+        if(!response.ok)throw Error('contribution registry unavailable');
+        contributionRows=mod.buildContributions(await response.json(),ar(D.analysis_index.entries),mons());
+        contributionModule=mod;
+        appendContributions();
+      }catch(err){console.warn('STRATA contributions unavailable',err);}
+    })();
+  }catch(err){console.warn('STRATA contributions unavailable',err);}
+}
+
 function render() {
   const active = ['topic','topics'].includes(page)?'topics':['entities','entity','zones'].includes(page)?'zones' : ['monitor','riskmatrix'].includes(page)?'risk':['keyfindings','developments','brief'].includes(page)?'briefs':page;
   $('nav').innerHTML = NAV.map(([k,t,i]) => `<button data-go="${k}" class="${active===k?'active':''}" ${active===k?'aria-current="page"':''}>${icon(i)}${E(t)}</button>`).join('');
@@ -1025,6 +1066,7 @@ function render() {
   document.body.classList.remove('approved-home-active');
   $('main').innerHTML = back + subnav + view() + contextualDashboard();
   appendAnalyticalContext();
+  appendContributions();
   if(page==='zones'&&P.get('country'))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
   document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
