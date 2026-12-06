@@ -49,7 +49,7 @@ def integrate(root, analysis, intel, tools):
         facts=[dict(text=f['text'],sources=f['source_ids'],date=f.get('date')) for f in c['facts']]
         if spec.get('baseline'):facts.append(dict(text=spec['baseline'],sources=[spec['resolution_source']],date=None))
         for f in facts:f['grade']=fact_grade(f,byid,icfg['source_classes'])
-        indicators=[dict(text=i['text'],status='unknown',direction='watch',note='Изисква съпоставима серия и проверка.') for i in c['indicators']]
+        indicators=[dict(text=i['text'],status=i['status'] if i.get('status') in ('observed','partial','not_observed') and i.get('source_ids') else 'unknown',direction='watch',note=i.get('note','Изисква съпоставима серия и проверка.'),observed_at=i.get('observed_at'),source_ids=i.get('source_ids',[])) for i in c['indicators']]
         if spec.get('baseline'):indicators.insert(0,dict(text='Изходно наблюдение',status='observed',direction='watch',note=spec['baseline']))
         scenarios=[dict(id='nat-'+id+'-'+s['type'],name=s['title'],type=s['type'],text=s['condition'],likelihood=None,trigger=s['condition'],risk_id='nat-'+id) for s in c['scenarios']]
         f=dict(id=spec['forecast_id'],question=spec['question'],event_end=spec['event_end'],resolve_by=spec['resolve_by'],criteria=spec['criteria'],resolution_source=byid[spec['resolution_source']]['url'],resolution_source_title=byid[spec['resolution_source']]['title'],likelihood=l,probability_band=lk[l]['range'] if l else None,assessment_status='expert_provisional' if l else 'pending',rationale=spec['rationale'],outcome=None,risk_ids=[])
