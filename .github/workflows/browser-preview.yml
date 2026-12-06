@@ -70,29 +70,19 @@ jobs:
               await page.locator('#brand').click();
               await page.locator('.strategic-front').waitFor();
               await page.goto('http://127.0.0.1:8765/?layout=legacy',{waitUntil:'networkidle'});
-              await page.locator('.premium-heading').waitFor();
-              assert.equal(await page.locator('.instrument-map svg').count(),1);
-              assert.equal(await page.locator('.external-value').count(),0);
+              await page.locator('.strategic-front').waitFor();
+              assert.equal(await page.locator('.premium-heading,.sf-legacy,.premium-corpus,.sf-metrics').count(),0);
+              assert.equal(await page.locator('a[href*="layout=legacy"]').count(),0);
+              assert.equal(await page.locator('.sf-story:visible').count(),3,'Three editorial stories');
+              assert.equal(await page.locator('.sf-story-art:visible svg').count(),3);
+              assert.equal(await page.locator('.sf-corpus-links a').count(),3);
+              assert.equal(await page.locator('.sf-mobile-nav').isVisible(),viewport.width===390);
+              assert.equal(await page.locator('.sf-mobile-tool:visible').count(),viewport.width===390?2:0);
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
-              assert.equal(await page.locator('.premium-corpus').count(),1);
-              assert.equal(await page.locator('.premium-metrics a').count(),0,'Production counters are intentionally omitted from the public home');
-              assert.ok(await page.locator('.instrument-map svg').count());
-              assert.ok([0,25].includes(await page.locator('.viz-mini-matrix a').count()));
-              if(await page.locator('.front-development').count() && await page.locator('.instrument-spectrum').count()) assert.ok(await page.locator('.viz-gauge svg').count());
-              await page.screenshot({path:'preview/home-'+viewport.width+'.png',fullPage:true});
-              if(await page.locator('.viz-mini-matrix a').count()){
-              await page.locator('.viz-mini-matrix a[href*="band=5&impact=4"]').click();
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
+              await page.goto('http://127.0.0.1:8765/?view=riskmatrix&focus=priority&band=5&impact=4',{waitUntil:'networkidle'});
               await page.locator('.mx-refined').waitFor();
               assert.ok((await page.locator('.scope-filter').innerText()).includes('Избрана клетка'));
-              assert.ok(page.url().includes('focus=priority'));
-              }
-              await page.goto('http://127.0.0.1:8765/?layout=legacy',{waitUntil:'networkidle'});
-              if(await page.locator('.instrument-branch a').count()){
-              await page.locator('.instrument-branch a').first().click();
-              await page.locator('.scope-scenario-case').first().waitFor();
-              assert.equal(await page.locator('.scope-scenario-case').count(),1);
-              }
-              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),'Home horizontal overflow');
               for(const route of ['risk','intel','horizon','decide','treaties','briefs','keyfindings','developments','riskmatrix']){
                 await page.goto('http://127.0.0.1:8765/?view='+route,{waitUntil:'networkidle'});
                 await page.locator('main h1').waitFor();
