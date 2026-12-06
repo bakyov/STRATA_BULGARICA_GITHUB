@@ -52,6 +52,24 @@ jobs:
               page.on('console', m => {if(m.type()==='error') errors.push(m.text());});
               await page.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+              await page.locator('.strategic-front').waitFor();
+              assert.equal(await page.locator('.sf-map-svg svg').count(),1);
+              assert.equal(await page.locator('.sf-warning').count(),1);
+              assert.equal(await page.locator('.sf-forecast').count(),1);
+              assert.equal(await page.locator('.sf-corpus').count(),1);
+              assert.equal(await page.locator('#home-analytical-findings').count(),1);
+              assert.ok(await page.locator('.sf-map-svg a[href*="country=BGR"]').count());
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New home horizontal overflow');
+              assert.equal(await page.locator('.sf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),viewport.width===390?1:2);
+              await page.screenshot({path:'preview/strategic-home-'+viewport.width+'.png',fullPage:true});
+              await page.screenshot({path:'preview/strategic-first-screen-'+viewport.width+'.png'});
+              await page.locator('#nav .sf-menu summary').click();
+              assert.ok(await page.locator('#nav .sf-menu [data-go="decide"]').isVisible());
+              await page.locator('#nav .sf-menu [data-go="decide"]').click();
+              await page.locator('main h1').waitFor();
+              await page.locator('#brand').click();
+              await page.locator('.strategic-front').waitFor();
+              await page.goto('http://127.0.0.1:8765/?layout=legacy',{waitUntil:'networkidle'});
               await page.locator('.premium-heading').waitFor();
               assert.equal(await page.locator('.instrument-map svg').count(),1);
               assert.equal(await page.locator('.external-value').count(),0);
@@ -68,7 +86,7 @@ jobs:
               assert.ok((await page.locator('.scope-filter').innerText()).includes('Избрана клетка'));
               assert.ok(page.url().includes('focus=priority'));
               }
-              await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+              await page.goto('http://127.0.0.1:8765/?layout=legacy',{waitUntil:'networkidle'});
               if(await page.locator('.instrument-branch a').count()){
               await page.locator('.instrument-branch a').first().click();
               await page.locator('.scope-scenario-case').first().waitFor();
@@ -125,7 +143,7 @@ jobs:
                 }
                 await page.screenshot({path:'preview/'+route+'-'+viewport.width+'.png',fullPage:true});
                 await page.locator('#brand').click();
-                await page.locator('.premium-heading').waitFor();
+                await page.locator('.strategic-front').waitFor();
               }
               await page.goto('http://127.0.0.1:8765/?view=topics',{waitUntil:'networkidle'});
               assert.equal(await page.locator('.scope-topic').count(),25);
