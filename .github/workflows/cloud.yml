@@ -112,6 +112,11 @@ jobs:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: python engine/mass_intelligence.py
+      - name: Import anchored document findings without additional AI requests
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          STRATA_DATA: ${{ runner.temp }}/strata-runtime
+        run: python engine/mass_bridge.py
       - name: Build analytical review queue
         if: steps.mode.outputs.publish == 'true'
         run: node engine/contextual_review.mjs
