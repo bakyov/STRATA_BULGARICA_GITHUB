@@ -252,6 +252,33 @@ class MassTests(unittest.TestCase):
         self.assertEqual(set(old['entity:BGR']['evidence_ids']),{d['id'] for d in docs})
         self.assertEqual(set(old['entity:BGR']['versions']),{d['id'] for d in docs})
 
+    def test_packed_syntheses_share_evidence_and_retry_only_missing(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR','FRA'],'topics':['legal'],
+               'analysed_at':1,'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
+        old={};calls=[];missing=[]
+        def fake(prompt,payload,max_tokens):
+            calls.append(payload)
+            if 'tasks' in payload:
+                self.assertEqual(len(payload['documents']),2)
+                self.assertEqual(len(payload['tasks']),3)
+                tasks=payload['tasks']
+                missing.append(tasks[1]['group'])
+                return {'results':[{'group':t['group'],'analysis':'Съпоставка','evidence_ids':['d1','d2']}
+                                   for i,t in enumerate(tasks) if i!=1]},'fake'
+            return {'analysis':'Съпоставка','evidence_ids':['d1','d2']},'fake'
+        m.synthesise(docs,old,fake,lambda:None,pack=3)
+        self.assertEqual(set(old),set(m.groups(docs)))
+        self.assertEqual(len(calls),3)
+        self.assertIn(missing[0],[p.get('group') for p in calls])
+        self.assertTrue(all(set(v['evidence_ids'])=={d['id'] for d in docs} for v in old.values()))
+
+    def test_synthesis_batches_never_mix_different_evidence_sets(self):
+        q=[(0,'topic:a',[{'id':'a'},{'id':'b'}],'1'),
+           (0,'topic:b',[{'id':'a'},{'id':'c'}],'2'),
+           (0,'entity:BGR',[{'id':'b'},{'id':'a'}],'3')]
+        self.assertEqual([[t[1] for t in batch] for batch in m.synthesis_batches(q,3)],
+                         [['topic:a','entity:BGR'],['topic:b']])
+
     def test_synthesis_respects_deadline(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],'analysed_at':1,
                'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
