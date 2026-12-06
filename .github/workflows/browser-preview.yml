@@ -89,21 +89,18 @@ jobs:
               await page.locator('.strategic-front').waitFor();
               assert.equal(await page.locator('.premium-heading,.sf-legacy,.premium-corpus,.sf-metrics').count(),0);
               assert.equal(await page.locator('a[href*="layout=legacy"]').count(),0);
-              assert.equal(await page.locator('.sf-story:visible').count(),3,'Three editorial stories');
-              assert.equal(await page.locator('.sf-story-art:visible').count(),3);
-              for(const art of await page.locator('.sf-story-art:visible').all()){
-                assert.ok(await art.evaluate(e=>e.querySelector('svg')!==null||getComputedStyle(e).backgroundImage.startsWith('url("data:image/webp;base64,')),'Each story has working thematic art');
-              }
-              const sprite=await page.locator('.sf-editorial-image').first().evaluate(async e=>{const url=getComputedStyle(e).backgroundImage.slice(5,-2);const im=new Image();im.src=url;await im.decode();return [im.naturalWidth,im.naturalHeight]});
-              assert.deepEqual(sprite,[180,256]);
+              assert.equal(await page.locator('.sf-control-grid>.sf-card:visible').count(),3,'Three prominent analytical instruments');
+              assert.equal(await page.locator('.sf-matrix-cell').count(),25,'Live 5x5 risk matrix');
+              assert.equal(await page.locator('.sf-story-art:visible').count(),0,'No editorial imagery on homepage');
+              assert.ok(await page.evaluate(()=>document.querySelector('.sf-control').getBoundingClientRect().bottom<=document.querySelector('.sf-architecture').getBoundingClientRect().top),'Instruments precede thematic navigation');
+              assert.ok(await page.locator('.sf-forecast-body:visible').count(),'Probability instrument visible on desktop and phone');
               assert.equal(await page.locator('.sf-corpus-links a').count(),3);
               assert.equal(await page.locator('.sf-mobile-nav').isVisible(),viewport.width===390);
-              assert.equal(await page.locator('.sf-mobile-tool:visible').count(),viewport.width===390?1:0);
+              assert.equal(await page.locator('.sf-mobile-tool:visible').count(),0);
               assert.equal(await page.locator('.sf-signal-value:visible').count(),1);
               assert.equal(await page.locator('.sf-signal-step:visible').count(),4);
               assert.equal(await page.locator('.sf-warning-scale').count(),0);
-              assert.equal(await page.locator('.sf-story-lead:visible').count(),1);
-              assert.equal(await page.locator('.sf-story-secondary:visible').count(),2);
+              assert.ok(await page.locator('.sf-story:visible').count()<=3,'Only concise secondary analytical findings');
               assert.ok(await page.locator('.sf-signal-main').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Warning instrument does not overflow');
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Editorial homepage does not overflow');
               assert.ok(!(await page.locator('main').innerText()).includes('Основни математически умения'));
