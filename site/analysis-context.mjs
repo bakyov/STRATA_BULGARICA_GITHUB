@@ -132,3 +132,14 @@ export function recentEvidence(index,riskIds){
   return selectEntries(index,riskIds).map(findingPreview).filter(Boolean)
     .sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))||a.id.localeCompare(b.id));
 }
+
+export function reviewQueue(index,risks){
+  return array(risks).map(risk=>{
+    const v=riskEvidence(index,risk);
+    const candidates=v.assessmentDate?(index.byRisk.get(risk.id)||[]).filter(e=>e.date>v.assessmentDate):[];
+    return {risk_id:risk.id,assessment_date:v.assessmentDate||null,
+      linked_analyses:v.total,newer_analyses:v.newerCount,
+      candidates:candidates.map(e=>({id:e.id,date:e.date,revision:e.file,
+        kind:e.mass_type||'strategic'}))};
+  }).filter(r=>r.newer_analyses>0).sort((a,b)=>b.newer_analyses-a.newer_analyses||a.risk_id.localeCompare(b.risk_id));
+}
