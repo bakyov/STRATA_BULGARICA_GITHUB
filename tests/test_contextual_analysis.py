@@ -106,4 +106,9 @@ assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
             self.assertEqual(rebuild()['review_count'],1)
             # Receipt for a different assessment version is insufficient.
             self.assertNotEqual(rebuild()['reviews'][0]['assessment_fingerprint'],row['assessment_fingerprint'])
+            # Still-open evidence survives an assessment date advancing past its date.
+            files['site/data/observatory.json']['analysis']['risk_register'][0]['updated']='2026-12-07'
+            (root/'site/data/observatory.json').write_text(json.dumps(files['site/data/observatory.json']))
+            self.assertEqual(rebuild()['review_count'],1)
+
 
