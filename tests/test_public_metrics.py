@@ -36,7 +36,7 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertIn('frontRiskInstrument(current)',home)
         self.assertIn('frontCurrentRisks()',home)
         self.assertIn('frontRisks().filter',s)
-        self.assertIn('frontEditionWarning(scored)',home)
+        self.assertIn('frontEditionWarning(current)',home)
         warning=s[s.index('function frontEditionWarning('):s.index('function frontEditionForecast(')]
         self.assertIn('warnLevel(lead)',warning)
         self.assertIn('sf-signal-steps',warning)
@@ -45,7 +45,7 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertIn('dayDistance(today,t.date)',developments)
         self.assertIn('used.has(event.monitor)',developments)
         self.assertIn('frontEditionForecast(scored)',home)
-        self.assertLess(home.index('frontRiskInstrument(current)'),home.index('frontArchitecture()'))
+        self.assertLess(home.index('frontArchitecture()'),home.index('sf-map'))
         self.assertIn('frontEditionCorpus()',home)
         self.assertIn('home-analytical-findings',home)
         self.assertIn('PCT_BANDS[m.likelihood]',s)
