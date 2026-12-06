@@ -1019,8 +1019,8 @@ function appendAnalyticalContext(){
     }
     const a=make('a','Всички свързани анализи →',panel);a.className='context-link';a.href=scopeSelection?'analyses.html?'+new URLSearchParams(scopeSelection.entityIds?{contextEntities:scopeSelection.entityIds.join(',')}:{contextTopics:scopeSelection.topicIds.join(',')}).toString():'analyses.html?risks='+encodeURIComponent(ids.join(','));
     const fallback=page==='topic'?$('topic-analysis-fallback'):null;
-    if(fallback){const docs=make('a','Документи по темата →',panel);docs.className='context-link';docs.href='catalogue.html?topic='+encodeURIComponent(P.get('topic'));fallback.replaceWith(panel);}
-    else $('main').append(panel);
+    if(page==='topic'){const docs=make('a','Документи по темата →',panel);docs.className='context-link';docs.href='catalogue.html?topic='+encodeURIComponent(P.get('topic'));}
+    if(fallback)fallback.replaceWith(panel);else $('main').append(panel);
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
 async function loadAnalyticalContext(){
