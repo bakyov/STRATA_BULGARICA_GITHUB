@@ -249,7 +249,13 @@ class MassTests(unittest.TestCase):
     def test_archive_classification(self):
         r={'id':'a'*64,'title':'Документ','url':'https://example.org/a','entities':['BGR','FRA'],
            'source_entities':[],'source_ids':['b'*24],'topics':['legal'],'analysed_at':0,'parts':[{'summary':'Резюме'}]}
+        r['dates']=['2026-11-25']
+        r['parts'][0]['facts']=[{'statement':'Проверима находка','anchor_hash':'a'*64},{'statement':'Неподкрепено твърдение'}]
         entries=m.archive_entries([r],[],{'BGR':'България','FRA':'Франция'},{'legal':'Право'})
+        self.assertEqual(entries[0]['finding_preview'],['Проверима находка'])
+        self.assertEqual(entries[0]['finding_count'],1)
+        self.assertEqual(entries[0]['source_dates'],['2026-11-25'])
+        self.assertEqual(entries[0]['analysed_at'],'1970-01-01T00:00:00+00:00')
         self.assertEqual(entries[0]['entities'],['BGR','FRA'])
         self.assertEqual(entries[0]['topics'],['legal'])
         self.assertEqual(entries[0]['file'],'documents-aa.json')
