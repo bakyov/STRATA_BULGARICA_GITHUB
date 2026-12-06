@@ -1,4 +1,6 @@
 import unittest
+import json
+import tempfile
 import shutil
 import subprocess
 from pathlib import Path
@@ -53,3 +55,26 @@ assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
 """
         run=subprocess.run(['node','--input-type=module','-e',script],cwd=ROOT,text=True,capture_output=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+
+    def test_persisted_review_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            risk={'id':'north-macedonia','kind':'event','updated':'2026-12-05','score':12}
+            entry={'id':'a'*64,'availability':'analysis','entity':'MKD','title':'Присъединяване на Северна Македония','date':'2026-12-06','file':'documents-aa.json','mass_type':'document','topics':[]}
+            files={'site/data/observatory.json':{'analysis':{'risk_register':[risk]}},
+                   'site/strategic-topics.json':{'topics':[]},
+                   'site/data/analyses/index.json':{'schema':'strata.analyses/1','entries':[]},
+                   'site/data/mass/index.json':{'schema':'strata.mass/1','entries':[entry,entry],'generated':'2026-12-06'}}
+            for name,value in files.items():
+                p=root/name
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_text(json.dumps(value),encoding='utf-8')
+            before=(root/'site/data/observatory.json').read_bytes()
+            run=subprocess.run(['node',str(ROOT/'engine/contextual_review.mjs'),str(root)],capture_output=True,text=True)
+            self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+            q=json.loads((root/'github-state/context-review.json').read_text())
+            self.assertEqual(q['review_count'],1)
+            self.assertEqual(q['reviews'][0]['candidates'][0]['id'],entry['id'])
+            self.assertEqual(q['reviews'][0]['newer_analyses'],1)
+            self.assertEqual(q['metrics']['duplicates'],1)
+            self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)
