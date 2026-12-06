@@ -232,6 +232,26 @@ class MassTests(unittest.TestCase):
         old={x[1]:{'hash':x[3]} for x in queued}
         self.assertEqual(len(m.synthesis_queue(docs,old)),0)
 
+    def test_synthesis_ignores_reordering_but_detects_extraction_changes(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],
+               'analysed_at':i,'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for i,c in enumerate('ab')]
+        old={x[1]:{'hash':x[3]} for x in m.synthesis_queue(docs,{})}
+        docs[0]['analysed_at']=10
+        self.assertFalse(m.synthesis_queue(docs,old))
+        docs[0]['parts'][0]['summary']='Променено резюме'
+        self.assertEqual(len(m.synthesis_queue(docs,old)),1)
+
+    def test_synthesis_resolves_short_references(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],
+               'analysed_at':1,'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
+        old={}
+        def fake(prompt,payload,max_tokens):
+            self.assertEqual([d['id'] for d in payload['documents']],['d1','d2'])
+            return {'analysis':'Съпоставка','evidence_ids':['d1','d2']},'fake'
+        m.synthesise(docs,old,fake,lambda:None)
+        self.assertEqual(set(old['entity:BGR']['evidence_ids']),{d['id'] for d in docs})
+        self.assertEqual(set(old['entity:BGR']['versions']),{d['id'] for d in docs})
+
     def test_synthesis_respects_deadline(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],'analysed_at':1,
                'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
