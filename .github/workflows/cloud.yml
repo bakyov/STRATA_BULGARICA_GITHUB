@@ -86,19 +86,6 @@ jobs:
       - name: PDF text extraction tool
         if: steps.mode.outputs.publish == 'true'
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
-      - name: Build current analytical review queue
-        if: steps.mode.outputs.publish == 'true'
-        run: node engine/contextual_review.mjs
-      - name: Automatic strategic evidence review (free only)
-        if: steps.mode.outputs.publish == 'true'
-        env:
-          STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
-          STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
-        run: |
-          python engine/automatic_review.py
-          python engine/observatory.py
-          python engine/forecast_lifecycle.py
-          python engine/observatory.py
       - name: Free document intelligence and capped DeepSeek strategic synthesis
         id: mass
         if: steps.mode.outputs.publish == 'true'
@@ -132,6 +119,8 @@ jobs:
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: |
           python engine/automatic_review.py
+          python engine/observatory.py
+          python engine/forecast_lifecycle.py
           python engine/observatory.py
           node engine/contextual_review.mjs
       - name: Refresh international project metadata (weekly, no AI)
