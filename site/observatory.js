@@ -1308,6 +1308,34 @@ async function refreshPublishedAnalyses(){
   }catch(err){/* A publication in progress or offline browser leaves the previous complete view intact. */}
   finally{refreshBusy=false;}
 }
+// Refresh the empirical scale independently of the analytical snapshot.
+let corpusRefreshBusy=false;
+async function refreshCorpusScale(){
+  if(LAB||$('observatoryData')||corpusRefreshBusy||document.visibilityState==='hidden')return;
+  corpusRefreshBusy=true;
+  try{
+    const next=await getFresh('data/catalogue/index.json');
+    const n=next.unique_urls, old=D.catalogue_index?.unique_urls;
+    if(!Number.isInteger(n)||n<=0||n===old)return;
+    const card=document.querySelector('.sf-corpus');
+    D.catalogue_index=next;
+    if(!card)return;
+    const focused=card.contains(document.activeElement);
+    const href=focused?document.activeElement.getAttribute('href'):null;
+    const previous=card.querySelector('.sf-flight svg circle:last-of-type');
+    const fromX=Number(previous?.getAttribute('cx')),fromY=Number(previous?.getAttribute('cy'));
+    card.outerHTML=frontEditionCorpus();
+    const fresh=document.querySelector('.sf-corpus');
+    if(href)Array.from(fresh.querySelectorAll('a')).find(a=>a.getAttribute('href')===href)?.focus({preventScroll:true});
+    const marker=fresh.querySelector('.sf-flight svg circle:last-of-type');
+    if(marker&&previous&&Number.isFinite(fromX)&&Number.isFinite(fromY)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const dx=fromX-Number(marker.getAttribute('cx')),dy=fromY-Number(marker.getAttribute('cy'));
+      fresh.querySelectorAll('.sf-flight svg circle').forEach(el=>el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0px,0px)'}],{duration:1100,easing:'ease-out'}));
+      fresh.querySelector('.sf-flight strong')?.animate([{opacity:.55},{opacity:1}],{duration:850});
+    }
+  }catch(err){/* Keep last valid catalogue count on network failure. */}
+  finally{corpusRefreshBusy=false;}
+}
 async function init() {
   try {
     const emb = $('observatoryData');
@@ -1330,7 +1358,9 @@ async function init() {
     void loadAnalyticalContext();
     if(!LAB&&!$('observatoryData')){
       setInterval(refreshPublishedAnalyses,60000);
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void refreshPublishedAnalyses();});
+      setInterval(refreshCorpusScale,30000);
+      void refreshCorpusScale();
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){void refreshCorpusScale();void refreshPublishedAnalyses();}});
     }
     if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({block:'start'});}
   } catch (err) { console.error('STRATA interface:', err); $('main').innerHTML = empty('Интерфейсът не може да бъде зареден. Моля, презаредете страницата.'); }
