@@ -175,6 +175,24 @@ class ProviderTests(unittest.TestCase):
         for obj in ([doc],{'results':[doc]},doc,{'d1':{'relevance':0}}):
             self.assertEqual(m.validate_triage(obj,[{'id':'d1','text':'x'}],{},{}),{'d1':{'relevance':0}})
         with self.assertRaises(ValueError):m.validate_triage({'summary':'x'},[{'id':'d1','text':'x'}],{},{})
+    def test_model_failing_on_content_rests_for_the_day(self):
+        r=m.Router('k',{},lambda:None,None,run_limit=float('inf'),models=['bad/model-70b']);r.spacing=0
+        def fake(req,timeout=0):
+            model=json.loads(req.data)['model']
+            return Response({'model':model,'choices':[{'finish_reason':'length','message':{'content':'{"x":'}}],'usage':{}})
+        with mock.patch.object(m,'urlopen',fake):
+            for _ in range(3):
+                with self.assertRaises(ValueError):r('p',{})
+        self.assertTrue(r.unhealthy('bad/model-70b'))
+        fresh=m.Router('k',r.ledger,lambda:None,None,run_limit=float('inf'),models=['bad/model-70b','good/model-70b'])
+        self.assertEqual(fresh.candidates(),['good/model-70b'])
+    def test_relevance_two_gets_opening_part_only(self):
+        state=records(2,relevance=lambda i:2+i);fake=Fake()
+        m.process_due(list(state.items()),fake,{}, {},{'example.org'},lambda:None,{},time.monotonic()+20,
+                      retriever=lambda u:TEXT*20+u,triage=fake)
+        parts={r['triage']['relevance']:len(r['chunks']) for r in state.values()}
+        self.assertEqual(parts[2],1);self.assertGreater(parts[3],1)
+        self.assertTrue(all(r['state']=='analysed' for r in state.values()))
     def test_wait_hint(self):
         self.assertEqual(m.wait_hint('Please try again in 7m12.5s'),432.5)
         self.assertEqual(m.wait_hint('',{'retry-after':'30'}),30.0)
