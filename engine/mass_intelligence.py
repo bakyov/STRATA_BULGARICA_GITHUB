@@ -479,6 +479,24 @@ class Router:
         return parsed,used
 
 STRATEGIC_MODEL='deepseek/deepseek-v4.1-flash-1017'
+# Explicit scope: ordinary profiles, programme inventories and routine comparisons are free-only.
+STRATEGIC_TOPICS=frozenset(('global','regional','defense','trade-global','energy','dependencies',
+                            'positions','warning','obligations','ai-governance','global-standards'))
+
+def strategic_group(group):
+    if not isinstance(group,str):return False
+    kind,*codes=group.split(':')
+    return (kind=='topic' and len(codes)==1 and codes[0] in STRATEGIC_TOPICS) or (
+        kind in ('pair','multi') and len(codes)>=2 and 'BGR' in codes)
+
+def strategic_task(task):
+    _,group,rows,_=task
+    if not strategic_group(group):return False
+    if group.startswith('topic:'):return True
+    # A Bulgarian relation must have convergent strategic thematic evidence,
+    # not just co-mentions of countries in unrelated documents.
+    counts=collections.Counter(t for r in rows for t in set(r.get('topics',[]))&STRATEGIC_TOPICS)
+    return any(n>=2 for n in counts.values())
 
 def strategic_key_budget(key,fetcher=None):
     """Fail closed unless the separate key has a verified monthly cap of at most $20."""
@@ -505,6 +523,8 @@ class StrategicRouter(Router):
     def attempt(self,model,prompt,payload,max_tokens):
         if model!=STRATEGIC_MODEL or not isinstance(payload,dict) or not ('group' in payload or 'tasks' in payload) or not payload.get('documents'):
             raise Quota()
+        groups_to_run=[t.get('group') for t in payload.get('tasks',[]) if isinstance(t,dict)] if 'tasks' in payload else [payload.get('group')]
+        if not groups_to_run or not all(strategic_group(g) for g in groups_to_run):raise Quota()
         # Reserve enough completion space for Bulgarian text and possible reasoning tokens.
         max_tokens=max(max_tokens,4000*(len(payload.get('tasks',[])) or 1))
         encoded=json.dumps(payload,ensure_ascii=False)
@@ -992,9 +1012,16 @@ def synthesis_batches(queue,pack=3):
         batch.append(task)
     return collections.deque(batches)
 
-def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None,pack=1):
-    queue=synthesis_batches(synthesis_queue(records,old,active_topics),max(1,min(3,int(pack))))
-    lock=threading.Lock();halt=threading.Event()
+def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=None,pack=1,strategic_router=None,free_available=True):
+    pending=synthesis_queue(records,old,active_topics)
+    size=max(1,min(3,int(pack)))
+    paid_enabled=strategic_router is not None and not strategic_router.exhausted()
+    paid_tasks=[t for t in pending if paid_enabled and strategic_task(t)]
+    free_tasks=[t for t in pending if not paid_enabled or not strategic_task(t)]
+    queues=[]
+    if free_available and free_tasks:queues.append((synthesis_batches(free_tasks,size),router,max(1,int(workers))))
+    if paid_tasks:queues.append((synthesis_batches(paid_tasks,size),strategic_router,2))
+    lock=threading.Lock()
     def prepare(group,rows,shared_aliases=None):
         aliases={r['id']:shared_aliases[r['id']] if shared_aliases else 'd'+str(i+1) for i,r in enumerate(rows)}
         originals={v:k for k,v in aliases.items()}
@@ -1056,11 +1083,11 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
                         'evidence_ids':ids,'versions':{r['id']:r['body_hash'] for r in rows if r['id'] in ids},'model':model}
             save()
         return True
-    def one(group,rows,fingerprint):
+    def one(group,rows,fingerprint,route):
         payload,aliases,originals=prepare(group,rows)
-        obj,model=router(prompt,payload,1800)
+        obj,model=route(prompt,payload,1800)
         return persist(group,rows,fingerprint,obj,model,aliases,originals)
-    def packed(batch):
+    def packed(batch,route):
         # Common ordering ensures identical short IDs across all tasks.
         prepared=[]
         union_ids=sorted({r['id'] for task in batch for r in task[2]})
@@ -1073,7 +1100,7 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
         tasks=[dict({k:v for k,v in p.items() if k!='documents'},allowed_evidence_ids=[d['id'] for d in p['documents']]) for _,_,_,p,_,_ in prepared]
         batch_prompt=prompt+' За този пакет замени единичния JSON формат с {"results":[{"group":"точният group от tasks","analysis":"...","evidence_ids":["d1","d2"]}]}. Изготви отделен анализ за всяка задача, без сливане на темите. За всяка задача използвай единствено documents с идентификатори от нейния allowed_evidence_ids. Не използвай другите документи дори косвено. До 1800 токена на резултат.'
         try:
-            obj,model=router(batch_prompt,{'documents':docs,'tasks':tasks},1800*len(tasks))
+            obj,model=route(batch_prompt,{'documents':docs,'tasks':tasks},1800*len(tasks))
         except (ValueError,HTTPError,TimeoutError,OSError):
             return batch
         results=collections.defaultdict(list)
@@ -1087,7 +1114,7 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             if len(matches)!=1 or not persist(group,rows,fingerprint,matches[0],model,aliases,originals):
                 missing.append(task)
         return missing
-    def worker():
+    def worker(queue,route,halt):
         while not halt.is_set() and (deadline is None or time.monotonic()<deadline):
             with lock:
                 if not queue:return
@@ -1095,20 +1122,22 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
             try:
                 if len(batch)==1:
                     _,group,rows,fingerprint=batch[0]
-                    one(group,rows,fingerprint)
+                    one(group,rows,fingerprint,route)
                 else:
-                    missing=packed(batch)
+                    missing=packed(batch,route)
                     if missing:
                         # Retry only missing/invalid results individually, not successful siblings.
                         with lock:
                             queue.extend([task] for task in missing)
             except Quota:halt.set()
             except (ValueError,HTTPError,TimeoutError,OSError):continue
-    workers=max(1,int(workers))
-    if workers==1:worker()
-    else:
-        with ThreadPoolExecutor(max_workers=workers,thread_name_prefix='synthesis') as pool:
-            for f in [pool.submit(worker) for _ in range(workers)]:f.result()
+    lanes=[(queue,route,n,threading.Event()) for queue,route,n in queues]
+    count=sum(n for _,_,n,_ in lanes)
+    if count==1:
+        queue,route,_,halt=lanes[0];worker(queue,route,halt)
+    elif count:
+        with ThreadPoolExecutor(max_workers=count,thread_name_prefix='synthesis') as pool:
+            for f in [pool.submit(worker,queue,route,halt) for queue,route,n,halt in lanes for _ in range(n)]:f.result()
 
 def archive_entries(documents,syntheses,entities,topics):
     entries=[];by={r['id']:r for r in documents}
@@ -1237,7 +1266,6 @@ def main(root=ROOT):
     strategic=StrategicRouter(strategic_key,strategic_ledger,lambda:write(state/'quota-strategic.json',strategic_ledger))
     strategic.deadline=start+budget
     paid_open=not strategic.exhausted()
-    synthesis_router=strategic if paid_open else analysis
     if not openrouter_open:router.remaining=0
     if groq and not groq_open:groq.remaining=0
     def available_records():
@@ -1250,12 +1278,12 @@ def main(root=ROOT):
         def documents(n):
             process_due(due,analysis,entities,topics,approved,save_soon,known,router.deadline,stats=stats,workers=n,retriever=retriever,triage=screening)
         def syntheses(rows,n):
-            try:synthesise(rows,syn,synthesis_router,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics,pack=3)
+            try:synthesise(rows,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=router.deadline,workers=n,active_topics=topics,pack=3,strategic_router=strategic,free_available=can_dispatch)
             except (Quota,ValueError,HTTPError,TimeoutError):pass
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
         pending_groups=synthesis_queue(previous,syn,topics)
-        if paid_open and pending_groups:
+        if paid_open and any(strategic_task(t) for t in pending_groups):
             # Independent paid synthesis lane and unchanged free document lane.
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='strategic-lanes') as lanes:
                 st=lanes.submit(syntheses,previous,2)
@@ -1287,7 +1315,7 @@ def main(root=ROOT):
     published=available_records()
     router.deadline=start+budget
     if (not strategic.exhausted() or (can_dispatch and any(not p.exhausted() for p in analysis.routers))) and time.monotonic()-start<budget:
-        try:synthesise(published,syn,strategic if not strategic.exhausted() else analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics,pack=3)
+        try:synthesise(published,syn,analysis,lambda:write(state/'syntheses.json',syn),deadline=start+budget,workers=workers,active_topics=topics,pack=3,strategic_router=strategic,free_available=can_dispatch)
         except (Quota,ValueError,HTTPError,TimeoutError):pass
     save_all()
     by=collections.defaultdict(list)
@@ -1360,7 +1388,7 @@ def main(root=ROOT):
     # Continue in a follow-up run only while free quota remains, work is due and this run made progress.
     more=bool(process and (router.remaining!=0 and openrouter_open or (groq is not None and not groq.exhausted() and groq_open))
               and (status['eligible_pending']>0 or status['pending_synthesis_groups']>0) and analysis.successes>0)
-    more=more or bool(paid_open and strategic.remaining!=0 and strategic.budget_remaining>0 and strategic.successes>0 and status['pending_synthesis_groups']>0)
+    more=more or bool(paid_open and strategic.remaining!=0 and strategic.budget_remaining>0 and strategic.successes>0 and any(strategic_task(t) for t in synthesis_queue(published,syn,topics)))
     target=os.environ.get('GITHUB_OUTPUT')
     if target:
         with open(target,'a',encoding='utf-8') as fh:fh.write('continue='+('true' if more else 'false')+'\n')
