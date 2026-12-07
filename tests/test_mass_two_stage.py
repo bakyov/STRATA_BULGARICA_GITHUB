@@ -70,6 +70,15 @@ class TwoStageTests(unittest.TestCase):
         stats=run(state,fake)
         self.assertEqual(stats['triage_batch_failure'],6)
         self.assertTrue(all(r['state']=='retry' and r.get('attempts',0)==0 and r['due']>time.time() for r in state.values()))
+    def test_repeated_screening_failures_fall_back_to_single_analysis(self):
+        state=records(2);fake=Fake(fail_screening=True)
+        run(state,fake)
+        for r in state.values():r['due']=0
+        run(state,fake)
+        for r in state.values():r['due']=0
+        again=Fake(fail_screening=True);run(state,again)
+        self.assertEqual(again.screening,[]);self.assertEqual(len(again.full),2)
+        self.assertTrue(all(r['state']=='analysed' for r in state.values()))
     def test_retry_limit(self):
         state=records(1,relevance=lambda i:3)
         r=next(iter(state.values()));r.update(triage={'relevance':3},attempts=m.MAX_ATTEMPTS-1)
@@ -152,6 +161,20 @@ class ProviderTests(unittest.TestCase):
                       {'id':'meta-llama/llama-prompt-guard-2-86m','context_window':512},{'id':'x/old-70b','context_window':131072,'active':False}]}
         self.assertEqual(m.groq_models('k',fetcher=lambda:data),['openai/gpt-oss-120b','qwen/qwen3-32b'])
         self.assertEqual(m.groq_models('k',fetcher=lambda:(_ for _ in ()).throw(OSError())),[])
+    def test_truncated_packed_screening_keeps_complete_documents(self):
+        cut='{"documents":[{"id":"d1","relevance":2,"summary":"А","facts":[]},{"id":"d2","relevance":0},{"id":"d3","relevance":1,"summary":"Б","fac'
+        self.assertEqual([d['id'] for d in m.salvage_documents(cut)['documents']],['d1','d2'])
+        self.assertIsNone(m.salvage_documents('{"summary":"x"'))
+        r=m.Router('k',{},lambda:None,None,run_limit=float('inf'),models=['a/model-70b']);r.spacing=0
+        answer={'model':'a/model-70b','choices':[{'finish_reason':'length','message':{'content':cut}}],'usage':{}}
+        with mock.patch.object(m,'urlopen',lambda req,timeout=0:Response(answer)):
+            obj,_=r(m.TRIAGE_PROMPT,{})
+        self.assertEqual(len(obj['documents']),2)
+    def test_screening_wrappers(self):
+        doc={'id':'d1','relevance':0}
+        for obj in ([doc],{'results':[doc]},doc,{'d1':{'relevance':0}}):
+            self.assertEqual(m.validate_triage(obj,[{'id':'d1','text':'x'}],{},{}),{'d1':{'relevance':0}})
+        with self.assertRaises(ValueError):m.validate_triage({'summary':'x'},[{'id':'d1','text':'x'}],{},{})
     def test_wait_hint(self):
         self.assertEqual(m.wait_hint('Please try again in 7m12.5s'),432.5)
         self.assertEqual(m.wait_hint('',{'retry-after':'30'}),30.0)
