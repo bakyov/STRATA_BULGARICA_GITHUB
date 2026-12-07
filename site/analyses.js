@@ -29,6 +29,28 @@ function sourceLink(parent,title,url){
   const a=make('a',title,parent);
   try{const u=new URL(url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}
 }
+// Public editorial presentation: preserve substantive caveats and original archive.
+function editorialText(value){
+  return String(value??'').replace(/\brelation_evidence\b/gi,'данните за двустранните отношения').replace(/\b(?:entity|pair):[A-Z]{3}(?::[A-Z]{3})?\b/g,m=>m.split(':').slice(1).map(k=>manifest.entities[k]||k).join(' – '));
+}
+function analysisBody(card,value){
+  let started=false;
+  for(const raw of String(value??'').split(/\n\s*\n/)){
+    const p=editorialText(raw).trim();if(!p)continue;
+    const h=p.match(/^(?:\d+[.)]\s*)?(Общи позиции|Различаващи се позиции|Промени във времето|Противоречия|Хронология и противоречия|Значение за България|Заключение|Ключови изводи|Неизвестни и наблюдавани индикатори|Официални решения срещу доктрина\/интерпретации)(?:\s*\([^\n:]*\))?\s*:\s*/i);
+    if(h){const label=h[1].toLocaleLowerCase('bg');make('h3',label[0].toLocaleUpperCase('bg')+label.slice(1),card);const body=p.slice(h[0].length);if(body)make('p',body,card);}
+    else {if(!started)make('h3','Анализ',card);make('p',p,card);}
+    started=true;
+  }
+}
+function relatedAnalyses(card,entry){
+  const entities=new Set([entry.entity,...(entry.entities||[])].filter(Boolean));
+  const sources=new Set(entry.source_ids||[]);
+  const ranked=manifest.entries.filter(e=>e.id!==entry.id&&e.availability!=='bibliography_only').map(e=>({e,shared:(e.source_ids||[]).filter(s=>sources.has(s)).length,geo:[...new Set([e.entity,...(e.entities||[])])].filter(k=>entities.has(k)).length})).filter(x=>x.shared||x.geo).sort((a,b)=>b.shared-a.shared||b.geo-a.geo||String(b.e.date).localeCompare(String(a.e.date))).slice(0,5);
+  if(!ranked.length)return;
+  make('h3','Свързани анализи',card);const ul=make('ul','',card);
+  for(const {e,shared} of ranked){const li=make('li','',ul);make('a',e.title,li).href='analyses.html?id='+encodeURIComponent(e.id);make('small',shared?' · Общи източници':' · Общ географски обхват',li);}
+}
 async function massDetail(entry){
   if(!/^[a-f0-9]{64}$/.test(entry.id))throw Error('invalid mass id');
   const doc=entry.mass_type==='document';
@@ -43,17 +65,18 @@ async function massDetail(entry){
   make('p','STRATA BULGARICA AI · '+(doc?'Документален анализ':'Синтез на свързани източници'),card);
   if(doc){
     for(const [i,p] of x.parts.entries()){
-      if(x.parts.length>1)make('h3','Част '+(i+1),card);
+      if(i===0)make('h3','Анализ',card);
       make('p',p.summary,card);
-      if(p.facts.length){const ul=make('ul','',card);for(const f of p.facts)make('li',f.statement,ul);}
+      if(p.facts.length){make('h3','Ключови сведения',card);const ul=make('ul','',card);for(const f of p.facts)make('li',f.statement,ul);}
     }
     make('h3','Първоизточник',card);sourceLink(card,x.title,x.url);
-    make('small','Обхват на анализа: достъпният текст на източника.',card);
+
   }else{
-    for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
-    make('h3','Доказателствена основа',card);
+    analysisBody(card,x.analysis);
+    make('h3','Източници',card);
     const ul=make('ul','',card);for(const s of entry.sources||[])sourceLink(make('li','',ul),s.title,s.url);
   }
+  relatedAnalyses(card,entry);
   make('a','Всички анализи →',card).href='analyses.html';
   document.title='STRATA BULGARICA · '+entry.title;
 }
@@ -66,11 +89,11 @@ async function detail(id){
   $('filters').hidden=true;$('status').textContent=(x.availability==='bibliography_only'?'Библиографски материал':'STRATA BULGARICA AI · Аналитична оценка')+' · '+x.date;
   const card=make('article','',$('rows'));card.className='panel obs-brief';
   make('h2',x.availability==='bibliography_only'?(entry.source_titles?.[0]?'Библиографски запис: '+entry.source_titles[0]:'Библиографски материал'):x.title,card);make('p',manifest.entities[x.entity],card);
-  if(x.availability==='bibliography_only'){make('p','Библиографски сведения и препратки към първоизточниците.',card);}else for(const p of x.analysis.split(/\n\s*\n/))make('p',p,card);
-  make('h3','Доказателствена основа',card);
+  if(x.availability==='bibliography_only'){make('p','Библиографски сведения и препратки към първоизточниците.',card);}else analysisBody(card,x.analysis);
+  make('h3','Източници',card);
   const ul=make('ul','',card);
   for(const s of x.sources){const li=make('li','',ul);const a=make('a',s.title,li);try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}if(s.source)make('small',' · '+s.source,li);const cls={institutional:'Институционален източник',media:'Медийна публикация',research:'Научна доктрина и експертиза',forum:'Форум',dataset:'Данни'};if(cls[s.source_class])make('small',' · '+cls[s.source_class],li);if(s.in_catalogue){make('span',' · ',li);make('a','Запис в архива →',li).href='catalogue.html?entity='+encodeURIComponent(x.entity)+'&id='+encodeURIComponent(s.id);}}
-  make('p','Аналитичните изводи се основават на посочените източници и се разглеждат в техния контекст.',card);
+  if(x.availability!=='bibliography_only')relatedAnalyses(card,entry);
   make('a','Още анализи за тази държава или организация →',card).href='analyses.html?entity='+encodeURIComponent(x.entity);
   document.title='STRATA BULGARICA · '+x.title;
 }
