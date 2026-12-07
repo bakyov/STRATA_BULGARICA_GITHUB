@@ -332,10 +332,22 @@ class Router:
         with self.lock:
             return (not self.key or self.calls>=self.run_limit or (self.remaining is not None and self.remaining<=0)
                     or (self.deadline is not None and time.monotonic()>=self.deadline))
+    def health(self,model,outcome):
+        # Daily outcome per model, kept in the quota ledger so that later runs of the same day learn from it.
+        day=dt.datetime.now(dt.timezone.utc).date().isoformat()
+        with self.lock:
+            stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
+            h=stat.setdefault('model_health',{}).setdefault(model,{'s':0,'f':0});h[outcome]+=1
+    def unhealthy(self,model):
+        # A model that keeps failing on content (cut off, invalid JSON, empty) rests for the rest of the UTC day:
+        # each attempt costs one request of the daily free allowance.
+        day=dt.datetime.now(dt.timezone.utc).date().isoformat()
+        h=((self.ledger.get(day) or {}).get('model_health') or {}).get(model)
+        return bool(h) and h['f']>=3 and h['s']<0.25*(h['s']+h['f'])
     def candidates(self):
         with self.lock:
             now=time.monotonic()
-            live=[m for m in self.models if self.failures[m]<3 and self.cooldown.get(m,0)<=now]
+            live=[m for m in self.models if self.failures[m]<3 and self.cooldown.get(m,0)<=now and not self.unhealthy(m)]
             return sorted(live,key=lambda m:(self.inflight[m],-self.model_successes[m]/max(1,self.model_attempts[m]),self.models.index(m)))
     def reserve_model(self,tried):
         # Never route around a cooling-down provider or retry a model already tried for this part.
@@ -361,10 +373,12 @@ class Router:
             try:
                 result=self.attempt(model,prompt,payload,max_tokens)
                 with self.lock:self.model_successes[model]+=1
+                self.health(model,'s')
                 return result
             except ModelFailure as exc:
                 if not exc.transient:
                     with self.lock:self.failures[model]+=1
+                    if not str(exc).startswith(('network','unsuitable_routed_model')):self.health(model,'f')
                 last=exc
             finally:
                 with self.available:
@@ -737,7 +751,10 @@ def process_due(due,router,entities,topics,approved,save,known,deadline,retrieve
         known[fingerprint]=r
     def part_limit(r):
         # A resolver link usually leads to a scholarly article: its opening (abstract) is analysed.
-        return 1 if host(r['meta']['url'])=='doi.org' else MAX_PARTS
+        if host(r['meta']['url'])=='doi.org':return 1
+        # Direct relevance (2) gets the full analysis of the opening part; all parts are kept for relevance 3.
+        if triage is not None and (r.get('triage') or {}).get('relevance')==DEEP_RELEVANCE:return 1
+        return MAX_PARTS
     def needs_full(r):
         if triage is None:return True
         if r.get('depth')=='triage':return False
