@@ -241,6 +241,39 @@ class MassTests(unittest.TestCase):
         docs[0]['parts'][0]['summary']='Променено резюме'
         self.assertEqual(len(m.synthesis_queue(docs,old)),1)
 
+    def test_strategic_lane_is_separate_and_routine_work_is_free(self):
+        docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR','FRA','DEU'],
+               'topics':['energy','erasmus'],'analysed_at':1,'body_hash':c,
+               'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
+        class Fake:
+            def __init__(self,closed=False):
+                self.closed=closed;self.seen=[]
+            def exhausted(self):return self.closed
+            def __call__(self,prompt,payload,max_tokens):
+                tasks=payload.get('tasks') or [payload]
+                results=[]
+                for task in tasks:
+                    group=task['group'];self.seen.append(group)
+                    ids=task.get('allowed_evidence_ids') or [d['id'] for d in payload['documents']]
+                    results.append({'group':group,'analysis':'Съпоставка','evidence_ids':ids[:2]})
+                return ({'results':results} if 'tasks' in payload else results[0]),'fake'
+        free,paid=Fake(),Fake();old={}
+        m.synthesise(docs,old,free,lambda:None,pack=3,strategic_router=paid)
+        expected_paid={t[1] for t in m.synthesis_queue(docs,{}) if m.strategic_task(t)}
+        self.assertIn('topic:energy',expected_paid)
+        self.assertIn('pair:BGR:FRA',expected_paid)
+        self.assertEqual(set(paid.seen),expected_paid)
+        self.assertEqual(set(free.seen),set(m.groups(docs))-expected_paid)
+        self.assertEqual(set(old),set(m.groups(docs)))
+        free,paid=Fake(),Fake(closed=True)
+        m.synthesise(docs,{},free,lambda:None,pack=3,strategic_router=paid)
+        self.assertFalse(paid.seen)
+        self.assertEqual(set(free.seen),set(m.groups(docs)))
+        free,paid=Fake(),Fake()
+        m.synthesise(docs,{},free,lambda:None,pack=3,strategic_router=paid,free_available=False)
+        self.assertFalse(free.seen)
+        self.assertEqual(set(paid.seen),expected_paid)
+
     def test_synthesis_resolves_short_references(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],
                'analysed_at':1,'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for c in 'ab']
