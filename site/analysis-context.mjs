@@ -59,15 +59,15 @@ export function topicIds(entry, topics) {
   // This is contextual classification, never a new factual finding.
   const corroborated=array(topics).filter(t=> {
     const terms=[...new Set(array(t.terms).map(norm))];
-    return terms.some(k=>termHit(title,k)) || terms.filter(k=>termHit(hay,k)).length>=2;
+    return terms.some(k=>termHit(title,k)) || terms.some(k=>termHit(hay,k));
   }).map(t=>t.id);
   if(entry.mass_type) return [...new Set([...explicit,...discovered,...corroborated,...array(entry.topics).filter(id=>{
     const t=array(topics).find(x=>x.id===id);
     if(!t)return false;
     const terms=array(t.terms);
-    return terms.some(k=>termHit(title,k)) || terms.filter(k=>termHit(hay,k)).length>=2;
+    return terms.some(k=>termHit(title,k)) || terms.some(k=>termHit(hay,k));
   })])];
-  return array(topics).filter(t=>array(t.terms).some(k=>termHit(title,k))).map(t=>t.id);
+  return array(topics).filter(t=>array(t.terms).some(k=>termHit(hay,k))).map(t=>t.id);
 }
 export function riskMatches(entry, risk, topics, classified=topicIds(entry,topics)) {
   if(!valid(entry) || !risk || typeof risk.id!=='string') return false;
