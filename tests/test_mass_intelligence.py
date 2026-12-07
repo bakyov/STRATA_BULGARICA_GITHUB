@@ -241,6 +241,17 @@ class MassTests(unittest.TestCase):
         docs[0]['parts'][0]['summary']='Променено резюме'
         self.assertEqual(len(m.synthesis_queue(docs,old)),1)
 
+    def test_paid_usage_audit_separates_reported_and_estimated_cost(self):
+        stat={}
+        m.record_strategic_usage(stat,['topic:energy','pair:BGR:FRA'],0.03,True)
+        m.record_strategic_usage(stat,['topic:energy'],0.01,False)
+        audit=stat['routing_audit']
+        self.assertEqual(audit['tasks'],{'topic':2,'pair':1})
+        self.assertEqual(audit['batches']['pair+topic']['requests'],1)
+        self.assertAlmostEqual(audit['reported_cost_usd'],0.03)
+        self.assertAlmostEqual(audit['estimated_cost_usd'],0.01)
+        self.assertAlmostEqual(audit['batches']['topic']['estimated_cost_usd'],0.01)
+
     def test_strategic_lane_is_separate_and_routine_work_is_free(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR','FRA','DEU'],
                'topics':['energy','erasmus'],'analysed_at':1,'body_hash':c,
