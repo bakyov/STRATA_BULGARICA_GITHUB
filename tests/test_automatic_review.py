@@ -68,6 +68,26 @@ class AutomaticReviewTests(unittest.TestCase):
             self.assertEqual(updated["risks"]["x"]["impact"],4)
             self.assertEqual(updated["risks"]["x"]["rating_asof"],"2026-12-06")
 
+    def test_high_warning_precedes_large_backlog_and_rotates(self):
+        rows=[{"risk_id":"energy","assessment_date":"2026-12-03","candidates":[{}]*44},
+              {"risk_id":"black-sea","assessment_date":"2026-12-03","candidates":[{}]*11},
+              {"risk_id":"other","assessment_date":"2026-12-03","candidates":[{}]}]
+        risks={"energy":{"warning":{"level":3},"score":12},
+               "black-sea":{"warning":{"level":4},"score":16},
+               "other":{"warning":{"level":3},"score":12}}
+        receipts=[{"risk_id":"energy","reviewed_at":"2026-12-08T08:00:00Z"}]
+        self.assertEqual([x["risk_id"] for x in ar.prioritized_reviews(rows,risks,receipts)],
+                         ["black-sea","other","energy"])
+
+    def test_source_date_prioritizes_new_evidence(self):
+        rows=[{"id":"old","kind":"document","date":"2026-12-08"},
+              {"id":"fresh","kind":"strategic","date":"2026-12-07"},
+              {"id":"unknown","kind":"document","date":"2026-12-08"}]
+        entries={"old":{"source_dates":["2026-10-06"]},
+                 "fresh":{"source_dates":["2026-12-04"]}}
+        self.assertEqual([c["id"] for c in ar.ordered_candidates(rows,entries,"2026-12-03")],
+                         ["fresh","unknown","old"])
+
     def test_multi_source_and_partial_coverage(self):
         import time
         urls=[{"url":"https://example.org/a","title":"A"},{"url":"https://example.org/b","title":"B"}]

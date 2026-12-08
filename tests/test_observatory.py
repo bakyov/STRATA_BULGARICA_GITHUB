@@ -25,6 +25,20 @@ class TestSnapshot(unittest.TestCase):
                 mutate(root)
             return observatory.build(root)
 
+    def test_review_activity_preserves_assessment_date(self):
+        def ledger(root):
+            (root / 'engine/assessment-review-receipts.json').write_text(json.dumps({
+                'schema':'strata.assessment-receipts/1','receipts':[
+                    {'risk_id':'black-sea','reviewed_at':'2026-12-08T05:45:00Z','outcome':'retain'},
+                    {'risk_id':'black-sea','reviewed_at':'2026-12-07T05:45:00Z','outcome':'revised'},
+                    {'risk_id':'black-sea','reviewed_at':'2026-12-09','outcome':'retain'}
+                ]}))
+        base=next(m for m in self.build()['analysis']['monitors'] if m['id']=='black-sea')
+        updated=next(m for m in self.build(ledger)['analysis']['monitors'] if m['id']=='black-sea')
+        self.assertEqual(updated['updated'],base['updated'])
+        self.assertEqual(updated['score'],base['score'])
+        self.assertEqual(updated['last_evidence_review'],{'date':'2026-12-08','outcome':'retain'})
+
     def test_scope_and_counts(self):
         o = self.build()
         self.assertEqual(len(o['scope']['entities']), 12)

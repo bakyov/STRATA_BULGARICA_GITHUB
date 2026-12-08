@@ -65,13 +65,13 @@ jobs:
               assert.ok(await page.locator('.sf-map-svg a[href*="view=entity&id=BGR"]').count());
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New home horizontal overflow');
               assert.equal(await page.locator('.sf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),viewport.width===390?1:2);
-              assert.equal(await page.locator('.sf-architecture .sf-area-link').count(),5,'Five architecture entry points');
+              assert.deepEqual(await page.locator('.sf-architecture .sf-area-link').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['index.html?view=risk','index.html?view=intel','index.html?view=horizon','index.html?view=decide','index.html?view=zones','participation.html#institutions','index.html?view=treaties','analyses.html'],'Eight strategic architecture entry points');
               for(const link of await page.locator('.sf-architecture .sf-area-link').all()){
                 assert.ok(await link.locator('svg').isVisible(),'Architecture icon remains visible on mobile');
                 assert.ok(await link.evaluate(a=>{const s=a.querySelector('span').getBoundingClientRect(),i=a.querySelector('svg').getBoundingClientRect(),r=a.querySelector('b').getBoundingClientRect();return s.left>=i.right-1&&s.width>60&&(getComputedStyle(a.querySelector('b')).display==='none'||s.right<=r.left+1);}), 'Architecture text and icon/arrow must not overlap');
               }
               assert.equal(await page.locator('.sf-architecture a[href="participation.html#institutions"]').count(),1);
-              assert.equal(await page.locator('.sf-architecture a[href="participation.html#programmes"]').count(),1);
+              assert.equal(await page.locator('.sf-architecture a[href="participation.html#institutions"]').count(),1,'Institutional entry point includes access to participation programmes');
               const footerGap=await page.evaluate(()=>document.querySelector('body>footer').getBoundingClientRect().top-document.querySelector('.sf-bottom').getBoundingClientRect().bottom);
               assert.ok(footerGap>=-1&&footerGap<=8,'Footer must follow bottom navigation directly, gap='+footerGap);
               if(viewport.width===390){
@@ -212,9 +212,9 @@ jobs:
               const filters=new URL(await forecastLink.getAttribute('href'),'http://127.0.0.1:8765/').searchParams;
               assert.equal(filters.get('group'),'world');
               assert.equal(filters.get('focus'),'external-current');
-              assert.equal(await page.locator('#nav a[href="participation.html"]').count(),1);
+              assert.equal(await page.locator('#nav a[href="participation.html#institutions"]').count(),1,'Institutional navigation points to the institutional atlas');
               const homepageLinks=await page.evaluate(()=>[...document.querySelectorAll('#nav a[href]')].map(a=>a.getAttribute('href')));
-              for(const href of homepageLinks.filter(x=>x.endsWith('.html'))){const res=await page.request.get('http://127.0.0.1:8765/'+href);assert.ok(res.ok(),'Reachable navigation target: '+href);}
+              for(const href of homepageLinks.filter(x=>x.split('#')[0].endsWith('.html'))){const res=await page.request.get('http://127.0.0.1:8765/'+href);assert.ok(res.ok(),'Reachable navigation target: '+href);}
 
 
               await page.goto('http://127.0.0.1:8765/?view=intel&lab=1',{waitUntil:'networkidle'});
@@ -267,9 +267,9 @@ jobs:
               const mass=JSON.parse(fs.readFileSync('site/data/mass/index.json','utf8'));
               assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count+mass.entries.length));
               const full=analyses.entries.find(e=>e.availability==='analysis');
-              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
+              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Източници'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
-              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
+              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Източници'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
               // The contextual layer must show the exact same candidate set as the library filter.
               const {buildIndex,selectEntries,riskEvidence}=await import('./site/analysis-context.mjs');
               const cfg=JSON.parse(fs.readFileSync('site/strategic-topics.json','utf8'));

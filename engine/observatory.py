@@ -185,6 +185,32 @@ def gates(root, scope_cfg, t, br, v):
     return [{'id': i, 'label': l, 'passed': bool(p)} for i, l, p in g]
 
 
+def attach_review_activity(root, analysis):
+    """Expose the actual last evidence review separately from the assessment date."""
+    ledger = read(root / 'engine/assessment-review-receipts.json', {}) or {}
+    if ledger.get('schema') != 'strata.assessment-receipts/1':
+        return
+    latest = {}
+    for receipt in ledger.get('receipts', []):
+        rid, stamp = receipt.get('risk_id'), receipt.get('reviewed_at')
+        if not rid or not isinstance(stamp, str) or receipt.get('outcome') not in ('retain', 'revised'):
+            continue
+        try:
+            when = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+            if when.tzinfo is None:
+                continue
+        except ValueError:
+            continue
+        if rid not in latest or when > latest[rid][0]:
+            latest[rid] = (when, receipt['outcome'])
+    for key in ('monitors', 'risk_register'):
+        for risk in analysis.get(key, []):
+            if risk['id'] in latest:
+                when, outcome = latest[risk['id']]
+                risk['last_evidence_review'] = {'date': when.astimezone(timezone.utc).date().isoformat(),
+                                                'outcome': outcome}
+
+
 def build(root=ROOT, today=None):
     root = Path(root)
     cfg = read(root / 'engine/observatory_scope.json', {})
@@ -201,6 +227,8 @@ def build(root=ROOT, today=None):
     intel = intel_mod.build_section(root, (analysis or {}).get('monitors', []))
     if analysis and intel and tools:
         national_risks.integrate(root, analysis, intel, tools)
+    if analysis:
+        attach_review_activity(root, analysis)
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {
