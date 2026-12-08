@@ -2,20 +2,20 @@
   "analytical_progress": {
     "analyses": 24,
     "pending_questions": 60,
-    "claims": 4178,
-    "changes": 4752
+    "claims": 4183,
+    "changes": 4798
   },
   "snapshot_visible_progress": {
     "analyses": 24,
     "pending_questions": 60,
-    "claims": 3282,
+    "claims": 3285,
     "changes": 100
   },
   "public_catalogue": {
-    "indexed_records": 14032,
-    "unique_urls": 10103,
+    "indexed_records": 14047,
+    "unique_urls": 10115,
     "excluded_records": 349,
-    "item_indexed_records": 13152,
+    "item_indexed_records": 13167,
     "item_excluded_records": 349,
     "bibliography_indexed_records": 880,
     "bibliography_excluded_records": 0
@@ -30,19 +30,19 @@
     }
   },
   "mode": "collect",
-  "generated": "2026-12-08T09:37:25.170780+00:00",
+  "generated": "2026-12-08T09:57:18.703845+00:00",
   "source_status": {
     "error": 788,
-    "ok": 2351,
-    "pending": 30
+    "ok": 2353,
+    "pending": 28
   },
-  "items": 13501,
+  "items": 13516,
   "paid_ai": false,
   "note": "Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review.",
   "mass_bridge": {
-    "matched_findings": 3629,
-    "new_claims": 31,
-    "total_bridge_claims": 3629,
-    "generated": "2026-12-08T09:45:07.014684+00:00"
+    "matched_findings": 3634,
+    "new_claims": 5,
+    "total_bridge_claims": 3634,
+    "generated": "2026-12-08T10:06:46.383660+00:00"
   }
 }
