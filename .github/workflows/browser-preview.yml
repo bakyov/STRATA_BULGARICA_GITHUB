@@ -272,9 +272,9 @@ jobs:
               const mass=JSON.parse(fs.readFileSync('site/data/mass/index.json','utf8'));
               assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count+mass.entries.length));
               const full=analyses.entries.find(e=>e.availability==='analysis');
-              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
+              if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Източници'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
-              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Доказателствена основа'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
+              if(draft){await page.goto('http://127.0.0.1:8765/analyses.html?id='+draft.id);await page.locator('#rows h3').filter({hasText:'Източници'}).waitFor();assert.ok((await page.locator('#rows').innerText()).includes('Библиографски сведения'));}
               // The contextual layer must show the exact same candidate set as the library filter.
               const {buildIndex,selectEntries,riskEvidence}=await import('./site/analysis-context.mjs');
               const cfg=JSON.parse(fs.readFileSync('site/strategic-topics.json','utf8'));
