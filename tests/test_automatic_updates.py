@@ -74,5 +74,25 @@ class AnalysisSignalsTest(unittest.TestCase):
         self.assertEqual(monitors.for_risk(rows, ['газ', 'енерг']), [])
 
 
+class PartialSourcesTest(unittest.TestCase):
+    def test_blocked_source_does_not_discard_bundle(self):
+        import time
+        import automatic_review as ar
+        good = 'Официален текст. ' * 40
+        def follow(url, allowed, seen):
+            if 'blocked' in url:
+                raise OSError('HTTP Error 403: Forbidden')
+            return good
+        urls = [{'url': 'https://example.org/blocked', 'title': 'b'}, {'url': 'https://example.org/ok', 'title': 'o'}]
+        with mock.patch.object(mi, 'follow', side_effect=follow):
+            bundle = ar.source_bundle(urls, {'example.org'}, {}, time.monotonic() + 10)
+        self.assertEqual(len(bundle), 2)
+        self.assertFalse(bundle[0]['available'])
+        self.assertFalse(bundle[0]['complete'])
+        self.assertTrue(bundle[1]['available'])
+        # Retain still requires every source in full.
+        self.assertFalse(all(s['complete'] for s in bundle))
+
+
 if __name__ == '__main__':
     unittest.main()

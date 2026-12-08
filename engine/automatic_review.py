@@ -82,21 +82,31 @@ def source_rows(root, candidate, entries):
     return None,[]
 
 def source_bundle(sources, allowed, cache, deadline):
-    """Fetch each source. Preserve coverage; never claim an excerpt is a full document."""
+    """Fetch each source. Preserve coverage; never claim an excerpt is a full document.
+
+    A source that cannot be retrieved, has changed since it was analysed, or is too
+    short stays in the bundle at its index as unavailable (empty text, incomplete).
+    One blocked site therefore no longer discards a multi-source analysis, while a
+    retain decision or a rating change still requires every source in full."""
     records=[]
     for src in sources:
         if time.monotonic()>=deadline:return []
         url=src.get("url","")
-        if not url.startswith("https://") or mi.host(url) not in allowed:return []
-        if url not in cache:cache[url]=mi.follow(url,allowed,set())
-        body=cache[url]
-        if src.get("body_hash") and mi.digest(body)!=src["body_hash"]:return []
-        if len(body)<250:return []
-        records.append((src,mi.flat(body)))
-    if not records:return []
+        body=None
+        if url.startswith("https://") and mi.host(url) in allowed:
+            if url not in cache:
+                try:cache[url]=mi.follow(url,allowed,set())
+                except (ValueError,OSError,TimeoutError) as exc:
+                    cache[url]=None;print("Source unavailable",url,mi.safe_error(exc))
+            body=cache[url]
+            if body is not None and ((src.get("body_hash") and mi.digest(body)!=src["body_hash"]) or len(body)<250):body=None
+        records.append((src,mi.flat(body) if body is not None else None))
+    available=[b for _,b in records if b is not None]
+    if not available:return []
     # Context bound is per request, not a document processing ceiling.
-    limit=max(0,18000//len(records))
-    return [{"url":src["url"],"title":src.get("title",""),"text":body[:limit],"complete":len(body)<=limit} for src,body in records]
+    limit=max(0,18000//len(available))
+    return [{"url":src.get("url",""),"title":src.get("title",""),"text":(body or "")[:limit],
+             "complete":body is not None and len(body)<=limit,"available":body is not None} for src,body in records]
 
 def append_note(old,note):
     return old if not note or note in old else old+" "+note
@@ -202,7 +212,13 @@ def run(root=ROOT, budget=None):
     counts={"reviewed":0,"revised":0,"deferred":0}
     # Round-robin across risks, so one topic cannot starve the others.
     from itertools import zip_longest
-    rows=[[(r,c) for c in r["candidates"]] for r in queue["reviews"]]
+    # Within each risk: single primary documents first (they can support a revision), then
+    # thematic analyses, then multi-source syntheses; newest first within each kind.
+    rank={"document":0,"strategic":1,"synthesis":2}
+    def ordered(cands):
+        cands=sorted(cands,key=lambda c:c.get("date") or "",reverse=True)
+        return sorted(cands,key=lambda c:rank.get(c["kind"],3))
+    rows=[[(r,c) for c in ordered(r["candidates"])] for r in queue["reviews"]]
     changed=set()
     cache={}
     for batch in zip_longest(*rows):
@@ -221,6 +237,7 @@ def run(root=ROOT, budget=None):
                 if not isinstance(proposal,dict):counts["deferred"]+=1;continue
                 selected=proposal.get("source_index",0 if len(bundle)==1 else None)
                 if type(selected) is not int or not 0<=selected<len(bundle):counts["deferred"]+=1;continue
+                if not bundle[selected]["available"]:counts["deferred"]+=1;continue
                 src=sources[selected];url=src["url"];source=bundle[selected]["text"]
                 if (proposal.get("decision")=="retain" or proposal.get("rating_evidence") is not None) and not all(s["complete"] for s in bundle):
                     counts["deferred"]+=1;continue
@@ -235,7 +252,7 @@ def run(root=ROOT, budget=None):
                     if rating_level(proposal,source) is not None and risk.get("forecast"):
                         fid=risk["forecast"]["id"]
                         changed.update(m["id"] for m in risks.values() if m.get("forecast",{}).get("id")==fid)
-                reason=proposal["reason"]+" Източник: "+url+"; аналитичен запис: "+candidate["id"]+". Двуетапна машинна проверка; обхват: "+str(sum(s["complete"] for s in bundle))+"/"+str(len(bundle))+" пълни извлечения. Проверени адреси: "+", ".join(s["url"] for s in bundle)+". "
+                reason=proposal["reason"]+" Източник: "+url+"; аналитичен запис: "+candidate["id"]+". Двуетапна машинна проверка; обхват: "+str(sum(s["complete"] for s in bundle))+"/"+str(len(bundle))+" пълни извлечения. Проверени адреси: "+", ".join(s["url"] for s in bundle if s["available"])+". "
                 ledger["receipts"].append({"risk_id":risk["id"],"assessment_fingerprint":review["assessment_fingerprint"],
                     "analysis_id":candidate["id"],"analysis_fingerprint":candidate["fingerprint"],"outcome":outcome,"reason":reason,"reviewed_at":now().isoformat()})
                 mi.write(ledger_path,ledger);counts["reviewed"]+=1
