@@ -34,6 +34,7 @@ jobs:
               print(build_analyses(c,json.loads(Path('vps/registry.json').read_text()),'site/data/analyses'))
           PY
           STRATA_MASS_PROCESS=false python3 engine/mass_intelligence.py
+          node tests/test_instrument_evidence.mjs
           node --check site/observatory.js
           node --check site/catalogue.js
           node --check site/analyses.js
@@ -165,7 +166,7 @@ jobs:
                 }
                 if(route==='risk'||route==='keyfindings'){
                   const row=page.locator('.viz-risk-row').first();
-                  await row.locator('details summary').click();
+                  await row.locator('details summary').filter({hasText:'Аналитичен извод и последици'}).click();
                   assert.ok((await row.locator('details p').first().innerText()).trim().length>0,'Risk question must remain accessible');
                   assert.ok(await row.locator('.viz-scale strong').count()===2,'Probability and impact labels');
                 }

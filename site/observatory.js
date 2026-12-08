@@ -1110,8 +1110,9 @@ function appendFindingCards(){
   }
   for(const card of document.querySelectorAll('article[data-risk-id],section.scope-scenario-case[data-risk-id]')){
     const m=mon(card.dataset.riskId);if(!m)continue;
-    const v=contextualAnalysis.riskEvidence(contextualIndex,m);if(!v.total)continue;
-    make(card,'<div class="scope-links">'+arrowLink('analyses.html?risks='+encodeURIComponent(m.id),'Аналитична основа')+'</div>');
+    const v=contextualAnalysis.instrumentEvidence(contextualIndex,m,allMons(),page);if(!v.total)continue;
+    const label=page==='horizon'?'Аналитични находки за прогнозата':page==='decide'?'Доказателства за условията на сценариите':page==='keyfindings'?'Аналитични находки към извода':'Свързани аналитични находки';
+    make(card,'<details class="scope-disclosure"><summary>'+E(label)+'</summary>'+v.findings.slice(0,3).map(findingHtml).join('')+'<div class="scope-links">'+arrowLink('analyses.html?risks='+encodeURIComponent(v.ids.join(',')),'Всички свързани анализи')+'</div></details>');
   }
   for(const button of document.querySelectorAll('button.scope-warning-choice[data-wsel]')){
     const m=mon(button.dataset.wsel);if(!m)continue;
@@ -1157,12 +1158,12 @@ function appendAnalyticalContext(){
       scopeSelection={entityIds};
     }else return;
     if(!rows.length&&!scopeSelection)return;
-    const ids=rows.map(m=>m.id),items=scopeSelection
+    const ids=[...new Set(rows.flatMap(m=>contextualAnalysis.instrumentRiskIds(m,allMons(),page)))],items=scopeSelection
       ? contextualAnalysis.selectScope(contextualIndex,scopeSelection)
       : contextualAnalysis.selectEntries(contextualIndex,ids);
     if(!items.length)return;
     const panel=document.createElement('details');panel.id='analysis-context-panel';panel.className='panel scope-disclosure';
-    panel.open=page==='monitor'||page==='intel';
+    panel.open=['monitor','intel','horizon','decide','keyfindings'].includes(page);
     const make=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
     make('summary','Свързани анализи',panel);
     make('p','Тематично свързани разработки за допълнителен прочит.',panel).className='muted';

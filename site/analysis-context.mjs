@@ -155,3 +155,21 @@ export function reviewQueue(index,risks){
         kind:e.mass_type||'strategic'}))};
   }).filter(r=>r.newer_analyses>0).sort((a,b)=>b.newer_analyses-a.newer_analyses||a.risk_id.localeCompare(b.risk_id));
 }
+
+// A forecast may be registered once for several risks. Its evidence is the union
+// of their contexts, whereas scenarios and conclusions retain their own scope.
+export function instrumentRiskIds(risk, risks, instrument){
+  if(!risk || typeof risk.id!=='string') return [];
+  const ids=new Set([risk.id]);
+  if(instrument==='horizon' && risk.forecast?.id){
+    for(const id of array(risk.forecast.risk_ids)) if(array(risks).some(r=>r.id===id)) ids.add(id);
+    for(const r of array(risks)) if(r.forecast?.id===risk.forecast.id) ids.add(r.id);
+  }
+  return [...ids];
+}
+// All indexed findings remain available; the display may show a short preview.
+export function instrumentEvidence(index,risk,risks,instrument){
+  const ids=instrumentRiskIds(risk,risks,instrument);
+  const entries=selectEntries(index,ids);
+  return {ids,total:entries.length,findings:entries.map(findingPreview).filter(Boolean)};
+}
