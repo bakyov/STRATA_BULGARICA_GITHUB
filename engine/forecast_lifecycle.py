@@ -74,13 +74,8 @@ def resolve_due(root,rows,today,budget=150):
     due=[r for r in rows if r["outcome"] is None and today>=dt.date.fromisoformat(r["event_end"])]
     if not due:return
     import mass_intelligence as mi
-    key=os.environ.get("STRATA_OPENROUTER_KEY","");state=root/"github-state/mass"
-    quota=mi.free_quota(key) if key else None
-    usage=mi.read(state/"quota.json",{})
-    if not key or (quota and quota["remaining"]<=0) or usage.get(today.isoformat(),{}).get("cost_usd",0)>0:return
-    router=mi.Router(key,usage,lambda:mi.write(state/"quota.json",usage),None,run_limit=float("inf"),
-                     models=mi.free_text_models(key),remaining=quota["remaining"] if quota else None)
-    router.deadline=time.monotonic()+budget
+    router=mi.review_pool(root,time.monotonic()+budget)
+    if router is None:return
     config=os.environ.get("STRATA_MASS_APPROVED_HOSTS") or ",".join(mi.read(root/"engine/mass_approved_hosts.json",{}).get("hosts",[]))
     allowed={h.strip().lower().removeprefix("www.") for h in config.split(",") if h.strip()}
     allowed-={h.lower().removeprefix("www.") for h in mi.read(root/"engine/mass_denied_hosts.json",{}).get("hosts",[])}

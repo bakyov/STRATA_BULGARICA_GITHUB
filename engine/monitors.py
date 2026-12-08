@@ -11,6 +11,7 @@ Automatic part (runs every cycle, no human input):
   * builds the timeline of dated developments and the forward calendar.
 """
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -79,7 +80,80 @@ def signals(m, items, asof):
             if age is not None and 0 <= age <= SIGNAL_WINDOW_DAYS:
                 out.append({'date': d, 'title': it.get('title'), 'url': it.get('url'), 'origin': it.get('origin')})
     out.sort(key=lambda x: x['date'], reverse=True)
-    return out[:6]
+    return out[:SIGNAL_LIMIT]
+
+
+ANALYSIS_ORIGIN = {'document': 'Документален анализ', 'synthesis': 'Сравнителен анализ', 'strategic': 'Тематичен анализ'}
+SIGNAL_LIMIT = 10
+CYRILLIC = re.compile('[а-яА-Я]{3}')
+
+
+def analysis_signals(root):
+    """Risk links of every analysed document, synthesis and thematic analysis.
+
+    The links come from site/data/analysis-routing.json, produced by the same strict
+    contextual rules that build the review queue (engine/contextual_review.mjs).
+    They are displayed as evidence for the next update; they never change a rating."""
+    root = Path(root)
+    routing = read(root / 'site/data/analysis-routing.json', {}) or {}
+    links = {}
+    for row in routing.get('rows', []):
+        for rid in row.get('risks') or []:
+            links.setdefault(row.get('id'), set()).add(rid)
+    if not links:
+        return {}
+    out = {}
+    for name in ('mass', 'analyses'):
+        for e in (read(root / 'site/data' / name / 'index.json', {}) or {}).get('entries', []):
+            rids = links.get(e.get('id'))
+            d = e.get('date') or ''
+            if not rids or len(d) != 10:
+                continue
+            kind = e.get('mass_type') or 'strategic'
+            # Syntheses group heterogeneous documents; they go to the review queue, not to the signal list.
+            if kind == 'synthesis':
+                continue
+            preview = [x for x in (e.get('finding_preview') or []) if isinstance(x, str) and len(x.strip()) >= 40 and CYRILLIC.search(x)]
+            if not preview and CYRILLIC.search(e.get('title') or ''):
+                preview = [e['title']]
+            if not preview:
+                continue
+            url = e.get('source_url') if str(e.get('source_url') or '').startswith('https://') else None
+            if not url:
+                srcs = [u for u in (e.get('source_urls') or []) if str(u).startswith('https://')]
+                url = srcs[0] if srcs else None
+            row = {'date': d, 'previews': preview, 'url': url, 'origin': ANALYSIS_ORIGIN.get(kind, 'Анализ'), 'analysis_id': e.get('id')}
+            for rid in rids:
+                out.setdefault(rid, []).append(row)
+    return out
+
+
+def for_risk(rows, keywords):
+    """Show the finding that concerns the risk; drop analyses whose findings never name it."""
+    keys = [k.lower() for k in keywords or [] if isinstance(k, str) and len(k.strip()) >= 4]
+    out = []
+    for r in rows:
+        scored = [(sum(k in p.lower() for k in keys), p) for p in r['previews']]
+        best = max(scored, key=lambda x: x[0]) if scored else (0, '')
+        if best[0] == 0:
+            continue
+        out.append({k: v for k, v in r.items() if k != 'previews'} | {'title': best[1][:300]})
+    return out
+
+
+def merge_signals(*lists, asof=None):
+    seen, out = set(), []
+    for row in sorted((r for l in lists for r in l), key=lambda x: x['date'], reverse=True):
+        key = (row.get('url') or row.get('analysis_id') or '', row.get('title'))
+        if key in seen:
+            continue
+        if asof:
+            age = days_between(row['date'], asof)
+            if age is None or not 0 <= age <= SIGNAL_WINDOW_DAYS:
+                continue
+        seen.add(key)
+        out.append(row)
+    return out[:SIGNAL_LIMIT]
 
 
 def build_section(root=ROOT, asof=None):
@@ -87,19 +161,26 @@ def build_section(root=ROOT, asof=None):
     src = read(root / 'engine/monitors.json')
     if not src:
         return None
+    explicit = asof is not None
     asof = asof or src.get('asof') or date.today().isoformat()
+    # Signals and staleness are measured against the build date, not the assessment date:
+    # otherwise every publication newer than the assessment is filtered out.
+    today = asof if explicit else date.today().isoformat()
     scales = src['scales']
     items = [dict(d, origin='Официален документ') for d in read(root / 'site/data/pro.json', {}).get('documents', [])]
     items += [dict(r, origin='Индексиран запис') for r in read(root / 'site/data/command.json', {}).get('records', [])]
+    linked = analysis_signals(root)
     monitors, timeline = [], []
     for m in src['monitors']:
         validate(m, scales)
-        age = days_between(m['updated'], asof)
+        age = days_between(m['updated'], today)
         lk = next(x for x in scales['likelihood'] if x['level'] == m['likelihood'])
         im = next(x for x in scales['impact'] if x['level'] == m['impact'])
         monitors.append(dict(m, band=LIKELIHOOD_BAND[m['likelihood']], likelihood_term=lk['term'], likelihood_range=lk['range'],
                              impact_term=im['term'], score=LIKELIHOOD_BAND[m['likelihood']] * m['impact'],
-                             stale=age is None or age > STALE_DAYS, age_days=age, signals=signals(m, items, asof)))
+                             stale=age is None or age > STALE_DAYS, age_days=age,
+                             signals=merge_signals(signals(m, items, today), for_risk(linked.get(m['id'], []), m.get('keywords')), asof=today),
+                             linked_analyses=len(linked.get(m['id'], []))))
         for f in m['facts']:
             s = next(x for x in m['sources'] if x['id'] == (f.get('sources') or [f.get('source')])[0])
             timeline.append({'date': f['date'], 'text': f['text'], 'monitor': m['id'], 'monitor_title': m['title'], 'source': s})

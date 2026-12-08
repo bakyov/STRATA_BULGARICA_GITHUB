@@ -112,10 +112,13 @@ jobs:
       - name: Build analytical review queue
         if: steps.mode.outputs.publish == 'true'
         run: node engine/contextual_review.mjs
-      - name: Review newly integrated evidence in the same cycle (free only)
+      - name: Update risks, forecasts and scenarios from newly integrated evidence
         if: steps.mode.outputs.publish == 'true'
         env:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
+          # Capped DeepSeek key first (the free tier is throttled after the mass lane), free models as fallback.
+          STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
+          STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '600' || '300' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: |
           python engine/automatic_review.py
