@@ -34,6 +34,7 @@ jobs:
               print(build_analyses(c,json.loads(Path('vps/registry.json').read_text()),'site/data/analyses'))
           PY
           STRATA_MASS_PROCESS=false python3 engine/mass_intelligence.py
+          node tests/test_instrument_evidence.mjs
           node --check site/observatory.js
           node --check site/catalogue.js
           node --check site/analyses.js
