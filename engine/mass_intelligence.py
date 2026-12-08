@@ -498,6 +498,16 @@ def strategic_task(task):
     counts=collections.Counter(t for r in rows for t in set(r.get('topics',[]))&STRATEGIC_TOPICS)
     return any(n>=2 for n in counts.values())
 
+def record_strategic_usage(stat,groups,cost,reported):
+    """Keep actual request costs by batch shape; do not invent per-task prices."""
+    kinds=collections.Counter(g.split(':',1)[0] for g in groups)
+    shape='+'.join(sorted(kinds))
+    audit=stat.setdefault('routing_audit',{'batches':{},'tasks':{},'reported_cost_usd':0.0,'estimated_cost_usd':0.0})
+    row=audit['batches'].setdefault(shape,{'requests':0,'reported_cost_usd':0.0,'estimated_cost_usd':0.0})
+    field='reported_cost_usd' if reported else 'estimated_cost_usd'
+    row['requests']+=1;row[field]+=cost;audit[field]+=cost
+    for kind,count in kinds.items():audit['tasks'][kind]=audit['tasks'].get(kind,0)+count
+
 def strategic_key_budget(key,fetcher=None):
     """Fail closed unless the separate key has a verified monthly cap of at most $20."""
     try:
@@ -541,7 +551,7 @@ class StrategicRouter(Router):
             self.calls+=1
             stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
             stat['requests']+=1;self.save()
-        cost=estimate
+        cost=estimate;reported=False
         try:
             body={'model':STRATEGIC_MODEL,'messages':[{'role':'system','content':prompt},{'role':'user','content':encoded}],
                   'max_tokens':max_tokens,'temperature':0.2,'response_format':{'type':'json_object'},
@@ -550,7 +560,8 @@ class StrategicRouter(Router):
             req=Request(self.endpoint,data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
             with urlopen(req,timeout=90) as resp:answer=json.loads(resp.read(2_000_000))
             usage=answer.get('usage') or {}
-            if usage.get('cost') is not None:cost=max(0,float(usage['cost']))
+            if usage.get('cost') is not None:
+                cost=max(0,float(usage['cost']));reported=True
             with self.lock:
                 stat['input_tokens']+=int(usage.get('prompt_tokens') or 0)
                 stat['output_tokens']+=int(usage.get('completion_tokens') or 0)
@@ -580,6 +591,7 @@ class StrategicRouter(Router):
                 self.reserved-=estimate
                 self.budget_remaining-=cost
                 stat['cost_usd']+=cost
+                record_strategic_usage(stat,groups_to_run,cost,reported)
                 self.save()
 
 class ReviewRouter(StrategicRouter):
@@ -1415,7 +1427,7 @@ def main(root=ROOT):
                      'full_documents':sum(1 for r in published if r.get('depth')!='triage'),
                      'awaiting_full_analysis':sum(1 for r in current if r.get('state') in ('pending','retry','partial') and (r.get('triage') or {}).get('relevance',-1)>=DEEP_RELEVANCE),
                      'skip_reasons':dict(collections.Counter(r.get('skip_reason') for r in current if r.get('state') in ('skipped','indexed') and r.get('skip_reason')))},
-       'strategic_provider':{'configured':bool(strategic_key),'model':STRATEGIC_MODEL,'enabled':paid_open,'requests':strategic.calls,'successful_responses':strategic.successes,'errors':dict(strategic.errors),'usage_utc':strategic_ledger.get(today,{})},
+       'strategic_provider':{'configured':bool(strategic_key),'model':STRATEGIC_MODEL,'enabled':paid_open,'requests':strategic.calls,'successful_responses':strategic.successes,'errors':dict(strategic.errors),'usage_utc':{k:v for k,v in strategic_ledger.get(today,{}).items() if k!='routing_audit'}},
        'secondary_provider':{'name':'groq','configured':bool(groq_key),'models':groq_list[:4],'paid_routes_enabled':False,
                              'usage_utc':groq_ledger.get(today,{}),
                              'last_run':{'requests':groq.calls,'successful_responses':groq.successes,'provider_errors':dict(groq.errors),
