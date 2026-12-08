@@ -4,15 +4,15 @@
     "observatory": "e6f14ae84b4e875f73ee195a3b22cb1209f57643f8b9779d110da0cf3b8dae4d",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "4a6b10c96d10e19cd21a7e66fe0c386916a828cfa7d398b8eb5c48c023b6f6fb",
-    "mass": "78ebe601e090fa83d0be594c6efe5d5741c074c48c5100ffdbe0cfdb18ff81a2"
+    "mass": "e6ba7e6e94a90f503e9da95e49486095cc5f2ae021b5dea1ec72e1424a292f4c"
   },
-  "analysis_snapshot": "2026-12-08T02:06:43.656956+00:00",
+  "analysis_snapshot": "2026-12-08T02:18:24.812674+00:00",
   "metrics": {
-    "eligible": 3110,
+    "eligible": 3117,
     "excluded": 12,
     "duplicates": 0,
     "linked": 186,
-    "links": 259
+    "links": 262
   },
   "review_count": 12,
   "receipt_count": 18,
@@ -868,7 +868,7 @@
           "date": "2026-12-08",
           "revision": "syntheses.json",
           "kind": "synthesis",
-          "fingerprint": "6a41f70929472c4c24a857a75fb1124c892227b0c52c2c7d608ff6f377e3e87c"
+          "fingerprint": "af1ac09d15b42a2993abe871f52cb446c75cee3b58b738f13f70bb8356721a41"
         },
         {
           "id": "069f1c255836cebde3b68c58b2f28e163e65a0ac65689657963ea84be1c2d46c",
@@ -1377,9 +1377,16 @@
       "risk_id": "north-macedonia",
       "assessment_date": "2026-12-03",
       "assessment_fingerprint": "976323c20f5be279b4893d440700930a148b448e308db726baca84ba2b677b90",
-      "linked_analyses": 18,
-      "newer_analyses": 17,
+      "linked_analyses": 19,
+      "newer_analyses": 18,
       "candidates": [
+        {
+          "id": "34e323816f6e9d12e01e6180badce3074ee4b11063606e5f848cdd82249a2dbb",
+          "date": "2026-12-08",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "af1ac09d15b42a2993abe871f52cb446c75cee3b58b738f13f70bb8356721a41"
+        },
         {
           "id": "0e11fec7bfb2a6dd06b9950d6741581a79118aec765b4a788ee21a69bbe2d2a3",
           "date": "2026-12-07",
@@ -1505,8 +1512,8 @@
       "risk_id": "nat-regional",
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "5f17314d150ef29aae4048ce7a6f1dfe3aa408a5b69254dc7894234a9bb54ee3",
-      "linked_analyses": 15,
-      "newer_analyses": 14,
+      "linked_analyses": 16,
+      "newer_analyses": 15,
       "candidates": [
         {
           "id": "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -1514,6 +1521,13 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "0238978eb15422df0863678aab796f01ad73dc9ac82e8263f9fd69bd91fa1e6d"
+        },
+        {
+          "id": "34e323816f6e9d12e01e6180badce3074ee4b11063606e5f848cdd82249a2dbb",
+          "date": "2026-12-08",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "af1ac09d15b42a2993abe871f52cb446c75cee3b58b738f13f70bb8356721a41"
         },
         {
           "id": "01210b365c528e15ba2d603c8661ff21511402fc5713585d11c30a816faee7c8",
@@ -1612,9 +1626,16 @@
       "risk_id": "nat-eu",
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "fa066a45c215ea321063f3a13bbc10d0dcdf7b3939e2d91ddba4c933e6eae80b",
-      "linked_analyses": 11,
-      "newer_analyses": 11,
+      "linked_analyses": 12,
+      "newer_analyses": 12,
       "candidates": [
+        {
+          "id": "34e323816f6e9d12e01e6180badce3074ee4b11063606e5f848cdd82249a2dbb",
+          "date": "2026-12-08",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "af1ac09d15b42a2993abe871f52cb446c75cee3b58b738f13f70bb8356721a41"
+        },
         {
           "id": "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
           "date": "2026-12-07",
@@ -1785,7 +1806,7 @@
           "date": "2026-12-08",
           "revision": "syntheses.json",
           "kind": "synthesis",
-          "fingerprint": "4ddf2613e2282c998fc39ce92720359861d4680f10db0704145d07a4a36485c6"
+          "fingerprint": "485fd41e98acdfdacfcc040287744787f382806336023eac8b76827920fc2eed"
         },
         {
           "id": "2fffc4e35a8dcf712f7cd77c6dedbe4f59705acd39324033691e72aa4e58ee38",
