@@ -52,6 +52,12 @@ jobs:
               page.on('console', m => {if(m.type()==='error') errors.push(m.text());});
               await page.addInitScript(()=>sessionStorage.setItem('strataIntroSeenV2','1'));
               await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+              if(await page.locator('#strata-opening').isVisible()) await page.locator('#strata-opening-skip').click();
+              await page.locator('#searchToggle').click();
+              assert.ok(await page.locator('#search').isVisible(),'Search opens from magnifier');
+              await page.keyboard.press('Escape');
+              assert.ok(!(await page.locator('#search').isVisible()),'Search closes with Escape');
+              assert.equal(await page.locator('.head-inner a[href="support.html"]').count(),1,'Support in header');
               await page.locator('.strategic-front').waitFor();
               assert.equal(await page.locator('.sf-map-svg svg').count(),1);
               assert.equal(await page.locator('.sf-map-svg svg').evaluate(e=>getComputedStyle(e).transform),'none','Map must not be scaled by CSS');
