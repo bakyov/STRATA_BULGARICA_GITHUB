@@ -212,9 +212,9 @@ jobs:
               const filters=new URL(await forecastLink.getAttribute('href'),'http://127.0.0.1:8765/').searchParams;
               assert.equal(filters.get('group'),'world');
               assert.equal(filters.get('focus'),'external-current');
-              assert.equal(await page.locator('#nav a[href="participation.html"]').count(),1);
+              assert.equal(await page.locator('#nav a[href="participation.html#institutions"]').count(),1,'Institutional navigation points to the institutional atlas');
               const homepageLinks=await page.evaluate(()=>[...document.querySelectorAll('#nav a[href]')].map(a=>a.getAttribute('href')));
-              for(const href of homepageLinks.filter(x=>x.endsWith('.html'))){const res=await page.request.get('http://127.0.0.1:8765/'+href);assert.ok(res.ok(),'Reachable navigation target: '+href);}
+              for(const href of homepageLinks.filter(x=>x.split('#')[0].endsWith('.html'))){const res=await page.request.get('http://127.0.0.1:8765/'+href);assert.ok(res.ok(),'Reachable navigation target: '+href);}
 
 
               await page.goto('http://127.0.0.1:8765/?view=intel&lab=1',{waitUntil:'networkidle'});
