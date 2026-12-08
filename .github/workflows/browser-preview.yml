@@ -166,7 +166,7 @@ jobs:
                 }
                 if(route==='risk'||route==='keyfindings'){
                   const row=page.locator('.viz-risk-row').first();
-                  await row.locator('details summary').click();
+                  await row.locator('details summary').filter({hasText:'Аналитичен извод и последици'}).click();
                   assert.ok((await row.locator('details p').first().innerText()).trim().length>0,'Risk question must remain accessible');
                   assert.ok(await row.locator('.viz-scale strong').count()===2,'Probability and impact labels');
                 }
