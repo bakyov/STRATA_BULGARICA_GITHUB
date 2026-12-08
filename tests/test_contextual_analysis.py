@@ -96,6 +96,10 @@ assert.deepEqual(selectScope(buildIndex([historical],[newTopic],[]),{topicIds:['
                 run=subprocess.run(['node',str(ROOT/'engine/contextual_review.mjs'),str(root)],capture_output=True,text=True)
                 self.assertEqual(run.returncode,0,run.stdout+run.stderr)
                 return json.loads((root/'github-state/context-review.json').read_text())
+            # Legacy retain decisions are reopened once under the expanded policy.
+            self.assertEqual(rebuild()['review_count'],1)
+            receipt['policy']='instrument-enrichment/1'
+            ledger.write_text(json.dumps({'schema':'strata.assessment-receipts/1','receipts':[receipt]}))
             self.assertEqual(rebuild()['review_count'],0)
             self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)
             # Same shard and ID but revised content must re-enter the queue.
