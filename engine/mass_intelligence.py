@@ -513,18 +513,22 @@ def strategic_key_budget(key,fetcher=None):
 
 class StrategicRouter(Router):
     """Paid synthesis-only router. Never passed to document extraction."""
+    # Part of the same monthly key cap kept for updating risks, forecasts and scenarios.
+    floor=lambda self:max(0.0,float(os.environ.get('STRATA_REVIEW_RESERVE_USD') or 1.0))
     def __init__(self,key,ledger,save):
         super().__init__(key,ledger,save,None,run_limit=float('inf'),models=[STRATEGIC_MODEL])
         self.budget_remaining=strategic_key_budget(key) if key else 0
         self.spacing=0.5
         self.reserved=0
     def exhausted(self):
-        return super().exhausted() or self.budget_remaining<=0
-    def attempt(self,model,prompt,payload,max_tokens):
-        if model!=STRATEGIC_MODEL or not isinstance(payload,dict) or not ('group' in payload or 'tasks' in payload) or not payload.get('documents'):
-            raise Quota()
+        return super().exhausted() or self.budget_remaining<=self.floor()
+    def admissible(self,payload):
+        if not isinstance(payload,dict) or not ('group' in payload or 'tasks' in payload) or not payload.get('documents'):return False
         groups_to_run=[t.get('group') for t in payload.get('tasks',[]) if isinstance(t,dict)] if 'tasks' in payload else [payload.get('group')]
-        if not groups_to_run or not all(strategic_group(g) for g in groups_to_run):raise Quota()
+        return bool(groups_to_run) and all(strategic_group(g) for g in groups_to_run)
+    def attempt(self,model,prompt,payload,max_tokens):
+        if model!=STRATEGIC_MODEL or not self.admissible(payload):
+            raise Quota()
         # Reserve enough completion space for Bulgarian text and possible reasoning tokens.
         max_tokens=max(max_tokens,4000*(len(payload.get('tasks',[])) or 1))
         encoded=json.dumps(payload,ensure_ascii=False)
@@ -532,7 +536,7 @@ class StrategicRouter(Router):
         estimate=(len((prompt+encoded).encode('utf-8'))+512)*0.00000010+max_tokens*0.00000040
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
         with self.lock:
-            if self.exhausted() or self.budget_remaining-self.reserved<estimate:raise Quota()
+            if self.exhausted() or self.budget_remaining-self.reserved-self.floor()<estimate:raise Quota()
             self.reserved+=estimate
             self.calls+=1
             stat=self.ledger.setdefault(day,{'requests':0,'input_tokens':0,'output_tokens':0,'cost_usd':0})
@@ -578,6 +582,42 @@ class StrategicRouter(Router):
                 stat['cost_usd']+=cost
                 self.save()
 
+class ReviewRouter(StrategicRouter):
+    """Same capped paid model and key, used only for the two-pass review of risks,
+    forecasts and scenarios against retrieved sources. It may use the reserve that
+    the synthesis lane leaves untouched; the key's own monthly cap still applies."""
+    floor=lambda self:0.0
+    def admissible(self,payload):
+        if not isinstance(payload,dict):return False
+        if isinstance(payload.get('risk'),dict) and payload.get('sources'):return True
+        return isinstance(payload.get('forecast'),dict) and bool(payload.get('source'))
+
+def review_pool(root,deadline):
+    """Router for updating risks, forecasts and scenarios: the capped paid model first
+    (no free-tier throttling after the mass lane), free models as fallback.
+    Returns None when neither lane can dispatch."""
+    state=Path(root)/'github-state/mass'
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    paid=None
+    strategic_key=os.environ.get('STRATA_STRATEGIC_KEY','')
+    if strategic_key:
+        ledger=read(state/'quota-strategic.json',{})
+        paid=ReviewRouter(strategic_key,ledger,lambda:write(state/'quota-strategic.json',ledger))
+        paid.deadline=deadline
+        if paid.exhausted():paid=None
+    free=None
+    key=os.environ.get('STRATA_OPENROUTER_KEY','')
+    if key:
+        usage=read(state/'quota.json',{})
+        quota=free_quota(key)
+        if not (quota and quota['remaining']<=0) and usage.get(today,{}).get('cost_usd',0)==0:
+            free=Router(key,usage,lambda:write(state/'quota.json',usage),None,run_limit=float('inf'),
+                        models=free_text_models(key),remaining=quota['remaining'] if quota else None)
+            free.deadline=deadline
+    if not paid and not free:return None
+    pool=Pool(paid,free);pool.deadline=deadline
+    return pool
+
 class ModelFailure(Exception):
     # Transient failures (throttling, routing) are handled by the cooldown, not by exclusion for the run.
     def __init__(self,message,transient=False):super().__init__(message);self.transient=transient
@@ -610,6 +650,9 @@ class Pool:
     def __init__(self,*routers):
         self.routers=[r for r in routers if r is not None]
         self.run_limit=float('inf')
+    @property
+    def remaining(self):
+        return 0 if all(r.exhausted() for r in self.routers) else None
     @property
     def calls(self):return sum(r.calls for r in self.routers)
     @property

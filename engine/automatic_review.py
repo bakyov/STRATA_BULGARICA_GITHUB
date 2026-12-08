@@ -178,20 +178,20 @@ def revise(root, risk, proposal, src, analysis_id, today, verified_level=None):
         write_canonical(path,doc)
     return True
 
-def run(root=ROOT, budget=180):
+def run(root=ROOT, budget=None):
+    budget=budget or max(60,min(1800,int(os.environ.get("STRATA_REVIEW_SECONDS") or 180)))
     root=Path(root); start=time.monotonic(); deadline=start+budget
     queue=read(root/"github-state/context-review.json")
     if queue.get("schema")!="strata.context-review/1":raise ValueError("invalid review queue")
     ledger_path=root/"engine/assessment-review-receipts.json"; ledger=read(ledger_path)
     if ledger.get("schema")!="strata.assessment-receipts/1":raise ValueError("invalid receipts")
     if not queue["reviews"]:return {"reviewed":0,"revised":0,"deferred":0}
-    key=os.environ.get("STRATA_OPENROUTER_KEY",""); state=root/"github-state/mass"
-    quota=mi.free_quota(key) if key else None
-    usage=mi.read(state/"quota.json",{})
-    if not key or (quota and quota["remaining"]<=0) or usage.get(now().date().isoformat(),{}).get("cost_usd",0)>0:
-        return {"reviewed":0,"revised":0,"deferred":0,"stop":"no_free_dispatch"}
-    router=mi.Router(key,usage,lambda:mi.write(state/"quota.json",usage),None,run_limit=float("inf"),models=mi.free_text_models(key),remaining=quota["remaining"] if quota else None)
-    router.deadline=deadline
+    state=root/"github-state/mass"
+    # Capped paid model first, free models as fallback: the free tier is usually
+    # throttled (HTTP 429) after the mass lane, which left the risks unreviewed.
+    router=mi.review_pool(root,deadline)
+    if router is None:
+        return {"reviewed":0,"revised":0,"deferred":0,"stop":"no_dispatch"}
     config=os.environ.get("STRATA_MASS_APPROVED_HOSTS") or ",".join(mi.read(root/"engine/mass_approved_hosts.json",{}).get("hosts",[]))
     official={h.strip().lower().removeprefix("www.") for h in config.split(",") if h.strip()}
     denied={h.lower().removeprefix("www.") for h in mi.read(root/"engine/mass_denied_hosts.json",{}).get("hosts",[])}

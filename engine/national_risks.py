@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from datetime import date
-from monitors import LIKELIHOOD_BAND, signals
+from monitors import LIKELIHOOD_BAND, signals, analysis_signals, merge_signals, for_risk
 from intel import source_grade, fact_grade
 
 def load(path):
@@ -36,6 +36,8 @@ def integrate(root, analysis, intel, tools):
     for file,key,origin in [('pro.json','documents','Официален документ'),('command.json','records','Индексиран запис')]:
         p=root/'site/data'/file
         if p.is_file():items.extend(dict(x,origin=origin) for x in load(p).get(key,[]))
+    linked=analysis_signals(root)
+    today=max(analysis['asof'],date.today().isoformat()) if analysis.get('asof') else date.today().isoformat()
     forecasts={}
     for id,c in cases.items():
         spec=specs[id];t=topics[id];l=spec['likelihood'];impact=spec['impact'];band=LIKELIHOOD_BAND.get(l)
@@ -59,7 +61,8 @@ def integrate(root, analysis, intel, tools):
         else:forecasts[f['id']]=f
         f['risk_ids'].append('nat-'+id)
         m=dict(id='nat-'+id,title=c['risk'],short=t['title'],area=groups[t['group']],group_ids=[t['group']],topic_ids=[id],directions=t['directions'],kind='national',question=spec['question'],judgment=c['analysis'],implications=c['implications'],horizon=c['horizon'],updated=c['asof'],likelihood=l,band=band,likelihood_term=lk[l]['term'] if l else 'Неоценена',likelihood_range=lk[l]['range'] if l else None,impact=impact,impact_term=im[impact]['term'],impact_basis=spec['impact_basis'],score=band*impact if band else None,confidence='умерена' if l else 'ниска',trend=None,assessment_status=f['assessment_status'],assessment_basis=spec['rationale'],facts=facts,sources=sources,indicators=indicators,scenarios=scenarios,forecast=f,forecast_text=c['forecast'],drivers=[c['analysis']],options=[c['response']],law={'text':'Правните последици зависят от конкретните факти и приложимите актове.','provisions':[],'recommendations':[]},entities=['BGR'],linked_monitors=c['linked_monitors'],keywords=t['terms'],signals=[],warning=None,stale=False)
-        m['signals']=signals(m,items,analysis['asof'])
+        m['signals']=merge_signals(signals(m,items,today),for_risk(linked.get(m['id'],[]),m.get('keywords')),asof=today)
+        m['linked_analyses']=len(linked.get(m['id'],[]))
         if m['score'] is not None:
             level=3 if m['score']>=12 else 2 if m['score']>=6 else 1
             m['warning']=dict(level=level,term=next(x['term'] for x in intel['warning_levels'] if x['level']==level),basis='baseline_only',pressure=None,relief=None)
