@@ -215,7 +215,7 @@ def ordered_candidates(candidates, entries, assessment_date):
     """
     rank={"document":0,"strategic":1,"synthesis":2}
     def key(c):
-        dates=[d for d in entries.get(c["id"],{}).get("source_dates",[])
+        dates=[d for d in (entries.get(c["id"],{}).get("source_dates") or [])
                if isinstance(d,str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}",d)]
         source_date=max(dates,default="")
         fresh=0 if source_date and source_date>=(assessment_date or "") else 1 if not source_date else 2
