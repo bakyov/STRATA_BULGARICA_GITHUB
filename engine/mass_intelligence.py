@@ -763,6 +763,38 @@ def validate_triage(obj,docs,entities,topics):
         out[ident]={'relevance':n,**part}
     return out
 
+def restore_anchors(record, body):
+    """Recover exact legacy anchors without model calls, only from the same source revision."""
+    if digest(body)!=record.get('body_hash'):return 0
+    pieces=chunks(body)
+    restored=0
+    for key,part in record.get('chunks',{}).items():
+        if not str(key).isdigit() or int(key)>=len(pieces):continue
+        source=flat(excerpt(pieces) if record.get('depth')=='triage' else pieces[int(key)])
+        for fact in part.get('facts',[]):
+            if fact.get('anchor'):continue
+            offset,length=fact.get('offset'),fact.get('length')
+            if type(offset) is not int or type(length) is not int or offset<0 or not 12<=length<=240:continue
+            anchor=source[offset:offset+length]
+            if len(anchor)==length and len(anchor.split())<=25 and digest(anchor)==fact.get('anchor_hash'):
+                fact['anchor']=anchor;restored+=1
+    return restored
+
+def recover_legacy_anchors(records, retriever, approved, deadline, save):
+    """Bounded recurring recovery lane, independent of AI quota."""
+    now=time.time(); restored=0
+    candidates=[r for r in records.values() if r.get('state')=='analysed' and host(r['meta']['url']) in approved
+                and r.get('anchor_recovery_due',0)<=now
+                and any(not f.get('anchor') for p in r.get('chunks',{}).values() for f in p.get('facts',[]))]
+    for r in sorted(candidates,key=lambda x:x.get('anchor_recovery_due',0)):
+        if time.monotonic()>=deadline:break
+        try:
+            restored+=restore_anchors(r,retriever(r['meta']['url']))
+        except (ValueError,OSError,TimeoutError,subprocess.SubprocessError):pass
+        r['anchor_recovery_due']=time.time()+86400
+        save()
+    return restored
+
 def analyse(record,router,entities,topics,retriever=retrieve,save=lambda:None):
     body=retriever(record['meta']['url']);pieces=chunks(body);fingerprint=digest(body)
     if record.get('body_hash')!=fingerprint or record.get('method')!=METHOD:
@@ -1355,6 +1387,8 @@ def main(root=ROOT):
         else:
             documents(workers)
         write(state/'redirect_targets.json',sorted((redirect_targets|pending_targets)-hv.approved(validation)-denied))
+    if process:
+        stats['restored_anchors']=recover_legacy_anchors(records,retriever,approved,time.monotonic()+60,save_soon)
     published=available_records()
     router.deadline=start+budget
     if (not strategic.exhausted() or (can_dispatch and any(not p.exhausted() for p in analysis.routers))) and time.monotonic()-start<budget:
