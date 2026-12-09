@@ -17,6 +17,14 @@ class MassTests(unittest.TestCase):
         # Enriched metadata does not discard a completed analysis; the body hash decides on the next due date.
         self.assertEqual(next(iter(m.sync(rows,state,3).values()))['state'],'analysed')
         self.assertIn('Changed',r['meta']['titles'])
+    def test_paid_fallback_synthesis_scope(self):
+        route=object.__new__(m.FallbackSynthesisRouter)
+        for group in ('entity:BGR','pair:BGR:USA','topic:legal','multi:BGR:ROU:GRC'):
+            self.assertTrue(route.admissible({'group':group,'documents':[{}]}))
+        self.assertFalse(route.admissible({'parts':[{'text':'Raw document'}]}))
+        self.assertFalse(route.admissible({'group':'invalid','documents':[{}]}))
+        self.assertFalse(route.admissible({'tasks':[{'group':'topic:legal'},{'group':'invalid'}],'documents':[{}]}))
+
     def test_anchor(self):
         parts=[{'id':'0','text':'This is an exact passage from a public document.'}]
         obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'an exact passage'}],
