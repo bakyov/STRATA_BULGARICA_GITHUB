@@ -22,7 +22,8 @@ class MassTests(unittest.TestCase):
         obj={'parts':[{'id':'0','summary':'Резюме','facts':[{'statement':'Твърдение','anchor':'an exact passage'}],
                        'entities':['BGR'],'topics':['legal']}]}
         result=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
-        self.assertNotIn('anchor',result['0']['facts'][0])
+        self.assertEqual(result['0']['facts'][0]['anchor'], 'an exact passage')
+        self.assertEqual(result['0']['facts'][0]['anchor_hash'], m.digest('an exact passage'))
         obj['parts'][0]['facts'][0]['anchor']='not actually present'
         # An unanchored fact is never published; the anchored summary survives.
         result=m.validate_parts(obj,parts,{'BGR':'България'},{'legal':'Право'})
