@@ -63,11 +63,13 @@ class AnalysisSignalsTest(unittest.TestCase):
                  'finding_preview': ['Сравнителен анализ на газовите доставки в региона на Югоизточна Европа.']}]}))
             (root / 'site/data/analyses/index.json').write_text(json.dumps({'entries': []}))
             rows = monitors.for_risk(monitors.analysis_signals(root).get('energy', []), ['газ', 'турски поток'])
-            self.assertEqual(len(rows), 1)
+            self.assertEqual(len(rows), 2)
+            self.assertTrue(any(r['analysis_id'] == syn for r in rows))
+            self.assertFalse(any('изложба' in r['title'] for r in rows))
             self.assertIn('Турски поток', rows[0]['title'])
             self.assertEqual(rows[0]['url'], 'https://example.org/a')
             merged = monitors.merge_signals(rows, [{'date': '2025-01-01', 'title': 'old', 'url': None}], asof='2026-12-08')
-            self.assertEqual([r['date'] for r in merged], ['2026-12-07'])
+            self.assertEqual([r['date'] for r in merged], ['2026-12-07'] * 2)
 
     def test_unrelated_findings_are_not_signals(self):
         rows = [{'date': '2026-12-07', 'previews': ['Белгия и Молдова обсъждат двустранния диалог.'], 'url': None, 'origin': 'x', 'analysis_id': 'c'}]
