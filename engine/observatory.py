@@ -193,7 +193,7 @@ def attach_review_activity(root, analysis):
     latest = {}
     for receipt in ledger.get('receipts', []):
         rid, stamp = receipt.get('risk_id'), receipt.get('reviewed_at')
-        if not rid or not isinstance(stamp, str) or receipt.get('outcome') not in ('retain', 'revised'):
+        if not rid or not isinstance(stamp, str) or receipt.get('outcome') not in ('retain', 'revised', 'enriched'):
             continue
         try:
             when = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
@@ -209,6 +209,34 @@ def attach_review_activity(root, analysis):
                 when, outcome = latest[risk['id']]
                 risk['last_evidence_review'] = {'date': when.astimezone(timezone.utc).date().isoformat(),
                                                 'outcome': outcome}
+
+
+def attach_analytical_enrichments(root, analysis):
+    """Expose verified reasoning separately from the original assessment and forecast version."""
+    national=read(root/'site/thematic-assessments.json',{}) or {}
+    event=read(root/'engine/monitors.json',{}) or {}
+    by_id={m['id']:m.get('analytical_enrichments',[]) for m in event.get('monitors',[])}
+    by_id.update({'nat-'+m['id']:m.get('analytical_enrichments',[]) for m in national.get('cases',[])})
+    forecasts={}
+    for m in analysis.get('risk_register',analysis.get('monitors',[])):
+        rows=by_id.get(m['id'],[])
+        if rows and m.get('forecast'):
+            dest=forecasts.setdefault(m['forecast']['id'],{})
+            for row in rows:
+                if row.get('forecast'):dest[row['id']]=row
+    for m in analysis.get('monitors',[])+analysis.get('risk_register',[]):
+        rows=by_id.get(m['id'],[])
+        if rows:m['analytical_enrichments']=rows
+        if m.get('forecast') and m['forecast']['id'] in forecasts:
+            m['forecast']['analytical_enrichments']=list(forecasts[m['forecast']['id']].values())
+    for f in analysis.get('forecast_register',[]):
+        if f['id'] in forecasts:f['analytical_enrichments']=list(forecasts[f['id']].values())
+    for sc in analysis.get('scenario_register',[]):
+        risk=next((m for m in analysis.get('risk_register',[]) if m['id']==sc.get('risk_id')),None)
+        if risk:
+            pos=next((i for i,s in enumerate(risk.get('scenarios',[])) if s['id']==sc['id']),None)
+            rows=[r for r in by_id.get(risk['id'],[]) if r.get('scenario_index')==pos and r.get('scenario')]
+            if rows:sc['analytical_enrichments']=rows
 
 
 def build(root=ROOT, today=None):
@@ -229,6 +257,7 @@ def build(root=ROOT, today=None):
         national_risks.integrate(root, analysis, intel, tools)
     if analysis:
         attach_review_activity(root, analysis)
+        attach_analytical_enrichments(root, analysis)
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {
