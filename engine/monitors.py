@@ -125,15 +125,14 @@ def analysis_signals(root):
 
 
 def for_risk(rows, keywords):
-    """Retain all findings from contextually routed analyses, ranking direct matches first."""
+    """Expose directly matching findings as signals; the full analysis goes to review."""
     keys = [k.lower() for k in keywords or [] if isinstance(k, str) and len(k.strip()) >= 4]
     out = []
     for r in rows:
         scored = [(sum(k in p.lower() for k in keys), p) for p in r['previews']]
-        best = max(scored, key=lambda x: x[0]) if scored else (0, '')
-        # Contextual routing already establishes relevance; retain every finding for review.
         for score, finding in sorted(scored, key=lambda x: -x[0]):
-            out.append({k: v for k, v in r.items() if k != 'previews'} | {'title': finding, 'keyword_matches': score})
+            if score:
+                out.append({k: v for k, v in r.items() if k != 'previews'} | {'title': finding, 'keyword_matches': score})
     return out
 
 
