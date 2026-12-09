@@ -711,7 +711,7 @@ def validate_parts(obj,parts,entities,topics):
                 dropped+=1;continue
             if len(anchor.split())>25 or len(anchor)<12 or anchor not in source:
                 dropped+=1;continue
-            facts.append({'statement':statement,'anchor_hash':digest(anchor),'offset':source.index(anchor),'length':len(anchor)})
+            facts.append({'statement':statement,'anchor':anchor,'anchor_hash':digest(anchor),'offset':source.index(anchor),'length':len(anchor)})
         e=p.get('entities') if isinstance(p.get('entities'),list) else []
         t=p.get('topics') if isinstance(p.get('topics'),list) else []
         out[ident]={'summary':clip(p.get('summary'),900),'facts':facts,
