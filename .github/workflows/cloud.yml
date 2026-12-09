@@ -6,7 +6,6 @@ on:
       - 'site/**'
       - 'engine/**'
       - 'vps/**'
-      - 'tests/**'
       - '.github/workflows/cloud.yml'
   schedule:
     # One schedule; select collection or mass processing by UTC minute.
@@ -42,6 +41,7 @@ on:
 permissions: {}
 concurrency:
   group: strata-cloud
+  # Preserve the running writer; newer pending runs may supersede older ones.
   cancel-in-progress: false
 jobs:
   engine:
@@ -50,7 +50,6 @@ jobs:
     timeout-minutes: 50
     permissions:
       contents: write
-      actions: write
     outputs:
       publish: ${{ steps.mode.outputs.publish }}
       manifest_hash: ${{ steps.revision.outputs.manifest_hash }}
@@ -150,12 +149,8 @@ jobs:
             git pull --rebase origin "${{ github.event.repository.default_branch }}"
             git push
           fi
-      - name: Continue analysis while permitted quota and due work remain
-        if: steps.mass.outputs.continue == 'true' && fromJSON(inputs.chain || '0') < 30
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CHAIN: ${{ inputs.chain || '0' }}
-        run: gh workflow run cloud.yml --ref "${{ github.event.repository.default_branch }}" -f mode=mass -f chain=$((CHAIN+1))
+      # The five-minute schedule already supplies the next automatic cycle.
+      # Do not dispatch competing continuations into the single-writer queue.
       - name: Export requested analysis packet
         if: steps.mode.outputs.publish == 'false'
         uses: actions/upload-artifact@v4
