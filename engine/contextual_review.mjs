@@ -35,8 +35,8 @@ if(!Array.isArray(previous.reviews))throw Error('invalid previous review queue')
 const carry=new Map(previous.reviews.map(r=>[r.risk_id,new Set((r.candidates||[]).map(c=>c.id))]));
 const reviews=risks.map(m=>{
   const base=basis(m),entries=index.byRisk.get(m.id)||[],day=m.updated;
-  // Include same-day analyses; retain the actual assessment date on a no-change decision.
-  const eligible=entries.filter(e=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&(e.date>=day||carry.get(m.id)?.has(e.id)));
+  // Backfill every dated contextual analysis; exact receipts prevent repeat reviews of unchanged pairs.
+  const eligible=entries.filter(e=>typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date));
   const candidates=eligible.map(e=>({id:e.id,date:e.date,revision:e.file,kind:e.mass_type||'strategic',fingerprint:fingerprint(e)}))
     .filter(e=>!closed.has(receiptKey(m.id,base,e.id,e.fingerprint)));
   return {risk_id:m.id,assessment_date:day||null,assessment_fingerprint:base,linked_analyses:entries.length,newer_analyses:candidates.length,candidates};
