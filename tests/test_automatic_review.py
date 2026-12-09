@@ -99,4 +99,27 @@ class AutomaticReviewTests(unittest.TestCase):
         self.assertEqual(result[1]["url"],urls[1]["url"])
         self.assertEqual(ar.source_bundle(urls,set(),{},time.monotonic()+10),[])
 
+    def test_enrichment_accepts_dated_history_but_never_changes_numeric_or_current_indicators(self):
+        p=dict(self.p,decision="enrich",event_date="2026-12-02",date_anchor="2 December 2026",
+               forecast_note="Условие за бъдещо развитие.",scenario_index=0,scenario_note="Историческа предпоставка.")
+        source=self.source.replace("5 December 2026","2 December 2026")
+        self.assertTrue(ar.check(p,source,self.risk,self.today,True))
+        self.assertFalse(ar.check(dict(p,decision="revise"),source,self.risk,self.today,True))
+        self.assertFalse(ar.check(dict(p,rating_evidence={"percent":80}),source,self.risk,self.today,True))
+        self.assertFalse(ar.check(dict(p,indicator_index=0),source,self.risk,self.today,True))
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/"site").mkdir()
+            path=root/"site/thematic-assessments.json"
+            original={"asof":"2026-12-03","cases":[{"id":"x","asof":"2026-12-03","analysis":"Стара оценка.","forecast":"Прогноза.","scenarios":[{"condition":"Условие."}]}]}
+            path.write_text(json.dumps(original),encoding="utf-8")
+            src={"url":"https://example.org/decision","title":"Decision"}
+            for _ in range(2):
+                self.assertTrue(ar.enrich(root,dict(self.risk,id="nat-x"),p,src,"abc",self.today))
+            result=ar.read(path);case=result["cases"][0]
+            self.assertEqual(case["asof"],"2026-12-03")
+            self.assertEqual(case["analysis"],"Стара оценка.")
+            self.assertEqual(len(case["analytical_enrichments"]),1)
+            self.assertEqual(case["analytical_enrichments"][0]["forecast"],p["forecast_note"])
+            self.assertEqual(case["analytical_enrichments"][0]["scenario"],p["scenario_note"])
+
 if __name__=="__main__":unittest.main()
