@@ -261,10 +261,26 @@ def run(root=ROOT, budget=None):
     risks={m["id"]:m for m in obs["analysis"].get("risk_register",obs["analysis"]["monitors"])}
     entries={e["id"]:e for p in ("analyses","mass") for e in read(root/"site/data"/p/"index.json")["entries"]}
     counts={"reviewed":0,"revised":0,"deferred":0}
+    retry_path=state/"review-retries.json"
+    retries=mi.read(retry_path,{})
+    if not isinstance(retries,dict):retries={}
+    active={r["risk_id"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
+    retries={k:v for k,v in retries.items() if k in active and isinstance(v,dict)}
+    def retry_key(r,c):return r["risk_id"]+":"+c["id"]+":"+c["fingerprint"]
+    def defer(key,reason):
+        old=retries.get(key,{})
+        attempts=int(old.get("attempts",0))+1
+        retries[key]={"attempts":attempts,"reason":reason,"due":time.time()+min(86400,300*2**min(attempts-1,8))}
+        mi.write(retry_path,retries)
+        counts["deferred"]+=1
+        counts.setdefault("deferred_reasons",{})
+        counts["deferred_reasons"][reason]=counts["deferred_reasons"].get(reason,0)+1
+    mi.write(retry_path,retries)
     # Round-robin across risks, so one topic cannot starve the others.
     from itertools import zip_longest
     reviews=prioritized_reviews(queue["reviews"],risks,ledger["receipts"])
-    rows=[[(r,c) for c in ordered_candidates(r["candidates"],entries,r.get("assessment_date"))] for r in reviews]
+    rows=[[(r,c) for c in ordered_candidates(r["candidates"],entries,r.get("assessment_date")) if retries.get(retry_key(r,c),{}).get("due",0)<=time.time()] for r in reviews]
+    counts["retry_waiting"]=sum(len(r["candidates"]) for r in reviews)-sum(map(len,rows))
     changed=set()
     cache={}
     for batch in zip_longest(*rows):
@@ -273,27 +289,28 @@ def run(root=ROOT, budget=None):
             if time.monotonic()>=deadline or router.remaining==0:return counts
             review,candidate=item;risk=risks.get(review["risk_id"])
             if not risk or risk["id"] in changed:continue
+            key=retry_key(review,candidate)
             try:
                 detail,sources=source_rows(root,candidate,entries)
-                if not detail or not sources:counts["deferred"]+=1;continue
+                if not detail or not sources:defer(key,"missing_detail_or_sources");continue
                 bundle=source_bundle(sources,allowed,cache,deadline)
-                if not bundle:counts["deferred"]+=1;continue
+                if not bundle:defer(key,"source_unavailable");continue
                 payload={"risk":risk,"analysis":detail,"sources":bundle}
                 proposal,_=router(PROMPT,payload,max_tokens=2200)
-                if not isinstance(proposal,dict):counts["deferred"]+=1;continue
+                if not isinstance(proposal,dict):defer(key,"invalid_model_response");continue
                 selected=proposal.get("source_index",0 if len(bundle)==1 else None)
-                if type(selected) is not int or not 0<=selected<len(bundle):counts["deferred"]+=1;continue
-                if not bundle[selected]["available"]:counts["deferred"]+=1;continue
+                if type(selected) is not int or not 0<=selected<len(bundle):defer(key,"invalid_source_selection");continue
+                if not bundle[selected]["available"]:defer(key,"selected_source_unavailable");continue
                 src=sources[selected];url=src["url"];source=bundle[selected]["text"]
                 if (proposal.get("decision")=="retain" or proposal.get("rating_evidence") is not None) and not all(s["complete"] for s in bundle):
-                    counts["deferred"]+=1;continue
+                    defer(key,"incomplete_source_coverage");continue
                 primary=mi.host(url) in official and (src.get("source_class")=="institutional" or (bool(set(src.get("categories",[])) & {"law","exec","statements","parliament","intl","data"}) and "media" not in src.get("categories",[])))
-                if not check(proposal,source,risk,now().date(),primary):counts["deferred"]+=1;continue
+                if not check(proposal,source,risk,now().date(),primary):defer(key,"proposal_not_supported");continue
                 verdict,_=router(VERIFY,{**payload,"selected_source":bundle[selected],"proposal":proposal},max_tokens=700)
-                if not isinstance(verdict,dict) or verdict.get("approved") is not True:counts["deferred"]+=1;continue
+                if not isinstance(verdict,dict) or verdict.get("approved") is not True:defer(key,"second_review_rejected");continue
                 outcome="retain"
                 if proposal["decision"]=="revise":
-                    if not revise(root,risk,proposal,src,candidate["id"],now().date(),rating_level(proposal,source)):counts["deferred"]+=1;continue
+                    if not revise(root,risk,proposal,src,candidate["id"],now().date(),rating_level(proposal,source)):defer(key,"duplicate_fact_or_revision");continue
                     changed.add(risk["id"]);counts["revised"]+=1;outcome="revised"
                     if rating_level(proposal,source) is not None and risk.get("forecast"):
                         fid=risk["forecast"]["id"]
@@ -302,9 +319,10 @@ def run(root=ROOT, budget=None):
                 ledger["receipts"].append({"risk_id":risk["id"],"assessment_fingerprint":review["assessment_fingerprint"],
                     "analysis_id":candidate["id"],"analysis_fingerprint":candidate["fingerprint"],"outcome":outcome,"reason":reason,"reviewed_at":now().isoformat()})
                 mi.write(ledger_path,ledger);counts["reviewed"]+=1
+                if retries.pop(key,None) is not None:mi.write(retry_path,retries)
             except mi.Quota:return counts
             except (ValueError,KeyError,TypeError,OSError,TimeoutError,mi.ModelFailure) as exc:
-                counts["deferred"]+=1
+                defer(key,"review_exception")
                 print("Review deferred",candidate["id"],mi.safe_error(exc))
     return counts
 
