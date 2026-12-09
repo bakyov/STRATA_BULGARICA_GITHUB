@@ -99,6 +99,16 @@ class AutomaticReviewTests(unittest.TestCase):
         self.assertEqual([c["id"] for c in ar.ordered_candidates(rows,entries,"2026-12-03")],
                          ["fresh","unknown","old"])
 
+    def test_source_selection_recovers_only_unique_exact_evidence(self):
+        bundle=[{"available":True,"text":"Unrelated document."},{"available":True,"text":self.source}]
+        self.assertEqual(ar.select_source(self.p,bundle),1)
+        self.assertEqual(ar.select_source(dict(self.p,source_index="1"),bundle),1)
+        self.assertEqual(ar.select_source(dict(self.p,source_index=2),bundle),1)
+        self.assertEqual(ar.select_source(dict(self.p,source_index=0),bundle),1)
+        self.assertIsNone(ar.select_source(dict(self.p,date_anchor="an invented date"),bundle))
+        self.assertIsNone(ar.select_source(self.p,[dict(bundle[1]),dict(bundle[1])]))
+        self.assertIsNone(ar.select_source(self.p,[dict(bundle[1],available=False)]))
+
     def test_multi_source_and_partial_coverage(self):
         import time
         urls=[{"url":"https://example.org/a","title":"A"},{"url":"https://example.org/b","title":"B"}]
