@@ -582,6 +582,13 @@ class StrategicRouter(Router):
                 stat['cost_usd']+=cost
                 self.save()
 
+class FallbackSynthesisRouter(StrategicRouter):
+    """Paid fallback for evidence-based syntheses only, never raw document extraction."""
+    def admissible(self,payload):
+        if not isinstance(payload,dict) or not payload.get('documents'):return False
+        groups=[t.get('group') for t in payload.get('tasks',[]) if isinstance(t,dict)] if 'tasks' in payload else [payload.get('group')]
+        return bool(groups) and all(isinstance(g,str) and g.startswith(('entity:','pair:','multi:','topic:')) for g in groups)
+
 class ReviewRouter(StrategicRouter):
     """Same capped paid model and key, used only for the two-pass review of risks,
     forecasts and scenarios against retrieved sources. It may use the reserve that
@@ -1091,8 +1098,9 @@ def synthesise(records,old,router,save,deadline=None,workers=1,active_topics=Non
     pending=synthesis_queue(records,old,active_topics)
     size=max(1,min(3,int(pack)))
     paid_enabled=strategic_router is not None and not strategic_router.exhausted()
-    paid_tasks=[t for t in pending if paid_enabled and strategic_task(t)]
-    free_tasks=[t for t in pending if not paid_enabled or not strategic_task(t)]
+    paid_tasks=[t for t in pending if paid_enabled and (strategic_task(t) or (not free_available and isinstance(strategic_router,FallbackSynthesisRouter)))]
+    paid_groups={t[1] for t in paid_tasks}
+    free_tasks=[t for t in pending if t[1] not in paid_groups]
     queues=[]
     if free_available and free_tasks:queues.append((synthesis_batches(free_tasks,size),router,max(1,int(workers))))
     if paid_tasks:queues.append((synthesis_batches(paid_tasks,size),strategic_router,2))
@@ -1338,7 +1346,7 @@ def main(root=ROOT):
     can_dispatch=bool(process and (openrouter_open or groq_open))
     strategic_key=os.environ.get('STRATA_STRATEGIC_KEY','') if process else ''
     strategic_ledger=read(state/'quota-strategic.json',{})
-    strategic=StrategicRouter(strategic_key,strategic_ledger,lambda:write(state/'quota-strategic.json',strategic_ledger))
+    strategic=(StrategicRouter if can_dispatch else FallbackSynthesisRouter)(strategic_key,strategic_ledger,lambda:write(state/'quota-strategic.json',strategic_ledger))
     strategic.deadline=start+budget
     paid_open=not strategic.exhausted()
     if not openrouter_open:router.remaining=0
@@ -1358,7 +1366,7 @@ def main(root=ROOT):
         # Both lanes share the SAME router, quota ledger, rate limiter and deadline.
         # The synthesis lane reads a stable snapshot, not records being modified by document workers.
         pending_groups=synthesis_queue(previous,syn,topics)
-        if paid_open and any(strategic_task(t) for t in pending_groups):
+        if paid_open and any(strategic_task(t) or not can_dispatch for t in pending_groups):
             # Independent paid synthesis lane and unchanged free document lane.
             with ThreadPoolExecutor(max_workers=2,thread_name_prefix='strategic-lanes') as lanes:
                 st=lanes.submit(syntheses,previous,2)
