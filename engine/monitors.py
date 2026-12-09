@@ -80,11 +80,10 @@ def signals(m, items, asof):
             if age is not None and 0 <= age <= SIGNAL_WINDOW_DAYS:
                 out.append({'date': d, 'title': it.get('title'), 'url': it.get('url'), 'origin': it.get('origin')})
     out.sort(key=lambda x: x['date'], reverse=True)
-    return out[:SIGNAL_LIMIT]
+    return out
 
 
 ANALYSIS_ORIGIN = {'document': 'Документален анализ', 'synthesis': 'Сравнителен анализ', 'strategic': 'Тематичен анализ'}
-SIGNAL_LIMIT = 10
 CYRILLIC = re.compile('[а-яА-Я]{3}')
 
 
@@ -110,9 +109,6 @@ def analysis_signals(root):
             if not rids or len(d) != 10:
                 continue
             kind = e.get('mass_type') or 'strategic'
-            # Syntheses group heterogeneous documents; they go to the review queue, not to the signal list.
-            if kind == 'synthesis':
-                continue
             preview = [x for x in (e.get('finding_preview') or []) if isinstance(x, str) and len(x.strip()) >= 40 and CYRILLIC.search(x)]
             if not preview and CYRILLIC.search(e.get('title') or ''):
                 preview = [e['title']]
@@ -129,22 +125,22 @@ def analysis_signals(root):
 
 
 def for_risk(rows, keywords):
-    """Show the finding that concerns the risk; drop analyses whose findings never name it."""
+    """Retain all findings from contextually routed analyses, ranking direct matches first."""
     keys = [k.lower() for k in keywords or [] if isinstance(k, str) and len(k.strip()) >= 4]
     out = []
     for r in rows:
         scored = [(sum(k in p.lower() for k in keys), p) for p in r['previews']]
         best = max(scored, key=lambda x: x[0]) if scored else (0, '')
-        if best[0] == 0:
-            continue
-        out.append({k: v for k, v in r.items() if k != 'previews'} | {'title': best[1][:300]})
+        # Contextual routing already establishes relevance; retain every finding for review.
+        for score, finding in sorted(scored, key=lambda x: -x[0]):
+            out.append({k: v for k, v in r.items() if k != 'previews'} | {'title': finding, 'keyword_matches': score})
     return out
 
 
 def merge_signals(*lists, asof=None):
     seen, out = set(), []
     for row in sorted((r for l in lists for r in l), key=lambda x: x['date'], reverse=True):
-        key = (row.get('url') or row.get('analysis_id') or '', row.get('title'))
+        key = (row.get('analysis_id') or row.get('url') or '', row.get('title'))
         if key in seen:
             continue
         if asof:
@@ -153,7 +149,7 @@ def merge_signals(*lists, asof=None):
                 continue
         seen.add(key)
         out.append(row)
-    return out[:SIGNAL_LIMIT]
+    return out
 
 
 def build_section(root=ROOT, asof=None):
