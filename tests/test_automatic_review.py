@@ -53,6 +53,17 @@ class AutomaticReviewTests(unittest.TestCase):
             self.assertIsNone(ar.rating_level({"rating_evidence":{"anchor":anchor,"percent":67,"rationale":"Основание."}},src+" "+anchor if "source" not in anchor else src))
         self.assertIsNone(ar.rating_level({},src))
 
+    def test_provisional_expert_band_revision(self):
+        risk=dict(self.risk,likelihood=4)
+        own={"level":5,"anchor":"the council adopted a decision","rationale":"Ново съществено основание.","counterargument":"Изпълнението не е сигурно.","uncertainty":"Ограничени данни."}
+        p=dict(self.p,assessment_revision=own)
+        self.assertEqual(ar.proposed_level(p,self.source,risk),5)
+        self.assertTrue(ar.check(p,self.source,risk,self.today,True))
+        self.assertFalse(ar.check(dict(p,assessment_revision=dict(own,level=7)),self.source,risk,self.today,True))
+        self.assertFalse(ar.check(dict(p,assessment_revision=dict(own,anchor="invented quotation")),self.source,risk,self.today,True))
+        self.assertFalse(ar.check(p,self.source,dict(risk,likelihood=None),self.today,True))
+        self.assertFalse(ar.check(p,self.source,risk,self.today,False))
+
     def test_rating_revision_shared_forecast(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);(root/"site").mkdir();(root/"engine").mkdir()
