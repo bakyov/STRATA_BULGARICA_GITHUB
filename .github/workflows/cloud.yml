@@ -85,6 +85,18 @@ jobs:
       - name: PDF text extraction tool
         if: steps.mode.outputs.publish == 'true'
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+      - name: Prioritize pending risk and forecast evidence before mass analysis
+        if: steps.mode.outputs.publish == 'true'
+        env:
+          STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
+          STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
+          STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '200' || '100' }}
+          STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
+        run: |
+          python engine/observatory.py
+          node engine/contextual_review.mjs
+          python engine/automatic_review.py
+          python engine/observatory.py
       - name: Free document intelligence and capped DeepSeek strategic synthesis
         id: mass
         if: steps.mode.outputs.publish == 'true'
@@ -117,7 +129,7 @@ jobs:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           # Capped DeepSeek key first (the free tier is throttled after the mass lane), free models as fallback.
           STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
-          STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '600' || '300' }}
+          STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '400' || '200' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: |
           python engine/automatic_review.py
