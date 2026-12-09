@@ -73,6 +73,16 @@ def integrate(root, analysis, intel, tools):
     from forecast_lifecycle import overlay
     registry=root/'engine/forecast_registry.json'
     if registry.is_file():overlay(list(forecasts.values()),load(registry),date.today())
+    # Each shared forecast receives the union of evidence for every associated risk.
+    # Preserve the registered probability and outcome until a justified review revises them.
+    by_risk={m['id']:m for m in register}
+    for f in forecasts.values():
+        rows=[]
+        for rid in f['risk_ids']:
+            rows.extend(by_risk[rid].get('signals',[]))
+        f['evidence']=merge_signals(rows)
+        f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
+        f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
     analysis['scenario_register']=[dict(s,risk_id=m['id']) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
