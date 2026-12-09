@@ -126,7 +126,7 @@ def analysis_signals(root):
 
 def for_risk(rows, keywords):
     """Expose directly matching findings as signals; the full analysis goes to review."""
-    keys = [k.lower() for k in keywords or [] if isinstance(k, str) and len(k.strip()) >= 4]
+    keys = [k.lower() for k in keywords or [] if isinstance(k, str) and len(k.strip()) >= 3]
     out = []
     for r in rows:
         scored = [(sum(k in p.lower() for k in keys), p) for p in r['previews']]
