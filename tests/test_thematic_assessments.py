@@ -19,7 +19,21 @@ class ThematicAssessmentTests(unittest.TestCase):
             self.assertIsNone(c['probability']);self.assertIsNone(c['impact'])
             self.assertEqual({s['type'] for s in c['scenarios']},{'adverse','continuity','improvement'})
             self.assertTrue(all(s['probability'] is None and s['condition'] for s in c['scenarios']))
-            self.assertTrue(all(i['status']=='awaiting_series' for i in c['indicators']))
+            for i in c['indicators']:
+                self.assertIn(i['status'], {'awaiting_series','observed','partial','not_observed'}, (c['id'],i))
+                if i['status'] != 'awaiting_series':
+                    self.assertTrue(i.get('source_ids'), (c['id'],i))
+                    self.assertTrue(all(s in d['sources'] for s in i['source_ids']), (c['id'],i))
+                    self.assertRegex(i.get('observed_at',''), r'^\d{4}-\d{2}-\d{2}
+            self.assertTrue(all(s in d['sources'] for s in c['source_ids']))
+            self.assertTrue(all(s in d['sources'] for f in c['facts'] for s in f['source_ids']))
+        self.assertTrue(all(s['url'].startswith('https://') for s in d['sources'].values()))
+    def test_integrated_views(self):
+        js=(ROOT/'site/observatory.js').read_text(encoding='utf-8')
+        self.assertIn('ar(A().risk_register)',js)
+        self.assertIn('analyticalSelection()',js)
+        self.assertIn('forecastDetail',js)
+)
             self.assertTrue(all(s in d['sources'] for s in c['source_ids']))
             self.assertTrue(all(s in d['sources'] for f in c['facts'] for s in f['source_ids']))
         self.assertTrue(all(s['url'].startswith('https://') for s in d['sources'].values()))
