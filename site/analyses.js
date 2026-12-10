@@ -31,7 +31,16 @@ function sourceLink(parent,title,url){
 }
 // Public editorial presentation: preserve substantive caveats and original archive.
 function editorialText(value){
-  return String(value??'').replace(/\brelation_evidence\b/gi,'данните за двустранните отношения').replace(/\b(?:entity|pair):[A-Z]{3}(?::[A-Z]{3})?\b/g,m=>m.split(':').slice(1).map(k=>manifest.entities[k]||k).join(' – '));
+  return String(value??'')
+    .replace(/\brelation_evidence\b/gi,'данните за двустранните отношения')
+    .replace(/\b(?:entity|pair|multi):[A-Z]{3}(?::[A-Z]{3})*\b/g,m=>m.split(':').slice(1).map(k=>manifest.entities[k]||k).join(' – '))
+    .replace(/\(\s*[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|\bи\b)\s*[dDдД]\d{1,3})*\s*\)/gu,'')
+    .replace(/\[\s*[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|\bи\b)\s*[dDдД]\d{1,3})*\s*\]/gu,'')
+    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|и|and)\s*[dDдД]\d{1,3})+(?![\p{L}\p{N}-])/gu,'няколко източника')
+    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}\s*\(([^()\n]+)\)/gu,'$1')
+    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?![\p{L}\p{N}-])/gu,'един от източниците')
+    .replace(/[ \t]+([,.;:])/g,'$1')
+    .replace(/[ \t]{2,}/g,' ');
 }
 function analysisBody(card,value){
   let started=false;
