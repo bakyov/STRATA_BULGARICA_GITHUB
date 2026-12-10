@@ -400,18 +400,36 @@ def run(root=ROOT, budget=None):
                 if not detail or not sources:defer(key,"missing_detail_or_sources");continue
                 bundle=source_bundle(sources,allowed,cache,deadline)
                 if not bundle:defer(key,"source_unavailable");continue
-                payload={"risk":risk,"analysis":detail,"sources":[dict(b,source_index=i) for i,b in enumerate(bundle)]}
+                # Keep source evidence central instead of passing entire large syntheses.
+                summary={k:detail[k] for k in ("title","date","scope","group","analysis") if k in detail}
+                if isinstance(summary.get("analysis"),str):summary["analysis"]=summary["analysis"][:3000]
+                payload={"risk":risk,"analysis":summary,"sources":[dict(b,source_index=i) for i,b in enumerate(bundle)]}
                 proposal,_=router(PROMPT,payload,max_tokens=2200)
                 if not isinstance(proposal,dict):defer(key,"invalid_model_response");continue
                 selected=select_source(proposal,bundle)
+                if selected is None:
+                    # Repair the evidence selection once; retain literal verification.
+                    proposal,_=router(PROMPT+" Your previous answer did not identify exact source quotations. Copy the anchors verbatim from ONE available source and its zero-based source_index; otherwise defer.",{**payload,"previous_attempt":proposal},max_tokens=2200)
+                    selected=select_source(proposal,bundle)
                 if selected is None:defer(key,"invalid_source_selection");continue
                 proposal["source_index"]=selected
                 if not bundle[selected]["available"]:defer(key,"selected_source_unavailable");continue
                 src=sources[selected];url=src["url"];source=bundle[selected]["text"]
-                if (proposal.get("decision")=="retain" or proposal.get("rating_evidence") is not None or proposal.get("assessment_revision") is not None) and not all(s["complete"] for s in bundle):
-                    defer(key,"incomplete_source_coverage");continue
+                if not all(s["complete"] for s in bundle):
+                    if proposal.get("decision")=="retain":
+                        defer(key,"incomplete_source_coverage");continue
+                    # Partial bundles can support independently anchored qualitative
+                    # revisions, never a quantitative change.
+                    proposal.pop("rating_evidence",None)
+                    proposal.pop("assessment_revision",None)
                 primary=mi.host(url) in official and (src.get("source_class")=="institutional" or (bool(set(src.get("categories",[])) & {"law","exec","statements","parliament","intl","data"}) and "media" not in src.get("categories",[])))
-                if not check(proposal,source,risk,now().date(),primary):defer(key,"proposal_not_supported");continue
+                if not check(proposal,source,risk,now().date(),primary):
+                    # An invalid optional quantitative or indicator update must not
+                    # discard an otherwise verifiable qualitative finding.
+                    if isinstance(proposal,dict) and proposal.get("decision")=="revise":
+                        proposal={k:v for k,v in proposal.items() if k not in ("rating_evidence","assessment_revision","indicator_index","indicator_status","indicator_note","scenario_index","scenario_note")}
+                    if not check(proposal,source,risk,now().date(),primary):
+                        defer(key,"proposal_not_supported");continue
                 verdict,_=router(VERIFY,{**payload,"selected_source":bundle[selected],"proposal":proposal},max_tokens=700)
                 if not isinstance(verdict,dict) or verdict.get("approved") is not True:defer(key,"second_review_rejected");continue
                 outcome="retain"
