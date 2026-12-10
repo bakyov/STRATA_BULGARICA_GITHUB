@@ -30,22 +30,23 @@ function sourceLink(parent,title,url){
   try{const u=new URL(url);if(u.protocol==='https:'&&!u.username&&!u.password){a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}
 }
 // Public editorial presentation: preserve substantive caveats and original archive.
-function editorialText(value){
-  return String(value??'')
+function editorialText(value,legacyAliases=false){
+  const text=String(value??'')
     .replace(/\brelation_evidence\b/gi,'данните за двустранните отношения')
-    .replace(/\b(?:entity|pair|multi):[A-Z]{3}(?::[A-Z]{3})*\b/g,m=>m.split(':').slice(1).map(k=>manifest.entities[k]||k).join(' – '))
-    .replace(/\(\s*[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|\bи\b)\s*[dDдД]\d{1,3})*\s*\)/gu,'')
+    .replace(/\b(?:entity|pair|multi):[A-Z]{3}(?::[A-Z]{3})*\b/g,m=>m.split(':').slice(1).map(k=>manifest.entities[k]||k).join(' – '));
+  if(!legacyAliases)return text;
+  return text.replace(/\(\s*[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|\bи\b)\s*[dDдД]\d{1,3})*\s*\)/gu,'')
     .replace(/\[\s*[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|\bи\b)\s*[dDдД]\d{1,3})*\s*\]/gu,'')
-    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|и|and)\s*[dDдД]\d{1,3})+(?![\p{L}\p{N}-])/gu,'няколко източника')
+    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?:\s*(?:[,;\/–-]|и|and)\s*[dDдД]\d{1,3})+(?![\p{L}\p{N}-])/gu,'няколко документа')
     .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}\s*\(([^()\n]+)\)/gu,'$1')
-    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?![\p{L}\p{N}-])/gu,'един от източниците')
+    .replace(/(?<![\p{L}\p{N}-])[dDдД]\d{1,3}(?![\p{L}\p{N}-])/gu,'един от документите')
     .replace(/[ \t]+([,.;:])/g,'$1')
     .replace(/[ \t]{2,}/g,' ');
 }
-function analysisBody(card,value){
+function analysisBody(card,value,legacyAliases=false){
   let started=false;
   for(const raw of String(value??'').split(/\n\s*\n/)){
-    const p=editorialText(raw).trim();if(!p)continue;
+    const p=editorialText(raw,legacyAliases).trim();if(!p)continue;
     const h=p.match(/^(?:\d+[.)]\s*)?(Общи позиции|Различаващи се позиции|Промени във времето|Противоречия|Хронология и противоречия|Значение за България|Заключение|Ключови изводи|Неизвестни и наблюдавани индикатори|Официални решения срещу доктрина\/интерпретации)(?:\s*\([^\n:]*\))?\s*:\s*/i);
     if(h){const label=h[1].toLocaleLowerCase('bg');make('h3',label[0].toLocaleUpperCase('bg')+label.slice(1),card);const body=p.slice(h[0].length);if(body)make('p',body,card);}
     else {if(!started)make('h3','Анализ',card);make('p',p,card);}
@@ -81,7 +82,7 @@ async function massDetail(entry){
     make('h3','Първоизточник',card);sourceLink(card,x.title,x.url);
 
   }else{
-    analysisBody(card,x.analysis);
+    analysisBody(card,x.analysis,true);
     make('h3','Източници',card);
     const ul=make('ul','',card);for(const s of entry.sources||[])sourceLink(make('li','',ul),s.title,s.url);
   }
