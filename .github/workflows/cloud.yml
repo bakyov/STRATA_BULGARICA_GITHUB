@@ -15,8 +15,8 @@ on:
       mode:
         description: Operation
         type: choice
-        options: [build, collect, full, mass, task, packet, import-analysis, import-knowledge]
-        default: build
+        options: [review, build, collect, full, mass, task, packet, import-analysis, import-knowledge]
+        default: review
       chain:
         description: Internal counter for continued mass analysis runs
         type: string
@@ -69,14 +69,15 @@ jobs:
           if [ "$EVENT" = schedule ]; then
             MINUTE=$(date -u +%M); HOUR=$(date -u +%H)
             if [ "$HOUR" = '03' ] && [ "$MINUTE" -ge 17 ] && [ "$MINUTE" -lt 22 ]; then MODE=full; elif [ $(( (10#$MINUTE + 13) % 15 )) -lt 5 ]; then MODE=collect; else MODE=mass; fi
-          else MODE="${INPUT_MODE:-build}"; fi
+          elif [ "$EVENT" = push ]; then MODE=review
+          else MODE="${INPUT_MODE:-review}"; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = packet ]; then echo 'publish=false' >> "$GITHUB_OUTPUT"; else echo 'publish=true' >> "$GITHUB_OUTPUT"; fi
       - name: Run cloud engine
         env:
           STRATA_DATA: ${{ runner.temp }}/strata-runtime
           # A mass run also collects, so a continued run never displaces collection.
-          MODE: ${{ steps.mode.outputs.mode == 'mass' && 'collect' || steps.mode.outputs.mode }}
+          MODE: ${{ steps.mode.outputs.mode == 'mass' && 'collect' || steps.mode.outputs.mode == 'review' && 'build' || steps.mode.outputs.mode }}
           ENTITY: ${{ inputs.entity }}
           QUESTION: ${{ inputs.question }}
           JOB: ${{ inputs.job }}
@@ -86,7 +87,7 @@ jobs:
         if: steps.mode.outputs.publish == 'true'
         run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
       - name: Prioritize pending risk and forecast evidence before mass analysis
-        if: steps.mode.outputs.publish == 'true'
+        if: steps.mode.outputs.publish == 'true' && steps.mode.outputs.mode != 'review'
         env:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
@@ -102,7 +103,8 @@ jobs:
           python engine/observatory.py
       - name: Free document intelligence and capped DeepSeek strategic synthesis
         id: mass
-        if: steps.mode.outputs.publish == 'true'
+        # Review mode reuses all existing published analyses; no mass AI or host-validation delay.
+        if: steps.mode.outputs.publish == 'true' && steps.mode.outputs.mode != 'review'
         env:
           # Long budget only in mass mode; other modes keep a short bounded pass.
           STRATA_MASS_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '1320' || '360' }}
@@ -125,14 +127,17 @@ jobs:
         run: python engine/mass_bridge.py
       - name: Build analytical review queue
         if: steps.mode.outputs.publish == 'true'
-        run: node engine/contextual_review.mjs
+        run: |
+          python engine/observatory.py
+          node engine/contextual_review.mjs
+          python engine/observatory.py
       - name: Update risks, forecasts and scenarios from newly integrated evidence
         if: steps.mode.outputs.publish == 'true'
         env:
           STRATA_OPENROUTER_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.STRATA_OPENROUTER_KEY }}
           # Capped DeepSeek key first (the free tier is throttled after the mass lane), free models as fallback.
           STRATA_STRATEGIC_KEY: ${{ secrets.STRATA_STRATEGIC_KEY }}
-          STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '400' || '200' }}
+          STRATA_REVIEW_SECONDS: ${{ (steps.mode.outputs.mode == 'mass' || steps.mode.outputs.mode == 'review') && '400' || '200' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: |
           STRATA_REVIEW_LANE=archive STRATA_REVIEW_SECONDS=120 python engine/automatic_review.py
