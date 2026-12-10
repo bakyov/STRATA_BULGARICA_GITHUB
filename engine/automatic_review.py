@@ -104,7 +104,77 @@ def check(proposal, source, risk, today, primary):
     i=proposal.get("scenario_index")
     return (i is None and not proposal.get("scenario_note")) or (type(i) is int and 0<=i<len(risk.get("scenarios",[])) and valid_note(proposal.get("scenario_note")))
 
+
+# Risk-first evidence selection from the live public catalogue, independent of
+# whether a document has already received a mass-analysis slot.
+DIRECT_RULES = {
+    "black-sea": (r"черно море|черномор|black sea", r"кораб|ship|naval|дрон|drone|морск|maritime|mine|мин[аи]|security|сигурност"),
+    "ukraine-talks": (r"украйн|ukrain", r"преговор|примир|ceasefire|negotiat|peace talk|мирн"),
+    "energy": (r"газ|natural gas|turkstream|lng|турски поток", r"руси|russia|транзит|transit|доставк|suppl|2026/261"),
+    "north-macedonia": (r"македони|macedonia|скопие|skopje", r"присъедин|accession|разшир|enlargement|конституц|constitution"),
+    "fiscal": (r"българ|bulgar", r"бюджет|budget|дефицит|deficit|фискал|fiscal|дълг|debt"),
+    "bg-orientation": (r"българ|bulgar", r"санкци|sanction|външнополит|foreign policy|съвет за мира|board of peace"),
+    "migration": (r"миграц|migration|frontex|убежищ|asylum", r"границ|border|солидарност|solidarity|натиск|pressure"),
+    "eu-us-trade": (r"сша|united states|usa", r"европейски съюз|european union|\beu\b", r"мит[ао]|tariff|търгов|trade"),
+}
+def direct_candidates(root, risks, reviews, receipts, official, allowed):
+    catalogue=root/"site/data/catalogue"
+    manifest=mi.read(catalogue/"index.json",{})
+    if manifest.get("schema")!="strata.catalogue/1":return reviews
+    today=now().date()
+    cutoff=(today-dt.timedelta(days=45)).isoformat()
+    recent=[]
+    for shard in manifest.get("shards",[]):
+        name=shard.get("file","")
+        if not re.fullmatch(r"[A-Z0-9]+-[a-f0-9]{64}\.json",name):continue
+        for row in mi.read(catalogue/name,[]):
+            url=row.get("url","")
+            day=row.get("date","")
+            if not isinstance(day,str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",day) or not cutoff<=day<=today.isoformat():continue
+            if row.get("source_class")!="institutional" or not url.startswith("https://") or mi.host(url) not in allowed:continue
+            if row.get("category") not in {"law","exec","statements","parliament","intl","data","strategy"}:continue
+            recent.append(row)
+    closed={(r["risk_id"],r["assessment_fingerprint"],r["analysis_id"],r["analysis_fingerprint"]) for r in receipts}
+    # Reuse canonical queue fingerprints. A risk without contextual analyses
+    # still gets an independent fingerprint tied to its substantive assessment.
+    byid={r["risk_id"]:r for r in reviews}
+    for rid,risk in risks.items():
+        review=byid.get(rid)
+        if review is None:
+            base=hashlib.sha256(json.dumps([rid,risk.get("updated"),risk.get("question"),risk.get("judgment"),risk.get("likelihood"),risk.get("indicators")],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            review={"risk_id":rid,"assessment_date":risk.get("updated"),"assessment_fingerprint":base,"candidates":[]}
+        base=review["assessment_fingerprint"]
+        rules=DIRECT_RULES.get(rid)
+        keys=[str(k).casefold() for k in risk.get("keywords",[]) if len(str(k))>=5]
+        found={}
+        for row in recent:
+            title=row.get("title","").casefold()
+            if rules:
+                if not all(re.search(p,title) for p in rules):continue
+                score=len(rules)
+            else:
+                if row.get("entity")!="BGR":continue
+                hits={k for k in keys if k in title}
+                if not hits:continue
+                score=len(hits)
+            url=row["url"]
+            ident=hashlib.sha256(("direct:"+url).encode()).hexdigest()
+            fp=hashlib.sha256(json.dumps([url,row["date"],row.get("title"),row.get("category")],ensure_ascii=False).encode()).hexdigest()
+            if (rid,base,ident,fp) in closed:continue
+            c={"id":ident,"date":row["date"],"revision":fp,"kind":"direct","fingerprint":fp,"source":{"url":url,"title":row.get("title",""),"categories":[row["category"]],"source_class":row["source_class"]}}
+            found[url]=(score,c)
+        # Bounded per-cycle selection; older unreviewed sources remain eligible.
+        selected=sorted(found.values(),key=lambda x:(x[1]["date"],x[0]),reverse=True)[:12]
+        if selected:
+            review["candidates"]=[c for _,c in selected]+review["candidates"]
+            byid[rid]=review
+    return list(byid.values())
+
+
 def source_rows(root, candidate, entries):
+    if candidate.get("kind")=="direct":
+        src=candidate["source"]
+        return {"title":src["title"],"date":candidate["date"],"scope":"risk-first source retrieval; verify full text"},[src]
     ident=candidate["id"]
     entry=entries.get(ident)
     if not entry or entry["file"]!=candidate["revision"]:return None,[]
@@ -254,7 +324,8 @@ def prioritized_reviews(reviews, risks, receipts):
         risk=risks.get(rid,{})
         level=(risk.get("warning") or {}).get("level")
         priority=level if type(level) is int and 1<=level<=4 else 2
-        return (-priority,latest.get(rid,""),review.get("assessment_date") or "",
+        overdue=not latest.get(rid) or latest[rid][:10]<now().date().isoformat()
+        return (not overdue,-priority,latest.get(rid,""),review.get("assessment_date") or "",
                 -(risk.get("score") or 0),rid)
     return sorted(reviews,key=key)
 
@@ -263,11 +334,11 @@ def ordered_candidates(candidates, entries, assessment_date):
     """Prefer a dated new source to a recently produced analysis of old material.
     Dates are ordering hints only, never evidence or a reason to close a review.
     """
-    rank={"document":0,"strategic":1,"synthesis":2}
+    rank={"direct":-1,"document":0,"strategic":1,"synthesis":2}
     def key(c):
         dates=[d for d in (entries.get(c["id"],{}).get("source_dates") or [])
                if isinstance(d,str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}",d)]
-        source_date=max(dates,default="")
+        source_date=c.get("date","") if c.get("kind")=="direct" else max(dates,default="")
         fresh=0 if source_date and source_date>=(assessment_date or "") else 1 if not source_date else 2
         return (fresh,rank.get(c["kind"],3))
     return sorted(sorted(candidates,key=lambda c:c.get("date") or "",reverse=True),key=key)
@@ -280,7 +351,6 @@ def run(root=ROOT, budget=None):
     if queue.get("schema")!="strata.context-review/1":raise ValueError("invalid review queue")
     ledger_path=root/"engine/assessment-review-receipts.json"; ledger=read(ledger_path)
     if ledger.get("schema")!="strata.assessment-receipts/1":raise ValueError("invalid receipts")
-    if not queue["reviews"]:return {"reviewed":0,"revised":0,"deferred":0}
     state=root/"github-state/mass"
     # Capped paid model first, free models as fallback: the free tier is usually
     # throttled (HTTP 429) after the mass lane, which left the risks unreviewed.
@@ -294,6 +364,7 @@ def run(root=ROOT, budget=None):
     obs=read(root/"site/data/observatory.json")
     risks={m["id"]:m for m in obs["analysis"].get("risk_register",obs["analysis"]["monitors"])}
     entries={e["id"]:e for p in ("analyses","mass") for e in read(root/"site/data"/p/"index.json")["entries"]}
+    queue["reviews"]=direct_candidates(root,risks,queue["reviews"],ledger["receipts"],official,allowed)
     counts={"reviewed":0,"revised":0,"deferred":0}
     retry_path=state/"review-retries.json"
     retries=mi.read(retry_path,{})
