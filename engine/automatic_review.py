@@ -73,6 +73,16 @@ def select_source(proposal, bundle):
     if len(matches)==1:return matches[0]
     return None
 
+def select_supported_proposal(proposal, bundle):
+    """Keep a source-grounded qualitative core if an optional rating anchor fails."""
+    selected=select_source(proposal,bundle)
+    if selected is not None or not isinstance(proposal,dict) or proposal.get("decision")!="revise":
+        return proposal,selected
+    core={k:v for k,v in proposal.items() if k not in ("rating_evidence","assessment_revision")}
+    if core==proposal:return proposal,None
+    selected=select_source(core,bundle)
+    return (core,selected) if selected is not None else (proposal,None)
+
 def check(proposal, source, risk, today, primary):
     if not isinstance(proposal,dict): return False
     if proposal.get("decision") not in ("retain","revise") or not valid_note(proposal.get("reason")) or not exact(proposal.get("anchor"),source):
@@ -416,11 +426,15 @@ def run(root=ROOT, budget=None):
                     prompt+=" ARCHIVE LANE: The excerpts are the only evidence. Propose only a narrowly supported qualitative revision with a literal event-date quotation. Do not propose a probability change or a retain decision; defer if insufficient. Do not treat metadata as evidence."
                 proposal,_=router(prompt,payload,max_tokens=2200)
                 if not isinstance(proposal,dict):defer(key,"invalid_model_response");continue
-                selected=select_source(proposal,bundle)
+                if proposal.get("decision")=="defer":
+                    defer(key,"model_deferred");continue
+                proposal,selected=select_supported_proposal(proposal,bundle)
                 if selected is None:
                     # Repair the evidence selection once; retain literal verification.
                     proposal,_=router(prompt+" Your previous answer did not identify exact source quotations. Copy the anchors verbatim from ONE available source and its zero-based source_index; otherwise defer.",{**payload,"previous_attempt":proposal},max_tokens=2200)
-                    selected=select_source(proposal,bundle)
+                    if isinstance(proposal,dict) and proposal.get("decision")=="defer":
+                        defer(key,"model_deferred");continue
+                    proposal,selected=select_supported_proposal(proposal,bundle)
                 if selected is None:defer(key,"invalid_source_selection");continue
                 if archive_only and proposal.get("decision")!="revise":
                     defer(key,"archive_no_supported_revision");continue

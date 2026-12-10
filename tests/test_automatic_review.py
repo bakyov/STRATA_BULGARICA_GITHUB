@@ -109,6 +109,19 @@ class AutomaticReviewTests(unittest.TestCase):
         self.assertIsNone(ar.select_source(self.p,[dict(bundle[1]),dict(bundle[1])]))
         self.assertIsNone(ar.select_source(self.p,[dict(bundle[1],available=False)]))
 
+    def test_invalid_optional_rating_does_not_discard_verified_core(self):
+        bundle=[{"available":True,"text":self.source}]
+        proposal=dict(self.p,assessment_revision={"anchor":"a fabricated probability anchor"})
+        self.assertIsNone(ar.select_source(proposal,bundle))
+        core,selected=ar.select_supported_proposal(proposal,bundle)
+        self.assertEqual(selected,0)
+        self.assertNotIn("assessment_revision",core)
+        self.assertTrue(ar.check(core,self.source,self.risk,self.today,True))
+        _,selected=ar.select_supported_proposal(dict(proposal,date_anchor="an invented event date"),bundle)
+        self.assertIsNone(selected)
+        _,selected=ar.select_supported_proposal(proposal,bundle+bundle)
+        self.assertIsNone(selected)
+
     def test_multi_source_and_partial_coverage(self):
         import time
         urls=[{"url":"https://example.org/a","title":"A"},{"url":"https://example.org/b","title":"B"}]
