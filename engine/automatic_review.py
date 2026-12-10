@@ -431,6 +431,13 @@ def run(root=ROOT, budget=None):
                     if not check(proposal,source,risk,now().date(),primary):
                         defer(key,"proposal_not_supported");continue
                 verdict,_=router(VERIFY,{**payload,"selected_source":bundle[selected],"proposal":proposal},max_tokens=700)
+                if (not isinstance(verdict,dict) or verdict.get("approved") is not True) and proposal.get("decision")=="revise":
+                    # Independently verify the qualitative core if optional changes failed.
+                    optional=("rating_evidence","assessment_revision","indicator_index","indicator_status","indicator_note","scenario_index","scenario_note")
+                    core={k:v for k,v in proposal.items() if k not in optional}
+                    if core!=proposal and check(core,source,risk,now().date(),primary):
+                        proposal=core
+                        verdict,_=router(VERIFY,{**payload,"selected_source":bundle[selected],"proposal":proposal},max_tokens=700)
                 if not isinstance(verdict,dict) or verdict.get("approved") is not True:defer(key,"second_review_rejected");continue
                 outcome="retain"
                 if proposal["decision"]=="revise":
