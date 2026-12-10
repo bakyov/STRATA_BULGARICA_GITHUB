@@ -120,4 +120,16 @@ class AutomaticReviewTests(unittest.TestCase):
         self.assertEqual(result[1]["url"],urls[1]["url"])
         self.assertEqual(ar.source_bundle(urls,set(),{},time.monotonic()+10),[])
 
+    def test_archive_lane_never_refetches_and_never_claims_full_coverage(self):
+        import time
+        src={"url":"https://example.org/a","title":"A","verified_anchors":["On 5 December 2026 the council adopted a decision."]}
+        with patch.object(ar.mi,"follow",side_effect=AssertionError("unexpected network fetch")):
+            result=ar.source_bundle([src],{"example.org"},{},time.monotonic()+10,archive_only=True)
+            self.assertTrue(result[0]["available"])
+            self.assertTrue(result[0]["archived_anchors"])
+            self.assertFalse(result[0]["complete"])
+            self.assertEqual(result[0]["text"],src["verified_anchors"][0])
+            self.assertEqual(ar.source_bundle([src],set(),{},time.monotonic()+10,archive_only=True),[])
+            self.assertEqual(ar.source_bundle([{"url":src["url"]}],{"example.org"},{},time.monotonic()+10,archive_only=True),[])
+
 if __name__=="__main__":unittest.main()
