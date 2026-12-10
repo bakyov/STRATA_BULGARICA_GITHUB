@@ -196,7 +196,7 @@ def source_rows(root, candidate, entries):
         if detail:return detail,entry.get("sources",[])
     return None,[]
 
-def source_bundle(sources, allowed, cache, deadline):
+def source_bundle(sources, allowed, cache, deadline, archive_only=False):
     """Fetch each source. Preserve coverage; never claim an excerpt is a full document.
 
     A source that cannot be retrieved, has changed since it was analysed, or is too
@@ -208,7 +208,7 @@ def source_bundle(sources, allowed, cache, deadline):
         if time.monotonic()>=deadline:return []
         url=src.get("url","")
         body=None
-        if url.startswith("https://") and mi.host(url) in allowed:
+        if not archive_only and url.startswith("https://") and mi.host(url) in allowed:
             if url not in cache:
                 try:cache[url]=mi.follow(url,allowed,set())
                 except (ValueError,OSError,TimeoutError) as exc:
@@ -364,9 +364,14 @@ def run(root=ROOT, budget=None):
     obs=read(root/"site/data/observatory.json")
     risks={m["id"]:m for m in obs["analysis"].get("risk_register",obs["analysis"]["monitors"])}
     entries={e["id"]:e for p in ("analyses","mass") for e in read(root/"site/data"/p/"index.json")["entries"]}
-    queue["reviews"]=direct_candidates(root,risks,queue["reviews"],ledger["receipts"],official,allowed)
-    counts={"reviewed":0,"revised":0,"deferred":0}
-    retry_path=state/"review-retries.json"
+    archive_only=os.environ.get("STRATA_REVIEW_LANE")=="archive"
+    if archive_only:
+        queue["reviews"]=[{**r,"candidates":[c for c in r["candidates"] if c["kind"]=="document"]} for r in queue["reviews"]]
+        queue["reviews"]=[r for r in queue["reviews"] if r["candidates"]]
+    else:
+        queue["reviews"]=direct_candidates(root,risks,queue["reviews"],ledger["receipts"],official,allowed)
+    counts={"reviewed":0,"revised":0,"deferred":0,"lane":"archive" if archive_only else "live"}
+    retry_path=state/("archive-review-retries.json" if archive_only else "review-retries.json")
     retries=mi.read(retry_path,{})
     if not isinstance(retries,dict):retries={}
     active={r["risk_id"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
@@ -398,20 +403,27 @@ def run(root=ROOT, budget=None):
             try:
                 detail,sources=source_rows(root,candidate,entries)
                 if not detail or not sources:defer(key,"missing_detail_or_sources");continue
-                bundle=source_bundle(sources,allowed,cache,deadline)
+                if archive_only and not any(s.get("verified_anchors") for s in sources):
+                    defer(key,"archive_missing_anchors");continue
+                bundle=source_bundle(sources,allowed,cache,deadline,archive_only=archive_only)
                 if not bundle:defer(key,"source_unavailable");continue
                 # Keep source evidence central instead of passing entire large syntheses.
                 summary={k:detail[k] for k in ("title","date","scope","group","analysis") if k in detail}
                 if isinstance(summary.get("analysis"),str):summary["analysis"]=summary["analysis"][:3000]
                 payload={"risk":risk,"analysis":summary,"sources":[dict(b,source_index=i) for i,b in enumerate(bundle)]}
-                proposal,_=router(PROMPT,payload,max_tokens=2200)
+                prompt=PROMPT
+                if archive_only:
+                    prompt+=" ARCHIVE LANE: The excerpts are the only evidence. Propose only a narrowly supported qualitative revision with a literal event-date quotation. Do not propose a probability change or a retain decision; defer if insufficient. Do not treat metadata as evidence."
+                proposal,_=router(prompt,payload,max_tokens=2200)
                 if not isinstance(proposal,dict):defer(key,"invalid_model_response");continue
                 selected=select_source(proposal,bundle)
                 if selected is None:
                     # Repair the evidence selection once; retain literal verification.
-                    proposal,_=router(PROMPT+" Your previous answer did not identify exact source quotations. Copy the anchors verbatim from ONE available source and its zero-based source_index; otherwise defer.",{**payload,"previous_attempt":proposal},max_tokens=2200)
+                    proposal,_=router(prompt+" Your previous answer did not identify exact source quotations. Copy the anchors verbatim from ONE available source and its zero-based source_index; otherwise defer.",{**payload,"previous_attempt":proposal},max_tokens=2200)
                     selected=select_source(proposal,bundle)
                 if selected is None:defer(key,"invalid_source_selection");continue
+                if archive_only and proposal.get("decision")!="revise":
+                    defer(key,"archive_no_supported_revision");continue
                 proposal["source_index"]=selected
                 if not bundle[selected]["available"]:defer(key,"selected_source_unavailable");continue
                 src=sources[selected];url=src["url"];source=bundle[selected]["text"]
@@ -422,6 +434,9 @@ def run(root=ROOT, budget=None):
                     # revisions, never a quantitative change.
                     proposal.pop("rating_evidence",None)
                     proposal.pop("assessment_revision",None)
+                    if bundle[selected].get("archived_anchors"):
+                        for field in ("indicator_index","indicator_status","indicator_note"):
+                            proposal.pop(field,None)
                 primary=mi.host(url) in official and (src.get("source_class")=="institutional" or (bool(set(src.get("categories",[])) & {"law","exec","statements","parliament","intl","data"}) and "media" not in src.get("categories",[])))
                 if not check(proposal,source,risk,now().date(),primary):
                     # An invalid optional quantitative or indicator update must not
