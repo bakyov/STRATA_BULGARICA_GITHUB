@@ -95,6 +95,9 @@ jobs:
         run: |
           python engine/observatory.py
           node engine/contextual_review.mjs
+          STRATA_REVIEW_LANE=archive STRATA_REVIEW_SECONDS=120 python engine/automatic_review.py
+          python engine/observatory.py
+          node engine/contextual_review.mjs
           python engine/automatic_review.py
           python engine/observatory.py
       - name: Free document intelligence and capped DeepSeek strategic synthesis
@@ -132,6 +135,9 @@ jobs:
           STRATA_REVIEW_SECONDS: ${{ steps.mode.outputs.mode == 'mass' && '400' || '200' }}
           STRATA_MASS_APPROVED_HOSTS: ${{ vars.STRATA_MASS_APPROVED_HOSTS }}
         run: |
+          STRATA_REVIEW_LANE=archive STRATA_REVIEW_SECONDS=120 python engine/automatic_review.py
+          python engine/observatory.py
+          node engine/contextual_review.mjs
           python engine/automatic_review.py
           python engine/observatory.py
           python engine/forecast_lifecycle.py
