@@ -4,25 +4,25 @@
     "observatory": "bc5a7570f00fe195b33fdf7eac54b1ce1b3188fdc0ea1e69637da2dc8d7d5315",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "4a6b10c96d10e19cd21a7e66fe0c386916a828cfa7d398b8eb5c48c023b6f6fb",
-    "mass": "6606989f3b9825bd416335596e79d287f5e12f60778b4c14a8071786ba290b21"
+    "mass": "48943568e33957ca2ee85bd04e6095b54ded3f9f71df5134d29ba256781dd134"
   },
-  "analysis_snapshot": "2026-12-10T21:22:09.818930+00:00",
+  "analysis_snapshot": "2026-12-11T07:32:23.468757+00:00",
   "metrics": {
-    "eligible": 5738,
+    "eligible": 5743,
     "excluded": 12,
     "duplicates": 0,
     "linked": 356,
     "links": 514
   },
   "review_count": 15,
-  "receipt_count": 244,
+  "receipt_count": 254,
   "reviews": [
     {
       "risk_id": "energy",
       "assessment_date": "2026-12-10",
       "assessment_fingerprint": "942f744b4299aca7b5c480bebd355c524e18f5a531b9f9cfaf27ae0154698894",
       "linked_analyses": 73,
-      "newer_analyses": 71,
+      "newer_analyses": 70,
       "candidates": [
         {
           "id": "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
@@ -149,13 +149,6 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "ecbd63f7d79ea0067a5da25fd204d8d524edd41a070a6504db970dc0d5bdb225"
-        },
-        {
-          "id": "7852961afa9198e81f678ba07a218303d55b70e9defd0cfc482442c980bdf8fa",
-          "date": "2026-12-10",
-          "revision": "documents-78.json",
-          "kind": "document",
-          "fingerprint": "1e9714284ee95cac1124c0d93200fa0780285c94b3a5983e8291665b34140bc9"
         },
         {
           "id": "7e746f54099587ce2f35f117ce820e8b17d30ad6f20fee5ee7a0833c4a8f23ae",
@@ -528,7 +521,7 @@
       "assessment_date": "2026-12-10",
       "assessment_fingerprint": "1b0c6c257dbcbf1b6d35a4e85dd3484aefad02ea802cd89e0747c2856c6439dc",
       "linked_analyses": 64,
-      "newer_analyses": 56,
+      "newer_analyses": 55,
       "candidates": [
         {
           "id": "1279ae4ad1d8539c78814398d292d2571214a051775c215e2ffdfa8bd6f7e91a",
@@ -718,13 +711,6 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "f2ecf0e7a33b3158375c26ec22141f11a9afad88b8d7ad45d4fe025f039a92f4"
-        },
-        {
-          "id": "f4227ca11e40d0f37aecf4eb06a559119e14d18d365ba9039604256484529b96",
-          "date": "2026-12-10",
-          "revision": "documents-f4.json",
-          "kind": "document",
-          "fingerprint": "00da3c05e027971c291e1aed7b7ebed91d3b2a142708445183cb2d8134b43019"
         },
         {
           "id": "f5a0455db8fedef44f45e048ce68af26ae9f958296c377e0be1209b6453dfff4",
@@ -929,7 +915,7 @@
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "e45546daa93af0ddc80abee2277ff1c482ed91da8249a2380dd6fbbf665ad0b7",
       "linked_analyses": 57,
-      "newer_analyses": 54,
+      "newer_analyses": 53,
       "candidates": [
         {
           "id": "01210b365c528e15ba2d603c8661ff21511402fc5713585d11c30a816faee7c8",
@@ -1184,13 +1170,6 @@
           "fingerprint": "24ff2c1c995bcb8fb56dbd2c16f75883d2507b0d3ecb2d04f3d463d1763d52c7"
         },
         {
-          "id": "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
-          "date": "2026-12-09",
-          "revision": "documents-59.json",
-          "kind": "document",
-          "fingerprint": "93d49bac367a5476ff4395fab5f943698b40128d65f96737a03ec3d04d751cee"
-        },
-        {
           "id": "6e3399d217c9e360c40a5d08d8be57099dfb793bb6b831deedd70e56fcb52d66",
           "date": "2026-12-09",
           "revision": "syntheses.json",
@@ -1316,7 +1295,7 @@
       "assessment_date": "2026-12-10",
       "assessment_fingerprint": "d38af1079776e6d19b30305ea2726f7bf8d0d7ffb13a2091acfff16a4e2f71c7",
       "linked_analyses": 48,
-      "newer_analyses": 44,
+      "newer_analyses": 43,
       "candidates": [
         {
           "id": "069f1c255836cebde3b68c58b2f28e163e65a0ac65689657963ea84be1c2d46c",
@@ -1345,13 +1324,6 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "ddde4766f308f060f5de1dd4ef0c723bf32c47e39f3d790448b57c8da30cb93f"
-        },
-        {
-          "id": "495ddf62d6b464ea9522bf12c4cb3830fe2a880a7f7d6bdd0d92710162b728b1",
-          "date": "2026-12-10",
-          "revision": "documents-49.json",
-          "kind": "document",
-          "fingerprint": "cd6a80b7ccf3aabe362dc4914896013fc28d3c2f6cc97e3a96badeabaa8a7693"
         },
         {
           "id": "49f07f6c32452a741ac1d482bc36902787c61970df5c86581bc3f659ca90c07c",
@@ -2225,7 +2197,7 @@
       "assessment_date": "2026-12-10",
       "assessment_fingerprint": "b09e5619723dd7ff776a2ff0af250aab2000b406b1678543ad2c4a48939c28ec",
       "linked_analyses": 49,
-      "newer_analyses": 37,
+      "newer_analyses": 34,
       "candidates": [
         {
           "id": "01210b365c528e15ba2d603c8661ff21511402fc5713585d11c30a816faee7c8",
@@ -2361,27 +2333,6 @@
           "fingerprint": "b051d9040bcc0a45da801eb3ac908e31942083f3c12298477299cb049feca04c"
         },
         {
-          "id": "bc842168b85f1dc06612fc83e138bc4357b054970f3c4ab2c9b081f9812bec53",
-          "date": "2026-12-08",
-          "revision": "documents-bc.json",
-          "kind": "document",
-          "fingerprint": "db7836ef577ea0f984f26f1ed55de9106b7dbe3fd4715c4ab0a8af24de6f3cb4"
-        },
-        {
-          "id": "c5d585e5742fad341ebe917f2f8dd75f017bb5480b5e3721ee8f126240d84902",
-          "date": "2026-12-08",
-          "revision": "documents-c5.json",
-          "kind": "document",
-          "fingerprint": "47602653186237d224235524d3635298f2af349ed3b90b95f47a59ff7b720616"
-        },
-        {
-          "id": "f38379c79af9789cf1534a82701c893d700facf09b71eded3f044e09e8789320",
-          "date": "2026-12-08",
-          "revision": "documents-f3.json",
-          "kind": "document",
-          "fingerprint": "d89c2ba16a163028aca41646f8246c47cf023be3ddb6277630d5de625f9dad6d"
-        },
-        {
           "id": "f90496bab5dd2248cc9677511ac71f03d7d7caf4a82966208ff9768ad8b4435c",
           "date": "2026-12-08",
           "revision": "documents-f9.json",
@@ -2493,7 +2444,7 @@
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "74b397ff2a1fca956dbd925e8d96c9520bbd72d81f86ab37e9476369ca9d0f80",
       "linked_analyses": 38,
-      "newer_analyses": 32,
+      "newer_analyses": 31,
       "candidates": [
         {
           "id": "069f1c255836cebde3b68c58b2f28e163e65a0ac65689657963ea84be1c2d46c",
@@ -2622,13 +2573,6 @@
           "fingerprint": "56354459935fd548f4e7eabe98e2bd65a18a31df43a0dac0fde1db387ada7f02"
         },
         {
-          "id": "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
-          "date": "2026-12-10",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "c991d749461cd885c9593fe349239a34c8e44ed9adc97e86b718c5ddb043430c"
-        },
-        {
           "id": "d533917a5cfb9ae40c5381c698d82ee7d53dd12b6aa1ddbe7613f5b0879537aa",
           "date": "2026-12-10",
           "revision": "syntheses.json",
@@ -2726,7 +2670,7 @@
       "assessment_date": "2026-12-10",
       "assessment_fingerprint": "bbbbb1dfc5df3fdb2ab7677836bbfbc565cc8f288d4806ed4e97cc066617b5e5",
       "linked_analyses": 28,
-      "newer_analyses": 26,
+      "newer_analyses": 24,
       "candidates": [
         {
           "id": "0e11fec7bfb2a6dd06b9950d6741581a79118aec765b4a788ee21a69bbe2d2a3",
@@ -2883,25 +2827,11 @@
           "fingerprint": "d1a65eaad155450da670361026b6e3538bdef513c0c46b692931cefe24229885"
         },
         {
-          "id": "402457e07c25c1a2b4c8a02b73db0765a11623297505b568964838cca1bd1fc3",
-          "date": "2026-12-06",
-          "revision": "documents-40.json",
-          "kind": "document",
-          "fingerprint": "e52b2e39d552c97a0700abf97070d37df5a30ae08fa7a1cd52c984bfe64db7c9"
-        },
-        {
           "id": "8d440fa404741e4827241e7b0a9b6c62e2e98d956bee6e0c1815baeee4044763",
           "date": "2026-12-06",
           "revision": "documents-8d.json",
           "kind": "document",
           "fingerprint": "1a0b2569a41a902432391cd77e9a42b584a3bf5418bcf9ee49f1a0fbb9cb0b38"
-        },
-        {
-          "id": "c3fa0052b2e84c2e3891d46a663bb7db5b782d81da6a87e396b25875948630da",
-          "date": "2026-12-06",
-          "revision": "documents-c3.json",
-          "kind": "document",
-          "fingerprint": "a9d68f00b565b3d3d8d7f39cd52fd14dc8396c925cae7dd56388997e6d7d8110"
         },
         {
           "id": "3e8d096570dbc84d",
