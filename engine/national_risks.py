@@ -72,7 +72,14 @@ def integrate(root, analysis, intel, tools):
         register.append(m)
     missing=set(priority_ids)-{m['id'] for m in register}
     if missing:raise ValueError('Unresolved priority risks: '+', '.join(sorted(missing)))
-    for m in register:m['national_priority']=m['id'] in priority_ids
+    priority_set=set(priority_ids)
+    for m in register:
+        m['national_priority']=m['id'] in priority_set
+        for s in m.get('scenarios',[]):
+            s['national_priority']=m['national_priority']
+    # Preserve the event/national distinction and existing forecast identities.
+    for f in forecasts.values():
+        f['national_priority']=any(rid in priority_set for rid in f['risk_ids'])
     register.sort(key=lambda m:(m['score'] is None,-(m['score'] or 0),m['title']))
     analysis['risk_register']=register
     analysis['asof']=max([analysis['asof']]+[m['updated'] for m in register if m.get('updated')])
@@ -90,10 +97,10 @@ def integrate(root, analysis, intel, tools):
         f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
-    analysis['scenario_register']=[dict(s,risk_id=m['id']) for m in register for s in m['scenarios']]
+    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority']) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
-    intel['warnings']=[dict(risk_id=m['id'],warning=m.get('warning'),indicators=m['indicators']) for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators']) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
     tools['scenario_register']=analysis['scenario_register']
     tools['forecast_register']=analysis['forecast_register']
