@@ -362,7 +362,7 @@ function priorityDevelopments(today=frontDay()){
 }
 // Editorial national-priority portfolio, reviewed separately from the numerical risk ranking.
 const NATIONAL_PRIORITY_IDS=["black-sea","ukraine-talks","fiscal","energy","nat-defense","nat-eu","nat-rule-of-law","nat-cyber-info","nat-demography","north-macedonia"];
-const priorityRisks=()=>NATIONAL_PRIORITY_IDS.map(id=>allMons().find(m=>m.id===id)).filter(Boolean);
+const priorityRisks=()=>{const ids=ar(A().risk_model?.priority_ids);const selected=ids.length===10?ids:NATIONAL_PRIORITY_IDS;const byId=new Map(allMons().map(m=>[m.id,m]));return selected.map(id=>byId.get(id)).filter(Boolean);};
 const frontLink=(route,label,focus='external')=>arrowLink('index.html?view='+route+'&focus='+focus,label);
 function frontForecast(rows,focus=P.get('focus')||'external'){
  const selected=rows.filter(m=>m.likelihood!=null&&m.question&&dayDistance(frontDay(),m.updated)>=0&&dayDistance(frontDay(),m.updated)<=30).sort((a,b)=>(b.score||0)-(a.score||0)||a.id.localeCompare(b.id)).slice(0,2);
