@@ -394,15 +394,29 @@ function premiumSignals(){
 
 /* Editorial home. All figures remain sourced from the existing assessment model. */
 function frontEditionMap(){
- let map=dashboardMap().replace('aria-label="Географска карта на Европа. България е подчертана в златисто."','aria-label="Европа"').replace('role="img"','role="group"').replace('#6b9dc5','#17384e').replace('#164e7d','#091e31').replace('#e4edf5','#608398').replace('#8facc6','#284d66').replace('#f6d573','#e7c77f').replace('#bf8007','#a57b35').replace('stroke="#f4f8fc" stroke-width="1"','stroke="#d3e2e8" stroke-opacity=".78" stroke-width=".8"').replace('fill="#16304f"','fill="#f7f7f3"').replace('font-family="system-ui,sans-serif" font-weight="700" font-size="12"','font-family="Georgia,serif" font-weight="700" font-size="14"');
- const labels=[['УКРАЙНА','UA','UKR'],['РУСИЯ','RU','RUS'],['ТУРЦИЯ','TR','TUR'],['БЪЛГАРИЯ','BG','BGR']];
- labels.forEach(([old,short,id])=>{
-   const re=new RegExp('(<text [^>]+>)'+old+'(<\\/text>)');
-   map=map.replace(re,(_,open,close)=>'<a href="index.html?view=entity&id='+id+'" aria-label="'+E(old)+'">'+open+short+close+'</a>');
- });
- map=map.replace('<text x="215" y="116">ЕС</text>','');
- const extra=[['PL','POL',310,110],['RO','ROU',367,185],['HU','HUN',299,169],['RS','SRB',322,202],['GR','GRC',346,260],['DE','DEU',220,139],['FR','FRA',139,183],['IT','ITA',241,219],['MD','MDA',399,168]];
- const pins=extra.map(([label,id,x,y])=>'<a href="index.html?view=entity&id='+id+'" aria-label="'+id+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#f1f3f4" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+'</text></a>').join('');
+ let map=dashboardMap().replace('aria-label="Географска карта на Европа. България е подчертана в златисто."','aria-label="Карта на Европа: държавите от ЕС са в по-светъл нюанс, € означава еврозоната, България е в златисто."').replace('role="img"','role="group"').replace('#6b9dc5','#17384e').replace('#164e7d','#091e31').replace('#e4edf5','#608398').replace('#8facc6','#284d66').replace('#f6d573','#e7c77f').replace('#bf8007','#a57b35').replace('stroke="#f4f8fc" stroke-width="1"','stroke="#d3e2e8" stroke-opacity=".78" stroke-width=".8"');
+ // The base illustration combines disconnected country polygons in several paths.
+ // Split only that land layer; retain every original border and Bulgaria's gold highlight.
+ const euPolygons=new Set(['M230,26','M409,0','M163,133','M214,216','M352,81','M289,159','M346,154','M401,181','M386,70','M398,45','M400,18','M264,93','M382,312','M330,242','M182,122','M191,94','M33,226','M45,283','M60,94','M188,180','M275,273','M212,237','M219,72','M247,65','M258,174','M346,143','M263,119','M289,175']);
+ map=map.replace('</defs>','<linearGradient id="euLand" x2="0.8" y2="1"><stop stop-color="#6c8b9b"/><stop offset="1" stop-color="#365b70"/></linearGradient></defs>');
+ map=map.replace(/(<g fill="url\(#land\)"[^>]*>)([\s\S]*?)(<\/g>)/,(_,open,land,close)=>open+land.replace(/<path d="([^"]+)"\/>/g,(_path,d)=>d.split(/\s+(?=M)/).map(p=>'<path d="'+p+'"'+(euPolygons.has(p.split(' ')[0])?' fill="url(#euLand)"':'')+'/>').join(''))+close);
+ // Replace inherited text colours with explicit ones for consistent linked SVG labels.
+ map=map.replace(/<g font-family="system-ui,sans-serif"[^>]*>[\s\S]*?<\/g>(?=<\/svg>)/,'<text x="446" y="205" fill="#eaf4ff" font-family="Georgia,serif" font-size="12" font-weight="700">ЧЕРНО МОРЕ</text>');
+ const countries=[
+  ['UA','UKR','Украйна',405,139,false],['RU','RUS','Русия',530,89,false],
+  ['TR','TUR','Турция',477,278,false],['BG','BGR','България',375,224,true],
+  ['PL','POL','Полша',310,110,false],['RO','ROU','Румъния',367,185,false],
+  ['HU','HUN','Унгария',310,169,false],['RS','SRB','Сърбия',329,202,false],
+  ['GR','GRC','Гърция',346,260,true],['DE','DEU','Германия',220,139,true],
+  ['FR','FRA','Франция',139,183,true],['IT','ITA','Италия',241,219,true],
+  ['MD','MDA','Молдова',399,168,false],['ES','ESP','Испания',88,256,true],
+  ['PT','PRT','Португалия',40,260,true]
+ ];
+ const pins=countries.map(([label,id,name,x,y,euro])=>{
+  const color=id==='BGR'?'#302404':'#f1f3f4';
+  const marker=euro?'<tspan dx="3" style="fill:#f5cf77;stroke:#19364a;stroke-width:.7px;paint-order:stroke" font-size="11">€</tspan>':'';
+  return '<a href="index.html?view=entity&id='+id+'" aria-label="'+E(name+(euro?' — еврозона':''))+'"><title>'+E(name+(euro?' · Еврозона':''))+'</title><text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+color+'" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+marker+'</text></a>';
+ }).join('');
  return map.replace('</svg>',pins+'</svg>');
 }
 function frontEditionWarning(rows){
