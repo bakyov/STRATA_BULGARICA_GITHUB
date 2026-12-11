@@ -337,7 +337,7 @@ def prioritized_reviews(reviews, risks, receipts):
         level=(risk.get("warning") or {}).get("level")
         priority=level if type(level) is int and 1<=level<=4 else 2
         overdue=not latest.get(rid) or latest[rid][:10]<now().date().isoformat()
-        return (not overdue,-priority,0 if rid in PRIORITY_IDS else 1,latest.get(rid,""),review.get("assessment_date") or "",
+        return (not overdue,-priority,latest.get(rid,""),0 if rid in PRIORITY_IDS else 1,review.get("assessment_date") or "",
                 -(risk.get("score") or 0),rid)
     return sorted(reviews,key=key)
 
