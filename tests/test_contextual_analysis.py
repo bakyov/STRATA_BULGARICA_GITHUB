@@ -52,6 +52,15 @@ assert.equal(buildIndex([],topics,risks).metrics.links,0);
 assert.equal(buildIndex([d],topics,risks).metrics.links,0);
 const noisy={...e,id:'f'.repeat(64),title:'Observatory programmes',search_text:'General policy',topics:['energy','regional']};
 assert.equal(buildIndex([noisy],topics,risks).metrics.links,0);
+const missing={id:'nat-demography',kind:'national',topic_ids:['demography'],keywords:['демограф','раждаем']};
+const hybrid={id:'nat-hybrid-attacks',kind:'national',topic_ids:['hybrid-attacks'],keywords:['хибридн','hybrid attack']};
+const demographic={...e,id:'1'.repeat(64),title:'Демографски процеси в България',topics:[]};
+const bgHybrid={...e,id:'2'.repeat(64),title:'Хибридни атаки срещу България',topics:[]};
+const foreign={...bgHybrid,id:'3'.repeat(64),entity:'FRA',entities:['FRA'],title:'Hybrid attacks in France'};
+const repaired=buildIndex([demographic,bgHybrid,foreign],topics,[missing,hybrid]);
+assert.deepEqual(repaired.byRisk.get(missing.id).map(x=>x.id),[demographic.id]);
+assert.deepEqual(repaired.byRisk.get(hybrid.id).map(x=>x.id),[bgHybrid.id]);
+assert.deepEqual(selectScope(repaired,{topicIds:['hybrid-attacks']}).map(x=>x.id),[bgHybrid.id]);
 const newTopic={id:'horizon',terms:['horizon europe'],discovery_only:true};
 const historical={...e,title:'Horizon Europe — участие на България',topics:['science']};
 assert.deepEqual(selectScope(buildIndex([historical],[newTopic],[]),{topicIds:['horizon']}).map(x=>x.id),[e.id]);
@@ -80,6 +89,9 @@ assert.deepEqual(selectScope(buildIndex([historical],[newTopic],[]),{topicIds:['
             self.assertEqual(q['reviews'][0]['candidates'][0]['id'],entry['id'])
             self.assertEqual(q['reviews'][0]['newer_analyses'],1)
             self.assertEqual(q['metrics']['duplicates'],1)
+            routing=json.loads((root/'site/data/analysis-routing.json').read_text())
+            self.assertEqual(routing['rows'][0]['warning_risk_ids'],['north-macedonia'])
+            self.assertEqual(routing['rows'][0]['review_pending'],['north-macedonia'])
             self.assertEqual((root/'site/data/observatory.json').read_bytes(),before)
 
             # A completed review retains the actual assessment date and closes only this exact pair.

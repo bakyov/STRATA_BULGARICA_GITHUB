@@ -74,6 +74,10 @@ export function riskMatches(entry, risk, topics, classified=topicIds(entry,topic
   const es=entities(entry), hay=text(entry);
   if(risk.kind==='national' || risk.id.startsWith('nat-')) {
     if(!es.has('BGR') || (entry.mass_type&&!directBG.test(hay))) return false;
+    // The public international catalogue is not the national risk taxonomy.
+    // Always use the canonical risk's own terms, not only overlapping public topic IDs.
+    const keys=array(risk.keywords);
+    if(keys.length) return keys.some(k=>termHit(hay,k));
     return classified.some(t=>array(risk.topic_ids).includes(t));
   }
   const rule=eventRules[risk.id];
@@ -82,14 +86,23 @@ export function riskMatches(entry, risk, topics, classified=topicIds(entry,topic
 }
 export function buildIndex(entries, topics, risks) {
   const rows=new Map(), seen=new Set(), byRisk=new Map(array(risks).map(m=>[m.id,[]]));
+  // Include missing national subjects for thematic discovery without replacing public topics.
+  const effective=[...array(topics)];
+  const known=new Set(effective.map(t=>t.id));
+  for(const risk of array(risks)){
+    if(risk.kind!=='national'&&!String(risk.id).startsWith('nat-'))continue;
+    for(const id of array(risk.topic_ids))if(!known.has(id)&&array(risk.keywords).length){
+      effective.push({id,terms:risk.keywords,discovery_only:true});known.add(id);
+    }
+  }
   let excluded=0, duplicates=0;
   for(const entry of array(entries)){
     if(!valid(entry)){excluded++;continue;}
     if(seen.has(entry.id)){duplicates++;continue;}
-    seen.add(entry.id);rows.set(entry.id,{entry,topics:[...new Set(topicIds(entry,topics))],risks:[]});
+    seen.add(entry.id);rows.set(entry.id,{entry,topics:[...new Set(topicIds(entry,effective))],risks:[]});
   }
   for(const row of rows.values()) for(const risk of array(risks)){
-    if(riskMatches(row.entry,risk,topics,row.topics)){row.risks.push(risk.id);byRisk.get(risk.id).push(row.entry);}
+    if(riskMatches(row.entry,risk,effective,row.topics)){row.risks.push(risk.id);byRisk.get(risk.id).push(row.entry);}
   }
   const sort=(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
     Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id);

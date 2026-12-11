@@ -135,10 +135,10 @@ def integrate(root, analysis, intel, tools):
         f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
-    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority']) for m in register for s in m['scenarios']]
+    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('signals',[]) if r.get('analysis_id')}),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
-    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators']) for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('signals',[]),linked_analyses=m.get('linked_analyses',0),assessment_date=m.get('updated')) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
     tools['scenario_register']=analysis['scenario_register']
     tools['forecast_register']=analysis['forecast_register']

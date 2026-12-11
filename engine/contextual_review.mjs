@@ -46,16 +46,32 @@ const result={schema:'strata.context-review/1',source_revisions:{observatory:obs
 mkdirSync(dirname(out),{recursive:true});writeFileSync(out+'.tmp',JSON.stringify(result,null,2)+'\n');renameSync(out+'.tmp',out);
  // Every eligible analysis receives a routing receipt, including unmatched cases.
  // Contextual links are not changes to measured indicators or forecast probabilities.
+ const byRisk=new Map(risks.map(r=>[r.id,r]));
+ const pendingByAnalysis=new Map();
+ for(const r of reviews)for(const c of r.candidates){
+   if(!pendingByAnalysis.has(c.id))pendingByAnalysis.set(c.id,[]);
+   pendingByAnalysis.get(c.id).push(r.risk_id);
+ }
+ const unique=xs=>[...new Set(xs.filter(Boolean))];
  const routing=[...index.rows.values()].map(({entry,topics,risks})=>({
+   // These are destinations for evidence review, not confirmed indicators or score changes.
+   national_topics:unique(risks.flatMap(id=>byRisk.get(id)?.kind==='national'?(byRisk.get(id).topic_ids||[]):[])),
+   directions:unique(risks.flatMap(id=>byRisk.get(id)?.directions||[])),
+   forecast_ids:unique(risks.map(id=>byRisk.get(id)?.forecast?.id)),
+   scenario_ids:unique(risks.flatMap(id=>(byRisk.get(id)?.scenarios||[]).map(s=>s.id))),
+   warning_risk_ids:[...risks],
    id:entry.id,kind:entry.mass_type||'strategic',archive:true,
    entities:[...new Set([entry.entity,...(Array.isArray(entry.entities)?entry.entities:[])].filter(Boolean))],
-   topics,risks,review_pending:reviews.filter(r=>r.candidates.some(c=>c.id===entry.id)).map(r=>r.risk_id)
+   topics,risks,review_pending:pendingByAnalysis.get(entry.id)||[]
  }));
  const summary={schema:'strata.analysis-routing/1',source_revisions:result.source_revisions,
    total:routing.length,archived:routing.length,
    entity_linked:routing.filter(r=>r.entities.length).length,
    topic_linked:routing.filter(r=>r.topics.length).length,
    risk_linked:routing.filter(r=>r.risks.length).length,
+   forecast_linked:routing.filter(r=>r.forecast_ids.length).length,
+   scenario_linked:routing.filter(r=>r.scenario_ids.length).length,
+   warning_linked:routing.filter(r=>r.warning_risk_ids.length).length,
    review_pending:routing.filter(r=>r.review_pending.length).length,
    archive_only:routing.filter(r=>!r.entities.length&&!r.topics.length&&!r.risks.length).length,
    rows:routing};
