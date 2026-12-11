@@ -12,6 +12,8 @@ class NativeNationalRiskTests(unittest.TestCase):
         national_risks.integrate(ROOT,a,i,t)
         r=a['risk_register'];n=[m for m in r if m['kind']=='national']
         self.assertEqual(len(n),25)
+        self.assertEqual(len(a['risk_model']['priority_ids']),10)
+        self.assertEqual({m['id'] for m in r if m['national_priority']},set(a['risk_model']['priority_ids']))
         self.assertEqual(len(r),len(a['monitors'])+25)
         self.assertEqual(len({m['id'] for m in r}),len(r))
         self.assertEqual(len(a['forecast_register']),24)
