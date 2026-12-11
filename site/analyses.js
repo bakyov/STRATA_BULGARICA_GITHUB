@@ -118,7 +118,7 @@ async function init(){
     $('filters').before(heading);const clear=document.createElement('a');clear.href='analyses.html';clear.textContent='Всички записи →';heading.append(' · ',clear);
   }
   if(manifest.schema!=='strata.analyses/1')throw Error('schema');
-  try{massIndex=await fetchJSON('data/mass/index.json',true);if(massIndex.schema==='strata.mass/1'){manifest.entities={...manifest.entities,...massIndex.entities};manifest.entries=[...manifest.entries,...(massIndex.entries||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}else{massUnavailable=true;}}catch{massUnavailable=true;}
+  try{massIndex=await fetchJSON('data/mass/index.json',true);if(massIndex.schema==='strata.mass/1'){manifest.entities={...manifest.entities,...massIndex.entities};manifest.entries=[...manifest.entries,...(massIndex.entries||[]).filter(e=>e.mass_type!=='synthesis'||e.editorial_public===true)].sort((a,b)=>String(b.date).localeCompare(String(a.date)));}else{massUnavailable=true;}}catch{massUnavailable=true;}
   for(const [id,label] of Object.entries(manifest.entities).sort((a,b)=>a[1].localeCompare(b[1],'bg')))make('option',label,$('entity')).value=id;
   if(params.get('evidence'))make('a','Всички анализи →',$('filters')).href='analyses.html';
   $('q').value=params.get('q')||'';const selected=params.get('entity')||'';if(selected&&!Object.hasOwn(manifest.entities,selected)&&/^[A-Z0-9]{2,8}$/.test(selected))make('option',selected+' · няма индекс за субекта',$('entity')).value=selected;$('entity').value=selected;if($('entity').selectedIndex<0)$('entity').value='';
