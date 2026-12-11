@@ -95,7 +95,8 @@ class AutomaticReviewTests(unittest.TestCase):
         risks={'other':{'warning':{'level':4}},'nat-defense':{'warning':{'level':3}},'black-sea':{'warning':{'level':4}}}
         ids=[r['risk_id'] for r in ar.prioritized_reviews(rows,risks,[])]
         self.assertEqual(ids,['black-sea','other','nat-defense'])
-        self.assertEqual(len(ar.PRIORITY_IDS),10)
+        self.assertEqual(len(ar.PRIORITY_IDS),11)
+        self.assertIn('nat-hybrid-attacks',ar.PRIORITY_IDS)
 
     def test_source_date_prioritizes_new_evidence(self):
         rows=[{"id":"old","kind":"document","date":"2026-12-08"},

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from datetime import date
-from monitors import LIKELIHOOD_BAND, signals, analysis_signals, merge_signals, for_risk
+from monitors import LIKELIHOOD_BAND, signals, analysis_signals, analysis_links, merge_signals, for_risk
 from intel import source_grade, fact_grade
 
 def load(path):
@@ -40,6 +40,7 @@ def integrate(root, analysis, intel, tools):
         p=root/'site/data'/file
         if p.is_file():items.extend(dict(x,origin=origin) for x in load(p).get(key,[]))
     linked=analysis_signals(root)
+    all_links=analysis_links(root)
     today=max(analysis['asof'],date.today().isoformat()) if analysis.get('asof') else date.today().isoformat()
     forecasts={}
     for id,c in cases.items():
@@ -65,7 +66,8 @@ def integrate(root, analysis, intel, tools):
         f['risk_ids'].append('nat-'+id)
         m=dict(id='nat-'+id,title=c['risk'],short=t['title'],area=groups[t['group']],group_ids=[t['group']],topic_ids=[id],directions=t['directions'],kind='national',question=spec['question'],judgment=c['analysis'],implications=c['implications'],horizon=c['horizon'],updated=c['asof'],likelihood=l,band=band,likelihood_term=lk[l]['term'] if l else 'Неоценена',likelihood_range=lk[l]['range'] if l else None,impact=impact,impact_term=im[impact]['term'],impact_basis=spec['impact_basis'],score=band*impact if band else None,confidence='умерена' if l else 'ниска',trend=None,assessment_status=f['assessment_status'],assessment_basis=spec['rationale'],facts=facts,sources=sources,indicators=indicators,scenarios=scenarios,forecast=f,forecast_text=c['forecast'],drivers=[c['analysis']],options=[c['response']],law={'text':'Правните последици зависят от конкретните факти и приложимите актове.','provisions':[],'recommendations':[]},entities=['BGR'],linked_monitors=c['linked_monitors'],keywords=t['terms'],signals=[],warning=None,stale=False)
         m['signals']=merge_signals(signals(m,items,today),for_risk(linked.get(m['id'],[]),m.get('keywords')),asof=today)
-        m['linked_analyses']=len(linked.get(m['id'],[]))
+        m['linked_analysis_ids']=all_links.get(m['id'],[])
+        m['linked_analyses']=len(m['linked_analysis_ids'])
         if m['score'] is not None:
             level=3 if m['score']>=12 else 2 if m['score']>=6 else 1
             m['warning']=dict(level=level,term=next(x['term'] for x in intel['warning_levels'] if x['level']==level),basis='baseline_only',pressure=None,relief=None)
@@ -112,6 +114,8 @@ def integrate(root, analysis, intel, tools):
     if missing:raise ValueError('Unresolved priority risks: '+', '.join(sorted(missing)))
     priority_set=set(priority_ids)
     for m in register:
+        m['linked_analysis_ids']=all_links.get(m['id'],[])
+        m['linked_analyses']=len(m['linked_analysis_ids'])
         m['national_priority']=m['id'] in priority_set
         for s in m.get('scenarios',[]):
             s['national_priority']=m['national_priority']
@@ -133,12 +137,13 @@ def integrate(root, analysis, intel, tools):
             rows.extend(by_risk[rid].get('signals',[]))
         f['evidence']=merge_signals(rows)
         f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
+        f['linked_analysis_ids']=sorted({aid for rid in f['risk_ids'] for aid in by_risk[rid].get('linked_analysis_ids',[])})
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
-    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('signals',[]) if r.get('analysis_id')}),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
+    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('signals',[]) if r.get('analysis_id')}),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
-    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('signals',[]),linked_analyses=m.get('linked_analyses',0),assessment_date=m.get('updated')) for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('signals',[]),linked_analyses=m.get('linked_analyses',0),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
     tools['scenario_register']=analysis['scenario_register']
     tools['forecast_register']=analysis['forecast_register']

@@ -60,7 +60,8 @@ const foreign={...bgHybrid,id:'3'.repeat(64),entity:'FRA',entities:['FRA'],title
 const repaired=buildIndex([demographic,bgHybrid,foreign],topics,[missing,hybrid]);
 assert.deepEqual(repaired.byRisk.get(missing.id).map(x=>x.id),[demographic.id]);
 assert.deepEqual(repaired.byRisk.get(hybrid.id).map(x=>x.id),[bgHybrid.id]);
-assert.deepEqual(selectScope(repaired,{topicIds:['hybrid-attacks']}).map(x=>x.id),[bgHybrid.id]);
+assert.deepEqual(selectScope(repaired,{entityIds:['BGR'],topicIds:['hybrid-attacks']}).map(x=>x.id),[bgHybrid.id]);
+assert.equal(repaired.byRisk.get(hybrid.id).some(x=>x.id===foreign.id),false);
 const newTopic={id:'horizon',terms:['horizon europe'],discovery_only:true};
 const historical={...e,title:'Horizon Europe — участие на България',topics:['science']};
 assert.deepEqual(selectScope(buildIndex([historical],[newTopic],[]),{topicIds:['horizon']}).map(x=>x.id),[e.id]);

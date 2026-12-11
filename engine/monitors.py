@@ -87,6 +87,17 @@ ANALYSIS_ORIGIN = {'document': 'Документален анализ', 'synthes
 CYRILLIC = re.compile('[а-яА-Я]{3}')
 
 
+def analysis_links(root):
+    """All routed analysis identities, including those without a usable excerpt."""
+    routing = read(Path(root) / 'site/data/analysis-routing.json', {}) or {}
+    out = {}
+    for row in routing.get('rows', []):
+        if not row.get('id'):continue
+        for rid in row.get('risks') or []:
+            out.setdefault(rid, set()).add(row['id'])
+    return {rid: sorted(ids) for rid,ids in out.items()}
+
+
 def analysis_signals(root):
     """Risk links of every analysed document, synthesis and thematic analysis.
 
