@@ -17,6 +17,9 @@ def integrate(root, analysis, intel, tools):
     topics={t['id']:t for t in cfg['topics']}
     cases={c['id']:c for c in dossiers['cases']}
     specs=model['risks']
+    priority_ids=model.get('priority_ids',[])
+    if len(priority_ids)!=10 or len(set(priority_ids))!=10:
+        raise ValueError('Priority portfolio must contain exactly ten unique risks')
     if set(topics)!=set(cases) or set(cases)!=set(specs):
         raise ValueError('National risk coverage mismatch')
     groups={g['id']:g['title'] for g in cfg['groups']}
@@ -67,6 +70,9 @@ def integrate(root, analysis, intel, tools):
             level=3 if m['score']>=12 else 2 if m['score']>=6 else 1
             m['warning']=dict(level=level,term=next(x['term'] for x in intel['warning_levels'] if x['level']==level),basis='baseline_only',pressure=None,relief=None)
         register.append(m)
+    missing=set(priority_ids)-{m['id'] for m in register}
+    if missing:raise ValueError('Unresolved priority risks: '+', '.join(sorted(missing)))
+    for m in register:m['national_priority']=m['id'] in priority_ids
     register.sort(key=lambda m:(m['score'] is None,-(m['score'] or 0),m['title']))
     analysis['risk_register']=register
     analysis['asof']=max([analysis['asof']]+[m['updated'] for m in register if m.get('updated')])
@@ -85,7 +91,7 @@ def integrate(root, analysis, intel, tools):
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
     analysis['scenario_register']=[dict(s,risk_id=m['id']) for m in register for s in m['scenarios']]
-    analysis['risk_model']=dict(asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
+    analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
     intel['warnings']=[dict(risk_id=m['id'],warning=m.get('warning'),indicators=m['indicators']) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
