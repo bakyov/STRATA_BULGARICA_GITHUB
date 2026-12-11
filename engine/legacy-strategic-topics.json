@@ -880,6 +880,55 @@
         "who"
       ],
       "monitors": []
+    },
+    {
+      "id": "hybrid-attacks",
+      "group": "security",
+      "title": "Хибридни атаки и външна намеса",
+      "scope": "Координирани враждебни действия срещу България: чуждестранна информационна намеса, кибератаки, саботаж, натиск върху критични услуги и икономическа принуда. Разграничават се инцидент, координация, атрибуция и последици.",
+      "question": "Има ли публично потвърдени координирани хибридни действия срещу България и какви са последиците за институциите, демократичните процеси и критичните услуги?",
+      "terms": [
+        "hybrid threat",
+        "hybrid attack",
+        "hybrid campaign",
+        "hybrid activities",
+        "hybrid operations",
+        "хибридн",
+        "foreign information manipulation",
+        "FIMI",
+        "чуждестранна намеса",
+        "саботаж",
+        "sabotage",
+        "election interference",
+        "изборна намеса",
+        "instrumentalisation of migration",
+        "инструментализиране на миграцията",
+        "economic coercion",
+        "икономическа принуда"
+      ],
+      "directions": [
+        "defense",
+        "information",
+        "technology",
+        "institutional",
+        "legal",
+        "diplomatic",
+        "economic",
+        "energy",
+        "transport"
+      ],
+      "source_ids": [
+        "hybrid-nato",
+        "hybrid-eu",
+        "hybrid-eu-oct",
+        "hybrid-bg",
+        "hybrid-bg-border"
+      ],
+      "monitors": [
+        "black-sea",
+        "ukraine-talks",
+        "energy"
+      ]
     }
   ],
   "sources": {
@@ -987,6 +1036,31 @@
       "name": "НАТО — отбранителни разходи и ангажименти",
       "url": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment",
       "type": "international"
+    },
+    "hybrid-nato": {
+      "name": "НАТО — противодействие на хибридни заплахи",
+      "url": "https://www.nato.int/en/what-we-do/deterrence-and-defence/countering-hybrid-threats",
+      "type": "international"
+    },
+    "hybrid-eu": {
+      "name": "Съвет на ЕС — ограничителни мерки срещу хибридни действия на Русия",
+      "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia-hybrid-threats/",
+      "type": "international"
+    },
+    "hybrid-eu-oct": {
+      "name": "Съвет на ЕС — продължаване на ограничителните мерки, 8 октомври 2026 г.",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/08/russia-s-hybrid-activities-council-prolongs-restrictive-measures-until-october-2027/",
+      "type": "international"
+    },
+    "hybrid-bg": {
+      "name": "Министерски съвет — заседание от 14 януари 2026 г.",
+      "url": "https://www.gov.bg/bg/prestsentar/zasedaniya-na-ms/dneven-red-na-zasedanie-na-ministerskiya-savet-na-14-01-2026-g",
+      "type": "national"
+    },
+    "hybrid-bg-border": {
+      "name": "Министерски съвет — заседание от 9 юли 2026 г.",
+      "url": "https://www.gov.bg/bg/prestsentar/zasedaniya-na-ms/dneven-red-na-zasedanie-na-ministerskiya-savet-na-09-07-2026-g",
+      "type": "national"
     }
   }
 }

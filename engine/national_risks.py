@@ -18,8 +18,8 @@ def integrate(root, analysis, intel, tools):
     cases={c['id']:c for c in dossiers['cases']}
     specs=model['risks']
     priority_ids=model.get('priority_ids',[])
-    if len(priority_ids)!=10 or len(set(priority_ids))!=10:
-        raise ValueError('Priority portfolio must contain exactly ten unique risks')
+    if len(priority_ids)<10 or len(set(priority_ids))!=len(priority_ids):
+        raise ValueError('Priority portfolio must contain at least ten unique risks')
     if set(topics)!=set(cases) or set(cases)!=set(specs):
         raise ValueError('National risk coverage mismatch')
     groups={g['id']:g['title'] for g in cfg['groups']}
