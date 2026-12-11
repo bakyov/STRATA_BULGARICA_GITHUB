@@ -416,8 +416,8 @@ function frontEditionMap(){
  ];
  const pins=countries.map(([label,id,name,x,y,euro])=>{
   const color=id==='BGR'?'#302404':'#f1f3f4';
-  const marker=euro?'<tspan dx="3" style="fill:#f5cf77;stroke:#19364a;stroke-width:.7px;paint-order:stroke" font-size="11">€</tspan>':'';
-  return '<a href="index.html?view=entity&id='+id+'" aria-label="'+E(name+(euro?' — еврозона':''))+'"><title>'+E(name+(euro?' · Еврозона':''))+'</title><text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+color+'" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+marker+'</text></a>';
+  const marker=euro?'<tspan dx="3" style="fill:#f5cf77!important;stroke:#19364a;stroke-width:.7px;paint-order:stroke" font-size="11">€</tspan>':'';
+  return '<a href="index.html?view=entity&id='+id+'" aria-label="'+E(name+(euro?' · еврозона':''))+'"><title>'+E(name+(euro?' · Еврозона':''))+'</title><text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+color+'!important" font-family="Georgia,serif" font-weight="700" font-size="12">'+label+marker+'</text></a>';
  }).join('');
  return map.replace('</svg>',pins+'</svg>');
 }
