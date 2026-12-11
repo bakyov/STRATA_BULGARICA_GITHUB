@@ -78,4 +78,38 @@ mkdirSync(dirname(out),{recursive:true});writeFileSync(out+'.tmp',JSON.stringify
  const routePath=resolve(root,'site/data/analysis-routing.json');
  writeFileSync(routePath+'.tmp',JSON.stringify(summary)+'\n');renameSync(routePath+'.tmp',routePath);
 
-console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length}));
+// Internal assimilation audit: distinguish routing from verified analytical use.
+const pairs=new Map();
+for(const m of risks)for(const e of index.byRisk.get(m.id)||[]){
+  const key=receiptKey(m.id,basis(m),e.id,fingerprint(e));
+  pairs.set(key,{risk_id:m.id,analysis_id:e.id,dated:typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date),closed:closed.has(key)});
+}
+const pendingKeys=new Set(reviews.flatMap(r=>r.candidates.map(c=>receiptKey(r.risk_id,r.assessment_fingerprint,c.id,c.fingerprint))));
+const retryFiles=['github-state/mass/archive-review-retries.json','github-state/mass/review-retries.json'];
+const retries=retryFiles.map(p=>existsSync(resolve(root,p))?read(p).data:{});
+const retryStatus=(risk,id,fp)=>retries.map(x=>x[[risk,id,fp].join(':')]).filter(Boolean);
+const riskMetrics=risks.map(m=>{
+  const linked=index.byRisk.get(m.id)||[];
+  const items=linked.map(e=>({id:e.id,fp:fingerprint(e),key:receiptKey(m.id,basis(m),e.id,fingerprint(e))}));
+  const verified=items.filter(x=>closed.has(x.key)).length;
+  const pending=items.filter(x=>pendingKeys.has(x.key));
+  return {risk_id:m.id,linked:items.length,verified,pending:pending.length,
+    undated:items.length-verified-pending.length,
+    deferred:pending.filter(x=>retryStatus(m.id,x.id,x.fp).some(v=>Number(v.due)>Date.now()/1000)).length,
+    last_review:ledger.receipts.filter(r=>r.risk_id===m.id).map(r=>r.reviewed_at).sort().at(-1)||null};
+});
+const verified=[...pairs.values()].filter(x=>x.closed).length;
+const audit={schema:'strata.assimilation/1',source_revisions:result.source_revisions,
+  analysis_snapshot:result.analysis_snapshot,eligible:routing.length,
+  routed:routing.filter(r=>r.entities.length||r.topics.length||r.risks.length).length,
+  no_context:routing.filter(r=>!r.entities.length&&!r.topics.length&&!r.risks.length).map(r=>r.id),
+  no_topic:routing.filter(r=>!r.topics.length).map(r=>r.id),
+  risk_pairs:pairs.size,verified_pairs:verified,pending_pairs:pendingKeys.size,
+  verified_share:pairs.size?verified/pairs.size:null,
+  instruments:Object.fromEntries(['entities','topics','risks','forecast_ids','scenario_ids','warning_risk_ids','directions','national_topics'].map(k=>[k,{records:routing.filter(r=>r[k].length).length,links:routing.reduce((n,r)=>n+new Set(r[k]).size,0)}])),
+  risks:riskMetrics,
+  note:'Contextual routing is not verification. Verified pairs require a matching receipt for the exact current assessment and analysis revision.'};
+if(verified+pendingKeys.size>pairs.size)throw Error('assimilation pair accounting mismatch');
+const auditPath=resolve(root,'github-state/assimilation-audit.json');
+writeFileSync(auditPath+'.tmp',JSON.stringify(audit,null,2)+'\n');renameSync(auditPath+'.tmp',auditPath);
+console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length,assimilation:{risk_pairs:pairs.size,verified,pending:pendingKeys.size}}));
