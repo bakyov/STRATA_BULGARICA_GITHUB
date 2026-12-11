@@ -392,7 +392,11 @@ def run(root=ROOT, budget=None):
     def defer(key,reason):
         old=retries.get(key,{})
         attempts=int(old.get("attempts",0))+1
-        retries[key]={"attempts":attempts,"reason":reason,"due":time.time()+min(86400,300*2**min(attempts-1,8))}
+        # Repeated evidence failures are not resolved by hourly identical model calls.
+        delay=min(86400,300*2**min(attempts-1,8))
+        if attempts>=4 and reason in {"model_deferred","archive_source_unavailable","proposal_not_supported","second_review_rejected","archive_no_supported_revision","duplicate_fact_or_revision"}:
+            delay=max(delay,604800)
+        retries[key]={"attempts":attempts,"reason":reason,"due":time.time()+delay}
         mi.write(retry_path,retries)
         counts["deferred"]+=1
         counts.setdefault("deferred_reasons",{})
@@ -405,6 +409,9 @@ def run(root=ROOT, budget=None):
     counts["retry_waiting"]=sum(len(r["candidates"]) for r in reviews)-sum(map(len,rows))
     changed=set()
     cache={}
+    # Bounded recovery of legacy archive records without verifiable excerpts.
+    # Reuse the approved-host and original body-hash checks; never fabricate anchors.
+    recovery_remaining=4
     for batch in zip_longest(*rows):
         for item in batch:
             if item is None:continue
@@ -415,10 +422,14 @@ def run(root=ROOT, budget=None):
             try:
                 detail,sources=source_rows(root,candidate,entries)
                 if not detail or not sources:defer(key,"missing_detail_or_sources");continue
-                if archive_only and not any(s.get("verified_anchors") for s in sources):
-                    defer(key,"archive_missing_anchors");continue
-                bundle=source_bundle(sources,allowed,cache,deadline,archive_only=archive_only)
-                if not bundle:defer(key,"source_unavailable");continue
+                recover=archive_only and not any(s.get("verified_anchors") for s in sources)
+                if recover:
+                    if recovery_remaining<=0:continue
+                    recovery_remaining-=1
+                    counts["archive_recovery_attempts"]=counts.get("archive_recovery_attempts",0)+1
+                bundle=source_bundle(sources,allowed,cache,deadline,archive_only=archive_only and not recover)
+                if not bundle:defer(key,"archive_source_unavailable" if recover else "source_unavailable");continue
+                if recover:counts["archive_recovered_sources"]=counts.get("archive_recovered_sources",0)+1
                 # Keep source evidence central instead of passing entire large syntheses.
                 summary={k:detail[k] for k in ("title","date","scope","group","analysis") if k in detail}
                 if isinstance(summary.get("analysis"),str):summary["analysis"]=summary["analysis"][:3000]
@@ -453,6 +464,10 @@ def run(root=ROOT, budget=None):
                     if bundle[selected].get("archived_anchors"):
                         for field in ("indicator_index","indicator_status","indicator_note"):
                             proposal.pop(field,None)
+                if archive_only:
+                    # Even recovered full text remains qualitative in the archive lane.
+                    for field in ("rating_evidence","assessment_revision","indicator_index","indicator_status","indicator_note"):
+                        proposal.pop(field,None)
                 primary=mi.host(url) in official and (src.get("source_class")=="institutional" or (bool(set(src.get("categories",[])) & {"law","exec","statements","parliament","intl","data"}) and "media" not in src.get("categories",[])))
                 if not check(proposal,source,risk,now().date(),primary):
                     # An invalid optional quantitative or indicator update must not
