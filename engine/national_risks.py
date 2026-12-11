@@ -70,6 +70,44 @@ def integrate(root, analysis, intel, tools):
             level=3 if m['score']>=12 else 2 if m['score']>=6 else 1
             m['warning']=dict(level=level,term=next(x['term'] for x in intel['warning_levels'] if x['level']==level),basis='baseline_only',pressure=None,relief=None)
         register.append(m)
+    # Priority event forecasts use independently specified, auditable binary questions.
+    # An event risk's broad likelihood is not the probability of its narrower event forecast.
+    pcfg=load(root/'engine/priority_forecasts.json')
+    if pcfg.get('schema')!='strata.priority-forecasts/1':
+        raise ValueError('Invalid priority forecast schema')
+    expected_events={rid for rid in priority_ids if not rid.startswith('nat-')}
+    configured={row['risk_id'] for row in pcfg['forecasts']} | {row['risk_id'] for row in pcfg['links']}
+    if configured!=expected_events or len(pcfg['forecasts'])+len(pcfg['links'])!=len(expected_events):
+        raise ValueError('Priority event forecast coverage mismatch')
+    risk_by_id={m['id']:m for m in register}
+    for spec in pcfg['forecasts']:
+        rid=spec['risk_id']
+        if spec['id'] in forecasts or rid not in risk_by_id:
+            raise ValueError('Priority forecast ID conflict: '+rid)
+        if spec.get('likelihood') is not None or spec.get('probability_band') is not None:
+            raise ValueError('Unsupported event forecast probability: '+rid)
+        for key in ('event_end','resolve_by'):
+            date.fromisoformat(spec[key])
+        if spec['resolve_by']<spec['event_end'] or not all(spec.get(k) for k in ('question','criteria','resolution_source','rationale')):
+            raise ValueError('Incomplete event forecast: '+rid)
+        if not spec['resolution_source'].startswith('https://'):
+            raise ValueError('Invalid event forecast source: '+rid)
+        f=dict(spec,id=spec['id'],risk_ids=[rid],assessment_status='pending',
+               outcome=None,national_priority=True,forecast_scope='narrower_event',
+               evidence=[],evidence_analysis_ids=[],evidence_latest_date=None)
+        forecasts[f['id']]=f
+        risk_by_id[rid]['forecast']=f
+        risk_by_id[rid]['forecast_scope']='narrower_event'
+    for link in pcfg['links']:
+        rid=link['risk_id']; fid=link['forecast_id']
+        if rid not in risk_by_id or fid not in forecasts:
+            raise ValueError('Invalid shared forecast link: '+rid)
+        f=forecasts[fid]
+        if rid in f['risk_ids']:
+            raise ValueError('Duplicate forecast risk link: '+rid)
+        f['risk_ids'].append(rid)
+        risk_by_id[rid]['forecast']=f
+        risk_by_id[rid]['forecast_scope']=link['relation']
     missing=set(priority_ids)-{m['id'] for m in register}
     if missing:raise ValueError('Unresolved priority risks: '+', '.join(sorted(missing)))
     priority_set=set(priority_ids)
