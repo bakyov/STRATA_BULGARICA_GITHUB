@@ -23,7 +23,22 @@ class NativeNationalRiskTests(unittest.TestCase):
         self.assertTrue(all(x['likelihood'] is None for x in a['scenario_register'] if x['risk_id'].startswith('nat-')))
         self.assertEqual(len(r),len(a['monitors'])+25)
         self.assertEqual(len({m['id'] for m in r}),len(r))
-        self.assertEqual(len(a['forecast_register']),24)
+        self.assertEqual(len(a['forecast_register']),28)
+        by_id={m['id']:m for m in r}
+        priority=a['risk_model']['priority_ids']
+        self.assertTrue(all(by_id[rid].get('forecast') for rid in priority))
+        self.assertTrue(all(by_id[rid]['forecast']['id'] in
+                            {f['id'] for f in a['forecast_register']} for rid in priority))
+        self.assertEqual({by_id[rid]['forecast']['id'] for rid in
+                          ('black-sea','ukraine-talks','fiscal','north-macedonia')},
+                         {'event-black-sea','event-ukraine-talks','event-fiscal','event-north-macedonia'})
+        self.assertEqual(by_id['energy']['forecast']['id'],'nat-energy')
+        for rid in ('black-sea','ukraine-talks','fiscal','north-macedonia'):
+            forecast=by_id[rid]['forecast']
+            self.assertIsNone(forecast['likelihood'])
+            self.assertIsNone(forecast['probability_band'])
+            self.assertTrue(forecast['criteria'] and forecast['resolution_source'].startswith('https://'))
+        self.assertTrue(all(f['id']!='event-energy' for f in a['forecast_register']))
         self.assertEqual(sum(m['score'] is not None for m in n),6)
         self.assertEqual({m['id'] for m in r},set(i['risk_ids']))
         self.assertEqual(set(i['risk_ids']),set(t['risk_ids']))
