@@ -38,6 +38,26 @@ class ForecastLifecycleTests(unittest.TestCase):
         rows[0]["outcome"]=0
         fl.overlay([self.f],rows,dt.date(2027,1,2))
         self.assertIsNone(self.f["brier_interval"])
+    def test_priority_event_registry_is_prospective_and_unscored(self):
+        root=Path(__file__).resolve().parents[1]
+        cfg=fl.load(root/'engine/priority_forecasts.json')
+        rows=fl.load(root/'engine/forecast_registry.json')
+        self.assertEqual(len(cfg['forecasts']),4)
+        self.assertEqual(len({x['id'] for x in rows}),len(rows))
+        for spec in cfg['forecasts']:
+            matching=[r for r in rows if r['id']==spec['id']]
+            self.assertEqual(len(matching),1)
+            row=matching[0]
+            self.assertEqual(row['version'],fl.version(spec))
+            self.assertIsNone(row['likelihood'])
+            self.assertIsNone(row['probability_band'])
+            self.assertIsNone(row['outcome'])
+            self.assertFalse(row.get('resolution'))
+            self.assertTrue(row['eligible_for_evaluation'])
+            self.assertLess(row['registered_at'],row['event_end'])
+        self.assertEqual(len(cfg['links']),1)
+        self.assertEqual(cfg['links'][0]['forecast_id'],'nat-energy')
+
     def test_explicit_evidence_required(self):
         source="The final report for calendar year 2027 records an actual surplus."
         p={"outcome":1,"reason":"Final official data","anchor":"records an actual surplus","period_anchor":"calendar year 2027"}
