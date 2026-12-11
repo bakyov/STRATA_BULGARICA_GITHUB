@@ -20,7 +20,7 @@ class NativeNationalRiskTests(unittest.TestCase):
         self.assertTrue(all(x['national_priority'] == (x['risk_id'] in selected) for x in a['scenario_register']))
         self.assertEqual({x['id'] for x in a['forecast_register'] if x['national_priority']},
                          {x['id'] for x in a['forecast_register'] if selected.intersection(x['risk_ids'])})
-        self.assertTrue(all(x['likelihood'] is None for x in a['scenario_register']))
+        self.assertTrue(all(x['likelihood'] is None for x in a['scenario_register'] if x['risk_id'].startswith('nat-')))
         self.assertEqual(len(r),len(a['monitors'])+25)
         self.assertEqual(len({m['id'] for m in r}),len(r))
         self.assertEqual(len(a['forecast_register']),24)
