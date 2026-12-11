@@ -238,13 +238,13 @@ class MassTests(unittest.TestCase):
         docs=[{'id':str(i),'body_hash':str(i),'analysed_at':i,'entities':['BGR','EUR','UN'],'topics':['energy','rights']} for i in range(2)]
         queued=list(m.synthesis_queue(docs,{}))
         self.assertEqual([x[1].split(':')[0] for x in queued[:4]],['topic','pair','multi','entity'])
-        old={x[1]:{'hash':x[3]} for x in queued}
+        old={x[1]:{'hash':x[3],'editorial_version':1} for x in queued}
         self.assertEqual(len(m.synthesis_queue(docs,old)),0)
 
     def test_synthesis_ignores_reordering_but_detects_extraction_changes(self):
         docs=[{'id':c*64,'title':'T','url':'https://example.org/'+c,'entities':['BGR'],'topics':[],
                'analysed_at':i,'body_hash':c,'parts':[{'summary':'Р','facts':[]}]} for i,c in enumerate('ab')]
-        old={x[1]:{'hash':x[3]} for x in m.synthesis_queue(docs,{})}
+        old={x[1]:{'hash':x[3],'editorial_version':1} for x in m.synthesis_queue(docs,{})}
         docs[0]['analysed_at']=10
         self.assertFalse(m.synthesis_queue(docs,old))
         docs[0]['parts'][0]['summary']='Променено резюме'
