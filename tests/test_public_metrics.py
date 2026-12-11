@@ -20,7 +20,8 @@ class PublicMetricsTest(unittest.TestCase):
         for forbidden in ('activityChart(', 'riskParts(', 'forecastParts(', 'scenarioParts(', 'archiveCounts(', 'rows.length', 'sum(sp)'):
             self.assertNotIn(forbidden,home)
         self.assertNotIn('frontEditionDevelopments(today)',home)
-        self.assertIn('frontRiskInstrument(current)',home)
+        self.assertIn('frontRiskInstrument(portfolio)',home)
+        self.assertIn('portfolio=portfolioRows()',home)
         self.assertNotIn("card('trade')",home)
         self.assertNotIn("card('energy-vote')",home)
         self.assertNotIn("'+pending+' без оценена вероятност",s)
@@ -33,7 +34,8 @@ class PublicMetricsTest(unittest.TestCase):
         self.assertNotIn('Предишен изглед',home)
         # Instrument-first layout retains the same assessment models and public links.
         self.assertNotIn('frontEditionDevelopments(today)',home)
-        self.assertIn('frontRiskInstrument(current)',home)
+        self.assertIn('frontRiskInstrument(portfolio)',home)
+        self.assertIn('portfolio=portfolioRows()',home)
         self.assertIn('frontCurrentRisks()',home)
         self.assertIn('frontRisks().filter',s)
         self.assertIn('frontEditionWarning(current)',home)
@@ -44,7 +46,9 @@ class PublicMetricsTest(unittest.TestCase):
         developments=s[s.index('function frontEditionDevelopments('):s.index('function frontEditionCorpus(')]
         self.assertIn('dayDistance(today,t.date)',developments)
         self.assertIn('used.has(event.monitor)',developments)
-        self.assertIn('frontEditionForecast(scored)',home)
+        self.assertIn('frontEditionForecast(portfolio)',home)
+        self.assertIn('forecastRows(portfolio).length',home)
+        self.assertIn('frontEditionWarning(current)',home)
         self.assertLess(home.index('frontArchitecture()'),home.index('sf-map'))
         self.assertIn('frontEditionCorpus()',home)
         self.assertIn('home-analytical-findings',home)
