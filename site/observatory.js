@@ -558,7 +558,7 @@ function fallbackOverview() {
 /* ---------- Риск монитор ---------- */
 function riskPage() {
   const rows = analyticalSelection();
-  return `${title('Наблюдение', 'Наблюдение на рисковете', 'Десет стратегически приоритета за България; пълният регистър е достъпен чрез „Всички рискове“. Подборът е по национална значимост, не числова класация.')}${statusStrip()}
+  return `${title('Наблюдение', 'Наблюдение на рисковете', 'Приоритетни рискове за България; пълният регистър е достъпен чрез „Всички рискове“. Подборът е по национална значимост, не числова класация.')}${statusStrip()}
   
   ${analyticalFilters('risk')}${visualOverview('risk',rows)}
   <section class="panel risk-matrix-panel"><h2>Матрица на риска</h2>${matrix(null,null,rows)}</section>
