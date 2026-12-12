@@ -25,7 +25,7 @@ def stamp(value):
     except ValueError:
         return None
 
-def build(root, analysis, now=None):
+def build(root, analysis, now=None, intel=None, tools=None):
     root=Path(root)
     now=now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -47,11 +47,8 @@ def build(root, analysis, now=None):
             if not cutoff<=analysed<=now:
                 return
             temporal='exact_24h'
-        elif origin=='strategic' and day==now.date().isoformat():
+        elif origin=='strategic' and day in {now.date().isoformat(), cutoff.date().isoformat()}:
             temporal='date_only_unconfirmed_24h'
-        elif origin=='strategic' and day==(now-timedelta(days=1)).date().isoformat():
-            # Inexact previous-day publication cannot be assigned to 24h.
-            return
         else:
             return
         route=routes.get(ident,{})
@@ -88,6 +85,25 @@ def build(root, analysis, now=None):
                 'count':len(ids),'analysis_ids':ids,
                 'status':'routing_candidates_only_no_automatic_warning_or_probability_change'
             }
+    def attach(register, field, key='id'):
+        mapping={}
+        for item in rows:
+            for ident in item[field]:
+                mapping.setdefault(ident, []).append(item['id'])
+        for obj in register or []:
+            ids=mapping.get(obj.get(key), [])
+            obj['recent_24h_analysis_candidates']={
+                'count':len(ids),'analysis_ids':ids,
+                'status':'candidate_context_not_verified_risk_change'
+            }
+        return {k:len(v) for k,v in sorted(mapping.items())}
+    for key in ('risk_register','monitors'):
+        attach(analysis.get(key), 'risk_candidates')
+    forecast_counts=attach(analysis.get('forecast_register'), 'forecast_context_ids')
+    scenario_counts=attach(analysis.get('scenario_register'), 'scenario_context_ids')
+    warning_counts=attach((intel or {}).get('warnings'), 'warning_context_ids', 'risk_id')
+    attach((tools or {}).get('forecast_register'), 'forecast_context_ids')
+    attach((tools or {}).get('scenario_register'), 'scenario_context_ids')
     summary={
         'schema':'strata.recent-analytical-assimilation/1',
         'generated_at':now.isoformat(),
@@ -102,6 +118,9 @@ def build(root, analysis, now=None):
         'risk_linked':sum(bool(r['risk_candidates']) for r in rows),
         'unlinked':sum(not r['risk_candidates'] for r in rows),
         'review_pending':sum(bool(r['review_pending']) for r in rows),
+        'candidate_links_by_forecast':forecast_counts,
+        'candidate_links_by_scenario':scenario_counts,
+        'candidate_links_by_warning':warning_counts,
         'candidate_links_by_risk':{k:len(v) for k,v in sorted(risk_map.items())},
         'method':'All records kept; routing links are candidate context. No risk, warning, scenario likelihood or forecast probability changes without evidence review.',
         'entries':rows
