@@ -211,6 +211,61 @@ def attach_review_activity(root, analysis):
                                                 'outcome': outcome}
 
 
+def attach_manual_integrations(root, analysis):
+    """Attach manually curated, non-scoring context to every relevant instrument."""
+    ledger = read(root / 'engine/manual_analytical_integrations.json', {}) or {}
+    if ledger.get('schema') != 'strata.manual-integration/1':
+        return
+    entries = ledger.get('entries', [])
+    if not isinstance(entries, list):
+        raise ValueError('invalid manual integration entries')
+    risks = {r['id']: r for r in analysis.get('risk_register', [])}
+    forecasts = {f['id']: f for f in analysis.get('forecast_register', [])}
+    scenarios = analysis.get('scenario_register', [])
+    known = set()
+    for entry in entries:
+        ident = entry['id']
+        if ident in known:
+            raise ValueError('duplicate manual integration ' + ident)
+        known.add(ident)
+        if not entry.get('analysis_id') or not entry.get('source_url', '').startswith('https://'):
+            raise ValueError('manual integration missing analysis or primary source')
+        for risk_id in entry.get('risk_ids', []):
+            if risk_id not in risks:
+                raise ValueError('unknown manually linked risk ' + risk_id)
+            risk = risks[risk_id]
+            risk.setdefault('manual_analytical_context', []).append({
+                'id': ident, 'analysis_id': entry['analysis_id'],
+                'source_date': entry['source_date'], 'assessment_date': entry['assessment_date'],
+                'source_url': entry['source_url'], 'finding': entry['finding'],
+                'bg_implication': entry['bg_implication'], 'watch': entry['watch'],
+                'warning_context': entry['warning_context'],
+                'review_status': entry['review_status'],
+            })
+            risk.setdefault('linked_analysis_ids', [])
+            if entry['analysis_id'] not in risk['linked_analysis_ids']:
+                risk['linked_analysis_ids'].append(entry['analysis_id'])
+            for forecast in forecasts.values():
+                if risk_id in forecast.get('risk_ids', []):
+                    forecast.setdefault('manual_analytical_context', []).append({
+                        'id': ident, 'analysis_id': entry['analysis_id'],
+                        'note': entry['forecast_context'], 'review_status': entry['review_status']
+                    })
+            for scenario in scenarios:
+                if scenario.get('risk_id') == risk_id:
+                    for lane in entry.get('scenario_paths', []):
+                        if lane['type'] == scenario.get('type'):
+                            scenario.setdefault('manual_analytical_context', []).append({
+                                'id': ident, 'analysis_id': entry['analysis_id'],
+                                'condition': lane['condition'], 'review_status': entry['review_status']
+                            })
+    analysis['manual_integrations'] = {
+        'asof': ledger.get('asof'), 'count': len(entries),
+        'status': 'context_only_no_score_or_alert_change',
+        'entries': entries,
+    }
+
+
 def build(root=ROOT, today=None):
     root = Path(root)
     cfg = read(root / 'engine/observatory_scope.json', {})
@@ -229,6 +284,7 @@ def build(root=ROOT, today=None):
         national_risks.integrate(root, analysis, intel, tools)
     if analysis:
         attach_review_activity(root, analysis)
+        attach_manual_integrations(root, analysis)
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {
