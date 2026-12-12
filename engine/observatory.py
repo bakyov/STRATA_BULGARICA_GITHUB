@@ -286,7 +286,7 @@ def build(root=ROOT, today=None):
     if analysis:
         attach_review_activity(root, analysis)
         attach_manual_integrations(root, analysis)
-        recent_analysis_integration.build(root, analysis, now=today or datetime.now(timezone.utc))
+        recent_analysis_integration.build(root, analysis, now=today or datetime.now(timezone.utc), intel=intel, tools=tools)
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {
