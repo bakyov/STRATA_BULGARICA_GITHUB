@@ -87,7 +87,9 @@ for(const m of risks)for(const e of index.byRisk.get(m.id)||[]){
 const pendingKeys=new Set(reviews.flatMap(r=>r.candidates.map(c=>receiptKey(r.risk_id,r.assessment_fingerprint,c.id,c.fingerprint))));
 const retryFiles=['github-state/mass/archive-review-retries.json','github-state/mass/review-retries.json'];
 const retries=retryFiles.map(p=>existsSync(resolve(root,p))?read(p).data:{});
-const retryStatus=(risk,id,fp)=>retries.map(x=>x[[risk,id,fp].join(':')]).filter(Boolean);
+// New attempts are keyed by both the assessment and the analysis revision.
+ // Read legacy entries only as a migration fallback; never hide an active cooldown.
+const retryStatus=(risk,base,id,fp)=>retries.map(x=>x[[risk,base,id,fp].join(':')]||x[[risk,id,fp].join(':')]).filter(Boolean);
 const riskMetrics=risks.map(m=>{
   const linked=index.byRisk.get(m.id)||[];
   const items=linked.map(e=>({id:e.id,fp:fingerprint(e),key:receiptKey(m.id,basis(m),e.id,fingerprint(e))}));
@@ -95,7 +97,7 @@ const riskMetrics=risks.map(m=>{
   const pending=items.filter(x=>pendingKeys.has(x.key));
   return {risk_id:m.id,linked:items.length,verified,pending:pending.length,
     undated:items.length-verified-pending.length,
-    deferred:pending.filter(x=>retryStatus(m.id,x.id,x.fp).some(v=>Number(v.due)>Date.now()/1000)).length,
+    deferred:pending.filter(x=>retryStatus(m.id,basis(m),x.id,x.fp).some(v=>Number(v.due)>Date.now()/1000)).length,
     last_review:ledger.receipts.filter(r=>r.risk_id===m.id).map(r=>r.reviewed_at).sort().at(-1)||null};
 });
 const verified=[...pairs.values()].filter(x=>x.closed).length;
