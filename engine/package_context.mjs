@@ -10,7 +10,7 @@ const safeName=s=>/^[A-Za-z0-9][A-Za-z0-9_.-]*\.json$/.test(s);
 
 export function buildPackageContext(root,topics,risks){
   const dir=resolve(root,'vps/updates');
-  const names=readdirSync(dir).filter(safeName).sort();
+  const names=existsSync(dir)?readdirSync(dir).filter(safeName).sort():[];
   const entries=[],sources=[],counts={document:0,claim:0,analysis:0},skipped=[];
   for(const name of names){
     const raw=readFileSync(resolve(dir,name),'utf8');
