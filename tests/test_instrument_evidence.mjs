@@ -15,4 +15,14 @@ assert.equal(instrumentEvidence(index,a,risks,'decide').total,2);
 assert.equal(instrumentEvidence(index,c,risks,'horizon').total,1);
 assert.equal(new Set(instrumentEvidence(index,a,risks,'horizon').findings.map(x=>x.id)).size,3);
 assert.equal(instrumentEvidence(index,a,risks,'keyfindings').total,2);
+// A documented cross-border dependency can enter review without being
+// mislabelled as independent evidence or a change in the national assessment.
+const national={id:'nat-defense',kind:'national',keywords:['българска отбрана'],linked_monitors:['black-sea']};
+const related={id:'0000000000000011',title:'Black Sea commercial ship security event',
+  entity:'UKR',availability:'analysis',mass_type:'synthesis',date:'2026-12-10'};
+const unrelated={id:'0000000000000012',title:'Black Sea cultural exchange',
+  entity:'UKR',availability:'analysis',mass_type:'synthesis',date:'2026-12-10'};
+const cross=buildIndex([related,unrelated],[],[national]);
+assert.deepEqual((cross.byRisk.get('nat-defense')||[]).map(x=>x.id),[related.id]);
+assert.equal(cross.byRisk.get('nat-defense')[0].entity,'UKR');
 console.log('Instrument evidence tests passed');
