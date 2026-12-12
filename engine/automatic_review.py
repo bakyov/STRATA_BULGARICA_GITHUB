@@ -386,16 +386,17 @@ def run(root=ROOT, budget=None):
     retry_path=state/("archive-review-retries.json" if archive_only else "review-retries.json")
     retries=mi.read(retry_path,{})
     if not isinstance(retries,dict):retries={}
-    active={r["risk_id"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
+    active={r["risk_id"]+":"+r["assessment_fingerprint"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
     retries={k:v for k,v in retries.items() if k in active and isinstance(v,dict)}
-    def retry_key(r,c):return r["risk_id"]+":"+c["id"]+":"+c["fingerprint"]
+    # Retry history is assessment-specific: a real revision must never inherit an old cooldown.
+    def retry_key(r,c):return r["risk_id"]+":"+r["assessment_fingerprint"]+":"+c["id"]+":"+c["fingerprint"]
     def defer(key,reason):
         old=retries.get(key,{})
         attempts=int(old.get("attempts",0))+1
-        # Repeated evidence failures are not resolved by hourly identical model calls.
+        # Never strand potentially material evidence for a week. Preserve
+        # exponential backoff against identical unsupported requests and quotas,
+        # but retry within 24 hours; changed assessments bypass this cooldown.
         delay=min(86400,300*2**min(attempts-1,8))
-        if attempts>=4 and reason in {"model_deferred","archive_source_unavailable","proposal_not_supported","second_review_rejected","archive_no_supported_revision","duplicate_fact_or_revision"}:
-            delay=max(delay,604800)
         retries[key]={"attempts":attempts,"reason":reason,"due":time.time()+delay}
         mi.write(retry_path,retries)
         counts["deferred"]+=1
