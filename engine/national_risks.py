@@ -137,6 +137,26 @@ def integrate(root, analysis, intel, tools):
         risk_by_id[rid]['forecast_scope']=link['relation']
     missing=set(priority_ids)-{m['id'] for m in register}
     if missing:raise ValueError('Unresolved priority risks: '+', '.join(sorted(missing)))
+    # Distribute every relevant analyst-package context to downstream instruments.
+    # This never adds evidence or updates a probability, warning level or outcome.
+    package_path=root/'site/data/package-context.json'
+    package_by_risk={}
+    if package_path.is_file():
+        package_data=load(package_path)
+        if package_data.get('schema')!='strata.package-context/1':
+            raise ValueError('Invalid analyst package context schema')
+        known={m['id'] for m in register}
+        for row in package_data['rows']:
+            if row.get('status')!='unverified_context_only':
+                raise ValueError('An analyst-package candidate was mislabelled as evidence')
+            for rid in row['risk_ids']:
+                if rid in known:
+                    package_by_risk.setdefault(rid,[]).append({
+                        'id':row['id'],'package':row['package'],'record_index':row['record_index'],
+                        'record_type':row['record_type'],'date':row.get('date'),
+                        'title':row['title'],'excerpt':row.get('excerpt'),
+                        'source_url':row.get('source_url'),
+                        'status':'unverified_context_only'})
     priority_set=set(priority_ids)
     for m in register:
         m['linked_analysis_ids']=all_links.get(m['id'],[])
@@ -145,6 +165,8 @@ def integrate(root, analysis, intel, tools):
             ident=m['id'][4:]
             m['evidence_reviews']=cases[ident].get('evidence_reviews',[])
         m['verified_signals']=verified_signal_rows(m)
+        m['analyst_package_context']=package_by_risk.get(m['id'],[])
+        m['analyst_package_context_ids']=[x['id'] for x in m['analyst_package_context']]
         m['context_candidates']=m.get('signals',[])
         m['national_priority']=m['id'] in priority_set
         for s in m.get('scenarios',[]):
@@ -166,15 +188,17 @@ def integrate(root, analysis, intel, tools):
         for rid in f['risk_ids']:
             rows.extend(by_risk[rid].get('verified_signals',[]))
         f['evidence']=merge_signals(rows)
+        f['analyst_package_context_ids']=sorted({cid for rid in f['risk_ids']
+            for cid in by_risk[rid].get('analyst_package_context_ids',[])})
         f['context_candidates']=merge_signals(*(by_risk[rid].get('context_candidates',[]) for rid in f['risk_ids']))
         f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
         f['linked_analysis_ids']=sorted({aid for rid in f['risk_ids'] for aid in by_risk[rid].get('linked_analysis_ids',[])})
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
-    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('verified_signals',[]) if r.get('analysis_id')}),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
+    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('verified_signals',[]) if r.get('analysis_id')}),linked_analysis_ids=m.get('linked_analysis_ids',[]),analyst_package_context_ids=m.get('analyst_package_context_ids',[]),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
-    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('verified_signals',[]),context_candidates=m.get('context_candidates',[]),linked_analyses=m.get('linked_analyses',0),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('verified_signals',[]),context_candidates=m.get('context_candidates',[]),linked_analyses=m.get('linked_analyses',0),linked_analysis_ids=m.get('linked_analysis_ids',[]),analyst_package_context_ids=m.get('analyst_package_context_ids',[]),assessment_date=m.get('updated')) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
     tools['scenario_register']=analysis['scenario_register']
     tools['forecast_register']=analysis['forecast_register']
