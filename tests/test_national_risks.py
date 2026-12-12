@@ -7,11 +7,19 @@ import monitors,intel,tools,national_risks
 class NativeNationalRiskTests(unittest.TestCase):
     def test_context_is_not_independent_instrument_evidence(self):
         candidate={'analysis_id':'abc','url':'https://example.org/a','date':'2026-12-10','title':'Related topic'}
-        m={'signals':[candidate],'evidence_reviews':[]}
+        m={'signals':[candidate],
+           'sources':[{'id':'source-a','url':'https://example.org/a'}],
+           'facts':[{'text':'Проверен конкретен факт.','date':'2026-12-09','source':'source-a'}],
+           'evidence_reviews':[]}
         self.assertEqual(national_risks.verified_signal_rows(m),[])
         m['evidence_reviews']=[{'analysis_id':'abc','source_url':'https://example.org/a',
-                                'anchor_sha256':'proof','method':'two_pass_ai_source_review'}]
-        self.assertEqual(national_risks.verified_signal_rows(m),[candidate])
+                                'event_date':'2026-12-09','anchor_sha256':'proof',
+                                'method':'two_pass_ai_source_review'}]
+        confirmed=national_risks.verified_signal_rows(m)
+        self.assertEqual(len(confirmed),1)
+        self.assertEqual(confirmed[0]['title'],'Проверен конкретен факт.')
+        self.assertEqual(confirmed[0]['evidence_status'],'verified_primary')
+        self.assertEqual(confirmed[0]['analysis_id'],'abc')
         m['evidence_reviews'][0]['source_url']='https://example.org/other'
         self.assertEqual(national_risks.verified_signal_rows(m),[])
 
