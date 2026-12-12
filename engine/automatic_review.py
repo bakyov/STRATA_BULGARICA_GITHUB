@@ -342,6 +342,16 @@ def prioritized_reviews(reviews, risks, receipts):
     return sorted(reviews,key=key)
 
 
+def review_retry_key(review, candidate):
+    """Retry keys include the precise assessment so new evidence is not blocked by older verdicts."""
+    return ":".join((review["risk_id"], review["assessment_fingerprint"],
+                     candidate["id"], candidate["fingerprint"]))
+
+def retry_delay(attempts):
+    """Bound unsuccessful candidate retries to a day; independent evidence stays eligible."""
+    return min(86400, 300 * 2 ** min(max(attempts-1, 0), 8))
+
+
 def ordered_candidates(candidates, entries, assessment_date):
     """Prefer a dated new source to a recently produced analysis of old material.
     Dates are ordering hints only, never evidence or a reason to close a review.
@@ -398,14 +408,14 @@ def run(root=ROOT, budget=None):
     active={r["risk_id"]+":"+r["assessment_fingerprint"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
     retries={k:v for k,v in retries.items() if k in active and isinstance(v,dict)}
     # Retry history is assessment-specific: a real revision must never inherit an old cooldown.
-    def retry_key(r,c):return r["risk_id"]+":"+r["assessment_fingerprint"]+":"+c["id"]+":"+c["fingerprint"]
+    def retry_key(r,c):return review_retry_key(r,c)
     def defer(key,reason):
         old=retries.get(key,{})
         attempts=int(old.get("attempts",0))+1
         # Never strand potentially material evidence for a week. Preserve
         # exponential backoff against identical unsupported requests and quotas,
         # but retry within 24 hours; changed assessments bypass this cooldown.
-        delay=min(86400,300*2**min(attempts-1,8))
+        delay=retry_delay(attempts)
         retries[key]={"attempts":attempts,"reason":reason,"due":time.time()+delay}
         mi.write(retry_path,retries)
         counts["deferred"]+=1
