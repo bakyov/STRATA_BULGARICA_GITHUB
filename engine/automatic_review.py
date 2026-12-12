@@ -386,6 +386,15 @@ def run(root=ROOT, budget=None):
     retry_path=state/("archive-review-retries.json" if archive_only else "review-retries.json")
     retries=mi.read(retry_path,{})
     if not isinstance(retries,dict):retries={}
+    # Migrate legacy retry receipts without wiping their rate limits. A new
+    # assessment receives a fresh key; identical evidence retains its bounded pause.
+    for review in queue["reviews"]:
+        for candidate in review["candidates"]:
+            legacy=":".join((review["risk_id"],candidate["id"],candidate["fingerprint"]))
+            current=":".join((review["risk_id"],review["assessment_fingerprint"],candidate["id"],candidate["fingerprint"]))
+            if current not in retries and isinstance(retries.get(legacy),dict):
+                old=retries[legacy]
+                retries[current]={**old,"due":min(float(old.get("due",0)),time.time()+86400)}
     active={r["risk_id"]+":"+r["assessment_fingerprint"]+":"+c["id"]+":"+c["fingerprint"] for r in queue["reviews"] for c in r["candidates"]}
     retries={k:v for k,v in retries.items() if k in active and isinstance(v,dict)}
     # Retry history is assessment-specific: a real revision must never inherit an old cooldown.
