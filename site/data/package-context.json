@@ -103,21 +103,26 @@
       "records": 2
     },
     {
+      "file": "2026-12-12-chatgpt-serbia-industrial-energy-transition.json",
+      "sha256": "9b88cc71c3d603506f34a922821a4efe4b36244a5e17487e9fb928656334b7d5",
+      "records": 7
+    },
+    {
       "file": "international-practice-2026-12-04.json",
       "sha256": "4acc87cb632298c4c27736f8544fabec340a82e01971fdd48f6092929fbde8cc",
       "records": 68
     }
   ],
-  "packages": 21,
-  "records": 393,
+  "packages": 22,
+  "records": 400,
   "record_types": {
-    "document": 167,
+    "document": 173,
     "claim": 200,
-    "analysis": 26
+    "analysis": 27
   },
-  "candidates": 226,
-  "risk_linked": 76,
-  "topic_linked": 131,
+  "candidates": 227,
+  "risk_linked": 77,
+  "topic_linked": 132,
   "skipped_packages": [],
   "rows": [
     {
@@ -3994,6 +3999,48 @@
         "dependencies",
         "warning",
         "infrastructure"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a409dee78ef4c5d6c7fcb602fc2d03797150f4ab98a6c65f27f396b61922e121",
+      "package": "2026-12-12-chatgpt-serbia-industrial-energy-transition.json",
+      "record_index": 6,
+      "record_type": "analysis",
+      "entity": "SRB",
+      "date": "2026-12-12",
+      "source_url": null,
+      "evidence_ids": [
+        "141a01d12356d105db60cd8d",
+        "10a08495ebbd832fa78de0f1",
+        "503f975b88b8bd0dfcd06120",
+        "2f143600eadf9bb96fb0c5eb",
+        "7a4b2d8a0408703f0beea0b7",
+        "a9450765afd445a09b111511"
+      ],
+      "title": "Сърбия 12 декември 2026: Барич, Zastava TERVO, продажба на NIS, JANAF и политически преход — стратегически последици за България",
+      "excerpt": "STRATA BULGARICA | СЪРБИЯ | стратегически аналитичен пакет, 12.12.2026. Направления: отбранително, енергийно, политическо, финансово, институционално, транспортно, международноправно, информационно. География: Сърбия, Хърватия, Унгария, България, ЕС, Русия.\n\nОСНОВНА КОНСТАТАЦИЯ. В Сърбия се пресичат три различни по причинност процеса: катастрофа в предприятие за взривни вещества край Белград; незавършена промяна на собствеността в ключовата петро",
+      "risk_ids": [
+        "energy",
+        "nat-energy",
+        "nat-hybrid-attacks"
+      ],
+      "topic_ids": [
+        "global",
+        "regional",
+        "trade-global",
+        "energy",
+        "obligations",
+        "global-standards",
+        "dependencies",
+        "warning",
+        "infrastructure",
+        "welfare",
+        "climate",
+        "investment",
+        "rule-of-law",
+        "fiscal-economy",
+        "hybrid-attacks"
       ],
       "status": "unverified_context_only"
     },
