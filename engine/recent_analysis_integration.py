@@ -36,6 +36,10 @@ def build(root, analysis, now=None, intel=None, tools=None):
     strategic=read(folder/'analyses/index.json',{})
     routing=read(folder/'analysis-routing.json',{})
     routes={r['id']:r for r in routing.get('rows',[]) if isinstance(r,dict) and r.get('id')}
+    manual=read(root/'engine/manual_analytical_integrations.json',{})
+    manual_risks={}
+    for item in manual.get('entries', []):
+        manual_risks.setdefault(item['analysis_id'],set()).update(item.get('risk_ids', []))
     selected={}
     def add(entry, origin):
         ident=entry.get('id')
@@ -52,10 +56,11 @@ def build(root, analysis, now=None, intel=None, tools=None):
         else:
             return
         route=routes.get(ident,{})
-        risks=sorted(set(route.get('risks') or []))
-        forecasts=sorted(set(route.get('forecast_ids') or []))
-        scenarios=sorted(set(route.get('scenario_ids') or []))
-        warnings=sorted(set(route.get('warning_risk_ids') or []))
+        curated=manual_risks.get(ident,set())
+        risks=sorted(set(route.get('risks') or []) | curated)
+        forecasts=sorted(set(route.get('forecast_ids') or []) | {f['id'] for f in analysis.get('forecast_register',[]) if curated.intersection(f.get('risk_ids',[]))})
+        scenarios=sorted(set(route.get('scenario_ids') or []) | {s['id'] for s in analysis.get('scenario_register',[]) if s.get('risk_id') in curated})
+        warnings=sorted(set(route.get('warning_risk_ids') or []) | {w['risk_id'] for w in (intel or {}).get('warnings',[]) if w.get('risk_id') in curated})
         selected[ident]={
             'id':ident,'kind':entry.get('mass_type') or origin,
             'analysed_at':analysed.isoformat() if analysed else None,
