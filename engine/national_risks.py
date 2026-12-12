@@ -8,6 +8,18 @@ from intel import source_grade, fact_grade
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
+def verified_signal_rows(m):
+    """Only two-pass, source-anchored factual revisions count as instrument evidence.
+
+    Contextual matches and titles remain discoverable as candidates, never
+    as independent evidence for a forecast, scenario or warning.
+    """
+    trusted={(x.get('analysis_id'),x.get('source_url')) for x in m.get('evidence_reviews',[])
+             if x.get('method')=='two_pass_ai_source_review'
+             and x.get('anchor_sha256') and x.get('analysis_id') and x.get('source_url')}
+    return [s for s in m.get('signals',[]) if (s.get('analysis_id'),s.get('url')) in trusted]
+
+
 def integrate(root, analysis, intel, tools):
     root=Path(root)
     paths=[root/'site/thematic-assessments.json',root/'engine/legacy-strategic-topics.json',root/'engine/national_risk_model.json']
@@ -116,6 +128,11 @@ def integrate(root, analysis, intel, tools):
     for m in register:
         m['linked_analysis_ids']=all_links.get(m['id'],[])
         m['linked_analyses']=len(m['linked_analysis_ids'])
+        if m.get('kind')=='national':
+            ident=m['id'][4:]
+            m['evidence_reviews']=cases[ident].get('evidence_reviews',[])
+        m['verified_signals']=verified_signal_rows(m)
+        m['context_candidates']=m.get('signals',[])
         m['national_priority']=m['id'] in priority_set
         for s in m.get('scenarios',[]):
             s['national_priority']=m['national_priority']
@@ -134,16 +151,17 @@ def integrate(root, analysis, intel, tools):
     for f in forecasts.values():
         rows=[]
         for rid in f['risk_ids']:
-            rows.extend(by_risk[rid].get('signals',[]))
+            rows.extend(by_risk[rid].get('verified_signals',[]))
         f['evidence']=merge_signals(rows)
+        f['context_candidates']=merge_signals(*(by_risk[rid].get('context_candidates',[]) for rid in f['risk_ids']))
         f['evidence_analysis_ids']=sorted({r['analysis_id'] for r in f['evidence'] if r.get('analysis_id')})
         f['linked_analysis_ids']=sorted({aid for rid in f['risk_ids'] for aid in by_risk[rid].get('linked_analysis_ids',[])})
         f['evidence_latest_date']=max((r['date'] for r in f['evidence']),default=None)
     analysis['forecast_register']=list(forecasts.values())
-    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('signals',[]) if r.get('analysis_id')}),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
+    analysis['scenario_register']=[dict(s,risk_id=m['id'],national_priority=m['national_priority'],evidence_analysis_ids=sorted({r['analysis_id'] for r in m.get('verified_signals',[]) if r.get('analysis_id')}),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register for s in m['scenarios']]
     analysis['risk_model']=dict(priority_ids=priority_ids,asof=model['asof'],method=model['method'],count=len(register),scored=sum(m['score'] is not None for m in register),pending=sum(m['score'] is None for m in register))
     intel['risk_ids']=[m['id'] for m in register]
-    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('signals',[]),linked_analyses=m.get('linked_analyses',0),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register]
+    intel['warnings']=[dict(risk_id=m['id'],national_priority=m['national_priority'],warning=m.get('warning'),indicators=m['indicators'],evidence=m.get('verified_signals',[]),context_candidates=m.get('context_candidates',[]),linked_analyses=m.get('linked_analyses',0),linked_analysis_ids=m.get('linked_analysis_ids',[]),assessment_date=m.get('updated')) for m in register]
     tools['risk_ids']=[m['id'] for m in register]
     tools['scenario_register']=analysis['scenario_register']
     tools['forecast_register']=analysis['forecast_register']
