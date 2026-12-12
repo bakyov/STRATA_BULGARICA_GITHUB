@@ -581,6 +581,17 @@ function riskPage() {
   <section class="scope-block"><div class="scope-section-heading"><div><h2>Аналитични оценки</h2><p>Въпрос, извод и последици за България по всяко наблюдавано развитие.</p></div></div><div class="viz-risk-list">${rows.map(compactRisk).join('')}</div></section>`;
 }
 
+function analystPackagePanel(m){
+  const rows=ar(m.analyst_package_context);
+  if(!rows.length)return '';
+  return '<section class="panel"><h2>Аналитичен контекст за проверка</h2>'+
+    '<p class="muted">Тематично свързани записи от аналитичните пакети. Не са самостоятелни доказателства, установени индикатори или основание за промяна на вероятността.</p>'+
+    '<details><summary>'+rows.length+' записа за проверка</summary><ul class="obs-sig">'+
+    rows.map(x=>'<li><span>'+fmt(x.date)+'</span><div><strong>'+E(x.title)+'</strong><small>'+
+      E(x.record_type==='claim'?'Аналитично твърдение':'Анализ')+' · '+E(x.package)+'</small>'+
+      (x.source_url?' '+ext(x.source_url,'Към първоначалния източник'):'')+
+      '</div></li>').join('')+'</ul></details></section>';
+}
 function monitorPage(id) {
   const m = mon(id); if (!m) return empty('Мониторът не е намерен.');
   const src = sid => m.sources.find(x => x.id === sid);
@@ -602,6 +613,7 @@ function monitorPage(id) {
   ${LAB && WS.reports.some(r => r.monitor === m.id) ? `<section class="panel"><h2>Собствени наблюдения</h2><p class="muted">Пазят се само в този браузър.</p><ol class="obs-feed">${WS.reports.filter(r => r.monitor === m.id).map(r => reportItem(r, false)).join('')}</ol></section>` : ''}
   <section class="panel"><h2>Последни публикации</h2><p class="muted">Публикации, относими към развитието. Те не установяват сами по себе си промяна в оценката.</p>${ar(m.signals).length ? `<ul class="obs-sig">${m.signals.map(g => `<li><span>${fmt(g.date)}</span>${ext(g.url, g.title)}</li>`).join('')}</ul>` : empty('Няма публикувани относими материали.')}</section>
   ${ar(m.entities).length ? `<div class="row public-row">${m.entities.map(k => link(`data-entity="${E(k)}"`, name(k) + ' →')).join('')}</div>` : ''}
+  ${analystPackagePanel(m)}
   <section class="panel" id="detail-sources"><h2>Източници</h2><ul class="obs-srcs">${ar(m.sources).map(x => `<li>${gchip(x.grade)} ${ext(x.url, x.title)} <span>${E(x.grade_label || '')}</span></li>`).join('')}</ul></section>`;
 }
 
