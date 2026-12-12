@@ -73,12 +73,16 @@ export function riskMatches(entry, risk, topics, classified=topicIds(entry,topic
   if(!valid(entry) || !risk || typeof risk.id!=='string') return false;
   const es=entities(entry), hay=text(entry);
   if(risk.kind==='national' || risk.id.startsWith('nat-')) {
-    if(!es.has('BGR') || (entry.mass_type&&!directBG.test(hay))) return false;
-    // The public international catalogue is not the national risk taxonomy.
-    // Always use the canonical risk's own terms, not only overlapping public topic IDs.
+    // Direct Bulgarian risk matches require a concrete country and risk term.
+    // Indirect cross-border candidates are permitted only through explicit,
+    // already-defined linked event monitors with all event rule clauses met.
+    // Neither route establishes an independent premise or changes a rating.
+    const direct=es.has('BGR') && (!entry.mass_type||directBG.test(hay));
     const keys=array(risk.keywords);
-    if(keys.length) return keys.some(k=>termHit(hay,k));
-    return classified.some(t=>array(risk.topic_ids).includes(t));
+    if(direct && (keys.length?keys.some(k=>termHit(hay,k))
+                  :classified.some(t=>array(risk.topic_ids).includes(t)))) return true;
+    return array(risk.linked_monitors).some(id=>
+      Boolean(eventRules[id]&&eventEntities[id]?.some(k=>es.has(k))&&eventRules[id].every(p=>p.test(hay))));
   }
   const rule=eventRules[risk.id];
   // An unknown specialised monitor must receive an explicit rule, never a generic keyword fallback.
