@@ -5958,6 +5958,18 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 6,
+     "analysis_ids": [
+      "b3ea564eb1c22e4cc80c0d82b7b2858d63d75e8b41df6f40d1eb13bda436b20f",
+      "846fa80a377098c2a30175617ad2e1e9098392b3a01d55d2f9d11c2a5822966d",
+      "60e9a417b9ea8901914eabcc798c9369be7a6e3a6757a92e754ccfad71024045",
+      "c3e3e887f8dd17502715d772c045859860c0c18e6c081e0e6f72e31a4b55a392",
+      "bab809d6506b3dffc96a76a4e059143141a9fca22aa6d089dd601334de9b833f",
+      "b8a55e96cfe92213551c73cfbeaa662baa71b404de4028069d53e6004658dcd8"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -7185,7 +7197,20 @@
       "warning_context": "Кандидат-индикатори; няма потвърден нов праг на предупреждение.",
       "review_status": "manual_context_not_independently_verified"
      }
-    ]
+    ],
+    "recent_24h_analysis_candidates": {
+     "count": 7,
+     "analysis_ids": [
+      "0ceb5cb807bee52582276da67db018a24ffd7d7712ef5df755d56e9b04509907",
+      "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "a5eadeef38b7c3640163f73469f117ba1f85ff2a572116b39ced6020ef58dcaa",
+      "99fa900a08095fa414e1f8393d0e6995e279fbd250a6b35300edcf0e3c0a8a3c",
+      "7ef70c580eff0844304d5f52c95e2aa0cc01e971f64d0b904fbd108b00e39c6f",
+      "5386a729ec5a354a"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
+    }
    },
    {
     "id": "nat-public-safety",
@@ -8113,6 +8138,14 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 2,
+     "analysis_ids": [
+      "5ac8cb49c3577fde8cf61ac8219be0909478a0841ee6513f577d1ca761fd67f2",
+      "efd8796ba0621bd904fe312bffb09594f0471d03e3382c931ae97788c6a72a93"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -8683,6 +8716,16 @@
     "last_evidence_review": {
      "date": "2026-12-11",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 4,
+     "analysis_ids": [
+      "b2135f1292d76603834430da568e221497aecfeafddf485a00ec80f9d04e4ec1",
+      "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
+      "8c828440110ac85d09be58ce3720848c38925a67fb2bb2f41763e293a5f06f4d",
+      "8ac29b5c11694ce24e46b079d3e6563b351a2c1c11ce61962f359197badcdafc"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -9117,6 +9160,13 @@
     "last_evidence_review": {
      "date": "2026-12-11",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 1,
+     "analysis_ids": [
+      "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -12549,6 +12599,25 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 13,
+     "analysis_ids": [
+      "0d5ba6887f9682f5af08a9de0fd2cd7545da6a8b07ab740dd46847bc0cba4682",
+      "983b912fd06d75120455e9227adb004612255dbe62035b7b37ecb298dca21553",
+      "4ccde08e41f666f2e697fa1afe4b75f0a8e2ac7f28e5b7bb68b3fe1ed0a7d1ea",
+      "7a3b719c867af18b6be365f18fd565aef7698cd085414b87ce6a8cc064f39848",
+      "67ceec6edb4ba93d878663bea2f30d368aae32ae098229f6e9c17c97bb3a7f83",
+      "4fb12d275f1dca7895ac4d3dd4840068fbccb28e7821ef60de6fdcd3ffa95e38",
+      "1603a3c7d9748c3e9d53bf2a183dfeaf89908ee406d7d1e26a88687c03ef5344",
+      "1377e8e7f38372117f22a996e3af78d85ed3ab36380d80d40c2f5fe785e59a5e",
+      "85181989925fd61f46c81730e59f090ae262dd8c76c9054f33ddbb27d58fc877",
+      "7154ebca0a22091e1961eae9e5eefb9e36c6f8db0665f735fa7390e539eed502",
+      "d87c3a2232d000b1b28057fca9e3b4dd7855f14c1806972d93f77db04832abc5",
+      "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
+      "7b146d86de030a90260201709fd32da4ec14202d4e5961f5625c1e770f7d585b"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -13948,6 +14017,18 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 6,
+     "analysis_ids": [
+      "a1533e79ad978035861ac78b225b9252dabac46f7754d99fb1de99db49e2845c",
+      "dd10b32115637037c0f4011c2a419f8bb05a61a13d18ca0c009c98f15cf41f58",
+      "f9bec5c3ca7efcb4e959d688e5c41c86251828c6efd4e2eebb6ef725b1defb44",
+      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -16229,6 +16310,16 @@
     "last_evidence_review": {
      "date": "2026-12-11",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 4,
+     "analysis_ids": [
+      "fcbb19775f007bf9c4305e1081501b70923146422999ca57fc4a4429553fae83",
+      "6eddb385a9355104c28b6bf11d81ed1a71987048e62f8c6812968b89c98b847f",
+      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "c10b06ed083536a782feb05c75110e3ba7a8ca894b4b35e2dffa369b9bf864bc"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -17503,6 +17594,15 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 3,
+     "analysis_ids": [
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "2c763a1d47d282c2775ab3560ac7fe5928d5222a6b53ed5c179baa75b4cc22f6",
+      "2dbd3580c2faa499cf5c3605cbf2949353b370b4c8c7e95f5ea48ba037fe3610"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -18917,6 +19017,18 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 6,
+     "analysis_ids": [
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "8e9c9f56ebade78fb2447123eee3d281eb8927806aebc0beff72c56772345fbd",
+      "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -19841,7 +19953,16 @@
       "warning_context": "Наблюдавай договорите и гаранциите; няма автоматично основание за ескалация.",
       "review_status": "manual_context_not_independently_verified"
      }
-    ]
+    ],
+    "recent_24h_analysis_candidates": {
+     "count": 3,
+     "analysis_ids": [
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
+      "5386a729ec5a354a"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
+    }
    },
    {
     "id": "bg-orientation",
@@ -20379,6 +20500,17 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 5,
+     "analysis_ids": [
+      "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -20688,6 +20820,14 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 2,
+     "analysis_ids": [
+      "5ac8cb49c3577fde8cf61ac8219be0909478a0841ee6513f577d1ca761fd67f2",
+      "efd8796ba0621bd904fe312bffb09594f0471d03e3382c931ae97788c6a72a93"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -22353,7 +22493,23 @@
       "warning_context": "Наблюдавай договорите и гаранциите; няма автоматично основание за ескалация.",
       "review_status": "manual_context_not_independently_verified"
      }
-    ]
+    ],
+    "recent_24h_analysis_candidates": {
+     "count": 10,
+     "analysis_ids": [
+      "b3ea564eb1c22e4cc80c0d82b7b2858d63d75e8b41df6f40d1eb13bda436b20f",
+      "60e9a417b9ea8901914eabcc798c9369be7a6e3a6757a92e754ccfad71024045",
+      "c3e3e887f8dd17502715d772c045859860c0c18e6c081e0e6f72e31a4b55a392",
+      "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
+      "bab809d6506b3dffc96a76a4e059143141a9fca22aa6d089dd601334de9b833f",
+      "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
+      "8c828440110ac85d09be58ce3720848c38925a67fb2bb2f41763e293a5f06f4d",
+      "8ac29b5c11694ce24e46b079d3e6563b351a2c1c11ce61962f359197badcdafc",
+      "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
+      "99fa900a08095fa414e1f8393d0e6995e279fbd250a6b35300edcf0e3c0a8a3c"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
+    }
    },
    {
     "id": "nat-crisis",
@@ -25308,6 +25464,20 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 8,
+     "analysis_ids": [
+      "fcbb19775f007bf9c4305e1081501b70923146422999ca57fc4a4429553fae83",
+      "6eddb385a9355104c28b6bf11d81ed1a71987048e62f8c6812968b89c98b847f",
+      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "b9c40d58c7f1d0f4cf0eaf6506b649c010bcff72b825e3ee8ea4d16c14a016bb",
+      "b9ba29fa166304d4ef9f1010910b30dd3296b7faa2af03cbb50ac0ef82396f79",
+      "c10b06ed083536a782feb05c75110e3ba7a8ca894b4b35e2dffa369b9bf864bc",
+      "35c7afab2277d2f4b2f766d1297db06955ed60c50b03025f5ade78abf00d7add",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -26580,6 +26750,19 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 7,
+     "analysis_ids": [
+      "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
+      "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -27004,6 +27187,19 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 7,
+     "analysis_ids": [
+      "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
+      "a5eadeef38b7c3640163f73469f117ba1f85ff2a572116b39ced6020ef58dcaa"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -28624,6 +28820,20 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 8,
+     "analysis_ids": [
+      "0ceb5cb807bee52582276da67db018a24ffd7d7712ef5df755d56e9b04509907",
+      "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
+      "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "a5eadeef38b7c3640163f73469f117ba1f85ff2a572116b39ced6020ef58dcaa",
+      "7ef70c580eff0844304d5f52c95e2aa0cc01e971f64d0b904fbd108b00e39c6f",
+      "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36",
+      "5d8c47e6ea70c3c5e6f10c2429cec8b3c556850598093b8cd948cccc98148e7f"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -28959,7 +29169,15 @@
       "warning_context": "Наблюдавай договорите и гаранциите; няма автоматично основание за ескалация.",
       "review_status": "manual_context_not_independently_verified"
      }
-    ]
+    ],
+    "recent_24h_analysis_candidates": {
+     "count": 2,
+     "analysis_ids": [
+      "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
+    }
    },
    {
     "id": "nat-multilateral",
@@ -30362,6 +30580,15 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 3,
+     "analysis_ids": [
+      "ce709c2112a41a4e4821679673bcebbc8ac31c3fe3e23134007ac34b5c4ba753",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "5d8c47e6ea70c3c5e6f10c2429cec8b3c556850598093b8cd948cccc98148e7f"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -30662,6 +30889,15 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 3,
+     "analysis_ids": [
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -31013,6 +31249,15 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 3,
+     "analysis_ids": [
+      "c11d3405346c6dc5d5453e1990b2f30e1ede123e85f5a978771f200a66f3d05c",
+      "8e9c9f56ebade78fb2447123eee3d281eb8927806aebc0beff72c56772345fbd",
+      "8a11e89b31530a58450c433da3b6cf4e6200e8ccd33a4ea9d1a30ab140a58529"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -31314,6 +31559,13 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 1,
+     "analysis_ids": [
+      "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -31844,6 +32096,14 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 2,
+     "analysis_ids": [
+      "b3ea564eb1c22e4cc80c0d82b7b2858d63d75e8b41df6f40d1eb13bda436b20f",
+      "60e9a417b9ea8901914eabcc798c9369be7a6e3a6757a92e754ccfad71024045"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -36380,6 +36640,39 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 27,
+     "analysis_ids": [
+      "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "0d5ba6887f9682f5af08a9de0fd2cd7545da6a8b07ab740dd46847bc0cba4682",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "a1533e79ad978035861ac78b225b9252dabac46f7754d99fb1de99db49e2845c",
+      "983b912fd06d75120455e9227adb004612255dbe62035b7b37ecb298dca21553",
+      "ce709c2112a41a4e4821679673bcebbc8ac31c3fe3e23134007ac34b5c4ba753",
+      "4ccde08e41f666f2e697fa1afe4b75f0a8e2ac7f28e5b7bb68b3fe1ed0a7d1ea",
+      "dd10b32115637037c0f4011c2a419f8bb05a61a13d18ca0c009c98f15cf41f58",
+      "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
+      "f9bec5c3ca7efcb4e959d688e5c41c86251828c6efd4e2eebb6ef725b1defb44",
+      "7a3b719c867af18b6be365f18fd565aef7698cd085414b87ce6a8cc064f39848",
+      "67ceec6edb4ba93d878663bea2f30d368aae32ae098229f6e9c17c97bb3a7f83",
+      "4fb12d275f1dca7895ac4d3dd4840068fbccb28e7821ef60de6fdcd3ffa95e38",
+      "1603a3c7d9748c3e9d53bf2a183dfeaf89908ee406d7d1e26a88687c03ef5344",
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
+      "1377e8e7f38372117f22a996e3af78d85ed3ab36380d80d40c2f5fe785e59a5e",
+      "340305a54ca29b5b6f608c4669fa616914e3718dd7612e5a64bb5c986a286caa",
+      "85181989925fd61f46c81730e59f090ae262dd8c76c9054f33ddbb27d58fc877",
+      "7154ebca0a22091e1961eae9e5eefb9e36c6f8db0665f735fa7390e539eed502",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "d87c3a2232d000b1b28057fca9e3b4dd7855f14c1806972d93f77db04832abc5",
+      "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
+      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
+      "5d8c47e6ea70c3c5e6f10c2429cec8b3c556850598093b8cd948cccc98148e7f",
+      "7b146d86de030a90260201709fd32da4ec14202d4e5961f5625c1e770f7d585b"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -36700,6 +36993,13 @@
     "last_evidence_review": {
      "date": "2026-12-11",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 1,
+     "analysis_ids": [
+      "1eb794a7da6c0c85e7309ff4b77e034ff4f118c5821c2a9915052568687737e3"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -40907,7 +41207,32 @@
       "warning_context": "Кандидат-индикатори; няма потвърден нов праг на предупреждение.",
       "review_status": "manual_context_not_independently_verified"
      }
-    ]
+    ],
+    "recent_24h_analysis_candidates": {
+     "count": 19,
+     "analysis_ids": [
+      "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "0ceb5cb807bee52582276da67db018a24ffd7d7712ef5df755d56e9b04509907",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "71d502e772fffbd52039a6e7524f9bf5e6c7c16b55a5989893e0e8bab8da72c8",
+      "a1533e79ad978035861ac78b225b9252dabac46f7754d99fb1de99db49e2845c",
+      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "ce709c2112a41a4e4821679673bcebbc8ac31c3fe3e23134007ac34b5c4ba753",
+      "dd10b32115637037c0f4011c2a419f8bb05a61a13d18ca0c009c98f15cf41f58",
+      "f9bec5c3ca7efcb4e959d688e5c41c86251828c6efd4e2eebb6ef725b1defb44",
+      "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
+      "2c763a1d47d282c2775ab3560ac7fe5928d5222a6b53ed5c179baa75b4cc22f6",
+      "fb35928be898c33bef423e603d14f6368cc8bf9d6562d92cf480c48327817674",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "2dbd3580c2faa499cf5c3605cbf2949353b370b4c8c7e95f5ea48ba037fe3610",
+      "8b5bbe2ebd956ca04e2ace38921bd5117dd6c2ca13848877a4cae40a2946cb4b",
+      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
+      "5d8c47e6ea70c3c5e6f10c2429cec8b3c556850598093b8cd948cccc98148e7f"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
+    }
    },
    {
     "id": "nat-civil-society",
@@ -42795,6 +43120,19 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 7,
+     "analysis_ids": [
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "02d59281c975a16c4e46f79176747bd59c1e8af3299d25c25f28f7eb5bbb4f84",
+      "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "8e9c9f56ebade78fb2447123eee3d281eb8927806aebc0beff72c56772345fbd",
+      "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    },
    {
@@ -43931,6 +44269,36 @@
     "last_evidence_review": {
      "date": "2026-12-12",
      "outcome": "retain"
+    },
+    "recent_24h_analysis_candidates": {
+     "count": 24,
+     "analysis_ids": [
+      "0d5ba6887f9682f5af08a9de0fd2cd7545da6a8b07ab740dd46847bc0cba4682",
+      "fcbb19775f007bf9c4305e1081501b70923146422999ca57fc4a4429553fae83",
+      "6eddb385a9355104c28b6bf11d81ed1a71987048e62f8c6812968b89c98b847f",
+      "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "a1533e79ad978035861ac78b225b9252dabac46f7754d99fb1de99db49e2845c",
+      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "983b912fd06d75120455e9227adb004612255dbe62035b7b37ecb298dca21553",
+      "4ccde08e41f666f2e697fa1afe4b75f0a8e2ac7f28e5b7bb68b3fe1ed0a7d1ea",
+      "dd10b32115637037c0f4011c2a419f8bb05a61a13d18ca0c009c98f15cf41f58",
+      "f9bec5c3ca7efcb4e959d688e5c41c86251828c6efd4e2eebb6ef725b1defb44",
+      "7a3b719c867af18b6be365f18fd565aef7698cd085414b87ce6a8cc064f39848",
+      "67ceec6edb4ba93d878663bea2f30d368aae32ae098229f6e9c17c97bb3a7f83",
+      "4fb12d275f1dca7895ac4d3dd4840068fbccb28e7821ef60de6fdcd3ffa95e38",
+      "1603a3c7d9748c3e9d53bf2a183dfeaf89908ee406d7d1e26a88687c03ef5344",
+      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
+      "c10b06ed083536a782feb05c75110e3ba7a8ca894b4b35e2dffa369b9bf864bc",
+      "1377e8e7f38372117f22a996e3af78d85ed3ab36380d80d40c2f5fe785e59a5e",
+      "85181989925fd61f46c81730e59f090ae262dd8c76c9054f33ddbb27d58fc877",
+      "7154ebca0a22091e1961eae9e5eefb9e36c6f8db0665f735fa7390e539eed502",
+      "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
+      "d87c3a2232d000b1b28057fca9e3b4dd7855f14c1806972d93f77db04832abc5",
+      "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
+      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
+      "7b146d86de030a90260201709fd32da4ec14202d4e5961f5625c1e770f7d585b"
+     ],
+     "status": "routing_candidates_only_no_automatic_warning_or_probability_change"
     }
    }
   ],
@@ -60708,6 +61076,53 @@
      "review_status": "manual_context_not_independently_verified"
     }
    ]
+  },
+  "recent_24h_assimilation": {
+   "schema": "strata.recent-analytical-assimilation/1",
+   "generated_at": "2026-12-12T21:45:51.667972+00:00",
+   "window_start": "2026-12-11T21:45:51.667972+00:00",
+   "window_end": "2026-12-12T21:45:51.667972+00:00",
+   "entries_total": 957,
+   "exact_24h": 955,
+   "date_only_unconfirmed": 2,
+   "documents": 874,
+   "syntheses": 81,
+   "strategic": 2,
+   "risk_linked": 65,
+   "unlinked": 892,
+   "review_pending": 55,
+   "candidate_links_by_risk": {
+    "bg-orientation": 5,
+    "black-sea": 6,
+    "energy": 4,
+    "fiscal": 6,
+    "migration": 2,
+    "nat-cyber-info": 2,
+    "nat-defense": 27,
+    "nat-demography": 6,
+    "nat-digital": 3,
+    "nat-education": 4,
+    "nat-energy": 8,
+    "nat-eu": 7,
+    "nat-fiscal-economy": 7,
+    "nat-global": 7,
+    "nat-governance": 10,
+    "nat-health": 2,
+    "nat-hybrid-attacks": 24,
+    "nat-infrastructure": 7,
+    "nat-investment": 8,
+    "nat-multilateral": 3,
+    "nat-obligations": 1,
+    "nat-public-safety": 2,
+    "nat-regional": 19,
+    "nat-rights": 1,
+    "nat-science": 3,
+    "nat-water-food": 3,
+    "nat-welfare": 1,
+    "north-macedonia": 3,
+    "ukraine-talks": 13
+   },
+   "method": "All records kept; routing links are candidate context. No risk, warning, scenario likelihood or forecast probability changes without evidence review."
   }
  },
  "thematic_assessments": {
