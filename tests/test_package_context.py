@@ -1,12 +1,25 @@
 """Analyst packages are routed to instruments as context, never scored evidence."""
 import json
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class PackageContextTests(unittest.TestCase):
+    def test_empty_archive_is_valid_for_isolated_workspaces(self):
+        script="""
+import {buildPackageContext} from './engine/package_context.mjs';
+console.log(JSON.stringify(buildPackageContext(process.argv[1],[],[])));
+"""
+        with tempfile.TemporaryDirectory() as td:
+            result=subprocess.run(['node','--input-type=module','-e',script,td],
+                cwd=ROOT,check=True,capture_output=True,text=True)
+            data=json.loads(result.stdout)
+            self.assertEqual(data['packages'],0)
+            self.assertEqual(data['rows'],[])
+
     def test_complete_source_coverage_and_no_unverified_evidence(self):
         script="""
 import {readFileSync} from 'node:fs';
