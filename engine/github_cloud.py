@@ -80,6 +80,10 @@ def main():
         catalogue = build_catalogue(db, json.loads((ROOT/'vps/registry.json').read_text(encoding='utf-8')), ROOT/'site/data/catalogue')
         from public_analyses import build as build_analyses
         analyses = build_analyses(db, json.loads((ROOT/'vps/registry.json').read_text(encoding='utf-8')), ROOT/'site/data/analyses')
+    # The analysis index can change during this phase. Rebuild exact routing
+    # receipts before preflight, or a stale routing file blocks every cloud run.
+    # This is local, zero-provider-cost bookkeeping; it never revises a risk.
+    subprocess.run(['node','engine/contextual_review.mjs'],cwd=ROOT,env=env,check=True)
     run('engine/preflight.py',env=env)
     checkpoint(source,STATE)
     live=json.loads((ROOT/'site/data/vps-live.json').read_text(encoding='utf-8'))
