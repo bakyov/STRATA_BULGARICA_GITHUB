@@ -8,6 +8,7 @@ import json
 import re
 import monitors as monitors_mod
 import national_risks
+import recent_analysis_integration
 import tools as tools_mod
 import intel as intel_mod
 import actors as actors_mod
@@ -285,6 +286,7 @@ def build(root=ROOT, today=None):
     if analysis:
         attach_review_activity(root, analysis)
         attach_manual_integrations(root, analysis)
+        recent_analysis_integration.build(root, analysis, now=today or datetime.now(timezone.utc))
     g = gates(root, cfg, t, br, v)
     built = (today or datetime.now(timezone.utc)).strftime('%Y-%m-%d')
     out = {
