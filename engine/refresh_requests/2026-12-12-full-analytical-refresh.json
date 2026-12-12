@@ -1,0 +1,35 @@
+{
+  "schema": "strata.refresh-request/1",
+  "requested_at": "2026-12-12",
+  "scope": [
+    "new_document_analyses",
+    "risk_register",
+    "early_warning",
+    "forecasts",
+    "scenarios",
+    "strategic_conclusions",
+    "country_dossiers",
+    "public_snapshots"
+  ],
+  "instruction": "Reassess all new anchored findings and existing analyses across instruments; deduplicate by source and event; retain original evidence identifiers and source date. Publish verified changes only. Do not assign risk likelihood, warning escalation, or forecast probabilities based on unverified candidates; track unresolved material separately.",
+  "observed_baseline": {
+    "status_generated": "2026-12-12T20:48:13.951613+00:00",
+    "analyses": 27,
+    "published_analyses": 14,
+    "excluded_completed_analyses": 13,
+    "matched_findings": 9166,
+    "bridge_new_claims": 0,
+    "source_ok": 2396,
+    "source_error": 816
+  },
+  "verification_required": [
+    "analysis_id and source anchoring",
+    "event_date vs publication_date",
+    "risk linkage",
+    "early warning trigger evidence",
+    "forecast resolution criterion",
+    "scenario conditionality",
+    "public export freshness",
+    "new run logs and tests"
+  ]
+}
