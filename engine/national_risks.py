@@ -9,15 +9,28 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 def verified_signal_rows(m):
-    """Only two-pass, source-anchored factual revisions count as instrument evidence.
+    """Expose factual revisions only after a two-pass, quoted-source review.
 
-    Contextual matches and titles remain discoverable as candidates, never
-    as independent evidence for a forecast, scenario or warning.
+    Candidate snippets remain available in context_candidates, but only facts
+    recorded with the reviewed source and actual event date enter instruments.
     """
-    trusted={(x.get('analysis_id'),x.get('source_url')) for x in m.get('evidence_reviews',[])
-             if x.get('method')=='two_pass_ai_source_review'
-             and x.get('anchor_sha256') and x.get('analysis_id') and x.get('source_url')}
-    return [s for s in m.get('signals',[]) if (s.get('analysis_id'),s.get('url')) in trusted]
+    sources={s.get('id'):s.get('url') for s in m.get('sources',[])}
+    results=[]
+    for review in m.get('evidence_reviews',[]):
+        if (review.get('method')!='two_pass_ai_source_review'
+                or not review.get('anchor_sha256') or not review.get('analysis_id')
+                or not review.get('source_url') or not review.get('event_date')):
+            continue
+        for fact in m.get('facts',[]):
+            refs=fact.get('sources') or [fact.get('source')]
+            if (fact.get('date')!=review['event_date']
+                    or review['source_url'] not in {sources.get(sid) for sid in refs}):
+                continue
+            results.append(dict(date=review['event_date'],title=fact['text'],
+                url=review['source_url'],analysis_id=review['analysis_id'],
+                origin='Двуетапно проверен първоизточник',
+                evidence_status='verified_primary'))
+    return merge_signals(results)
 
 
 def integrate(root, analysis, intel, tools):
