@@ -5,6 +5,16 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'engine'))
 import monitors,intel,tools,national_risks
 class NativeNationalRiskTests(unittest.TestCase):
+    def test_context_is_not_independent_instrument_evidence(self):
+        candidate={'analysis_id':'abc','url':'https://example.org/a','date':'2026-12-10','title':'Related topic'}
+        m={'signals':[candidate],'evidence_reviews':[]}
+        self.assertEqual(national_risks.verified_signal_rows(m),[])
+        m['evidence_reviews']=[{'analysis_id':'abc','source_url':'https://example.org/a',
+                                'anchor_sha256':'proof','method':'two_pass_ai_source_review'}]
+        self.assertEqual(national_risks.verified_signal_rows(m),[candidate])
+        m['evidence_reviews'][0]['source_url']='https://example.org/other'
+        self.assertEqual(national_risks.verified_signal_rows(m),[])
+
     def test_native_register(self):
         a=monitors.build_section(ROOT)
         i=intel.build_section(ROOT,a['monitors'])
@@ -24,6 +34,11 @@ class NativeNationalRiskTests(unittest.TestCase):
         self.assertEqual(len(r),len(a['monitors'])+26)
         self.assertEqual(len({m['id'] for m in r}),len(r))
         self.assertEqual(len(a['forecast_register']),29)
+        self.assertTrue(all('context_candidates' in f for f in a['forecast_register']))
+        self.assertTrue(all(x['analysis_id'] in
+                            {y.get('analysis_id') for y in next(m for m in r if m['id'] in f['risk_ids']).get('evidence_reviews',[])}
+                            for f in a['forecast_register'] for x in f['evidence']
+                            if len(f['risk_ids'])==1))
         by_id={m['id']:m for m in r}
         hybrid=by_id['nat-hybrid-attacks']
         self.assertIn(hybrid['id'],selected)
