@@ -106,8 +106,8 @@ class AutomaticReviewTests(unittest.TestCase):
                             ar.review_retry_key(changed,candidate))
         self.assertEqual(ar.retry_delay(1),300)
         self.assertEqual(ar.retry_delay(4),2400)
-        self.assertEqual(ar.retry_delay(20),86400)
-        self.assertEqual(ar.retry_delay(100),86400)
+        self.assertEqual(ar.retry_delay(20),76800)
+        self.assertEqual(ar.retry_delay(100),76800)
 
     def test_source_date_prioritizes_new_evidence(self):
         rows=[{"id":"old","kind":"document","date":"2026-12-08"},
