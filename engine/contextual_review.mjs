@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,renameSync,mkdirSync,existsSync} from 'node:f
 import {resolve,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {buildIndex} from '../site/analysis-context.mjs';
+import {writePackageContext} from './package_context.mjs';
 
 const root=resolve(process.argv[2]||'.');
 const read=p=>{const bytes=readFileSync(resolve(root,p));return {data:JSON.parse(bytes.toString('utf8')),sha256:createHash('sha256').update(bytes).digest('hex')};};
@@ -13,6 +14,8 @@ const a=obs.data.analysis||{},allRisks=Array.isArray(a.risk_register)&&a.risk_re
 const risks=allRisks;
 if(!Array.isArray(risks)||!Array.isArray(core.data.entries)||!Array.isArray(mass.data.entries))throw Error('missing analytical input');
 const index=buildIndex([...core.data.entries,...mass.data.entries],cfg.data.topics,risks);
+// Independent, non-evidentiary circulation of already archived analyst packages.
+const packageContext=writePackageContext(root,cfg.data.topics,risks);
 // Exact content and assessment fingerprints; a shard filename alone is not a revision.
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const fingerprint=e=>hash([e.id,e.file,e.date,e.analysed_at,e.title,e.search_text,e.finding_preview,e.source_dates,e.source_ids,e.source_url,e.source_titles]);
@@ -114,4 +117,4 @@ const audit={schema:'strata.assimilation/1',source_revisions:result.source_revis
 if(verified+pendingKeys.size>pairs.size)throw Error('assimilation pair accounting mismatch');
 const auditPath=resolve(root,'github-state/assimilation-audit.json');
 writeFileSync(auditPath+'.tmp',JSON.stringify(audit,null,2)+'\n');renameSync(auditPath+'.tmp',auditPath);
-console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length,assimilation:{risk_pairs:pairs.size,verified,pending:pendingKeys.size}}));
+console.log(JSON.stringify({metrics:index.metrics,review_count:reviews.length,packages:{records:packageContext.records,linked:packageContext.risk_linked},assimilation:{risk_pairs:pairs.size,verified,pending:pendingKeys.size}}));
