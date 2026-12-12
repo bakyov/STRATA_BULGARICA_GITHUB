@@ -98,6 +98,17 @@ class AutomaticReviewTests(unittest.TestCase):
         self.assertEqual(len(ar.PRIORITY_IDS),11)
         self.assertIn('nat-hybrid-attacks',ar.PRIORITY_IDS)
 
+    def test_retry_backoff_is_assessment_scoped_and_never_week_long(self):
+        candidate={"id":"a"*64,"fingerprint":"b"*64}
+        current={"risk_id":"black-sea","assessment_fingerprint":"c"*64}
+        changed=dict(current,assessment_fingerprint="d"*64)
+        self.assertNotEqual(ar.review_retry_key(current,candidate),
+                            ar.review_retry_key(changed,candidate))
+        self.assertEqual(ar.retry_delay(1),300)
+        self.assertEqual(ar.retry_delay(4),2400)
+        self.assertEqual(ar.retry_delay(20),86400)
+        self.assertEqual(ar.retry_delay(100),86400)
+
     def test_source_date_prioritizes_new_evidence(self):
         rows=[{"id":"old","kind":"document","date":"2026-12-08"},
               {"id":"fresh","kind":"strategic","date":"2026-12-07"},
