@@ -59,7 +59,7 @@ def build(root, analysis, now=None, intel=None, tools=None):
         curated=manual_risks.get(ident,set())
         risks=sorted(set(route.get('risks') or []) | curated)
         forecasts=sorted(set(route.get('forecast_ids') or []) | {f['id'] for f in analysis.get('forecast_register',[]) if curated.intersection(f.get('risk_ids',[]))})
-        scenarios=sorted(set(route.get('scenario_ids') or []) | {s['id'] for s in analysis.get('scenario_register',[]) if s.get('risk_id') in curated})
+        scenarios=sorted(set(route.get('scenario_ids') or []) | {s['id'] for s in analysis.get('scenario_register',[]) if s.get('risk_id') in curated and s.get('id')})
         warnings=sorted(set(route.get('warning_risk_ids') or []) | {w['risk_id'] for w in (intel or {}).get('warnings',[]) if w.get('risk_id') in curated})
         selected[ident]={
             'id':ident,'kind':entry.get('mass_type') or origin,
