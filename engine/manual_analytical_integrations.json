@@ -262,7 +262,7 @@
         "nat-fiscal-economy",
         "nat-investment"
       ],
-      "finding": "Наличният анализ на предварителните данни за октомври 2026 г. посочва месечен ръст 5,0% и годишен 0,6%; различните изглаждания и едномесечният период не доказват трайно ускорение.",
+      "finding": "Наличният анализ на предварителните данни за октомври 2026 г. посочва месечен ръст 5,0% и годишен 0,6%; различните изглаждания и едномесечният период не доказват трайно ускорение. Сверено с официалната публикация на НСИ: годишното изменение при добивната промишленост е отрицателно, а общото подобрение е неравномерно.",
       "bg_implication": "Положителен краткосрочен сигнал за реалния сектор, подлежащ на проверка по отрасли.",
       "watch": [
         "Следващи месечни индекси",
@@ -285,7 +285,7 @@
       ],
       "forecast_context": "30–90 дни: проверка на устойчивостта; не се приравнява на растеж на БВП.",
       "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
-      "review_status": "manual_context_not_independently_verified"
+      "review_status": "manual_source_checked_context_only"
     },
     {
       "id": "manual-ppp-eib-20261213",
@@ -464,6 +464,292 @@
       ],
       "forecast_context": "7–30 дни: зимно натоварване; не се изменя прогнозата за газов преход.",
       "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-serbia-gas-20261213",
+      "analysis_id": "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "source_date": "2026-12-10",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://n1info.rs/english/news/gazprom-srbijagas-extend-gas-contract-through-january-first-one-month-extension/",
+      "risk_ids": [
+        "nat-energy",
+        "energy",
+        "nat-regional"
+      ],
+      "finding": "N1 от 10 декември цитира Газпром за продължаване на договора до края на януари 2027 г., за пръв път само с един месец; обеми и цени не са обявени. Проверена е публикацията, не оригиналният договор.",
+      "bg_implication": "Късият договорен хоризонт е конкретен индикатор за несигурност по транзитната линия през България, не доказателство за прекъсване.",
+      "watch": [
+        "Договор след 31 януари",
+        "Действителни транзитни потоци",
+        "Резерви и алтернативни договори"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Дългосрочна предвидимост или диверсификация."
+        },
+        {
+          "type": "continuity",
+          "condition": "Последователни кратки удължавания."
+        },
+        {
+          "type": "adverse",
+          "condition": "Документирано прекъсване или спад на потоците."
+        }
+      ],
+      "forecast_context": "7–30 дни: договорни преговори; 30–90 дни: статус и потоци след януари.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_source_checked_context_only"
+    },
+    {
+      "id": "manual-skopje-eeas-20261213",
+      "analysis_id": "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "source_date": "2026-12-10",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.eeas.europa.eu/eeas/ukraine-south-east-europe-ministerial-meeting-press-conference-eu-high-representative-kaja-kallas_en",
+      "risk_ids": [
+        "north-macedonia",
+        "nat-regional"
+      ],
+      "finding": "На 10 декември върховният представител заявява готовност ЕС да улесни разговорите между София и Скопие. Няма формален мандат или изменение на условията за присъединяване.",
+      "bg_implication": "Дипломатическа възможност, а не промяна на българската позиция.",
+      "watch": [
+        "Официален мандат",
+        "Съгласувана позиция на София и Скопие",
+        "Конституционни и процедурни решения"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Конкретен договорен напредък."
+        },
+        {
+          "type": "continuity",
+          "condition": "Продължаващ диалог без решение."
+        },
+        {
+          "type": "adverse",
+          "condition": "Ново блокиране или влошаване на отношенията."
+        }
+      ],
+      "forecast_context": "30–90 дни: официални двустранни и европейски решения.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_source_checked_context_only"
+    },
+    {
+      "id": "manual-eeas-blacksea-20261213",
+      "analysis_id": "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "source_date": "2026-12-10",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.eeas.europa.eu/eeas/ukraine-south-east-europe-ministerial-meeting-press-conference-eu-high-representative-kaja-kallas_en",
+      "risk_ids": [
+        "black-sea",
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-energy"
+      ],
+      "finding": "В официалната реч от 10 декември се посочват 50 млн. евро за Black Sea Security Hub, работа по нови санкции и европейско сътрудничество срещу хибридни заплахи. Речта не потвърждава нова координирана операция срещу България.",
+      "bg_implication": "Конкретизация на европейските инструменти за регионална устойчивост и защита на морските маршрути.",
+      "watch": [
+        "Финансови и оперативни решения за центъра",
+        "Официални санкционни актове",
+        "Документирани инциденти и ефект върху корабоплаването"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Реализиран регионален капацитет."
+        },
+        {
+          "type": "continuity",
+          "condition": "Подготвителни действия без измерим ефект."
+        },
+        {
+          "type": "adverse",
+          "condition": "Потвърдени нови инциденти или нарушения на потоците."
+        }
+      ],
+      "forecast_context": "7–90 дни: официални решения и реализация; не повишава автоматично предупреждението.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_source_checked_context_only"
+    },
+    {
+      "id": "manual-industrial-parks-20261213",
+      "analysis_id": "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
+      "source_date": "2026-12-10",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.mi.government.bg/news/miii-podgotvya-proekti-za-izgrazhdane-na-dva-visokotehnologichni-industrialni-parka-v-stara-zagora-i-burgas/",
+      "risk_ids": [
+        "nat-investment",
+        "nat-infrastructure",
+        "nat-energy"
+      ],
+      "finding": "Провереното министерско съобщение описва подготовка на два индустриални парка; за Стара Загора индикативно около 150 млн. евро инфраструктурни инвестиции. Не е доказано финансово приключване или изпълнение.",
+      "bg_implication": "Потенциал за икономическа диверсификация и заетост при енергийния преход.",
+      "watch": [
+        "Осигурено финансиране",
+        "Обществени поръчки и договори",
+        "Въведени мощности и работни места"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Изпълнени проекти с измерим ефект."
+        },
+        {
+          "type": "continuity",
+          "condition": "Подготовка и отложено финансиране."
+        },
+        {
+          "type": "adverse",
+          "condition": "Забавяния или липса на инвеститори."
+        }
+      ],
+      "forecast_context": "90–365 дни: договори и проектни срокове.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_source_checked_context_only"
+    },
+    {
+      "id": "manual-disinformation-narrative-20261213",
+      "analysis_id": "85181989925fd61f46c81730e59f090ae262dd8c76c9054f33ddbb27d58fc877",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://bntnews.bg/news/diplomaticheski-skandal-rusiya-–-evropa-parizh-i-london-othvarliha-kato-falshifikat-publikuvana-v-moskva-stenograma-1425891news.html",
+      "risk_ids": [
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "finding": "Медийните и синтетични записи описват едно оспорено съдържание и институционални опровержения; не са независими случаи. Не е установено насочване към България.",
+      "bg_implication": "Наблюдение на информационния натиск върху европейското участие в преговорите, без атрибуция на операция срещу България.",
+      "watch": [
+        "Първични официални опровержения",
+        "Установена координация и целева аудитория",
+        "Документирани последици в България"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Проверени опровержения и ограничено въздействие."
+        },
+        {
+          "type": "continuity",
+          "condition": "Продължаващи противоречиви твърдения."
+        },
+        {
+          "type": "adverse",
+          "condition": "Потвърдена координирана кампания срещу България."
+        }
+      ],
+      "forecast_context": "7–30 дни: проверка на произхода и въздействието.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-india-roadmap-20261213",
+      "analysis_id": "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "source_date": "2026-12-03",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.mi.government.bg/en/news/zam-ministar-yakimov-balgariya-i-indiya-imat-znachitelen-potenczial-za-razshiryavane-na-ikonomicheskoto-satrudnichestvo/",
+      "risk_ids": [
+        "nat-global",
+        "nat-investment",
+        "nat-science"
+      ],
+      "finding": "Синтезът установява заявена пътна карта България–Индия 2027–2032; двата езикови варианта са един източник. Изпълнение не е установено.",
+      "bg_implication": "Потенциал за диверсификация на търговски, технологични и научни връзки.",
+      "watch": [
+        "Публикуван документ и график",
+        "Договорени проекти",
+        "Измерени инвестиции и търговия"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Изпълнение и диверсификация."
+        },
+        {
+          "type": "continuity",
+          "condition": "Дипломатически диалог без резултати."
+        },
+        {
+          "type": "adverse",
+          "condition": "Отлагане и липса на реални проекти."
+        }
+      ],
+      "forecast_context": "90–365 дни: изпълнение на поетите ангажименти.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-zaporizhzhia-local-truce-20261213",
+      "analysis_id": "983b912fd06d75120455e9227adb004612255dbe62035b7b37ecb298dca21553",
+      "source_date": "2026-12-05",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://ata.gov.al/2026/12/05/ukraine-armepushim-lokal-per-riparimin-e-furnizimit-me-energji-elektrike-te-centralit-berthamor/",
+      "risk_ids": [
+        "ukraine-talks",
+        "nat-energy"
+      ],
+      "finding": "Медийният запис цитира МААЕ за ограничено локално примирие за ремонт на електрозахранването на Запорожката АЕЦ. Не е общо прекратяване на огъня; румънското отразяване е същият първичен факт.",
+      "bg_implication": "Контекст за ядрена и енергийна безопасност, не основание за обща мирна прогноза.",
+      "watch": [
+        "Официални данни на МААЕ",
+        "Възстановено външно захранване",
+        "Отделно общо споразумение за примирие"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Устойчиво захранване и нови мерки за безопасност."
+        },
+        {
+          "type": "continuity",
+          "condition": "Ограничени технически договорености."
+        },
+        {
+          "type": "adverse",
+          "condition": "Ново прекъсване или влошаване на безопасността."
+        }
+      ],
+      "forecast_context": "7–30 дни: технически статус; без изменение на вероятността за общо примирие.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-mineral-strategy-20261213",
+      "analysis_id": "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.me.government.bg/news/iva-petrova-balgariya-ima-resursen-potencial-koito-tryabva-da-razvivame-mnogo-po-aktivno-3968.html?p=eyJ0eXBlIjoiaG90bmV3cyJ9",
+      "risk_ids": [
+        "nat-global",
+        "nat-investment",
+        "nat-energy"
+      ],
+      "finding": "Синтезът разграничава представена стратегия за минната индустрия 2026–2035 и предложения за нормативни изменения от действително приети и приложени мерки.",
+      "bg_implication": "Наблюдение на ресурсната диверсификация, разрешителните и добавената стойност.",
+      "watch": [
+        "Приета стратегия и законови промени",
+        "Проекти с финансиране",
+        "Измеримо производство и концентрация на доставки"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Устойчиво развитие на местен капацитет."
+        },
+        {
+          "type": "continuity",
+          "condition": "Подготовка без реален ефект."
+        },
+        {
+          "type": "adverse",
+          "condition": "Забавяния или нарастващи зависимости."
+        }
+      ],
+      "forecast_context": "90–365 дни: нормативни и инвестиционни резултати.",
+      "warning_context": "Индикатори за проследяване; няма доказано преминаване на праг.",
       "review_status": "manual_context_not_independently_verified"
     }
   ]
