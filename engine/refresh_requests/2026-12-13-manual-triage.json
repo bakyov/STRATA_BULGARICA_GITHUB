@@ -1,0 +1,1723 @@
+{
+  "schema": "strata.manual-triage/1",
+  "assessment_date": "2026-12-13",
+  "snapshot": "2026-12-13T05:11:21.247592+00:00",
+  "scope": "All pending recent records in the stated 24-hour snapshot; review of available documentary extracts and synthesis summaries, not equivalent to independent source verification or closure of risk pairs.",
+  "summary": {
+    "context_only": 44,
+    "exclude_context": 3,
+    "integrated_context": 19,
+    "deduplicate": 15,
+    "recover_source": 10,
+    "verify_priority": 12,
+    "historical_baseline": 8
+  },
+  "entries": [
+    {
+      "analysis_id": "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
+      "kind": "synthesis",
+      "title": "България подготвя инвестиционна рамка, докато Украйна вече има измерим механизъм, а Румъния обявява бъдеща програма",
+      "source_url": "https://www.mi.government.bg/news/viczepremierat-pulev-rabotim-za-czyalostna-ikonomicheska-transformacziya-v-otkrit-dialog-s-biznesa-i-industriyata/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-energy",
+        "nat-fiscal-economy",
+        "nat-multilateral",
+        "fiscal",
+        "nat-governance",
+        "nat-investment",
+        "nat-digital",
+        "nat-infrastructure"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителен инвестиционен синтез; препратка към отделно интегрираните ПЧП, паркове и индустриална статистика; без двойно отчитане.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "706e826c87fe889592e320ac7081d770f4b659e1f9e69777a3ae05c6db421d81",
+      "kind": "synthesis",
+      "title": "Паралелни международни стандарти без доказана координация: пряк ефект за България засега само при ICare",
+      "source_url": "https://www.ecb.europa.eu/mopo/market-contact-groups/fxcg/html/index.en.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-multilateral",
+        "nat-governance"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "165ce589e77aece480f694d8470ca9517c31f6829f53475aec12243f851c3f99",
+      "kind": "document",
+      "title": "\"Последние недели\": в Германии забили тревогу из-за переговоров с Россией",
+      "source_url": "https://ria.ru/20261207/evropa-2136587151.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a480fe94c6f61ee5fed22fdd575d855e1e98477bff5c26f325d7fad425e5d268",
+      "kind": "document",
+      "title": "Радослав Янков покори подиума в Китай за 14-и път в...",
+      "source_url": "https://bntnews.bg/news/radoslav-yankov-pokori-podiuma-v-kitai-za-14-i-pat-v-karierata-si-video-1426065news.html",
+      "review_pending_risks": [
+        "nat-global"
+      ],
+      "disposition": "exclude_context",
+      "reason": "Спорт или обичайна прогноза за времето; няма самостоятелен стратегически индикатор.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "12184ba881c3914bc3dd649d8b6f9b096de84133093f68e489610eb1574c7f90",
+      "kind": "document",
+      "title": "Каллас после отстранения от переговоров по Украине усилила активность в СМИ",
+      "source_url": "https://ria.ru/20261206/kallas-2136579558.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "08dc02f0f6392e7a4c3b714106441f4c1680030668e70c04e961d5e07ac3cc94",
+      "kind": "document",
+      "title": "В Европе готовы обсуждать снятие санкций с России — но только после прекращения огня",
+      "source_url": "https://meduza.io/news/2026/12/07/v-evrope-gotovy-obsuzhdat-snyatie-sanktsiy-s-rossii-no-tolko-posle-prekrascheniya-ognya",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийният материал описва условна готовност за обсъждане на санкции след прекратяване на бойните действия, не постигнато примирие или приет акт.",
+      "manual_integration_ids": [
+        "manual-ceasefire-conditional-sanctions-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "aada11be5206b41b10bc3eeefd7a54bfb0906f6968a671f1405ff6314f4eac23",
+      "kind": "synthesis",
+      "title": "Фалшивата стенограма Макрон–Бърнъм: руското настояване за автентичност срещу западните опровержения",
+      "source_url": "https://meduza.io/news/2026/12/05/glava-mi6-zayavila-chto-u-velikobritanii-net-planov-nanesti-rf-strategicheskoe-porazhenie",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Един оспорен документ и неговото медийно отразяване; не се броят като отделни операции. Каноничен контекст: manual-disinformation-narrative-20261213.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
+      "kind": "document",
+      "title": "Євгенія Кравчук: У найближчі місяці Україна має виконати 196 кроків для виконання європейських бенчмарків",
+      "source_url": "https://www.rada.gov.ua/news/news_fr/277337.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
+      "kind": "synthesis",
+      "title": "Ресурсна независимост в България и европейската автономия: припокриване на цели без доказана обща програма",
+      "source_url": "https://www.me.government.bg/news/iva-petrova-balgariya-ima-resursen-potencial-koito-tryabva-da-razvivame-mnogo-po-aktivno-3968.html?p=eyJ0eXBlIjoiaG90bmV3cyJ9",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-global",
+        "nat-investment",
+        "nat-eu",
+        "bg-orientation"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Синтезът разграничава представена стратегия за минната индустрия 2026–2035 и предложения за нормативни изменения от действително приети и приложени мерки.",
+      "manual_integration_ids": [
+        "manual-mineral-strategy-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b930cc635cd24459afc4b62210d05ae78605b22aa8e6b38f7aae2fa586ae628b",
+      "kind": "document",
+      "title": "Україна розраховує на схвалення Радою директорів МВФ траншу обсягом 1,6 млрд доларів до кінця грудня, — Сергій Корецький",
+      "source_url": "https://www.kmu.gov.ua/news/ukraina-rozrakhovuie-na-skhvalennia-radoiu-dyrektoriv-mvf-transhu-obsiahom-16-mlrd-dolariv-do-kintsia-hrudnia-serhii-koretskyi",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Финансови и правни механизми за Украйна; отделни от прекратяване на огъня. Да се наблюдават окончателните актове и плащания.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "1eb794a7da6c0c85e7309ff4b77e034ff4f118c5821c2a9915052568687737e3",
+      "kind": "synthesis",
+      "title": "Отворените клъстери на Украйна не премахват риска от дълга ратификация при разширяването",
+      "source_url": "https://www.rada.gov.ua/news/news_fr/277279.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "nat-fiscal-economy",
+        "ukraine-talks",
+        "fiscal",
+        "nat-investment",
+        "nat-infrastructure",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "9594c4fa3a20e8074197aab28ab730b23b353b2caf919bbe0f560665aa6aae0a",
+      "kind": "document",
+      "title": "Слаб сняг ще превали над Централна Северна и Източна България",
+      "source_url": "https://bntnews.bg/news/slab-snyag-shte-prevali-nad-centralna-severna-i-iztochna-balgariya-1426053news.html",
+      "review_pending_risks": [
+        "nat-regional"
+      ],
+      "disposition": "exclude_context",
+      "reason": "Спорт или обичайна прогноза за времето; няма самостоятелен стратегически индикатор.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b7963f75c9879617fa43f35d689e7b484d624a238c1058712550f44d41fdac70",
+      "kind": "synthesis",
+      "title": "Еврозоната за България: изпълнени статистически задължения, подготвено цифрово евро и дългови промени в различен етап",
+      "source_url": "https://www.nsi.bg/press-release/indeksi-na-promishlenoto-proizvodstvo-9247",
+      "review_pending_risks": [
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-digital",
+        "nat-climate"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителен инвестиционен синтез; препратка към отделно интегрираните ПЧП, паркове и индустриална статистика; без двойно отчитане.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "e7c15bba58d525edd35c8ba46ae912830cbed2498e89baad1f2cb66128b4a014",
+      "kind": "synthesis",
+      "title": "Студентското движение в Сърбия: демократично отваряне с продължаване на геополитическата несигурност и рискове за България",
+      "source_url": "https://n1info.rs/english/news/saicic-says-student-movement-must-take-power-and-restore-stability/",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "context_only",
+      "reason": "Политически преход в Сърбия; синтез на вече интегрирани политически позиции, без доказан обрат.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a781c9da64cac8abb8fe30460345e7289d58b22388965da14dda04c414e3b628",
+      "kind": "synthesis",
+      "title": "Зеленски и Варданян се разминават за САЩ: липса на воля или път към уреждане чрез разбирателство с Русия",
+      "source_url": "https://meta.mk/zelenski-za-politiko-tramp-ne-saka-ukraina-da-pobedi/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
+      "kind": "synthesis",
+      "title": "Украйна напредва процедурно към ЕС, но антикорупционната оценка остава външна и предварителна",
+      "source_url": "https://agerpres.ro/politic-extern/2026/12/06/eforturile-luptei-impotriva-coruptiei-in-ucraina-functioneaza-presedinta-berd--1619691",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "71c3ba73ce6ab1c1ceb8dd7514c73b4969684216253ad300040115b716944283",
+      "kind": "document",
+      "title": "Държавният глава: Силната държава не може да функционира без силни и жизнеспособни общини",
+      "source_url": "https://www.president.bg/news/news9161/darzhavniyat-glava-silnata-darzhava-ne-mozhe-da-funktsionira-bez-silni-i-zhiznesposobni-obshtini.html",
+      "review_pending_risks": [
+        "nat-governance"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "0821568bbd1205b3abfef059e7d1ea3d983ca6f654f91a624d16256eeece8ab3",
+      "kind": "document",
+      "title": "դեկտեմբերի 6 | 16:53 Գերմանիայի ԱԳ նախարարը հայտարարել է առանցքային հարցերում ԱՄՆ-ի և Իրանի դիրքորոշումների մերձեցման մասին",
+      "source_url": "https://news.am/hy/news/1079406",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Регионални и международни дипломатически отношения; няма установена конкретна промяна на български доставки, отбранителни способности или прагове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "05a57124e5f6d74e747fa93c01c9b7ac0479973f5cabdac2734cf394abe3eeef",
+      "kind": "synthesis",
+      "title": "Засиленото сътрудничество за заема за Украйна създава диференцирано задължение, а не общ ангажимент на всички държави членки",
+      "source_url": "https://eur-lex.europa.eu/eli/dec/2026/258/oj/eng",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "ukraine-talks",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Финансови и правни механизми за Украйна; отделни от прекратяване на огъня. Да се наблюдават окончателните актове и плащания.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "301fbcba8154a3c5cb5e994c682026c8728dce8e9fa6144b5c181c85a89440fd",
+      "kind": "document",
+      "title": "Emisarii lui Trump au invocat un fals narativ rusesc în negocierile de pace. Reacția oficialilor europeni: „Toată lumea a fost șocată”",
+      "source_url": "https://www.digi24.ro/stiri/externe/ue/emisarii-lui-trump-au-invocat-un-fals-narativ-rusesc-in-negocierile-de-pace-reactia-oficialilor-europeni-toata-lumea-a-fost-socata-4069921",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Един оспорен документ и неговото медийно отразяване; не се броят като отделни операции. Каноничен контекст: manual-disinformation-narrative-20261213.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "765ea5c6cc8e8aeec14b5c84753804d44e77cf12139172b2feb46cb3969be969",
+      "kind": "document",
+      "title": "Президентът Илияна Йотова: Чрез образование и възпитание в критично мислене можем да се борим срещу езика на омразата",
+      "source_url": "https://www.president.bg/archive/news9101/prezidentat-iliyana-yotova-chrez-obrazovanie-i-vazpitanie-v-kritichno-mislene-mozhem-da-se-borim-sreshtu-ezika-na-omrazata.html",
+      "review_pending_risks": [
+        "nat-education"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "18cb0c3fe98b2bb6c287d5bd02eff2368655de4560eb419413307d55680cf7c9",
+      "kind": "synthesis",
+      "title": "Ратклиф и Кремъл се разминават за информираността на Путин и срока за дипломация, без независимо потвърждение",
+      "source_url": "https://www.digi24.ro/stiri/externe/reactia-rusiei-dupa-ce-seful-cia-a-spus-ca-putin-este-dezinformat-de-oamenii-sai-4069061",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "2091bdcbda77f6b229f7f556ebaacaaa5e0fc8246b978ad40e7d0a8c67077c5d",
+      "kind": "document",
+      "title": "Президентът Йотова: За безопасното корабоплаване в Черно море са необходими национална отговорност, съюзническа солидарност и дипломация",
+      "source_url": "https://www.president.bg/archive/news9099/prezidentat-yotova-za-bezopasnoto-koraboplavane-v-cherno-more-sa-neobhodimi-natsionalna-otgovornost-sayuznicheska-solidarnost-i-diplomatsiya.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "nat-multilateral",
+        "black-sea"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a4903707e6869a99f82d3efdbadca3b9bf7ba1e3a876d660403749acf904c6cc",
+      "kind": "document",
+      "title": "How the EU can get enlargement right",
+      "source_url": "https://ecfr.eu/special/the-case-for-a-bigger-eu/policy-recommendations/",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-global"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "49fa3059315c4593a6e0e5258697abf6b57f555a0e668faa3ed8457112bb4e13",
+      "kind": "synthesis",
+      "title": "Разширяването остава основано на заслугите, но въпросът София–Скопие не е разрешен от официалните пакети",
+      "source_url": "https://enlargement.ec.europa.eu/enlargement-policy/strategy-and-reports_en?prefLang=es",
+      "review_pending_risks": [
+        "nat-regional",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
+      "kind": "synthesis",
+      "title": "Нормативната рамка на ЕС за основните права е широка, но упражняването ѝ остава ограничено и присъединяването към Конвенцията все още не е решено",
+      "source_url": "https://fra.europa.eu/en/publication/2026/civic-space-update",
+      "review_pending_risks": [
+        "nat-rights"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "8d1355f110da19d27ec01f0c2cd45dcdeb19812aeee1e48ae5c94ab6b955e286",
+      "kind": "document",
+      "title": "Benefit 2: More resilient transport networks",
+      "source_url": "https://ecfr.eu/special/the-case-for-a-bigger-eu/transport/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "nat-global",
+        "black-sea",
+        "nat-infrastructure"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Външната аналитична публикация разглежда връзки между TEN-T, Средния коридор и IMEC; оценка на възможности, не приет инвестиционен проект.",
+      "manual_integration_ids": [
+        "manual-ecfr-transport-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a1e4b433d18ed3e658deccb8ef54671f20af7861f4cb4d01861ac9be281f53d9",
+      "kind": "synthesis",
+      "title": "Фалшивата стенограма Макрон–Бърнъм се използва срещу европейското участие в преговорите, без установена пряка последица за България",
+      "source_url": "https://meduza.io/feature/2026/12/04/kak-propaganda-pugaet-rossiyan-feykovym-razgovorom-makrona-i-bernema-vot-neskolko-primerov-zagolovkov-ot-kotoryh-stanovitsya-ne-po-sebe",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Един оспорен документ и неговото медийно отразяване; не се броят като отделни операции. Каноничен контекст: manual-disinformation-narrative-20261213.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b56c9e60a61b88c9f7436177ca97c6d76ba43ced2cc4013906e0d307f5722821",
+      "kind": "document",
+      "title": "Президентът: България заявява на всички нива позицията си за войната в Украйна и необходимостта от мирни преговори",
+      "source_url": "https://www.president.bg/archive/news9097/prezidentat-balgariya-zayavyava-na-vsichki-niva-pozitsiyata-si-za-voynata-v-ukrayna-i-neobhodimostta-ot-mirni-pregovori.html",
+      "review_pending_risks": [
+        "nat-defense"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "38b694b28e1bfacab9b2632f02ac57ad4fc283347d8062e4f46b8f8bcd87ab1a",
+      "kind": "document",
+      "title": "Benefit 3: Minerals and megawatts Europe can count on",
+      "source_url": "https://ecfr.eu/special/the-case-for-a-bigger-eu/energy-and-minerals/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-energy",
+        "nat-investment"
+      ],
+      "disposition": "context_only",
+      "reason": "Външни препоръки за разширяване, ресурси и енергийна свързаност; не са изпълнени проекти или актове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "99083a05b4399251f7eba1b947bea70277251fa4ade48b4373f3ac39345aa1c9",
+      "kind": "document",
+      "title": "Президентът: Без земеделските производители няма силна държава",
+      "source_url": "https://www.president.bg/archive/news9098/prezidentat-bez-zemedelskite-proizvoditeli-nyama-silna-darzhava.html",
+      "review_pending_risks": [
+        "nat-water-food"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "419a8dccd3334664c40263ae3a6ec2cfcc8ce4169e1a1f458a11c4e89b8798ca",
+      "kind": "document",
+      "title": "Saicic says student movement must take power and restore stability",
+      "source_url": "https://n1info.rs/english/news/saicic-says-student-movement-must-take-power-and-restore-stability/",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийният анализ съдържа политически позиции за бъдещо управление, Русия, Косово и ЕС; не установява встъпване на кабинет или промяна в доставки и санкционна политика.",
+      "manual_integration_ids": [
+        "manual-serbia-transition-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+      "kind": "document",
+      "title": "A scorecard for the neighbourhood",
+      "source_url": "https://ecfr.eu/special/the-case-for-a-bigger-eu/scorecard/",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "context_only",
+      "reason": "Външни препоръки за разширяване, ресурси и енергийна свързаност; не са изпълнени проекти или актове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "34e323816f6e9d12e01e6180badce3074ee4b11063606e5f848cdd82249a2dbb",
+      "kind": "synthesis",
+      "title": "Инвестиционната стратегия на България е в подготвителна фаза: паркове и американско финансиране без сключени сделки",
+      "source_url": "https://www.mi.government.bg/news/viczepremierat-pulev-obsadi-s-klyuchovata-investiczionna-institucziya-na-administracziyata-na-prezidenta-tramp-finansiraneto-na-strategicheski-proekti-v-balgariya/",
+      "review_pending_risks": [
+        "nat-investment",
+        "nat-digital",
+        "nat-infrastructure",
+        "nat-rule-of-law"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителен инвестиционен синтез; препратка към отделно интегрираните ПЧП, паркове и индустриална статистика; без двойно отчитане.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "1263fbf5d6e2267d9705ddacaf7e245176736b87da6d42a13d9402557c17cc85",
+      "kind": "synthesis",
+      "title": "Пакетът за разширяване от 4 ноември 2026 г. показва напредък при Черна гора и застой при други кандидати, а решението остава при Съвета",
+      "source_url": "https://enlargement.ec.europa.eu/enlargement-policy/strategy-and-reports_en?prefLang=es",
+      "review_pending_risks": [
+        "nat-regional",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "546c6f98c17cac8988e3c15beb4176280f0a87dce55a2782dbc860c6790afb30",
+      "kind": "document",
+      "title": "Reacția Rusiei după ce șeful CIA a spus că Putin este dezinformat de oamenii săi",
+      "source_url": "https://www.digi24.ro/stiri/externe/reactia-rusiei-dupa-ce-seful-cia-a-spus-ca-putin-este-dezinformat-de-oamenii-sai-4069061",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "346d518092227b9c9dfc3312469f532c44107368c1ec61569a9f4569b2ddd65a",
+      "kind": "document",
+      "title": "Жълт код за минусови температури утре в почти цяла България",
+      "source_url": "https://bntnews.bg/news/zhalt-kod-za-minusovi-temperaturi-utre-v-pochti-cyala-balgariya-1426054news.html",
+      "review_pending_risks": [
+        "nat-regional"
+      ],
+      "disposition": "exclude_context",
+      "reason": "Спорт или обичайна прогноза за времето; няма самостоятелен стратегически индикатор.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "e926191a1d3fb2ee65c0b49690697726bc34298d18c5623024f2b72985bdad20",
+      "kind": "document",
+      "title": "Вътрешнообщностна търговия със стоки - Интрастат, и стокообмен на Р България - предварителни данни - септември 2026 година",
+      "source_url": "https://www.nsi.bg/press-release/vatreshnoobshtnostna-targoviya-sas-stoki-intrastat-i-stokoobmen-na-r-balgariya-predvaritelni-danni-septemvri-2026-godina-9251",
+      "review_pending_risks": [
+        "nat-fiscal-economy",
+        "fiscal"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Предварителният анализ на НСИ за януари–септември 2026 г. отчита растеж на вноса и износа и отрицателно салдо; не установява самостоятелно бюджетно отклонение или промяна на дела на Китай.",
+      "manual_integration_ids": [
+        "manual-nsi-trade-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
+      "kind": "synthesis",
+      "title": "Официалните публикации на Новата банка за развитие описват рамка и операции, но не установяват българско участие или координирана позиция",
+      "source_url": "https://www.ndb.int/governance/transparency-reporting/",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "fbe366a84928d864b5eb025ee2248a4b5f6df6292e4969a3f9a3393bd22962e9",
+      "kind": "document",
+      "title": "Леся Забуранна: До кінця року Україна очікує відкриття всіх шести кластерів для перемовин щодо вступу до ЄС і вже працює над необхідними реформами",
+      "source_url": "https://www.rada.gov.ua/news/news_fr/277279.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
+      "kind": "synthesis",
+      "title": "Европейската научна политика през 2026–2027 г.: общи приоритети за таланти и достъп, различни национални инструменти без доказана координация",
+      "source_url": "https://www.diplomatie.gouv.fr/fr/archives-bibliotheque/publications-et-travaux-scientifiques/jeunes-chercheuses-et-chercheurs-en-residence-aux-archives-diplomatiques",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-investment",
+        "nat-education",
+        "nat-science"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "2a0746a7b37c50c300102b2df97dcbd8e2adc5140428c96e66d7a2e8ceb1f0e7",
+      "kind": "document",
+      "title": "Президентът Илияна Йотова посети Института за компютърни науки, изкуствен интелект и технологии",
+      "source_url": "https://www.president.bg/news9158/prezidentat-iliyana-yotova-poseti-instituta-za-kompyutarni-nauki-izkustven-intelekt-i-tehnologii.html",
+      "review_pending_risks": [
+        "nat-digital"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "daa468c83cef29109e9c65ac3798f0e425406e50ce0130d3e5fae532eed120ab",
+      "kind": "document",
+      "title": "SONDAJ Românii cer protecție militară pentru Neptun Deep. Peste 91%...",
+      "source_url": "https://www.digi24.ro/stiri/actualitate/social/sondaj-romanii-cer-protectie-militara-pentru-neptun-deep-peste-91-sustin-implicarea-statului-si-a-aliatilor-nato-4068637",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "black-sea"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийният анализ на допитване от ноември отчита обществена подкрепа за защита на румънската морска газова инфраструктура; това не е решение за разполагане на сили или доказателство за инцидент.",
+      "manual_integration_ids": [
+        "manual-blacksea-neptun-poll-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "f056ddcc4f9ca7ff0d7336aebe5eb9ab14dcf865fb53e1776e78a48db384711f",
+      "kind": "document",
+      "title": "Президентът Илияна Йотова посети Института за компютърни науки, изкуствен интелект и технологии",
+      "source_url": "https://www.president.bg/news/news9158/prezidentat-iliyana-yotova-poseti-instituta-za-kompyutarni-nauki-izkustven-intelekt-i-tehnologii.html",
+      "review_pending_risks": [
+        "nat-digital"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "ca3717a2891642fc1a72d738089df8e7f6a74b238d4a3f1bd8095e451c252680",
+      "kind": "document",
+      "title": "105.0% индекс на промишлено производство",
+      "source_url": "https://www.nsi.bg/press-release/indeksi-na-promishlenoto-proizvodstvo-9247",
+      "review_pending_risks": [
+        "nat-fiscal-economy"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Наличният анализ на предварителните данни за октомври 2026 г. посочва месечен ръст 5,0% и годишен 0,6%; различните изглаждания и едномесечният период не доказват трайно ускорение. Сверено с официалната публикация на НСИ: годишното изменение при добивната промишленост е отрицателно, а общото подобрение е неравномерно.",
+      "manual_integration_ids": [
+        "manual-industrial-output-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "54d1d15890aabf39f7163e4541de309b06558c8ae3a8a2b7632c16e7cb6ffe74",
+      "kind": "document",
+      "title": "Илияна Йотова: Големият въпрос е кой иска да докара „Топлофикация – София“ до фалит",
+      "source_url": "https://www.president.bg/news9156/iliyana-yotova-golemiyat-vapros-e-koy-iska-da-dokara-toplofikatsiya-sofiya-do-falit.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-fiscal-economy",
+        "fiscal"
+      ],
+      "disposition": "recover_source",
+      "reason": "Смесено извлечение и навигация; за София са необходими официални данни за снабдяване и финансово състояние.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "de7c82c331300dcaf50e0a64ee5aa74697d2e7bb799b5ea5171006e8c5f092b3",
+      "kind": "document",
+      "title": "Зеленски за Политико: Трамп не сака Украина да победи",
+      "source_url": "https://meta.mk/zelenski-za-politiko-tramp-ne-saka-ukraina-da-pobedi/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
+      "kind": "synthesis",
+      "title": "16 милиона участници в „Еразъм+“ остават един общ показател без независима разбивка за България",
+      "source_url": "https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_bg",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-fiscal-economy",
+        "nat-governance",
+        "nat-digital",
+        "nat-demography",
+        "nat-education"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "24932c0fa2ebe43e2eeff13082a0fcd12219adf3502a886879c8be7fb68e89dc",
+      "kind": "synthesis",
+      "title": "Двете езикови версии на страницата на ЕС са един източник: съвпаденията не са независимо потвърждение, а различията са само допълнителни показатели",
+      "source_url": "https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_bg",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-energy",
+        "nat-fiscal-economy",
+        "nat-welfare",
+        "nat-climate"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
+      "kind": "synthesis",
+      "title": "Регионалните механизми са институционализирани, но извлеченията не доказват обща програма, изпълнение или пряка последица за България",
+      "source_url": "https://www.nsi.bg/en/publications/regions-districts-and-municipalities-in-the-republic-of-bulgaria-2020-2137",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-governance",
+        "nat-demography"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "1825d7151a368531e3afe1e558589d0e89e127b1856b797ffc512880d45f94c8",
+      "kind": "document",
+      "title": "Научно доказано: Останките на цар Самуил са автентични",
+      "source_url": "https://bntnews.bg/news/nauchno-dokazano-ostankite-na-car-samuil-sa-avtentichni-1426044news.html",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-science"
+      ],
+      "disposition": "context_only",
+      "reason": "Научна находка, не установен регионален конфликт; релевантна за научно и културно сътрудничество.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "361a1884d20a1237472faa508fb990f4105571cffbf2a0818120c9156c2ec0e2",
+      "kind": "document",
+      "title": "Индекси на промишленото производство - октомври 2026 година",
+      "source_url": "https://www.nsi.bg/press-release/indeksi-na-promishlenoto-proizvodstvo-oktomvri-2026-godina-9247",
+      "review_pending_risks": [
+        "nat-fiscal-economy"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "7a7f949eab2b7c2b7db8cd40e280171d6f44f39001d9743f14a5de16c512b3ba",
+      "kind": "synthesis",
+      "title": "Хегсет контролира и Patriot за Украйна, и американските войници в Европа — българският фланг остава заложник на вътрешния американски бюджетен спор",
+      "source_url": "https://news.am/hy/news/1079303",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "ukraine-talks",
+        "black-sea"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Медийно твърдение за евентуални решения по американски ангажименти; необходим е оригинален официален акт и проверка на статуса, не автоматично повишаване.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
+      "kind": "synthesis",
+      "title": "Европейската екстрадиция и международното наказателно правосъдие показват зависимост от държавното съдействие, но с различни правни канали и етапи",
+      "source_url": "https://tvmnews.mt/news/ragel-jaccetta-li-jigi-estradit-lejn-il-grecja-biex-jiskonta-piena-ta-habs/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-fiscal-economy",
+        "nat-multilateral",
+        "fiscal"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителни международни стандарти, институционални структури и общи европейски политики; не е доказана пряка промяна на национален риск.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "cfaaca36d046e275937e622bf99a7f6f7dac46bf00c6953ddd1691ee4b2c5495",
+      "kind": "document",
+      "title": "Мицкоски: Мирот не е привилегија, туку право на секој народ и на секој човек",
+      "source_url": "https://meta.mk/mickoski-mirot-ne-e-privilegija-tuku-pravo-na-sekoj-narod-i-na-sekoj-chovek/",
+      "review_pending_risks": [
+        "nat-regional",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "e4b9463c7fc4bb4881d9eb6c75e063b1f7d1f07b29aad300947552c4bb345cac",
+      "kind": "synthesis",
+      "title": "Едно изявление на Калас в Скопие, две отразявания: готовност за посредничество без ново решение за България",
+      "source_url": "https://www.eeas.europa.eu/eeas/ukraine-south-east-europe-ministerial-meeting-press-conference-eu-high-representative-kaja-kallas_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-global",
+        "north-macedonia",
+        "nat-eu",
+        "bg-orientation"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Едно публично изявление на Кая Калас на 10 декември; каноничен първоизточник ЕСВД. Няма формален мандат.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "ee0338799bb18ff882ca40a160af44f787eceda55ca7f43699d81797311a379c",
+      "kind": "synthesis",
+      "title": "Една оценка, две медийни повторения: Ратклиф не очаква руска дипломация преди пролетта",
+      "source_url": "https://hotnews.ro/seful-cia-putin-practic-a-promis-ca-aceasta-va-fi-iarna-in-care-o-sa-cada-ucraina-ce-crede-insa-sincer-john-ratcliffe-2423446",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "3e13a4e3a799d25b45c28bc27d332fc74d5c26284209361298daa0e5b8e0e801",
+      "kind": "document",
+      "title": "Mind the gap: How the EU can stop accession treaties becoming waiting rooms",
+      "source_url": "https://ecfr.eu/article/mind-the-gap-how-the-eu-can-stop-accession-treaties-becoming-waiting-rooms/",
+      "review_pending_risks": [
+        "nat-regional",
+        "north-macedonia"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b6d9c4a56661c6ca6e873872408b108a8ab1d4629ad2528b172d7f4262d2ab84",
+      "kind": "document",
+      "title": "Становище и предложения след заседание на КСНС на тема „Актуални рискове и заплахи за морската сигурност и критичната инфраструктура на Република България в контекста на войната в Украйна“",
+      "source_url": "https://www.president.bg/archive/news9094/stanovishte-i-predlozheniya-sled-zasedanie-na-ksns-na-tema-aktualni-riskove-i-zaplahi-za-morskata-sigurnost-i-kritichnata-infrastruktura-na-republika-balgariya-v-konteksta-na-voynata-v-ukrayna.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-infrastructure"
+      ],
+      "disposition": "recover_source",
+      "reason": "Извлечена грешка, навигация или непълно съдържание; необходимо е възстановяване на първоизточника, не отрицателна оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "3fdde8f663253c6dabe6284d4b6e23a9af1fa4c33a402acc477916c9b8000179",
+      "kind": "document",
+      "title": "Сергій Нагорняк: Наші спеціалісти роблять буквально неможливі речі, повертаючи електропостачання громадянам",
+      "source_url": "https://www.rada.gov.ua/news/news_fr/277277.html",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Регионални индикатори за морска и енергийна сигурност; необходима е проверка на първични документи, фактическо изпълнение и връзка с България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "c7d4255f30fe4b512838648cac5f84de668dc28aa881b348a870b2c45b186c0c",
+      "kind": "document",
+      "title": "Сергій Корецький провів розширену нараду щодо виконання зобов’язань України на шляху до ЄС",
+      "source_url": "https://www.kmu.gov.ua/news/serhii-koretskyi-proviv-rozshyrenu-naradu-shchodo-vykonannia-zoboviazan-ukrainy-na-shliakhu-do-ies",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "90165dba6b66d6b22b02ca1aec866226952c07de914b4f799f99c1114436fc83",
+      "kind": "document",
+      "title": "Вицепремиерът Пулев обсъди с ключовата инвестиционна институция на администрацията на президента Тръмп финансирането на стратегически проекти в България",
+      "source_url": "https://www.mi.government.bg/news/viczepremierat-pulev-obsadi-s-klyuchovata-investiczionna-institucziya-na-administracziyata-na-prezidenta-tramp-finansiraneto-na-strategicheski-proekti-v-balgariya/",
+      "review_pending_risks": [
+        "nat-digital",
+        "nat-infrastructure"
+      ],
+      "disposition": "context_only",
+      "reason": "Сравнителен инвестиционен синтез; препратка към отделно интегрираните ПЧП, паркове и индустриална статистика; без двойно отчитане.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b40213564915fd879b57b7928183f9bce5386cc88089033c113298dd88969630",
+      "kind": "document",
+      "title": "Калас: ЕУ е подготвена да помогне во разговорите меѓу Македонија и Бугарија",
+      "source_url": "https://meta.mk/kalas-eu-e-podgotvena-da-pomogne-vo-razgovorite-megju-makedonija-i-bugarija/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-global",
+        "north-macedonia",
+        "nat-eu",
+        "bg-orientation"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Едно публично изявление на Кая Калас на 10 декември; каноничен първоизточник ЕСВД. Няма формален мандат.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
+      "kind": "document",
+      "title": "МИИИ подготвя проекти за изграждане на два високотехнологични индустриални парка в Стара Загора и Бургас 10.12.2026 Инвестициите в инфраструктура и изграждането на модерни индустриални зони и паркове са от критично значение за привличането на мащабни стратегически инвестиционни проекти в България, развиващи производства с висока добавена стойност, ",
+      "source_url": "https://www.mi.government.bg/news/miii-podgotvya-proekti-za-izgrazhdane-na-dva-visokotehnologichni-industrialni-parka-v-stara-zagora-i-burgas/",
+      "review_pending_risks": [
+        "nat-energy",
+        "nat-investment",
+        "nat-infrastructure"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Провереното министерско съобщение описва подготовка на два индустриални парка; за Стара Загора индикативно около 150 млн. евро инфраструктурни инвестиции. Не е доказано финансово приключване или изпълнение.",
+      "manual_integration_ids": [
+        "manual-industrial-parks-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "873e579d5dfb896d90261c8b5ccff55acdc2622ad7890ca1f487124f2c42e004",
+      "kind": "document",
+      "title": "Индекс на производството в услугите - септември 2026 година",
+      "source_url": "https://www.nsi.bg/press-release/indeks-na-proizvodstvoto-v-uslugite-septemvri-2026-godina-9244",
+      "review_pending_risks": [
+        "nat-infrastructure",
+        "nat-rights"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+      "kind": "synthesis",
+      "title": "ЕС декларира готовност да улесни диалога Скопие–София, но без формален мандат или двустранно споразумение",
+      "source_url": "https://www.eeas.europa.eu/eeas/ukraine-south-east-europe-ministerial-meeting-press-conference-eu-high-representative-kaja-kallas_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-global",
+        "nat-eu",
+        "bg-orientation"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Едно публично изявление на Кая Калас на 10 декември; каноничен първоизточник ЕСВД. Няма формален мандат.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b3ea564eb1c22e4cc80c0d82b7b2858d63d75e8b41df6f40d1eb13bda436b20f",
+      "kind": "document",
+      "title": "Health Services 2026",
+      "source_url": "https://www.nsi.bg/en/publications/health-services-2026-9695",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-demography",
+        "nat-health"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "0d5ba6887f9682f5af08a9de0fd2cd7545da6a8b07ab740dd46847bc0cba4682",
+      "kind": "document",
+      "title": "Șeful armatei ucrainene, despre situația pe front: „Nu sunt motive să facem concesii”",
+      "source_url": "https://hotnews.ro/seful-armatei-ucrainene-despre-situatia-pe-front-nu-sunt-motive-sa-facem-concesii-2424045",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "fcbb19775f007bf9c4305e1081501b70923146422999ca57fc4a4429553fae83",
+      "kind": "document",
+      "title": "UN rights chief warns of worsening conflicts, shrinking freedoms From Sudanese youngsters risking their lives to deliver aid to an Indigenous radio journalist in Mexico who survived an assassination attempt, human rights activists are showing extraordinary courage amid growing threats to fundamental freedoms, the UN’s top rights official said on We",
+      "source_url": "https://news.un.org/en/story/2026/12/1168967",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "context_only",
+      "reason": "Общ доклад за човешки права и конфликти; не удостоверява отделна национална енергийна или хибридна заплаха.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "846fa80a377098c2a30175617ad2e1e9098392b3a01d55d2f9d11c2a5822966d",
+      "kind": "document",
+      "title": "На 8 декември студентите в България отбелязват своя празник",
+      "source_url": "https://www.nsi.bg/news/na-8-dekemvri-studentite-v-balgariya-otbelyazvat-svoya-praznik-9942",
+      "review_pending_risks": [
+        "nat-demography"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "60e9a417b9ea8901914eabcc798c9369be7a6e3a6757a92e754ccfad71024045",
+      "kind": "document",
+      "title": "Здравеопазване 2026",
+      "source_url": "https://www.nsi.bg/publications/zdraveopazvane-2026-9695",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-demography",
+        "nat-health"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Документалният анализ установява публикация на статистически сборник, не конкретна промяна на здравен или демографски показател. Английската версия е дубликат по събитие.",
+      "manual_integration_ids": [
+        "manual-nsi-health-20261212"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "0ceb5cb807bee52582276da67db018a24ffd7d7712ef5df755d56e9b04509907",
+      "kind": "document",
+      "title": "20:35 Նոր տրանսպորտային ուղիների բացումը Հայաստանին հնարավորություն կտա դառնալու տարածաշրջանային առևտրի և տարանցման կարևոր հանգույց. Միրզոյան",
+      "source_url": "https://armenpress.am/hy/article/1267519",
+      "review_pending_risks": [
+        "nat-regional",
+        "nat-investment",
+        "nat-infrastructure"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Арменското изявление за потенциал на нови транспортни маршрути е политическо намерение; дата на първоизточника и реални потоци не са установени в прегледания запис.",
+      "manual_integration_ids": [
+        "manual-armenian-corridors-20261212"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "6eddb385a9355104c28b6bf11d81ed1a71987048e62f8c6812968b89c98b847f",
+      "kind": "document",
+      "title": "2009 Conference Report Russia The Impact of Climate Change to 2030",
+      "source_url": "https://archive.dni.gov/files/documents/2009%20Conference%20Report_Russia_The%20Impact%20of%20Climate%20Change%20to%202030.pdf",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "71d502e772fffbd52039a6e7524f9bf5e6c7c16b55a5989893e0e8bab8da72c8",
+      "kind": "document",
+      "title": "SNS member wanted by Serbia over EU-funded project fraud arrested in Bosnia",
+      "source_url": "https://n1info.rs/english/news/sns-member-wanted-by-serbia-over-eu-funded-project-fraud-arrested-in-bosnia/",
+      "review_pending_risks": [
+        "nat-regional"
+      ],
+      "disposition": "integrated_context",
+      "reason": "В наличния медиен анализ се съобщава за задържане по подозрение за злоупотреба при трансграничен проект България–Сърбия; няма установена вина или официално потвърдена финансова корекция.",
+      "manual_integration_ids": [
+        "manual-crossborder-integrity-20261212"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "02d59281c975a16c4e46f79176747bd59c1e8af3299d25c25f28f7eb5bbb4f84",
+      "kind": "document",
+      "title": "Convergence Report",
+      "source_url": "https://www.ecb.europa.eu/press/other-publications/convergence/html/index.en.html",
+      "review_pending_risks": [
+        "nat-fiscal-economy"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a1533e79ad978035861ac78b225b9252dabac46f7754d99fb1de99db49e2845c",
+      "kind": "document",
+      "title": "Meeting of the Minister of Foreign Affairs and International Trade of Armenia with the Minister of Foreign Affairs of Romania",
+      "source_url": "https://www.mfa.am/en/press-releases/2026/11/17/Mirzoyan_Neculaescu/14270",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "black-sea"
+      ],
+      "disposition": "context_only",
+      "reason": "Регионални и международни дипломатически отношения; няма установена конкретна промяна на български доставки, отбранителни способности или прагове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "5ac8cb49c3577fde8cf61ac8219be0909478a0841ee6513f577d1ca761fd67f2",
+      "kind": "document",
+      "title": "2009 Conference Report China The Impact of Climate Change to 2030",
+      "source_url": "https://archive.dni.gov/files/documents/2009%20Conference%20Report_China_The%20Impact%20of%20Climate%20Change%20to%202030.pdf",
+      "review_pending_risks": [
+        "nat-public-safety",
+        "migration"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
+      "kind": "document",
+      "title": "Gazprom, Srbijagas extend gas contract through January, first one-month extension",
+      "source_url": "https://n1info.rs/english/news/gazprom-srbijagas-extend-gas-contract-through-january-first-one-month-extension/",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "integrated_context",
+      "reason": "N1 от 10 декември цитира Газпром за продължаване на договора до края на януари 2027 г., за пръв път само с един месец; обеми и цени не са обявени. Проверена е публикацията, не оригиналният договор.",
+      "manual_integration_ids": [
+        "manual-serbia-gas-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b9c40d58c7f1d0f4cf0eaf6506b649c010bcff72b825e3ee8ea4d16c14a016bb",
+      "kind": "document",
+      "title": "Битовото потребление на ток скочи с над 70% в Западна България през октомври",
+      "source_url": "https://bntnews.bg/news/bitovoto-potreblenie-na-tok-skochi-s-nad-70-v-zapadna-balgariya-prez-oktomvri-1425882news.html",
+      "review_pending_risks": [
+        "nat-energy"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийният анализ съобщава за увеличение на битовото електропотребление през есента и температурна зависимост. Не доказва недостиг на газ, системен срив или структурно изменение.",
+      "manual_integration_ids": [
+        "manual-energy-demand-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "983b912fd06d75120455e9227adb004612255dbe62035b7b37ecb298dca21553",
+      "kind": "document",
+      "title": "UKRAINË – Armëpushim lokal për riparimin e furnizimit me energji elektrike...",
+      "source_url": "https://ata.gov.al/2026/12/05/ukraine-armepushim-lokal-per-riparimin-e-furnizimit-me-energji-elektrike-te-centralit-berthamor/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийният запис цитира МААЕ за ограничено локално примирие за ремонт на електрозахранването на Запорожката АЕЦ. Не е общо прекратяване на огъня; румънското отразяване е същият първичен факт.",
+      "manual_integration_ids": [
+        "manual-zaporizhzhia-local-truce-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "c11d3405346c6dc5d5453e1990b2f30e1ede123e85f5a978771f200a66f3d05c",
+      "kind": "document",
+      "title": "8 ноември - Европейски ден на здравословното хранене",
+      "source_url": "https://www.nsi.bg/news/8-noemvri-evropeiski-den-na-zdravoslovnoto-hranene-9893",
+      "review_pending_risks": [
+        "nat-water-food"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "ce709c2112a41a4e4821679673bcebbc8ac31c3fe3e23134007ac34b5c4ba753",
+      "kind": "document",
+      "title": "Присъединяване на България към НАТО",
+      "source_url": "https://www.nato.int/en/news-and-events/articles/news/2004/03/29/seven-new-members-join-nato",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-multilateral"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "4ccde08e41f666f2e697fa1afe4b75f0a8e2ac7f28e5b7bb68b3fe1ed0a7d1ea",
+      "kind": "synthesis",
+      "title": "Лугано: ЕС настоява за прекратяване на огъня и неутрална площадка, Русия отрича европейски сигнали за Москва",
+      "source_url": "https://www.eeas.europa.eu/eeas/osce-ministerial-council-press-remarks-high-representativevice-president-kaja-kallas-upon-arrival_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Публични оценки и разминаващи се позиции за войната; не са доказателство за общо примирие или хибридна операция срещу България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "dd10b32115637037c0f4011c2a419f8bb05a61a13d18ca0c009c98f15cf41f58",
+      "kind": "document",
+      "title": "Security Council LIVE: Protecting seafarers caught in the crossfire",
+      "source_url": "https://news.un.org/en/story/2026/12/1168924",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "black-sea"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Регионални индикатори за морска и енергийна сигурност; необходима е проверка на първични документи, фактическо изпълнение и връзка с България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "c3e3e887f8dd17502715d772c045859860c0c18e6c081e0e6f72e31a4b55a392",
+      "kind": "document",
+      "title": "Regions, districts and municipalities in the Republic of Bulgaria 2021",
+      "source_url": "https://www.nsi.bg/en/publications/regions-districts-and-municipalities-in-the-republic-of-bulgaria-2021-2161",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-demography"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
+      "kind": "synthesis",
+      "title": "Топлофикационните кризи в Букурещ, Северин и София показват общ проблем с отговорността, но различни причини и решения",
+      "source_url": "https://agerpres.ro/administratie/2026/12/05/primaria-capitalei-elcen-alege-in-mod-constient-sa-dezinformeze-bucurestenii--1619548",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-governance",
+        "nat-cyber-info"
+      ],
+      "disposition": "recover_source",
+      "reason": "Смесено извлечение и навигация; за София са необходими официални данни за снабдяване и финансово състояние.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "f9bec5c3ca7efcb4e959d688e5c41c86251828c6efd4e2eebb6ef725b1defb44",
+      "kind": "document",
+      "title": "Ambasadorul României în SUA și-a dat demisia",
+      "source_url": "https://www.digi24.ro/stiri/actualitate/politica/ambasadorul-romaniei-in-sua-si-a-dat-demisia-4068097",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "black-sea"
+      ],
+      "disposition": "context_only",
+      "reason": "Регионални и международни дипломатически отношения; няма установена конкретна промяна на български доставки, отбранителни способности или прагове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "7a3b719c867af18b6be365f18fd565aef7698cd085414b87ce6a8cc064f39848",
+      "kind": "document",
+      "title": "Україна представила Єврокомісії прогрес у виконанні екологічних зобов’язань та пріоритети на 2026–2027 роки",
+      "source_url": "https://www.kmu.gov.ua/news/ukraina-predstavyla-ievrokomisii-prohres-u-vykonanni-ekolohichnykh-zoboviazan-ta-priorytety-na-20262027-roky",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "67ceec6edb4ba93d878663bea2f30d368aae32ae098229f6e9c17c97bb3a7f83",
+      "kind": "document",
+      "title": "Как пропаганда пугает россиян фейковым разговором Макрона и Бернэма. Вот несколько примеров заголовков, от которых становится не по себе",
+      "source_url": "https://meduza.io/feature/2026/12/04/kak-propaganda-pugaet-rossiyan-feykovym-razgovorom-makrona-i-bernema-vot-neskolko-primerov-zagolovkov-ot-kotoryh-stanovitsya-ne-po-sebe",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Един оспорен документ и неговото медийно отразяване; не се броят като отделни операции. Каноничен контекст: manual-disinformation-narrative-20261213.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "bab809d6506b3dffc96a76a4e059143141a9fca22aa6d089dd601334de9b833f",
+      "kind": "document",
+      "title": "Regions, districts and municipalities in the Republic of Bulgaria 2020",
+      "source_url": "https://www.nsi.bg/en/publications/regions-districts-and-municipalities-in-the-republic-of-bulgaria-2020-2137",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-demography"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b9ba29fa166304d4ef9f1010910b30dd3296b7faa2af03cbb50ac0ef82396f79",
+      "kind": "document",
+      "title": "Energy Balances 2024",
+      "source_url": "https://www.nsi.bg/en/publications/energy-balances-2024-9486",
+      "review_pending_risks": [
+        "nat-energy"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "4fb12d275f1dca7895ac4d3dd4840068fbccb28e7821ef60de6fdcd3ffa95e38",
+      "kind": "document",
+      "title": "Сергій Корецький: Україна на крок ближча до отримання ще 1,6 млрд доларів від МВФ",
+      "source_url": "https://www.kmu.gov.ua/news/serhii-koretskyi-ukraina-na-krok-blyzhcha-do-otrymannia-shche-16-mlrd-dolariv-vid-mvf",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks"
+      ],
+      "disposition": "context_only",
+      "reason": "Финансови и правни механизми за Украйна; отделни от прекратяване на огъня. Да се наблюдават окончателните актове и плащания.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "1603a3c7d9748c3e9d53bf2a183dfeaf89908ee406d7d1e26a88687c03ef5344",
+      "kind": "synthesis",
+      "title": "Реформите определят темпа на присъединяване, но позициите за преговори и отговорност остават разделени",
+      "source_url": "https://enlargement.ec.europa.eu/news/2025-enlargement-package-shows-progress-towards-eu-membership-key-enlargement-partners-2025-11-04_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Разширяване на ЕС, преговорни критерии и реформи; процедурен напредък, не общо примирие или промяна на българската позиция.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "7a964611391fa72b2d78c788a57e5616357daedc9f685e724434340942694034",
+      "kind": "synthesis",
+      "title": "България има достъп и AI стратегия, но уменията и електронното управление изостават",
+      "source_url": "https://www.mi.government.bg/en/news/viczepremierat-aleksandar-pulev-insait-e-klyuchov-partnor-na-darzhavata-za-masthabnata-digitalizacziya-na-publichnite-uslugi-i-vnedryavaneto-na-izkustven-intelekt/",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-digital",
+        "nat-infrastructure",
+        "nat-cyber-info",
+        "nat-science"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "b2135f1292d76603834430da568e221497aecfeafddf485a00ec80f9d04e4ec1",
+      "kind": "document",
+      "title": "Skip to description",
+      "source_url": "https://www.nsi.bg/en/publications/education-in-the-republic-of-bulgaria-2026-9693",
+      "review_pending_risks": [
+        "nat-education"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
+      "kind": "synthesis",
+      "title": "Пътната карта България–Индия 2027–2032 е заявена, но изпълнението ѝ не е доказано",
+      "source_url": "https://www.mi.government.bg/en/news/zam-ministar-yakimov-balgariya-i-indiya-imat-znachitelen-potenczial-za-razshiryavane-na-ikonomicheskoto-satrudnichestvo/",
+      "review_pending_risks": [
+        "nat-fiscal-economy",
+        "fiscal",
+        "nat-global",
+        "nat-investment",
+        "nat-science"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Синтезът установява заявена пътна карта България–Индия 2027–2032; двата езикови варианта са един източник. Изпълнение не е установено.",
+      "manual_integration_ids": [
+        "manual-india-roadmap-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+      "kind": "document",
+      "title": "Ukraine-South-East Europe Ministerial Meeting: Press conference by EU High Representative Kaja Kallas with Timcho Mucunski, Minister ...",
+      "source_url": "https://www.eeas.europa.eu/eeas/ukraine-south-east-europe-ministerial-meeting-press-conference-eu-high-representative-kaja-kallas_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-regional",
+        "nat-fiscal-economy",
+        "nat-global",
+        "nat-eu"
+      ],
+      "disposition": "integrated_context",
+      "reason": "На 10 декември върховният представител заявява готовност ЕС да улесни разговорите между София и Скопие. Няма формален мандат или изменение на условията за присъединяване. | В официалната реч от 10 декември се посочват 50 млн. евро за Black Sea Security Hub, работа по нови санкции и европейско сътрудничество срещу хибридни заплахи. Речта не потвърждава нова координирана операция срещу България.",
+      "manual_integration_ids": [
+        "manual-skopje-eeas-20261213",
+        "manual-eeas-blacksea-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
+      "kind": "document",
+      "title": "AUR va depune o moţiune simplă împotriva ministrului Apărării Naţionale, Ştefan-Radu Oprea",
+      "source_url": "https://www.digi24.ro/stiri/actualitate/politica/aur-va-depune-o-motiune-simpla-impotriva-ministrului-apararii-nationale-stefan-radu-oprea-4067763",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "nat-regional",
+        "black-sea"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Регионални индикатори за морска и енергийна сигурност; необходима е проверка на първични документи, фактическо изпълнение и връзка с България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "c10b06ed083536a782feb05c75110e3ba7a8ca894b4b35e2dffa369b9bf864bc",
+      "kind": "document",
+      "title": "Ուղիղ Հեղուկ գազը կարող է թանկանալ. Վրաստանը տարանցիկ նոր տուրք է մտցրել I ԼՈՒՐԵՐ I 09:30",
+      "source_url": "https://news.am/hy/news/1078995",
+      "review_pending_risks": [
+        "nat-hybrid-attacks",
+        "nat-energy",
+        "energy"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Регионални индикатори за морска и енергийна сигурност; необходима е проверка на първични документи, фактическо изпълнение и връзка с България.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "1377e8e7f38372117f22a996e3af78d85ed3ab36380d80d40c2f5fe785e59a5e",
+      "kind": "synthesis",
+      "title": "Непрекъснатост на подхода по заслуги: пакетът за 2025 г. надгражда откриванията от 2024 г. с акцент върху затваряне на глави и условия за клъстери",
+      "source_url": "https://enlargement.ec.europa.eu/news/2025-enlargement-package-shows-progress-towards-eu-membership-key-enlargement-partners-2025-11-04_en",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "8e9c9f56ebade78fb2447123eee3d281eb8927806aebc0beff72c56772345fbd",
+      "kind": "document",
+      "title": "Пламен Абровски: 170 млн. евро компенсации за земеделците...",
+      "source_url": "https://bntnews.bg/news/plamen-abrovski-170-mln-evro-kompensacii-za-zemedelcite-i-novi-pravila-za-kachestvoto-na-hranite-1425949news.html",
+      "review_pending_risks": [
+        "nat-water-food"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "8c828440110ac85d09be58ce3720848c38925a67fb2bb2f41763e293a5f06f4d",
+      "kind": "document",
+      "title": "Електронна версия на публикацията",
+      "source_url": "https://www.nsi.bg/file/39397/education2026.pdf",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-education"
+      ],
+      "disposition": "verify_priority",
+      "reason": "Национална статистическа база или съобщение за секторна политика; необходимо е извличане на сравними показатели, официален акт или изпълнение.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "8ac29b5c11694ce24e46b079d3e6563b351a2c1c11ce61962f359197badcdafc",
+      "kind": "document",
+      "title": "Electronic edition of the publication",
+      "source_url": "https://www.nsi.bg/en/file/39399/education2026.pdf",
+      "review_pending_risks": [
+        "nat-governance",
+        "nat-education"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "85181989925fd61f46c81730e59f090ae262dd8c76c9054f33ddbb27d58fc877",
+      "kind": "document",
+      "title": "Дипломатически скандал Русия – Европа: Париж и Лондон отхвърлиха като фалшификат публикувана в Москва стенограма",
+      "source_url": "https://bntnews.bg/news/diplomaticheski-skandal-rusiya-–-evropa-parizh-i-london-othvarliha-kato-falshifikat-publikuvana-v-moskva-stenograma-1425891news.html",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Медийните и синтетични записи описват едно оспорено съдържание и институционални опровержения; не са независими случаи. Не е установено насочване към България.",
+      "manual_integration_ids": [
+        "manual-disinformation-narrative-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "fb35928be898c33bef423e603d14f6368cc8bf9d6562d92cf480c48327817674",
+      "kind": "document",
+      "title": "05 դեկտեմբերի, 19:59 Հայկական գյուղմթերքի արտահանումը ԵՄ երկրներ 50 տոկոսով ավելացել է․ Միրզոյան",
+      "source_url": "https://civilnet.am/hy/news/1015814",
+      "review_pending_risks": [
+        "nat-regional"
+      ],
+      "disposition": "context_only",
+      "reason": "Регионални и международни дипломатически отношения; няма установена конкретна промяна на български доставки, отбранителни способности или прагове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "7154ebca0a22091e1961eae9e5eefb9e36c6f8db0665f735fa7390e539eed502",
+      "kind": "document",
+      "title": "09.12.2026 Pressemitteilung Gemeinsame Erklärung der Außenminister der Bundesrepublik Deutschland und der Arabischen Republik Ägypten zum Auftakt des Strategischen Dialogs auf Ministerebene",
+      "source_url": "https://www.auswaertiges-amt.de/de/newsroom/2814806-2814806",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "context_only",
+      "reason": "Регионални и международни дипломатически отношения; няма установена конкретна промяна на български доставки, отбранителни способности или прагове.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "a5eadeef38b7c3640163f73469f117ba1f85ff2a572116b39ced6020ef58dcaa",
+      "kind": "document",
+      "title": "Ministry of Economy, Investments and Industry is developing projects for two high-tech industrial parks in Stara Zagora and Burgas 10.12.2026 Investment in infrastructure and the development of modern industrial zones and parks are critical to attracting large-scale strategic investment projects in high-value-added manufacturing in Bulgaria, enhanc",
+      "source_url": "https://www.mi.government.bg/en/news/miii-podgotvya-proekti-za-izgrazhdane-na-dva-visokotehnologichni-industrialni-parka-v-stara-zagora-i-burgas/",
+      "review_pending_risks": [
+        "nat-investment"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Една статистическа публикация в два езикови варианта или на различни адреси; да не се сумират доказателствата.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "d87c3a2232d000b1b28057fca9e3b4dd7855f14c1806972d93f77db04832abc5",
+      "kind": "document",
+      "title": "#Ucraina: Armistițiu localizat pentru repararea alimentării cu energie electrică a centralei nucleare Zaporojie",
+      "source_url": "https://agerpres.ro/politic-extern/2026/12/05/ucraina-armistitiu-localizat-pentru-repararea-alimentarii-cu-energie-electrica-a-centralei-nucleare---1619528",
+      "review_pending_risks": [
+        "nat-defense",
+        "nat-hybrid-attacks",
+        "ukraine-talks"
+      ],
+      "disposition": "deduplicate",
+      "reason": "Едно локално техническо примирие около АЕЦ, не общо прекратяване на огъня; каноничен контекст 983b912f.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "99fa900a08095fa414e1f8393d0e6995e279fbd250a6b35300edcf0e3c0a8a3c",
+      "kind": "document",
+      "title": "Alexander Poulev: We Are Developing Public-Private Partnerships in Cooperation with Leading International Financial Institutions",
+      "source_url": "https://www.mi.government.bg/en/news/aleksandar-pulev-razvivame-publichno-chastnite-partnorstva-v-satrudnichestvo-s-vodesthi-mezhdunarodni-finansovi-instituczii/",
+      "review_pending_risks": [
+        "nat-governance"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Институционалният материал описва обсъждане на рамка за ПЧП и сътрудничество с ЕИБ. Не е доказан приет закон, финансово приключване или реално изпълнение.",
+      "manual_integration_ids": [
+        "manual-ppp-eib-20261213"
+      ],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
+      "kind": "document",
+      "title": "2025 Enlargement Package shows progress towards EU membership for key enlargement partners",
+      "source_url": "https://enlargement.ec.europa.eu/news/2025-enlargement-package-shows-progress-towards-eu-membership-key-enlargement-partners-2025-11-04_en",
+      "review_pending_risks": [
+        "nat-defense"
+      ],
+      "disposition": "historical_baseline",
+      "reason": "Историческа база, а не ново събитие; не променя текущата оценка.",
+      "manual_integration_ids": [],
+      "independent_assessment_receipt": false
+    },
+    {
+      "analysis_id": "5386a729ec5a354a",
+      "kind": "strategic",
+      "title": "INSAIT strategic analysis",
+      "source_url": "https://www.mi.government.bg/en/news/viczepremierat-aleksandar-pulev-insait-e-klyuchov-partnor-na-darzhavata-za-masthabnata-digitalizacziya-na-publichnite-uslugi-i-vnedryavaneto-na-izkustven-intelekt/",
+      "review_pending_risks": [
+        "nat-digital",
+        "nat-infrastructure"
+      ],
+      "disposition": "integrated_context",
+      "reason": "Публично е заявено разширяване на институционалното партньорство с INSAIT за ИИ в държавната администрация. Това не удостоверява внедряване на конкретни системи.",
+      "manual_integration_ids": [
+        "manual-insait-governance-20261212"
+      ],
+      "independent_assessment_receipt": false
+    }
+  ]
+}
