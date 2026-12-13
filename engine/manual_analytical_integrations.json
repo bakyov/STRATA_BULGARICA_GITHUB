@@ -1,6 +1,6 @@
 {
   "schema": "strata.manual-integration/1",
-  "asof": "2026-12-12",
+  "asof": "2026-12-13",
   "method": "Ръчна тематична интеграция на налични аналитични записи. Наблюдавани намерения се разграничават от реализирани резултати. Няма автоматично повишаване на предупреждения или вероятности.",
   "entries": [
     {
@@ -180,6 +180,290 @@
       ],
       "forecast_context": "30–90 дни: официално процесуално развитие; не променя числова оценка.",
       "warning_context": "Контекст и проверими индикатори; няма самостоятелно основание за ескалация.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-ceasefire-conditional-sanctions-20261213",
+      "analysis_id": "08dc02f0f6392e7a4c3b714106441f4c1680030668e70c04e961d5e07ac3cc94",
+      "source_date": "2026-12-07",
+      "assessment_date": "2026-12-13",
+      "source_url": "https://meduza.io/news/2026/12/07/v-evrope-gotovy-obsuzhdat-snyatie-sanktsiy-s-rossii-no-tolko-posle-prekrascheniya-ognya",
+      "risk_ids": [
+        "ukraine-talks",
+        "nat-defense"
+      ],
+      "finding": "Медийният материал описва условна готовност за обсъждане на санкции след прекратяване на бойните действия, не постигнато примирие или приет акт.",
+      "bg_implication": "Условията за облекчаване на санкциите са отделна променлива от фактическото прекратяване на огъня.",
+      "watch": [
+        "Официален съгласуван текст",
+        "Подписано и изпълнявано примирие",
+        "Актове на ЕС за санкционния режим"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Проверимо общо споразумение."
+        },
+        {
+          "type": "continuity",
+          "condition": "Консултации без обвързващ резултат."
+        },
+        {
+          "type": "adverse",
+          "condition": "Прекъсване на преговорите или нарушение на договорено примирие."
+        }
+      ],
+      "forecast_context": "7–30 дни: официални преговорни резултати; без числова промяна.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-nsi-trade-20261213",
+      "analysis_id": "e926191a1d3fb2ee65c0b49690697726bc34298d18c5623024f2b72985bdad20",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.nsi.bg/press-release/vatreshnoobshtnostna-targoviya-sas-stoki-intrastat-i-stokoobmen-na-r-balgariya-predvaritelni-danni-septemvri-2026-godina-9251",
+      "risk_ids": [
+        "nat-fiscal-economy",
+        "nat-global"
+      ],
+      "finding": "Предварителният анализ на НСИ за януари–септември 2026 г. отчита растеж на вноса и износа и отрицателно салдо; не установява самостоятелно бюджетно отклонение или промяна на дела на Китай.",
+      "bg_implication": "Актуализиране на наблюдението върху търговската структура и концентрация, след извличане на точните серии.",
+      "watch": [
+        "Окончателни данни",
+        "Салда по партньори и стокови групи",
+        "Дял на Китай и критичен внос"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Диверсификация и устойчиво подобрение."
+        },
+        {
+          "type": "continuity",
+          "condition": "Запазена структура на зависимостите."
+        },
+        {
+          "type": "adverse",
+          "condition": "Повишена концентрация на критичен внос."
+        }
+      ],
+      "forecast_context": "90–365 дни: сравними годишни данни; без промяна на фискална вероятност.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-industrial-output-20261213",
+      "analysis_id": "ca3717a2891642fc1a72d738089df8e7f6a74b238d4a3f1bd8095e451c252680",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.nsi.bg/press-release/indeksi-na-promishlenoto-proizvodstvo-9247",
+      "risk_ids": [
+        "nat-fiscal-economy",
+        "nat-investment"
+      ],
+      "finding": "Наличният анализ на предварителните данни за октомври 2026 г. посочва месечен ръст 5,0% и годишен 0,6%; различните изглаждания и едномесечният период не доказват трайно ускорение.",
+      "bg_implication": "Положителен краткосрочен сигнал за реалния сектор, подлежащ на проверка по отрасли.",
+      "watch": [
+        "Следващи месечни индекси",
+        "Ревизии",
+        "Поръчки, заетост и инвестиции"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Устойчив ръст в няколко периода."
+        },
+        {
+          "type": "continuity",
+          "condition": "Колебливо производство."
+        },
+        {
+          "type": "adverse",
+          "condition": "Повторен спад и ограничаване на инвестициите."
+        }
+      ],
+      "forecast_context": "30–90 дни: проверка на устойчивостта; не се приравнява на растеж на БВП.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-ppp-eib-20261213",
+      "analysis_id": "99fa900a08095fa414e1f8393d0e6995e279fbd250a6b35300edcf0e3c0a8a3c",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.mi.government.bg/en/news/aleksandar-pulev-razvivame-publichno-chastnite-partnorstva-v-satrudnichestvo-s-vodesthi-mezhdunarodni-finansovi-instituczii/",
+      "risk_ids": [
+        "nat-governance",
+        "nat-investment",
+        "nat-infrastructure"
+      ],
+      "finding": "Институционалният материал описва обсъждане на рамка за ПЧП и сътрудничество с ЕИБ. Не е доказан приет закон, финансово приключване или реално изпълнение.",
+      "bg_implication": "Потенциал за мобилизиране на капитал, съчетан с необходимост от оценка на фискалните задължения и разпределението на рисковете.",
+      "watch": [
+        "Проект и приемане на нормативна рамка",
+        "Договори и финансово приключване",
+        "Условни публични задължения и контрол"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Прозрачни жизнеспособни проекти."
+        },
+        {
+          "type": "continuity",
+          "condition": "Обсъждане без реализирани инвестиции."
+        },
+        {
+          "type": "adverse",
+          "condition": "Непрозрачно разпределение на рискове или фискални тежести."
+        }
+      ],
+      "forecast_context": "30–90 дни: нормативни стъпки; 180–365 дни: реални проекти.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-blacksea-neptun-poll-20261213",
+      "analysis_id": "daa468c83cef29109e9c65ac3798f0e425406e50ce0130d3e5fae532eed120ab",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://www.digi24.ro/stiri/actualitate/social/sondaj-romanii-cer-protectie-militara-pentru-neptun-deep-peste-91-sustin-implicarea-statului-si-a-aliatilor-nato-4068637",
+      "risk_ids": [
+        "black-sea",
+        "nat-defense",
+        "nat-energy",
+        "nat-regional"
+      ],
+      "finding": "Медийният анализ на допитване от ноември отчита обществена подкрепа за защита на румънската морска газова инфраструктура; това не е решение за разполагане на сили или доказателство за инцидент.",
+      "bg_implication": "Регионална политическа подкрепа за защита на критичната инфраструктура; не се променя степента на предупреждение.",
+      "watch": [
+        "Официални румънски решения",
+        "Съгласувани регионални мерки",
+        "Документирани инциденти или прекъсвания"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Съгласувана и проверима защита."
+        },
+        {
+          "type": "continuity",
+          "condition": "Продължаващ дебат."
+        },
+        {
+          "type": "adverse",
+          "condition": "Доказано влошаване на сигурността или прекъсване."
+        }
+      ],
+      "forecast_context": "30–90 дни: официални мерки; без промяна на числова вероятност.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-ecfr-transport-20261213",
+      "analysis_id": "8d1355f110da19d27ec01f0c2cd45dcdeb19812aeee1e48ae5c94ab6b955e286",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://ecfr.eu/special/the-case-for-a-bigger-eu/transport/",
+      "risk_ids": [
+        "nat-regional",
+        "nat-infrastructure",
+        "nat-global"
+      ],
+      "finding": "Външната аналитична публикация разглежда връзки между TEN-T, Средния коридор и IMEC; оценка на възможности, не приет инвестиционен проект.",
+      "bg_implication": "Сравнителен сценарен контекст за логистична диверсификация и конкурентоспособността на България.",
+      "watch": [
+        "Официални решения за коридори",
+        "Финансиране и капацитет",
+        "Реални товари и транзитни срокове"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Интероперативни връзки и растящ трафик."
+        },
+        {
+          "type": "continuity",
+          "condition": "Непроменен капацитет."
+        },
+        {
+          "type": "adverse",
+          "condition": "Отклоняване на трафик към конкурентни маршрути."
+        }
+      ],
+      "forecast_context": "180–365 дни: проверка на реализацията.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-serbia-transition-20261213",
+      "analysis_id": "419a8dccd3334664c40263ae3a6ec2cfcc8ce4169e1a1f458a11c4e89b8798ca",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://n1info.rs/english/news/saicic-says-student-movement-must-take-power-and-restore-stability/",
+      "risk_ids": [
+        "nat-regional",
+        "nat-energy",
+        "nat-global"
+      ],
+      "finding": "Медийният анализ съдържа политически позиции за бъдещо управление, Русия, Косово и ЕС; не установява встъпване на кабинет или промяна в доставки и санкционна политика.",
+      "bg_implication": "Наблюдение на институционалната приемственост в Сърбия и енергийни зависимости без предположение за неизбежен геополитически обрат.",
+      "watch": [
+        "Състав и програма на правителството",
+        "Официална санкционна политика",
+        "Договори за доставки и отношения с ЕС"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Предвидима институционална приемственост."
+        },
+        {
+          "type": "continuity",
+          "condition": "Продължаваща политическа несигурност."
+        },
+        {
+          "type": "adverse",
+          "condition": "Документирано прекъсване на доставки или регионално напрежение."
+        }
+      ],
+      "forecast_context": "30–90 дни: проверка на решенията и изпълнението.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
+      "review_status": "manual_context_not_independently_verified"
+    },
+    {
+      "id": "manual-energy-demand-20261213",
+      "analysis_id": "b9c40d58c7f1d0f4cf0eaf6506b649c010bcff72b825e3ee8ea4d16c14a016bb",
+      "source_date": null,
+      "assessment_date": "2026-12-13",
+      "source_url": "https://bntnews.bg/news/bitovoto-potreblenie-na-tok-skochi-s-nad-70-v-zapadna-balgariya-prez-oktomvri-1425882news.html",
+      "risk_ids": [
+        "nat-energy"
+      ],
+      "finding": "Медийният анализ съобщава за увеличение на битовото електропотребление през есента и температурна зависимост. Не доказва недостиг на газ, системен срив или структурно изменение.",
+      "bg_implication": "Сезонен сигнал за натоварването, който следва да се съпостави с данните на КЕВР и ЕСО.",
+      "watch": [
+        "Температурно коригирано потребление",
+        "Резерви и пиков товар",
+        "Потвърдени прекъсвания"
+      ],
+      "scenario_paths": [
+        {
+          "type": "improvement",
+          "condition": "Достатъчен капацитет и резерви."
+        },
+        {
+          "type": "continuity",
+          "condition": "Сезонно увеличение без недостиг."
+        },
+        {
+          "type": "adverse",
+          "condition": "Потвърдени ограничения или прекъсвания."
+        }
+      ],
+      "forecast_context": "7–30 дни: зимно натоварване; не се изменя прогнозата за газов преход.",
+      "warning_context": "Кандидат-индикатори от наличния документален анализ; без потвърдено преминаване на праг.",
       "review_status": "manual_context_not_independently_verified"
     }
   ]
