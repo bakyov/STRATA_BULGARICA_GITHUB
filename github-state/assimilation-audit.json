@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "dda535b5962b3e16effa7090626e6d2888b972fc762bc5cec2fa95c661120768",
+    "observatory": "aa96e6927cee0871496226df7c60e2b0986086ad3fbc2ea291ad687229666354",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "5f6c1d60603c073f3cd211d82cf17ffdf84763e8fb0e0dcea1f4fc89788bbf19"
+    "mass": "d261fe51e4a408d45cd210baf51398656f31c6cd14aa9a18de135677e09c1647"
   },
-  "analysis_snapshot": "2026-12-15T01:48:54.879665+00:00",
-  "eligible": 7946,
-  "routed": 7920,
+  "analysis_snapshot": "2026-12-15T03:31:06.742143+00:00",
+  "eligible": 7999,
+  "routed": 7973,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -38,21 +38,55 @@
     "0154cef7e84d478598f53294207677ecfdc71e0656a4077c1e03c3c22de5128e"
   ],
   "no_topic": [
+    "f65df5acdf1999d032d6d99f48824306f013539a8959eb6429f0fd9c432d2d28",
+    "f1551a6028d6be0f3d884d06f3ca3dcf6b4a44964c8fc50f3c201386b6f8c14b",
+    "ea642016150114b22225845d5e03cd4433ff67a5db5e787068f4e64733f1c107",
+    "da10b9d70f2a1795f0801eee87dbfc7b5ec5c7ef65d2ac6398d171380ee0815c",
+    "d23417c8a9c83438e9d20bd78ebdc83acc091ff4586f4a6fbde0d4bb5d54adae",
+    "cba8698bd0520c6817c1cc1ddd7502614cd6b88d473261faea1e1ff88771f62f",
+    "cb6de5802a09a8e62fc0fb031ca4a80a97c3074256fbecddac994b3ee2fd681c",
+    "c7d6a43fc6a4b55031e52b097cfea4464b8563d65a79358b4175c2e9855756a8",
+    "c1c439f7f54f471fbfd265955a9bfaabf4347c8696e7d3ff52c3f96b3db35768",
+    "bdee9da9ef144526d64c07fda6633d9688f569fc3510ca9cfe382e38ea91d13e",
+    "b64799dce94e64e0a09bffd51aa57de9b919bc9e692457bd221074ae3503ebe9",
     "b018e3ef36ac5e51d2a480508058f413a2bbc33768986c9ac51bc6790ff9a5ce",
+    "af3b3a92d4beec6864c252b62d18163245ef734bcbade38115fd65f68c746465",
+    "ad0d4cc21aa06695667090918593e4bb4b3e3229a39f754fa71e4d711518d185",
+    "9df8692a9773df303383bdb394ba003f36b1adf6af4a84b5bf9c8ea74d81f777",
+    "9d8b3a163c516cff38f7b257ba4cee6c8a4bc85fcb6effd1db8e1d6c7200647e",
     "9a77a8b4b72c898205bad7209ca8c4c65f78d106f65042f873a363ee9a8c83a5",
+    "955620a8d790df564327585bb8aa718b0262567c1652fd677b9d00da7a2eb81f",
     "8e3e98c24e8f2649dbd3b893f509af8b01d708a835683934ec200569bc2df195",
     "8d981527ed9000f66e664fea1968693c72210f9e98364c12247352c7d0edf570",
     "8cf674f50f635283e72cb7d198e70a4451e80da4fcbffaaefb3ecbbb45cba8fd",
+    "897795180c98ec0458522491fff7b0329eda27a6486986cf3096ffc2cd1cc181",
+    "81e506de022667b3531acb2d2d72dae137e49bcc7372e1e4717a598a167c5629",
+    "810ea6da82f2d659b5fc349aaefe8c5f25cdf6c1ceb6bd88001f8f8367156aad",
+    "8076687251dac63c5241f80be3373c0ddce6f37d312d409ec24eb6ff0fd6941a",
+    "7c1faf1af1cf91a7dd3745759e5bfe166633a77aec3f94295360d5e6ec4c8a91",
+    "6f6b7661a95f7a66a31ac2b541be2026c000cc48a64fd7cc43a9f2f42f9c1c61",
+    "6228e14fccdce0496c28c9751c8b620c4684467ab970b8e062e25d65ff519105",
     "5893d46da1a27945f415adaaa503cc03de56fd5e7639c94bfe2735ff3e712ea6",
+    "4f49c45b4205938845ae17b460a9b76fc4238783db55f605b37678bc30c97a7b",
+    "4790f39e373ef626cdbc4c6ef60cd85e85a3a636d3941b452d605a4ef4650a71",
+    "32c309e35254dfda1034d13c334ce2bc9afdd4463d60b9ca663803e00b6334b4",
     "25cf2698815c79b69b92bbf2d2d65ea535bbb684f3341bcd4b9350a683e70105",
+    "243f474cd53c491e4cc401f3673b1e74222169ccd8fd25bf0bc9ecec99b4738b",
+    "2041fa76cbe65ebca2d169e3182e301b8b1b60d96297598fb422b591c62c14fc",
+    "1785ff911d0281dc6ee4e9b4b1fec12cfa1823b223c5b2beef4ba85ccaa4a1a9",
     "154c2b2f3c8bc215c8223cc9290f6b0accd59b5bd469b67d8db091ef74e838dd",
+    "14ed54f2d0483debd52240dd6fb77d985bcc8042f45f0adedcc44ea62830d951",
+    "133d80a8ac86ecd9232531dbf466f80409ec3caa0efd9ad9a9cc0a22ed82d22a",
     "11de9a9f72426ce5d21eefb6d21a1da94fe9feca9a961544d92baca7247baa33",
+    "0ffbac07d5e37cd61c36e9ac87490bb9ec432c655c3c11e1aafc34612650b695",
     "0dac33f3b3d2d54055cbdc9c0b5c7d9b7c9438a0bfb2417a1588cf1b315a7d40",
     "0d4fac122997f9731b2ea7affd71cd3ebb1ee059af277c3872baf048b2787c03",
     "0cf4f3be0bc57b5fa8ced800700be4b20c5cb4ea23e890bea3d3b0330579eaa4",
     "0a5c288a82a7204e9f231174b435130bd30b11ea0f5dbc4c7e779874b9d679e2",
     "09ff35f49c29bcd2886059a60db70a93b67fcdc27d0c9c7181d3e656beb1f765",
+    "0943a66b6cec9db0693ee39f6f5461ddb5cbf5368478f7e27d9c0394171c6434",
     "0559f5f77b5d79d963195603e0e854af07fb975da1fb7330b7d69b15eede4ceb",
+    "02abab51a2ed6602299c70a090fe6c650615972c398186c6591456265592e9c5",
     "fdb92b9bff411e054b17f97fae27444b0ab3e786e19c3bc0d2ead78e987c7090",
     "f8b75fe3abe1203b325ea76b4c2bacdb4effe1b8bee82e23c992068caebd1460",
     "f74192e1671396495eb1c46fc982eabceb3ca4f8976009e0d72f3659f0b72b9d",
@@ -2380,42 +2414,42 @@
     "00e907c9116d1c923b6423571040ed7e69ab3f42803d289f3773546b2134b176",
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
-  "risk_pairs": 1658,
+  "risk_pairs": 1653,
   "verified_pairs": 293,
-  "pending_pairs": 1365,
-  "verified_share": 0.1767189384800965,
+  "pending_pairs": 1360,
+  "verified_share": 0.17725347852389595,
   "instruments": {
     "entities": {
-      "records": 7909,
-      "links": 22499
+      "records": 7962,
+      "links": 22650
     },
     "topics": {
-      "records": 5605,
-      "links": 13275
+      "records": 5624,
+      "links": 13246
     },
     "risks": {
-      "records": 531,
-      "links": 1658
+      "records": 530,
+      "links": 1653
     },
     "forecast_ids": {
-      "records": 531,
-      "links": 1558
+      "records": 530,
+      "links": 1553
     },
     "scenario_ids": {
-      "records": 531,
-      "links": 3888
+      "records": 530,
+      "links": 3873
     },
     "warning_risk_ids": {
-      "records": 531,
-      "links": 1658
+      "records": 530,
+      "links": 1653
     },
     "directions": {
-      "records": 531,
+      "records": 530,
       "links": 4150
     },
     "national_topics": {
-      "records": 531,
-      "links": 1296
+      "records": 530,
+      "links": 1291
     }
   },
   "risks": [
@@ -2425,7 +2459,7 @@
       "verified": 16,
       "pending": 9,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:46:52.506000+00:00"
     },
     {
@@ -2443,7 +2477,7 @@
       "verified": 5,
       "pending": 19,
       "undated": 0,
-      "deferred": 3,
+      "deferred": 5,
       "last_review": "2026-12-12T05:34:58.363155+00:00"
     },
     {
@@ -2452,7 +2486,7 @@
       "verified": 9,
       "pending": 9,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 4,
       "last_review": "2026-12-14T06:36:13.387041+00:00"
     },
     {
@@ -2461,14 +2495,14 @@
       "verified": 5,
       "pending": 14,
       "undated": 0,
-      "deferred": 3,
+      "deferred": 5,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
       "risk_id": "ukraine-talks",
-      "linked": 108,
+      "linked": 110,
       "verified": 23,
-      "pending": 85,
+      "pending": 87,
       "undated": 0,
       "deferred": 2,
       "last_review": "2026-12-12T08:51:30.271150+00:00"
@@ -2479,7 +2513,7 @@
       "verified": 11,
       "pending": 48,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 3,
       "last_review": "2026-12-12T03:25:44.998032+00:00"
     },
     {
@@ -2488,16 +2522,16 @@
       "verified": 13,
       "pending": 54,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-14T09:15:24.285217+00:00"
     },
     {
       "risk_id": "north-macedonia",
-      "linked": 33,
+      "linked": 31,
       "verified": 11,
-      "pending": 22,
+      "pending": 20,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:46:41.729892+00:00"
     },
     {
@@ -2506,7 +2540,7 @@
       "verified": 21,
       "pending": 43,
       "undated": 0,
-      "deferred": 3,
+      "deferred": 5,
       "last_review": "2026-12-14T06:37:12.763674+00:00"
     },
     {
@@ -2515,7 +2549,7 @@
       "verified": 8,
       "pending": 27,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-14T03:15:43.810810+00:00"
     },
     {
@@ -2556,36 +2590,36 @@
     },
     {
       "risk_id": "nat-crisis",
-      "linked": 7,
+      "linked": 6,
       "verified": 1,
-      "pending": 6,
+      "pending": 5,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-11T14:41:09.420225+00:00"
     },
     {
       "risk_id": "nat-climate",
-      "linked": 15,
+      "linked": 14,
       "verified": 5,
-      "pending": 10,
+      "pending": 9,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-11T14:46:11.125014+00:00"
     },
     {
       "risk_id": "nat-energy",
-      "linked": 105,
+      "linked": 104,
       "verified": 22,
-      "pending": 83,
+      "pending": 82,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:47:24.016897+00:00"
     },
     {
       "risk_id": "nat-global",
-      "linked": 62,
+      "linked": 61,
       "verified": 13,
-      "pending": 49,
+      "pending": 48,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T03:18:48.529120+00:00"
@@ -2614,14 +2648,14 @@
       "verified": 0,
       "pending": 3,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": null
     },
     {
       "risk_id": "nat-multilateral",
-      "linked": 61,
+      "linked": 60,
       "verified": 7,
-      "pending": 54,
+      "pending": 53,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T03:17:27.799120+00:00"
@@ -2650,23 +2684,23 @@
       "verified": 3,
       "pending": 2,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-14T09:45:17.352889+00:00"
     },
     {
       "risk_id": "nat-health",
-      "linked": 17,
+      "linked": 16,
       "verified": 7,
-      "pending": 10,
+      "pending": 9,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:47:47.000014+00:00"
     },
     {
       "risk_id": "nat-defense",
-      "linked": 232,
+      "linked": 233,
       "verified": 14,
-      "pending": 218,
+      "pending": 219,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:48:36.874652+00:00"
@@ -2691,9 +2725,9 @@
     },
     {
       "risk_id": "nat-regional",
-      "linked": 152,
+      "linked": 150,
       "verified": 12,
-      "pending": 140,
+      "pending": 138,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:15:06.750512+00:00"
@@ -2704,7 +2738,7 @@
       "verified": 0,
       "pending": 1,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": null
     },
     {
@@ -2718,9 +2752,9 @@
     },
     {
       "risk_id": "nat-hybrid-attacks",
-      "linked": 230,
+      "linked": 232,
       "verified": 7,
-      "pending": 223,
+      "pending": 225,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T03:19:13.829689+00:00"
