@@ -163,6 +163,8 @@ def integrate(root, analysis, intel, tools):
         m['linked_analyses']=len(m['linked_analysis_ids'])
         if m.get('kind')=='national':
             ident=m['id'][4:]
+            if m.get('likelihood') is not None:
+                m['rating_asof']=specs[ident].get('rating_asof') or cases[ident].get('rating_asof') or m['updated']
             m['evidence_reviews']=cases[ident].get('evidence_reviews',[])
         m['verified_signals']=verified_signal_rows(m)
         m['analyst_package_context']=package_by_risk.get(m['id'],[])
