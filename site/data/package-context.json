@@ -118,6 +118,11 @@
       "records": 33
     },
     {
+      "file": "review-20261216-china-markets.json",
+      "sha256": "5b10c9cdea6c59e6a2f7f2a406f27602e2a905644f458804c81969a611251c50",
+      "records": 24
+    },
+    {
       "file": "review-20261216-energy-trade.json",
       "sha256": "ce525c3116e50c3472f00c3863a59c46dca2115d52bb1f192d63e481c09d9a1b",
       "records": 26
@@ -128,16 +133,16 @@
       "records": 29
     }
   ],
-  "packages": 25,
-  "records": 488,
+  "packages": 26,
+  "records": 512,
   "record_types": {
-    "document": 201,
-    "claim": 260,
+    "document": 207,
+    "claim": 278,
     "analysis": 27
   },
-  "candidates": 287,
-  "risk_linked": 78,
-  "topic_linked": 161,
+  "candidates": 305,
+  "risk_linked": 79,
+  "topic_linked": 171,
   "skipped_packages": [],
   "rows": [
     {
@@ -4972,6 +4977,301 @@
       "excerpt": "Лидерите призовават за опростяване на регионалната търговия с акцент върху достъпа на малките предприятия.",
       "risk_ids": [],
       "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2ac8ba6479595aed9ecf3763ac6846d9c2e7857774bb83c4afc3ccf2de34c5b3",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "За януари–октомври 2026 г. българският износ за трети страни е 14 170,8 млн. евро, а вносът е 23 205 млн. евро. Дефицитът нараства от 5 656,5 на 9 034,2 млн. евро.",
+      "excerpt": "За януари–октомври 2026 г. българският износ за трети страни е 14 170,8 млн. евро, а вносът е 23 205 млн. евро. Дефицитът нараства от 5 656,5 на 9 034,2 млн. евро.",
+      "risk_ids": [
+        "fiscal",
+        "nat-fiscal-economy"
+      ],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "28cbf27dbc9fafc1cf0b6e7d859366c96c98249dfcb056c16ad060dcb65c734c",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът за Китай расте с 35,5% до 730,1 млн. евро, а вносът с 45,1% до 4 110,8 млн. евро. Дефицитът нараства от 2 294,1 на 3 380,7 млн. евро.",
+      "excerpt": "Износът за Китай расте с 35,5% до 730,1 млн. евро, а вносът с 45,1% до 4 110,8 млн. евро. Дефицитът нараства от 2 294,1 на 3 380,7 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "09920ca572156bcb9754fe9a39f5e6efa4d7a99529015ff61f0da1b6779a962f",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът за Турция намалява с 8% до 2 310,1 млн. евро, а вносът се увеличава с 39,3% до 6 706 млн. евро. Дефицитът нараства от 2 303,8 на 4 395,9 млн. евро.",
+      "excerpt": "Износът за Турция намалява с 8% до 2 310,1 млн. евро, а вносът се увеличава с 39,3% до 6 706 млн. евро. Дефицитът нараства от 2 303,8 на 4 395,9 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e1d49f671a10cb321c628acefbffddc4309205339d610b48b3351bf93283f869",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 4,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "НСИ определя партньора според получаването или изпращането на стоките. Това ограничава изводите за произхода и крайната собственост.",
+      "excerpt": "НСИ определя партньора според получаването или изпращането на стоките. Това ограничава изводите за произхода и крайната собственост.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7c63604216a296e199a6c74c6e0ef75ae17c3a7021a5d2e2232ad56a02e3a2fb",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 6,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-16",
+      "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260410-2",
+      "evidence_ids": [],
+      "title": "За цялата 2025 г. Евростат отчита 199,6 млрд. евро износ на ЕС за Китай и 559,4 млрд. евро внос. Дефицитът от 359,8 млрд. евро е източникът и на цитираното от MERICS число.",
+      "excerpt": "За цялата 2025 г. Евростат отчита 199,6 млрд. евро износ на ЕС за Китай и 559,4 млрд. евро внос. Дефицитът от 359,8 млрд. евро е източникът и на цитираното от MERICS число.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "05a6966657c17b88daeea0c1a4c46be093cb01b8f80dcc9ddc94ea3e083b0b7e",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 7,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-16",
+      "source_url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260410-2",
+      "evidence_ids": [],
+      "title": "През 2025 г. износът на ЕС за Китай спада с 6,5%, а вносът расте с 6,4%. Периодът и географският обхват се различават от българските данни.",
+      "excerpt": "През 2025 г. износът на ЕС за Китай спада с 6,5%, а вносът расте с 6,4%. Периодът и географският обхват се различават от българските данни.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "1808836afe5a58982ea1426f0e0f476171b16bb53d918a1329ae30e598d966e2",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът намалява с 25,9% до 470,7 млн. евро, а вносът расте с 12% до 530 млн. евро. Излишъкът от 161,8 млн. става дефицит от 59,3 млн. евро.",
+      "excerpt": "Износът намалява с 25,9% до 470,7 млн. евро, а вносът расте с 12% до 530 млн. евро. Излишъкът от 161,8 млн. става дефицит от 59,3 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "50b0480a21fd390b5c82964fcc8e382fb525f579c55b55e8c3ecbb61d1dc5296",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът расте с 6,1% до 789,6 млн. евро, а вносът намалява с 18,3% до 835,3 млн. евро. Дефицитът се свива от 277,7 на 45,7 млн. евро.",
+      "excerpt": "Износът расте с 6,1% до 789,6 млн. евро, а вносът намалява с 18,3% до 835,3 млн. евро. Дефицитът се свива от 277,7 на 45,7 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ef4cdb4705cf17996531139a824cc8d962db27cbd8f146c7c8e9b87ad560132b",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът намалява с 12,5%, а вносът расте с 5,6%. Положителното салдо се свива от 67,1 на 50,9 млн. евро.",
+      "excerpt": "Износът намалява с 12,5%, а вносът расте с 5,6%. Положителното салдо се свива от 67,1 на 50,9 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "12ece38d4cfc9d66990040c31c545608a4ff7fae4ad1b9995b8d41a052bf182e",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 11,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът спада с 11,3%, а вносът с 8,7%. Дефицитът намалява от 349,1 на 330,8 млн. евро при по-слаб двустранен оборот.",
+      "excerpt": "Износът спада с 11,3%, а вносът с 8,7%. Дефицитът намалява от 349,1 на 330,8 млн. евро при по-слаб двустранен оборот.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "c43eeb616a5a05daba7a044cc8357e4b6aff2bef1bec2ecce29dea4b87bb7850",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 12,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-16",
+      "source_url": "https://www.nsi.bg/press-release/targoviya-sas-stoki-s-treti-strani-ekstrastat-predvaritelni-danni-oktomvri-2026-godina-9250",
+      "evidence_ids": [],
+      "title": "Износът расте с 34,3%, а вносът намалява с 19,7%. Дефицитът от 26,9 млн. се превръща в излишък от 425,4 млн. евро.",
+      "excerpt": "Износът расте с 34,3%, а вносът намалява с 19,7%. Дефицитът от 26,9 млн. се превръща в излишък от 425,4 млн. евро.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "9a30b3213267988fdadab36d779fb31b8c6db1061a407df655db8d92dda31292",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/profiling-european-countries-resilience-towards-china-2026-update",
+      "evidence_ids": [],
+      "title": "MERICS включва 11 европейски държави. България отсъства, а Обединеното кралство присъства. Извадката не представлява ЕС като цяло.",
+      "excerpt": "MERICS включва 11 европейски държави. България отсъства, а Обединеното кралство присъства. Извадката не представлява ЕС като цяло.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b5339be645d06bc4aad15d74d750f2560e2da9e4027710e9403412b6ba9424b9",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 16,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/partial-improvements-overshadowed-rising-needs-europe-china-resilience-audit-update-2026",
+      "evidence_ids": [],
+      "title": "Оценката използва 52 показателя в икономиката, сигурността, политиката и обществото. Технологичните аспекти са разпределени между четирите области.",
+      "excerpt": "Оценката използва 52 показателя в икономиката, сигурността, политиката и обществото. Технологичните аспекти са разпределени между четирите области.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ee1cf15f880718fee46bffaef734b2e3b279010de4efbaacd94aac879bec53db",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/partial-improvements-overshadowed-rising-needs-europe-china-resilience-audit-update-2026",
+      "evidence_ids": [],
+      "title": "Резултатите са относителни спрямо включените държави. Няма основание за пряко преобразуване в вероятности на STRATA.",
+      "excerpt": "Резултатите са относителни спрямо включените държави. Няма основание за пряко преобразуване в вероятности на STRATA.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "fa80ec1afe1f3d8dd6c4026dd32b0119495b70611669b6c8cf581d9548703139",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 18,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/partial-improvements-overshadowed-rising-needs-europe-china-resilience-audit-update-2026",
+      "evidence_ids": [],
+      "title": "Примерите на Испания, Полша и Литва показват как ниска текуща уязвимост може да съвпада с ограничена готовност в различни области.",
+      "excerpt": "Примерите на Испания, Полша и Литва показват как ниска текуща уязвимост може да съвпада с ограничена готовност в различни области.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "31ecb6a74924fc1de208f4897d9d7e99b2db76faab5156464928c08db9cdd8ed",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 20,
+      "record_type": "claim",
+      "entity": "HUN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/profiling-european-countries-resilience-towards-china-2026-update",
+      "evidence_ids": [],
+      "title": "Според MERICS прегледът на заварени инвестиции в Унгария включва съответствие с националните и европейските правила и ползата за икономиката. Това е сравнителен пример.",
+      "excerpt": "Според MERICS прегледът на заварени инвестиции в Унгария включва съответствие с националните и европейските правила и ползата за икономиката. Това е сравнителен пример.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6026a255b10ca465b19fc0ccb51db6ccb0a4faadb1e306a9b16bd99425931993",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 22,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/secure-research-and-china-lessons-community-experiences",
+      "evidence_ids": [],
+      "title": "MERICS описва трудности при обмена и теренната работа и в международните отношения, историята, икономиката и културата.",
+      "excerpt": "MERICS описва трудности при обмена и теренната работа и в международните отношения, историята, икономиката и културата.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7f6fb6c758f383c1d9a998b9e52be80404a5fccb2fbecc9cd92300df81f0a18f",
+      "package": "review-20261216-china-markets.json",
+      "record_index": 23,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-16",
+      "source_url": "https://merics.org/en/report/secure-research-and-china-lessons-community-experiences",
+      "evidence_ids": [],
+      "title": "Авторите препоръчват институционална подкрепа и преценка по конкретния случай, включително за партньорите в Китай.",
+      "excerpt": "Авторите препоръчват институционална подкрепа и преценка по конкретния случай, включително за партньорите в Китай.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
       "status": "unverified_context_only"
     },
     {
