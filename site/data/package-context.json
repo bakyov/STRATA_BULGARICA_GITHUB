@@ -111,18 +111,23 @@
       "file": "international-practice-2026-12-04.json",
       "sha256": "4acc87cb632298c4c27736f8544fabec340a82e01971fdd48f6092929fbde8cc",
       "records": 68
+    },
+    {
+      "file": "review-20261216-balkans.json",
+      "sha256": "52918c7f65fb86957cd8af844782f97115ed4153db218e2631389f9f6ca03567",
+      "records": 33
     }
   ],
-  "packages": 22,
-  "records": 400,
+  "packages": 23,
+  "records": 433,
   "record_types": {
-    "document": 173,
-    "claim": 200,
+    "document": 183,
+    "claim": 223,
     "analysis": 27
   },
-  "candidates": 227,
+  "candidates": 250,
   "risk_linked": 77,
-  "topic_linked": 132,
+  "topic_linked": 146,
   "skipped_packages": [],
   "rows": [
     {
@@ -4576,6 +4581,385 @@
       "evidence_ids": [],
       "title": "Официалната хронология посочва включването на още 15 руски образувания в списъка за засилени ограничения върху износа на изделия с двойна употреба и напреднали технологии на 25 ноември.",
       "excerpt": "Официалната хронология посочва включването на още 15 руски образувания в списъка за засилени ограничения върху износа на изделия с двойна употреба и напреднали технологии на 25 ноември.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "25c267a012892174461527d2aaab192a5cd7c645285e4e1cfd95cf2d5f2f01d0",
+      "package": "review-20261216-balkans.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/enlargement-eu-and-montenegro-provisionally-close-accession-negotiations-on-financial-services-and-transport-policy/",
+      "evidence_ids": [],
+      "title": "На 15 декември са затворени временно глави 9 и 14 за финансовите услуги и транспортната политика.",
+      "excerpt": "На 15 декември са затворени временно глави 9 и 14 за финансовите услуги и транспортната политика.",
+      "risk_ids": [],
+      "topic_ids": [
+        "infrastructure"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "04b91e9c195a38054a3833e37d970c190da0f7b8cb5dba98c96012010a7cb850",
+      "package": "review-20261216-balkans.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/enlargement-eu-and-montenegro-provisionally-close-accession-negotiations-on-financial-services-and-transport-policy/",
+      "evidence_ids": [],
+      "title": "Отворени са 33 глави, от които 27 са временно затворени.",
+      "excerpt": "Отворени са 33 глави, от които 27 са временно затворени.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7ad17e9c2f750f80e08886a5651254ede94107f7ace24d4648c1810afc3b7eed",
+      "package": "review-20261216-balkans.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/enlargement-eu-and-montenegro-provisionally-close-accession-negotiations-on-financial-services-and-transport-policy/",
+      "evidence_ids": [],
+      "title": "Договореното по главите остава условно до общото споразумение.",
+      "excerpt": "Договореното по главите остава условно до общото споразумение.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "3f8cc237c485f55d6d5c11596d7315f8b89aafb8008b2eaa70969a571eeac437",
+      "package": "review-20261216-balkans.json",
+      "record_index": 4,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-11-19",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/15/enlargement-eu-and-montenegro-provisionally-close-accession-negotiations-on-financial-services-and-transport-policy/",
+      "evidence_ids": [],
+      "title": "Съветът посочва предходно временно затваряне на глави 16 и 22 на 19 ноември.",
+      "excerpt": "Съветът посочва предходно временно затваряне на глави 16 и 22 на 19 ноември.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "86aca9e32729091b59f8ec6b95d92745e5795141e3c664a19da212f1587e5aaa",
+      "package": "review-20261216-balkans.json",
+      "record_index": 6,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-16",
+      "source_url": "https://carnegieendowment.org/europe/strategic-europe/2026/12/a-bumpy-road-ahead-for-the-western-balkans",
+      "evidence_ids": [],
+      "title": "Бечев свързва евентуално подписване през юни с приключване на преговорите през декември. Срокът е условен.",
+      "excerpt": "Бечев свързва евентуално подписване през юни с приключване на преговорите през декември. Срокът е условен.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e9ef07dfbf024d4a5c69db13273d7721fc1685196866582b1845e618bdcaa9c7",
+      "package": "review-20261216-balkans.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "HRV",
+      "date": "2026-12-16",
+      "source_url": "https://carnegieendowment.org/europe/strategic-europe/2026/12/a-bumpy-road-ahead-for-the-western-balkans",
+      "evidence_ids": [],
+      "title": "Бечев допуска забавяне заради граничния спор с Хърватия. Упражнено вето не е установено от този източник.",
+      "excerpt": "Бечев допуска забавяне заради граничния спор с Хърватия. Упражнено вето не е установено от този източник.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "0ebe958b92dd8af33e7a3330cd444fa53b8d6250f91f8a198d95ed1d38ba02b1",
+      "package": "review-20261216-balkans.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-16",
+      "source_url": "https://carnegieendowment.org/europe/strategic-europe/2026/12/a-bumpy-road-ahead-for-the-western-balkans",
+      "evidence_ids": [],
+      "title": "Наблюдението на правовата държава по аналогия с България и Румъния е открит въпрос.",
+      "excerpt": "Наблюдението на правовата държава по аналогия с България и Румъния е открит въпрос.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2b3213282b7f1854c340afeb6b829d824c5b0cffaaa7f6393eb562e30931c4ca",
+      "package": "review-20261216-balkans.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-16",
+      "source_url": "https://carnegieendowment.org/europe/strategic-europe/2026/12/a-bumpy-road-ahead-for-the-western-balkans",
+      "evidence_ids": [],
+      "title": "Възможността за спиране на правото на глас е хипотеза за договорна клауза.",
+      "excerpt": "Възможността за спиране на правото на глас е хипотеза за договорна клауза.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ddaadd03f98754128dc94743f98ea698aafd67d4713bf079862c680bf658e1ec",
+      "package": "review-20261216-balkans.json",
+      "record_index": 12,
+      "record_type": "claim",
+      "entity": "FRA",
+      "date": "2026-12-16",
+      "source_url": "https://ecfr.eu/publication/lost-in-ratification-how-to-build-support-for-eu-enlargement-in-france/",
+      "evidence_ids": [],
+      "title": "ECFR оценява слабата обществена подкрепа във Франция като политическа пречка. Изходът от гласуване остава неизвестен.",
+      "excerpt": "ECFR оценява слабата обществена подкрепа във Франция като политическа пречка. Изходът от гласуване остава неизвестен.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "936f21d4c4cf2a90b09fd665b8060f454c60413bd74e3a04e646f0f7e1d50e62",
+      "package": "review-20261216-balkans.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "FRA",
+      "date": "2026-12-16",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018077285/2026-10-20",
+      "evidence_ids": [],
+      "title": "Общото правило предвижда референдум по законопроекта за разрешаване на ратификацията.",
+      "excerpt": "Общото правило предвижда референдум по законопроекта за разрешаване на ратификацията.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e11a63898fe90dac2b015332b991c39670198a80fbebb5a203e0caacdb60db3c",
+      "package": "review-20261216-balkans.json",
+      "record_index": 15,
+      "record_type": "claim",
+      "entity": "FRA",
+      "date": "2026-12-16",
+      "source_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018077285/2026-10-20",
+      "evidence_ids": [],
+      "title": "Еднакво предложение, прието с три пети във всяка камара, открива възможност за процедурата по чл. 89, ал. 3. Самото предложение не ратифицира договора.",
+      "excerpt": "Еднакво предложение, прието с три пети във всяка камара, открива възможност за процедурата по чл. 89, ал. 3. Самото предложение не ратифицира договора.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b247657799df5e8b73dbd8920e8712919017cf949308c197a0318bdfbba8f2e5",
+      "package": "review-20261216-balkans.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "ЕК обявява отпускането на средства след оценка на четвъртото искане и напредъка по реформите.",
+      "excerpt": "ЕК обявява отпускането на средства след оценка на четвъртото искане и напредъка по реформите.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "f48281e9ad3e49488438cb830f4c2987f1320c3f5ef676f526c16bb3fa0c5be3",
+      "package": "review-20261216-balkans.json",
+      "record_index": 19,
+      "record_type": "claim",
+      "entity": "ALB",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "От 185,7 млн. евро за Албания 86,4 млн. са за държавния бюджет.",
+      "excerpt": "От 185,7 млн. евро за Албания 86,4 млн. са за държавния бюджет.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7ade848adf465e1272650e149d39037bcd96bd486f183dcab2ce25b412f5c674",
+      "package": "review-20261216-balkans.json",
+      "record_index": 21,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "От 80,8 млн. евро за Черна гора 38 млн. са за държавния бюджет.",
+      "excerpt": "От 80,8 млн. евро за Черна гора 38 млн. са за държавния бюджет.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "da5c7bb026983ac35992a15e79954d178fedbd846789832c08f19d8d8fdd0d89",
+      "package": "review-20261216-balkans.json",
+      "record_index": 23,
+      "record_type": "claim",
+      "entity": "MKD",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "От 70,7 млн. евро за Северна Македония 32,9 млн. са за бюджета. За инвестиции остават 37,8 млн. по разлика.",
+      "excerpt": "От 70,7 млн. евро за Северна Македония 32,9 млн. са за бюджета. За инвестиции остават 37,8 млн. по разлика.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy",
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6841c3e98d793fb220f9f05664851615b4830d749e184a3eb61084780bc2fec7",
+      "package": "review-20261216-balkans.json",
+      "record_index": 24,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "Общите суми досега включват текущия транш и достигат съответно 398,5 млн. за Албания, 170,1 млн. за Черна гора и 212,8 млн. евро за Северна Македония.",
+      "excerpt": "Общите суми досега включват текущия транш и достигат съответно 398,5 млн. за Албания, 170,1 млн. за Черна гора и 212,8 млн. евро за Северна Македония.",
+      "risk_ids": [],
+      "topic_ids": [
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2b297a09fc63ea2693d614c4bbcdfe8a3150b63a78f98d991854a1ad63d37445",
+      "package": "review-20261216-balkans.json",
+      "record_index": 25,
+      "record_type": "claim",
+      "entity": "ALB",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "За Албания ЕК посочва противодействие на корупцията и организираната престъпност и безопасност на храните.",
+      "excerpt": "За Албания ЕК посочва противодействие на корупцията и организираната престъпност и безопасност на храните.",
+      "risk_ids": [],
+      "topic_ids": [
+        "public-safety",
+        "water-food",
+        "rule-of-law"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "849838061f14543ede71f30107f275ca5548ebc383c0447f9129cf91da557f6c",
+      "package": "review-20261216-balkans.json",
+      "record_index": 26,
+      "record_type": "claim",
+      "entity": "MNE",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "В Черна гора оценката обхваща цифрови умения в училище и достъп на жените до заетост.",
+      "excerpt": "В Черна гора оценката обхваща цифрови умения в училище и достъп на жените до заетост.",
+      "risk_ids": [],
+      "topic_ids": [
+        "digital"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "cb6dbf042b6a9c33062190f633e409b8f1466a7dd4d99c6ab3a9d41c57392396",
+      "package": "review-20261216-balkans.json",
+      "record_index": 27,
+      "record_type": "claim",
+      "entity": "MKD",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "За Скопие ЕК посочва финансирането на малкия бизнес и надзора над държавните дружества.",
+      "excerpt": "За Скопие ЕК посочва финансирането на малкия бизнес и надзора над държавните дружества.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "05a9bbcc678795fc51b898f4197df0f03ba40e7d3405e46bda2cb554f48d0a6a",
+      "package": "review-20261216-balkans.json",
+      "record_index": 28,
+      "record_type": "claim",
+      "entity": "MKD",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "ЕК отчита напредък по интеграцията на пазара на електроенергия, институциите за киберсигурност и законодателството за правовата държава.",
+      "excerpt": "ЕК отчита напредък по интеграцията на пазара на електроенергия, институциите за киберсигурност и законодателството за правовата държава.",
+      "risk_ids": [],
+      "topic_ids": [
+        "cyber-info",
+        "energy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "87fa1e60a7f12fc68deec9e05af47b9f594e857689b45f0d22ea4b5fa3afe723",
+      "package": "review-20261216-balkans.json",
+      "record_index": 29,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-04",
+      "source_url": "https://enlargement.ec.europa.eu/news/almost-eur338-million-released-albania-montenegro-and-north-macedonia-under-eu-growth-plan-western-2026-12-04_en",
+      "evidence_ids": [],
+      "title": "Инвестиционните направления са устойчив транспорт, чиста енергия, цифрово развитие и човешки капитал.",
+      "excerpt": "Инвестиционните направления са устойчив транспорт, чиста енергия, цифрово развитие и човешки капитал.",
+      "risk_ids": [],
+      "topic_ids": [
+        "infrastructure",
+        "digital",
+        "energy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "941a55d2958333302cc4eb0ed512db36b47b3349aa817502f74ae0f2d0bdd23c",
+      "package": "review-20261216-balkans.json",
+      "record_index": 31,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-11-25",
+      "source_url": "https://www.consilium.europa.eu/media/443hek1z/brussels-declaration-2026-en.pdf",
+      "evidence_ids": [],
+      "title": "Таванът на Плана за растеж е 6 млрд. евро. Декларацията отделя тази рамка от 29 млрд. евро по Икономическия и инвестиционен план.",
+      "excerpt": "Таванът на Плана за растеж е 6 млрд. евро. Декларацията отделя тази рамка от 29 млрд. евро по Икономическия и инвестиционен план.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "275d82ede26b61476cd734556a4c9e0c73c117fa47a676347ff7309acf2e191d",
+      "package": "review-20261216-balkans.json",
+      "record_index": 32,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-11-25",
+      "source_url": "https://www.consilium.europa.eu/media/443hek1z/brussels-declaration-2026-en.pdf",
+      "evidence_ids": [],
+      "title": "Лидерите призовават за опростяване на регионалната търговия с акцент върху достъпа на малките предприятия.",
+      "excerpt": "Лидерите призовават за опростяване на регионалната търговия с акцент върху достъпа на малките предприятия.",
       "risk_ids": [],
       "topic_ids": [],
       "status": "unverified_context_only"
