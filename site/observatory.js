@@ -1221,6 +1221,61 @@ async function loadAnalyticalContext(){
   }catch(err){console.warn('STRATA analytical context unavailable',err);}
 }
 
+// Source-linked qualitative evidence. Never mutates the monitor or forecast ledger.
+let evidenceReview=[];
+function showEvidenceReview(){
+  if(LAB||!evidenceReview.length)return;
+  $('review-20261216')?.remove();
+  let ids=[],countries=[],topics=[];
+  if(page==='monitor')ids=[monId];
+  else if(page==='intel'){
+    const a=analyticalSelection().slice().sort((x,y)=>(warnLevel(y)??-1)-(warnLevel(x)??-1)||(y.score||0)-(x.score||0));
+    ids=[(a.find(x=>x.id===warnSel)||a[0])?.id];
+  }else if(['risk','riskmatrix','horizon','decide'].includes(page)){
+    ids=analyticalSelection().filter(m=>page!=='riskmatrix'||!(+P.get('band')&&+P.get('impact'))||(m.band===+P.get('band')&&m.impact===+P.get('impact'))).map(m=>m.id);
+  }else if(page==='entity')countries=[ent];
+  else if(page==='zones'){
+    const c=countryKey(P.get('country')),z=P.get('zone');
+    countries=c?[c]:z?Object.keys(geoEntities()).filter(k=>geoEntities()[k].group===z):ar(ar(D.public_scope?.regions).find(x=>x.id===P.get('region'))?.members);
+  }else if(page==='topic')topics=[P.get('topic')];
+  else if(page==='topics'){
+    const g=P.get('group'),d=P.get('direction');
+    topics=ar(scopeCfg().topics).filter(t=>(!g||t.group===g)&&(!d||ar(t.directions).includes(d))).map(t=>t.id);
+  }else if(!['keyfindings','developments','briefs'].includes(page))return;
+  const panel=document.createElement('section');
+  panel.className='panel';panel.id='review-20261216';
+  const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+  for(const item of evidenceReview){
+    if(!item.risks.some(x=>ids.includes(x))&&!item.entities.some(x=>countries.includes(x))&&!item.topics.some(x=>topics.includes(x))&&!['keyfindings','developments','briefs'].includes(page))continue;
+    if(!panel.children.length){
+      add(panel,'h2','Основания и условия за преразглеждане');
+      add(panel,'p','Преглед от 16.12.2026 г. · Анализ с ИИ без човешка проверка. Условията за наблюдение не са задействани предупреждения. Числовите оценки се запазват.');
+    }
+    const box=add(panel,'details','');box.className='scope-disclosure';
+    add(box,'summary',item.title);
+    add(box,'p',item.effect);
+    const sections={intel:'Наблюдение',horizon:'Прогнозна предпоставка',decide:'Сценарии и решение'};
+    for(const k of [...new Set([page,'horizon','intel','decide'])]){
+      if(!sections[k])continue;
+      add(box,'strong',sections[k]);add(box,'p',item[k]);
+    }
+    const list=add(box,'ol','');
+    for(const row of item.rows){
+      const li=add(list,'li',row.text+' ');
+      const a=add(li,'a',row.source+' · '+(row.date||'без дата')+' · '+row.locator);
+      a.href=row.url;
+    }
+  }
+  if(panel.children.length)$('main').append(panel);
+}
+async function loadEvidenceReview(){
+  try{
+    const response=await fetch('review-20261216.json',{cache:'no-cache'});
+    if(!response.ok)return;
+    evidenceReview=await response.json();showEvidenceReview();
+  }catch(error){console.warn('Прегледът на източниците е недостъпен.',error);}
+}
+
 function render() {
   const active = ['topic','topics'].includes(page)?'topics':['entities','entity','zones'].includes(page)?'zones' : ['monitor','riskmatrix'].includes(page)?'risk':['keyfindings','developments','brief'].includes(page)?'briefs':page;
   const front=page==='overview';
@@ -1240,6 +1295,7 @@ function render() {
   $('main').innerHTML = back + subnav + view() + contextualDashboard();
   appendAnalyticalContext();
   appendFindingCards();
+  showEvidenceReview();
   if(page==='zones'&&P.get('country')&&!countryKey(P.get('country')))$('scopeCountrySearch')?.dispatchEvent(new Event('input',{bubbles:true}));
   document.title = `STRATA BULGARICA.AI · ${({overview: 'Начало',topics:'Теми и въпроси',topic:'Аналитичен въпрос',zones:'Международна среда', keyfindings:'Ключови изводи', developments:'Последни развития', riskmatrix:'Матрица на риска', resources:'Ресурси', risk: 'Наблюдение на рисковете', monitor: mon(monId)?.title || 'Монитор', horizon: 'Хоризонт', decide: 'Сценарии и възможни действия', intel: 'Ранно предупреждение', entities: 'Държави и ЕС', entity: name(ent), treaties: 'Международно право', briefs: 'Анализи', brief: 'Анализ', documents: 'Документи', about: 'За проекта'})[page] || ''}`;
 }
@@ -1393,6 +1449,7 @@ async function init() {
     if(publicNavigation()){history.length=Number.isInteger(window.history.state?.strataDepth)?window.history.state.strataDepth:0;window.history.replaceState({strataDepth:history.length},'',location.href);}
     if (LAB) wsLoad(); wire(); render();
     void loadAnalyticalContext();
+    if(!LAB)void loadEvidenceReview();
     if(!LAB&&!$('observatoryData')){
       setInterval(refreshPublishedAnalyses,60000);
       setInterval(refreshCorpusScale,30000);
