@@ -133,21 +133,26 @@
       "records": 42
     },
     {
+      "file": "review-20261216-g20-partners.json",
+      "sha256": "392a4a9859d107f5cb28fed268f03e014e655a3948d9e74d3ab3ed152c0c5b45",
+      "records": 23
+    },
+    {
       "file": "review-20261216-transport.json",
       "sha256": "a526743348b16a23ca9c3b1fa48599a32632a49237119c77982013eae44c85e7",
       "records": 29
     }
   ],
-  "packages": 27,
-  "records": 554,
+  "packages": 28,
+  "records": 577,
   "record_types": {
-    "document": 213,
-    "claim": 314,
+    "document": 222,
+    "claim": 328,
     "analysis": 27
   },
-  "candidates": 341,
+  "candidates": 355,
   "risk_linked": 79,
-  "topic_linked": 187,
+  "topic_linked": 194,
   "skipped_packages": [],
   "rows": [
     {
@@ -6173,6 +6178,231 @@
       "topic_ids": [
         "positions"
       ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2d2fcfe7eed4d17fd2a054030fcd45ae0cf36cd60f7e022eeecb48ca29a6a692",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-16",
+      "source_url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
+      "evidence_ids": [],
+      "title": "Канадската страна обявява за 2027 г. инициатива за разширяване на обмена по „Еразъм+“ с инвестиция от 25 млн. канадски долара. Пълното участие на Канада е бъдеща цел.",
+      "excerpt": "Канадската страна обявява за 2027 г. инициатива за разширяване на обмена по „Еразъм+“ с инвестиция от 25 млн. канадски долара. Пълното участие на Канада е бъдеща цел.",
+      "risk_ids": [],
+      "topic_ids": [
+        "erasmus"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "9a2c99fb0c5d1c803cb802038e54bbfa65e8732e13694ce751479bc814fde67c",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-16",
+      "source_url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
+      "evidence_ids": [],
+      "title": "Отава съобщава за удвояване на финансирането от ЕК за международна кредитна мобилност между Канада и Европа до около 21,8 млн. канадски долара.",
+      "excerpt": "Отава съобщава за удвояване на финансирането от ЕК за международна кредитна мобилност между Канада и Европа до около 21,8 млн. канадски долара.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "fd9ab2fb35160c7ec9f0f5d496470c0a7a875c10c81facd3ba1bd4cf773bfa61",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-16",
+      "source_url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
+      "evidence_ids": [],
+      "title": "Канада посочва допълнителни над 1,8 млн. канадски долара от ЕК за дейности „Жан Моне“ с акцент върху критичните минерали.",
+      "excerpt": "Канада посочва допълнителни над 1,8 млн. канадски долара от ЕК за дейности „Жан Моне“ с акцент върху критичните минерали.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "40aa94340229135a87c10716bc2570a7c449511de04132b04add99550d338cdf",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 5,
+      "record_type": "claim",
+      "entity": "IND",
+      "date": "2026-12-12",
+      "source_url": "https://www.pm.gc.ca/en/news/backgrounders/2026/12/12/factsheet-deliverables-announced-during-visit-prime-minister-modi",
+      "evidence_ids": [],
+      "title": "Канада и Индия обявяват приключване на преговорите за всеобхватно икономическо партньорство при посещение в Канада преди срещата в Маями.",
+      "excerpt": "Канада и Индия обявяват приключване на преговорите за всеобхватно икономическо партньорство при посещение в Канада преди срещата в Маями.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "1aced95130a6453f92a801e4516d3c538c9d4bc82fbe59b8fce1a09742df3c47",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 7,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-09",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+      "evidence_ids": [],
+      "title": "Съветът на ЕС разрешава подписването и временното прилагане на споразумението с Индия. Подписването е планирано за 16 декември в Брюксел.",
+      "excerpt": "Съветът на ЕС разрешава подписването и временното прилагане на споразумението с Индия. Подписването е планирано за 16 декември в Брюксел.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "5fd532b847f8b8586374bbd225df2e9013967c37662bbdf4d7632989613d39b4",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "GBR",
+      "date": "2026-12-13",
+      "source_url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-modi-of-india-13-december-2026",
+      "evidence_ids": [],
+      "title": "В Маями премиерите на Индия и Обединеното кралство обсъждат сътрудничество за постигане на съгласие относно изкуствения интелект през 2027 г.",
+      "excerpt": "В Маями премиерите на Индия и Обединеното кралство обсъждат сътрудничество за постигане на съгласие относно изкуствения интелект през 2027 г.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6cf90449afa638c24a4a9f04edd79def0cf222a13a5dc280aabad6d6148e8ae0",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 11,
+      "record_type": "claim",
+      "entity": "IND",
+      "date": "2026-12-16",
+      "source_url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/15/prime-minister-carney-strengthens-economic-partnerships-and-attracts",
+      "evidence_ids": [],
+      "title": "Канада, Австралия и Индия потвърждават сътрудничеството си в технологиите и иновациите по партньорство, започнало през 2025 г. в Йоханесбург.",
+      "excerpt": "Канада, Австралия и Индия потвърждават сътрудничеството си в технологиите и иновациите по партньорство, започнало през 2025 г. в Йоханесбург.",
+      "risk_ids": [],
+      "topic_ids": [
+        "science"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "92145be2806e5bc890022f13d8cf5ba6c3bfc1bd5a7e6934e2d44c4e6a2f2494",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 13,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-14",
+      "source_url": "https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261215_12079917.html",
+      "evidence_ids": [],
+      "title": "Си Дзинпин призовава за координация на фискалните, паричните и регулаторните политики при зачитане на националния избор.",
+      "excerpt": "Си Дзинпин призовава за координация на фискалните, паричните и регулаторните политики при зачитане на националния избор.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a60feffcf6ba3fb98aa512bcc2b53b48e94f59aa989d3ab806f5676e05d351b8",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-14",
+      "source_url": "https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261215_12079917.html",
+      "evidence_ids": [],
+      "title": "Китайският президент подкрепя многостранната търговска система и се противопоставя на протекционизма. Това е позиция, а не промяна на конкретна бариера.",
+      "excerpt": "Китайският президент подкрепя многостранната търговска система и се противопоставя на протекционизма. Това е позиция, а не промяна на конкретна бариера.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b79f6939016c990f0ee86b9fdade93e19a2394001836bb3890c04de1cc0ddaeb",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 16,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-15",
+      "source_url": "https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261216_12080696.html",
+      "evidence_ids": [],
+      "title": "Китай поставя сред приоритетите енергийния достъп на развиващите се страни, свързаността и свободното движение по енергийните маршрути.",
+      "excerpt": "Китай поставя сред приоритетите енергийния достъп на развиващите се страни, свързаността и свободното движение по енергийните маршрути.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global",
+        "energy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "27a0ac59130af75871b368211921a9cb37ce45ed2de95a529550f0259e062b05",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-15",
+      "source_url": "https://www.mfa.gov.cn/eng/xw/zyxw/202612/t20261216_12080696.html",
+      "evidence_ids": [],
+      "title": "Си подкрепя самостоятелния избор на енергиен преход и по-справедлив дял за развиващите се страни от сътрудничеството при критичните минерали.",
+      "excerpt": "Си подкрепя самостоятелния избор на енергиен преход и по-справедлив дял за развиващите се страни от сътрудничеството при критичните минерали.",
+      "risk_ids": [],
+      "topic_ids": [
+        "energy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ebe0e9f6f533cff40bf097ab448e08bc75cfa101ba5c69637cc9c22a79fe79f5",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 19,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-15",
+      "source_url": "https://www.mfa.gov.cn/mfa_eng/xw/zyxw/202612/t20261216_12080706.html",
+      "evidence_ids": [],
+      "title": "Си свързва принципите от Каролина с по-ранния дневен ред от Ханджоу и работата на АТИС. Според него приоритет е практическото изпълнение.",
+      "excerpt": "Си свързва принципите от Каролина с по-ранния дневен ред от Ханджоу и работата на АТИС. Според него приоритет е практическото изпълнение.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "dce7188e472ad7d94831c7875a3165eaf515c34c2d5a36e726299b59523e6544",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 21,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-14",
+      "source_url": "https://www.au.int/en/pressreleases/20261214/auc-chairperson-meets-president-ruto-africas-g20-priorities-and-au-reforms",
+      "evidence_ids": [],
+      "title": "В разговора с Уилям Руто председателят на Комисията на Африканския съюз откроява устойчивостта на дълга, достъпното дългосрочно финансиране и по-ниската цена на капитала.",
+      "excerpt": "В разговора с Уилям Руто председателят на Комисията на Африканския съюз откроява устойчивостта на дълга, достъпното дългосрочно финансиране и по-ниската цена на капитала.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e67bcacadf17f67244d22f42a17e3544e767bffb0ef18ef4574c95ec81e7caae",
+      "package": "review-20261216-g20-partners.json",
+      "record_index": 22,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-14",
+      "source_url": "https://www.au.int/en/pressreleases/20261214/auc-chairperson-meets-president-ruto-africas-g20-priorities-and-au-reforms",
+      "evidence_ids": [],
+      "title": "Африканският съюз поставя и въпросите за справедлива търговия и представителството на Африка при вземането на международни икономически решения.",
+      "excerpt": "Африканският съюз поставя и въпросите за справедлива търговия и представителството на Африка при вземането на международни икономически решения.",
+      "risk_ids": [],
+      "topic_ids": [],
       "status": "unverified_context_only"
     },
     {
