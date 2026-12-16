@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "bac5100399ea35461d39b78c18eacea31509deae1a170ab082f453a398d20d05",
+    "observatory": "c56e39b886116ef1ea8d8a5b9f7a50f1d73a6884c5549f54177b9f8d6b51668a",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "a103acda24b0b37e605d73f11c778a977acbc881d4a7a41427af5e5b2a457d10"
+    "mass": "bd4922a2b8e35b0f4afed4bfd33f2554e62f3ce470e64760abdbd29b78cbb279"
   },
-  "analysis_snapshot": "2026-12-16T00:43:51.020272+00:00",
-  "eligible": 8721,
-  "routed": 8695,
+  "analysis_snapshot": "2026-12-16T01:55:57.740370+00:00",
+  "eligible": 8928,
+  "routed": 8902,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -38,78 +38,138 @@
     "0154cef7e84d478598f53294207677ecfdc71e0656a4077c1e03c3c22de5128e"
   ],
   "no_topic": [
+    "ffafebd095e1839f4152a5f19b9cb318cec941a4339f3e83dfc9fade7e509fa5",
+    "ff2c6d1d91b272ae745d202b7638a3b6b9b3e63ca66f1367b5169614e530663a",
+    "fedaffa1007dcf94ce950c3ee62c1775f25e4e218727f6519d690b9b60f14013",
+    "fde8938dd92b4b8a89bbd5035d5641482345950b63f90f9c5cc117a7d7d3c879",
     "fd88e05c1e2c23459840e024029afa2a7ef7108dbaf6656e4269f7337bfcb970",
     "fcad64e14797d15352fb0e66d566810932d82c8dcdeac40c94311edfd024f4a0",
     "fad85c6f5c94358d947cad0a1827333e022a0cd7687acd05b84ee5ce2366c880",
     "f6471e0748bf138ed14839caea2360978b3e6f1a4a1dbb79106edfdb497c26d7",
+    "f29c51e6c1852c02b2edf390534aeed61b81fc2def56f32f5cd327ba53d3cbae",
+    "f1013d4ec3418bf3b332ea53826e9c0c9b76d9c00d68603bcd0d182e8e80fe2b",
     "ed8f1886b54eadf7730ebe14f02f6f5645acede56f0805131787c7c66870f11d",
     "ebf9a461e54a872bb4c0a820eae95de06185e5f5b7b2909241e6116bd38e20a0",
     "eb988e8416b09b605206567f633af90286f98838fd50cf3326a8bba8f18fc301",
     "ead514a2f0b185a4d5dd8e8f1154e197e045351194e3ae8b163df20ad9d45632",
+    "ea691431c1ceb6dd5b5fb9eccc837e4d2b13ae21fc62833e2a573abe0fea4e61",
+    "e4c43e2a4a05a684993ca571caf1258b7e29d65db93dc60ce55744fc3d581a95",
     "e10ad554827d142e4a1e4123df7011d44268d10820470dbb5a10371e69eed089",
     "e01e9f5f77f6d168d2cba24507ad3d3fa7a283f751ce438ec48d185bf6a9d584",
+    "df6aa09c71f022018469705e34489b2bfdce953f39af025b2bfb06efb3651a51",
+    "d9bc489f79d445249bc4150e327d0edd8f17f07b53726d9af3fbbaa7a30ccac4",
     "d6a7b290fa5eb38e3aefb9cba8087b7441be27edf7e6af004aa6e4735dcd2acd",
+    "d2f82ca8363b7dbe684cc281e8a52658f44f2238e2ae916fdc4cb80990fe8d7b",
     "d2745c0def1dcfb773f2576cec64ad383e338e69e54a14906036bdb80559a760",
     "d0b6e4d3f5e0aa274e877368128d16120c5b0f7303538cc7b588538605485ff1",
     "c917c09b5475b7130dc621d6ae801bc0e8d19be704382f0a1258dde893fce451",
     "c8c0d0a5cd6f056c84fde8942168e183d72a39794be8fe16ed958b860c6bf26d",
     "c7d416df32329c0cb4e247b0d272e43517960085f7a0f6991f037121f02351a4",
+    "c731b6a69b24bcdadf8fad188662187c8171474422007b09288e75a685904494",
+    "c648fda6296ca073f7e03ef85cbec55a1a6276008eb1a7352391395a75af1b32",
+    "c460474789baaeae51846017b58d70a55ac0b0bbeceef8d9148ec7f6a31d7ecd",
+    "c4593e57b36086f6f2bd349f4cdcf65750209bd4f6f87b45c45a8b7f56391257",
+    "c42c5f0aa8c9b14ff5c2e9e0ed5d8315b98879040d2494c2ca27d1073f0cf608",
     "c382c2d859a20cc4ce0ac49d2ea9d1f8e204bc7bcb01beb6734c5719f7a88fe0",
     "c34d6bdc9889b2c213166a9ad2746c4d94bf1e7c664d36d8be52e2e0895d25d8",
+    "c1feb64a1b5a1ba13ef947e27b16a4168dea753720232a5312c9e5196fb3b5da",
     "c025558e7e7ad096afbd8e8faded4ffd907e5221a43542d37aa7bf441ad72ec8",
     "bd74aa6cc0734d3220eb7b4fa7c921cbffa5aa3d5d49b561d579eab9b96aae1e",
     "bca44631ea34617804f543518fb37b43a1048d6dd78f944159cea86a0412c376",
     "bb50d4dea52308898bcbf7ea6c5b2126be3f0d5da2a5c624b347a8da330be487",
+    "b91cda0ba2023d71e50c6c06f5f2a4825f1d3821529591c862ae88ca59b844bc",
+    "b81c6d860db2136f3f0a64210753deadaf7887a4a049c195b3074743849fa45a",
     "b7d7fa9a17882dec7de612c8e131d674b12c849ebf42c88f82e5a3ae74fec019",
     "b54c4ff16f8f3163cd93d74b5f516090551e88d96234d36b75c8fdafbb3e8b26",
+    "b09ea0430a6f64dbd224cb260eaf95f88c16c9579c024ca75bfcc6e71b1a727b",
     "afc5637dad0640b19b1be09b64b10f92b5e152369555fa91c634cbf0c4827025",
     "aec061a4d55dd16fe844f886904ea2abcfb1f8b3f7c40e27176ef0c067188c05",
+    "adce826e8b515d6d183f830fd3f860edb2862cd183c02a8f662b37bb24768b54",
     "ab1371a31d48718c3e1c2b69ed82acf76003222f65bfd66566307884e44f8e8d",
     "a8296d5ae93e513677ed9894036c2a0af253db7af81e66ea0595fb7f5f07cce7",
+    "a78088e3c87a3c9b6a51d1e9be17ca47d8ad94c2e1e41670abbfdb50c72c3c5a",
+    "a4e4c036db7f7b4c7db3310d1ca567a58e6630b9163ba30329843e8d6ff0b7ff",
+    "a35ee7dc9fc5e5a7598295541a1fa8910d000b38f0d1fdbca3ccb60299883cbb",
+    "a34d71cf3222080b9744ba3712bfa7d4f6b13a946beaafd02feb5332dc3dab17",
     "a2d7f75ae991471696212a0594e7ef3e071481958bf80074e8310b5a52dd6dcf",
+    "a0fe8b15398268399c6f73c30a6ee9b6516658b53fab9fcbae83e3dfe37f8894",
+    "9e64b06ad8b2950efc6dbfbdeeb03d722170469006cf9236f265f83a88938cf5",
     "9e11329d05c2319830671cba7e3fbb8bef660c785986467ef4b8d642e8a24ca7",
+    "9d332c5327252cbefcb3d62d127560bb2f21e2311fed018f00d42718f8f5e2e3",
+    "9ce12d002101b48dabc04393e08b39afe4cd3050faa197931e3318949c1311b3",
     "9b6a37f0f1a2660dcf8dd452883cb1714a636d92165d4274b7f810ca74704bf6",
     "9a3f28661ec75d07d0963deafaeba0ebfe8948dc9cb8e8d198b340bc4e1a2dcc",
+    "982eefacd46f74463bb2f435aad583c67c733035afe9904671111dbf7ce3c98d",
     "97fcb84aa875e66cf3e523a6f4199a1928a85b241ea4b965645e8d7c1f06c22e",
     "97d40fd578fe53a2afc1f5eef26bf8b2fcbbbf87e8164093a2d1172a494476c8",
     "97467f1234a559a6b5b61fed4afb9064cd91df90dc3e1b002c47eeaa20ae3cff",
     "97321a5a8e6e243b9712c38c8533aaf42092e6e5c34f87f882fc6b60641a0153",
+    "957a5078be9f91a63b816ec58a604a6503ecbd996c9d382c0709c495e56556a8",
     "950c9fde118d200e2424cadde0d6336d0a377220d909196884f7438ca2daf3ae",
+    "94dff5e163448cfbfa1a07456d403ab394201cbf0d778c806dd388cab075eaf1",
     "947f65f3533d304349e5daa561d55464417c15351a5a3ae117510342b23ecc6d",
     "943e43c0369a1eba513a8b82d6e60388c20d222ad55020925bad3388be4c06d8",
+    "9180edbbd4324c2b718c3c7b735e013b247b7b8e58e6c88cd941178e93fc3872",
     "90fae2800b7b5c405373c2aba3b569b687e8deba5d07c691e38d7b6dbfdce569",
+    "8feae0562da16518f4c900fce7cd2c449dee8457e08895fe60fc3ba6375683ee",
     "8f5ad85102e278232df19e82d2d62ee537ce54d7b6a9cb390520c02d8207cc49",
     "8b9c792e03e87a9216786ef9c5bb9e27903cc382bd61e411ed887d6169c51e92",
     "8af9f6193b573431a1a47688bc6c7f2d24490911d1d2630ac8d094615bd0900c",
     "89fbee24de53b6360230c6cc9bb62dd5c48a73230142e8f8277ec78fef8e4ca5",
+    "88af016591ca63d82e4514da070d8eca281c7d601043beaa352d00daf7026f67",
+    "8821953931a207d4928613b48723e3f6f322a71566a1a37378ac5793c6825e1c",
     "8809fcd8b7f000cfb6867654ba5201096252e5357e12c21bd156ff457d753f78",
+    "868624d6352d97ca94d33bf8a4a3a1e571e209329d39a5fa6b2725e91f4ea6bf",
     "83d1b204f7af4f011938c445ee3e64db98202f479fbc64a4a7024a86fa8732b0",
+    "82fb062de3069ce51b0017f7efbdeff8f67502da145e7f992936260a4e72ec78",
     "7ec26c1a3f19d7cc1821be37fa477e8492cc1a8a9ddc46b93b1c774b4a054e48",
     "7ebbc0574863964a06762eea273cba9789ccbdb39a36b3c0d3463e5a94b19d6b",
     "7ce3a0aedb542a7520e8d047974abcbd58f4e42a76c2c8e15e6e880c910787fe",
     "7a950bd2e40e5fa4e514a102b34e0dea5ce896aad1e49feef2bad3825ca3c0f3",
     "7a82db2fd21ae3bafb80f1d9e50636797c6a6fa234dd865a9a299781ac241a33",
+    "77ddc9e2c75bacb2d096781711e1d9921b0719807972e0dc34703284d749fb49",
     "777fe043e1bea6a6726e54023aededdef23d3b6970c3c30eb68326e289e0e497",
+    "73f50c15bd1c2f2a50972b29c0d8b14c66c0f48f8243b625df688921a5db2a0b",
     "70a79a0fb035e248933072e419ef70771c82b293a0f800a7b8672c7d44772d96",
+    "6f7388eca398f56d0a5acaa774f323a7a79a20f1354fd7208f7c97999212165a",
     "6f2e07dcb590164e215a9846cd6b7f01a681ce8dfc3bc6369a9bfaad2cdab658",
     "6f0479bb1eedd461318c7f8b79593f333ea07e65de6765b33d7cf719021fedc8",
     "6da88b60c4cbfe129e749238eb17a68855b9ce4f696a6f893c2629ce1f3d1a6e",
     "6c586f8b02bb27222608efe905b83f852943a450e37cd5e47ee9076b8ae63de3",
     "6c05fea2273276ea64b9b71035c0408a64b66b98814f32ed13f7fad7527bf1f6",
+    "6b4142c81990f3a26eb4e5f134804f476cbb51f7903f3d12c23ead2fbe1c4f49",
     "6aa4a719ef03ce46712620697912183023a7b480270be24611530701fffa0bd6",
+    "69ffdeb4198f364878a0e636aa3b16b7ee2fe7811f4f38bf86919491788d4b57",
+    "6522776d087da023b69b95d7252f1fcc05e20536b5f1a58fadf9b76d864695d9",
+    "642ae2465f5309b5ba57149619f002d6b9d762cd7df41005dc3300c0eda8bdfa",
+    "629ab741549093d6d3ab460dd7c5e73c5d90667dcb25c33d74216568e25269a3",
     "61129306db46309973d0a8464338391d0f4a0b24cdf0e710d30b9ac8a037f661",
+    "6030d05cec13c3a055a3542f0faa03d123546316c9982c12a881797889a64eee",
+    "5ee89d7bdf87ed212f13ed3060b9d938cacbed5f592c24266932c672b1c957e6",
     "5e624cc48ccb06d4b16cd1ab04b4a20accc3ac4c24094f8670d4afb31c2e1567",
+    "5d8f9726bfa3f4fe3fcabbf64d9b0d1f03132481c66dfba654aa41d215d1fb95",
+    "5c34716af72bfb18faeea7353350409ebd9312216bc3088a13edf80a731fabbe",
+    "5c1aaae076b29e079cd42660643e0abd77b08f699a4e7ce43c9cdf308127c712",
     "56e2ab9934257be66096c0d98ac51b28f56db32c454a4cd361c8dca4e087ef74",
     "568c57a93ec48580b63349c358ab9760fc875cb9cfc84d61db8b4b16c1674bbf",
     "50d4e61ad1cd08d01b70825b4693dcadc08b0e7afb4724a3cece3bf89b55a19c",
     "4d6246c85422466a137d86a31d633d2e4595ed624953bc10615ce6a5e00e90f2",
+    "4d43fe42c75a740dbecfce710a8ec4edde3f94e8c4077d99f65a53937b3b0235",
+    "4aa1b8a4bd30a07f8256c035c2bd33b3a421deca5d7eea0c2260e767973e3489",
     "497f2ebac61aa9a667337997571735d92fca1914cdc5f71e59b0d4bb95a207c0",
+    "47677609cacad423109a0e08be46cdca5f93c1daf2fb013e2aa762ba4cd381f7",
     "421393efeec56cd3578d43cc2bab0eb494982448e2927e8a570e1add456094ab",
     "4103a40a42a8cd69b64850f2faa846f69fd4e8026297891adf5da4131aa451da",
+    "3dee668a7425e10e997b89414338bf99cf8330da428474233c8b8d8c944300d9",
     "3dc32e82aed6c9435dae779d99f1c9c251a27a90cabdbf70507412b8bd0e1191",
     "3d714dbea800e6a839b6b527d14aa4b59d9610033eb31379a370488d0ffb307b",
+    "3d42288a5a192da56481589daa4fb46da92378d55eddd58e862584e68ede1576",
     "3d3fd85cb4820b729f1601027242e847278e434031e3617749eaa6044fb2d32b",
     "3cc3922dc1f034668043d4698d47a0d5123649aa9470026471b05690d44fde41",
+    "39acc91857fbc9d981e94fd269ee38197b55e1d03278ce22aa20f356e725ae67",
+    "387271eee4341a94ad192be5710df84ef7db509166126e7071363efc8dd2bac6",
+    "351ae04cb46da5519196f6dbc309d263fae6d409cde9a22ea48991dcb6b124df",
+    "34b4a3e21fce38b3404784728d9af9a8fc54ad903afd125a900003ea55002c24",
     "339829a87a111fb39340d1919b40cad7c62e8c904162d7e14949ceadffb04779",
     "32c6645ebae4da1f36479af71335f05acf8e4bc471cdc34686c24180b32152f2",
     "31d78d1474d1baea7e8458e82bd8e327c89f76661d4cb3461ee729728b711bca",
@@ -126,8 +186,12 @@
     "2497974c4859805f1f2cb2dfaf4c08c786bfaf48b3970cfd72f03f02600533c3",
     "23c178533bd2f2cccc6255fa56c49f5f8410fc6c517a294234e00e94ac52594a",
     "23678ff5f742ee61ac88ec437d620ab54e99442bc6fdbb434b1cffa8f86540ff",
+    "1b9c0f3f0a857c05c39dede90b268e4d5d333117019f4d6cf484d1519577e597",
     "1b4f6c5ded730dff328dd9b6d2045afd0fb48098fce9829063ce63a954adc14f",
     "1a983e7d06af44d582e9eadeae3b76df3fb8ba3ba278ff94f9b8f55b0f68cf85",
+    "19bf23a8d3fbec9d07de8c14c7f56a422a7abf237108fc167bb60aa566e41bf1",
+    "1924c94ea4eda9d7059393c3463fd1d4f578e86cbf7b81f63f2550e1b98b000d",
+    "1637e98a0378d8aa951cf51da534a1764ccb5d2c09ef37e7a2d56cc90472789b",
     "15468ba15931c2de2a45a0456bdf7c6d1d44cbde0d1c745e01b7ad6ee7def547",
     "14384e710d4ee839c9fe198ef93b17fda6934f2521ef36290f7369ae05224ec8",
     "141953edd35be0e374f8b764a22b1dc290852a68983976f1047f29f0ab48ee2f",
@@ -138,12 +202,14 @@
     "10e934da17adc6efc5468487759de20cb5440fe0067cd736cccdae671e914629",
     "108d25ce373e4014ac0e6f23aa0449dadac5dd47d71f20e8b6cc347bb0c5508e",
     "1046c7b0a8f7b52ff8bac152df4a3356701855190947ab822b9ecc2bf2ac1e99",
+    "0d9f552c0e4bafae6e1dbdace6ce0ec5f7a25b03f23040cbfb44e25d1d35bd57",
     "0b75de3576b9033ec9f486ac62112c452b5d1d4bca83d7c96c911abd4d9659da",
     "0b1a7c2f19c2e645e2bbc01a4aea45fd5f2a80067a1d916ff71423926b8ff726",
     "074d41fe1b526cde53b42efcf19e984f823f32c664eefe8f62703d9420ca1ad4",
     "053306d1a6ff50c769b8722d43a14d427b24c9bd016c465607d4c7d1fe05d289",
     "052ff7e425790b560b2a511ef956f3bca2bec0caa79a30eb2f4429809fcbe3ed",
     "032aaf5075d9688600238d4aa47a0e569dd1a24343deada2f37e4a8b6bf46032",
+    "02a4f92cd165de9639c5966b8eac9818c62cd6da60698522dcfbc60f0063fbc0",
     "0089995953693b3d33f44714344998936f580d0514037275533ea4ff69506242",
     "fc4fd30c719ff408466be6b23b81d19a0d7749caa130d706bc894b02dfee2174",
     "fb31d26725c3fb5274a97557a4bd93f475bc20bcabec64659e70ece7c78a26fb",
@@ -439,7 +505,6 @@
     "c6799d49d79e18fa5b8f1210418cc529948e01b17b998d62521f5eb5aacb84ea",
     "c58285428023d4df62bf2f38eee8766f37262c54a04deae67828893a8c9d77fc",
     "c554ea38bcaf04d1b622289ef6480565c890a662823318ca34112676ad20860d",
-    "c3f92ec2dc9a47eaa08d462c081959d39332ab4ae97e629f7c28d2ba13103fc8",
     "c3d347581c53b909db4acf1e9427a7ba9e5c4be11d2396aac1928ba6168113c6",
     "c22ed635e6160c6c90ed1ff8c20fc5d127abdc4d0cbdce316542787a88735072",
     "c0a19c998fbc246140e1555d54db6e4b9f229b7f62b35bd6abc029fbf64c3f2b",
@@ -2728,70 +2793,70 @@
     "00e907c9116d1c923b6423571040ed7e69ab3f42803d289f3773546b2134b176",
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
-  "risk_pairs": 1714,
-  "verified_pairs": 297,
-  "pending_pairs": 1417,
-  "verified_share": 0.17327887981330223,
+  "risk_pairs": 1748,
+  "verified_pairs": 316,
+  "pending_pairs": 1432,
+  "verified_share": 0.18077803203661327,
   "instruments": {
     "entities": {
-      "records": 8684,
-      "links": 24339
+      "records": 8891,
+      "links": 24817
     },
     "topics": {
-      "records": 6032,
-      "links": 13763
+      "records": 6174,
+      "links": 13961
     },
     "risks": {
-      "records": 557,
-      "links": 1714
+      "records": 567,
+      "links": 1748
     },
     "forecast_ids": {
-      "records": 557,
-      "links": 1609
+      "records": 567,
+      "links": 1643
     },
     "scenario_ids": {
-      "records": 557,
-      "links": 4002
+      "records": 567,
+      "links": 4083
     },
     "warning_risk_ids": {
-      "records": 557,
-      "links": 1714
+      "records": 567,
+      "links": 1748
     },
     "directions": {
-      "records": 557,
-      "links": 4349
+      "records": 567,
+      "links": 4411
     },
     "national_topics": {
-      "records": 557,
-      "links": 1334
+      "records": 567,
+      "links": 1361
     }
   },
   "risks": [
     {
       "risk_id": "nat-demography",
       "linked": 25,
-      "verified": 16,
-      "pending": 9,
+      "verified": 17,
+      "pending": 8,
       "undated": 0,
       "deferred": 1,
-      "last_review": "2026-12-14T09:46:52.506000+00:00"
+      "last_review": "2026-12-16T02:00:50.943167+00:00"
     },
     {
       "risk_id": "nat-infrastructure",
-      "linked": 47,
-      "verified": 20,
-      "pending": 27,
+      "linked": 49,
+      "verified": 21,
+      "pending": 28,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-15T07:04:44.650887+00:00"
+      "last_review": "2026-12-16T02:01:30.972585+00:00"
     },
     {
       "risk_id": "nat-public-safety",
-      "linked": 26,
+      "linked": 27,
       "verified": 6,
-      "pending": 20,
+      "pending": 21,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
@@ -2800,7 +2865,7 @@
       "verified": 9,
       "pending": 9,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 4,
       "last_review": "2026-12-14T06:36:13.387041+00:00"
     },
     {
@@ -2809,80 +2874,80 @@
       "verified": 5,
       "pending": 13,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 5,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
       "risk_id": "ukraine-talks",
       "linked": 116,
-      "verified": 23,
-      "pending": 93,
+      "verified": 24,
+      "pending": 92,
       "undated": 0,
-      "deferred": 1,
-      "last_review": "2026-12-15T07:00:23.802380+00:00"
+      "deferred": 0,
+      "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
       "risk_id": "black-sea",
-      "linked": 62,
-      "verified": 11,
-      "pending": 51,
+      "linked": 64,
+      "verified": 12,
+      "pending": 52,
       "undated": 0,
-      "deferred": 1,
-      "last_review": "2026-12-12T03:25:44.998032+00:00"
+      "deferred": 2,
+      "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
       "risk_id": "energy",
-      "linked": 71,
-      "verified": 14,
-      "pending": 57,
+      "linked": 70,
+      "verified": 15,
+      "pending": 55,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-15T07:03:56.289835+00:00"
+      "last_review": "2026-12-16T02:01:22.989664+00:00"
     },
     {
       "risk_id": "north-macedonia",
       "linked": 30,
-      "verified": 11,
-      "pending": 19,
+      "verified": 12,
+      "pending": 18,
       "undated": 0,
-      "deferred": 3,
-      "last_review": "2026-12-14T09:46:41.729892+00:00"
+      "deferred": 2,
+      "last_review": "2026-12-16T02:00:44.008448+00:00"
     },
     {
       "risk_id": "fiscal",
-      "linked": 69,
-      "verified": 22,
-      "pending": 47,
+      "linked": 74,
+      "verified": 23,
+      "pending": 51,
       "undated": 0,
-      "deferred": 3,
-      "last_review": "2026-12-15T05:18:46.121723+00:00"
+      "deferred": 2,
+      "last_review": "2026-12-16T02:05:08.998609+00:00"
     },
     {
       "risk_id": "nat-digital",
       "linked": 34,
-      "verified": 8,
-      "pending": 26,
+      "verified": 9,
+      "pending": 25,
       "undated": 0,
-      "deferred": 4,
-      "last_review": "2026-12-14T03:15:43.810810+00:00"
+      "deferred": 6,
+      "last_review": "2026-12-16T02:00:22.052539+00:00"
     },
     {
       "risk_id": "bg-orientation",
-      "linked": 16,
+      "linked": 17,
       "verified": 7,
-      "pending": 9,
+      "pending": 10,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T03:19:26.231178+00:00"
     },
     {
       "risk_id": "migration",
       "linked": 15,
-      "verified": 1,
-      "pending": 14,
+      "verified": 2,
+      "pending": 13,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-12T05:33:42.723074+00:00"
+      "last_review": "2026-12-16T02:02:03.510070+00:00"
     },
     {
       "risk_id": "eu-us-trade",
@@ -2890,17 +2955,17 @@
       "verified": 0,
       "pending": 1,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": null
     },
     {
       "risk_id": "nat-governance",
-      "linked": 55,
-      "verified": 9,
-      "pending": 46,
+      "linked": 57,
+      "verified": 10,
+      "pending": 47,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T09:45:46.251534+00:00"
+      "last_review": "2026-12-16T02:03:17.545371+00:00"
     },
     {
       "risk_id": "nat-crisis",
@@ -2908,7 +2973,7 @@
       "verified": 1,
       "pending": 5,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-11T14:41:09.420225+00:00"
     },
     {
@@ -2917,17 +2982,17 @@
       "verified": 5,
       "pending": 10,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-11T14:46:11.125014+00:00"
     },
     {
       "risk_id": "nat-energy",
       "linked": 109,
-      "verified": 22,
-      "pending": 87,
+      "verified": 23,
+      "pending": 86,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T09:47:24.016897+00:00"
+      "last_review": "2026-12-16T02:03:28.256334+00:00"
     },
     {
       "risk_id": "nat-global",
@@ -2935,26 +3000,26 @@
       "verified": 13,
       "pending": 48,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T03:18:48.529120+00:00"
     },
     {
       "risk_id": "nat-eu",
-      "linked": 26,
+      "linked": 27,
       "verified": 7,
-      "pending": 19,
+      "pending": 20,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:48:22.659637+00:00"
     },
     {
       "risk_id": "nat-investment",
       "linked": 44,
-      "verified": 13,
-      "pending": 31,
+      "verified": 14,
+      "pending": 30,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T09:48:52.218193+00:00"
+      "last_review": "2026-12-16T02:04:25.331083+00:00"
     },
     {
       "risk_id": "nat-cyber-info",
@@ -2962,17 +3027,17 @@
       "verified": 0,
       "pending": 3,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": null
     },
     {
       "risk_id": "nat-multilateral",
-      "linked": 60,
-      "verified": 7,
-      "pending": 53,
+      "linked": 65,
+      "verified": 8,
+      "pending": 57,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T03:17:27.799120+00:00"
+      "last_review": "2026-12-16T02:02:17.494474+00:00"
     },
     {
       "risk_id": "nat-science",
@@ -2980,7 +3045,7 @@
       "verified": 5,
       "pending": 2,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T03:18:38.227823+00:00"
     },
     {
@@ -2989,7 +3054,7 @@
       "verified": 4,
       "pending": 5,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:45:36.824133+00:00"
     },
     {
@@ -2998,80 +3063,80 @@
       "verified": 3,
       "pending": 2,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:45:17.352889+00:00"
     },
     {
       "risk_id": "nat-health",
       "linked": 16,
-      "verified": 7,
-      "pending": 9,
-      "undated": 0,
-      "deferred": 0,
-      "last_review": "2026-12-14T09:47:47.000014+00:00"
-    },
-    {
-      "risk_id": "nat-defense",
-      "linked": 244,
-      "verified": 14,
-      "pending": 230,
-      "undated": 0,
-      "deferred": 0,
-      "last_review": "2026-12-14T09:48:36.874652+00:00"
-    },
-    {
-      "risk_id": "nat-rights",
-      "linked": 11,
-      "verified": 3,
+      "verified": 8,
       "pending": 8,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T03:16:29.045028+00:00"
+      "last_review": "2026-12-16T02:03:36.830958+00:00"
+    },
+    {
+      "risk_id": "nat-defense",
+      "linked": 248,
+      "verified": 15,
+      "pending": 233,
+      "undated": 0,
+      "deferred": 0,
+      "last_review": "2026-12-16T02:04:15.915414+00:00"
+    },
+    {
+      "risk_id": "nat-rights",
+      "linked": 12,
+      "verified": 4,
+      "pending": 8,
+      "undated": 0,
+      "deferred": 0,
+      "last_review": "2026-12-16T02:02:10.243342+00:00"
     },
     {
       "risk_id": "nat-rule-of-law",
-      "linked": 8,
+      "linked": 9,
       "verified": 1,
-      "pending": 7,
+      "pending": 8,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T09:44:33.155392+00:00"
     },
     {
       "risk_id": "nat-regional",
-      "linked": 153,
-      "verified": 12,
-      "pending": 141,
+      "linked": 159,
+      "verified": 13,
+      "pending": 146,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T09:15:06.750512+00:00"
+      "last_review": "2026-12-16T02:02:46.303747+00:00"
     },
     {
       "risk_id": "nat-civil-society",
-      "linked": 3,
+      "linked": 2,
       "verified": 0,
-      "pending": 3,
+      "pending": 2,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": null
     },
     {
       "risk_id": "nat-fiscal-economy",
-      "linked": 85,
-      "verified": 11,
-      "pending": 74,
+      "linked": 90,
+      "verified": 12,
+      "pending": 78,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T09:48:10.591961+00:00"
+      "last_review": "2026-12-16T02:03:45.472403+00:00"
     },
     {
       "risk_id": "nat-hybrid-attacks",
       "linked": 246,
-      "verified": 7,
-      "pending": 239,
+      "verified": 8,
+      "pending": 238,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-14T03:19:13.829689+00:00"
+      "last_review": "2026-12-16T02:02:30.708439+00:00"
     }
   ],
   "note": "Contextual routing is not verification. Verified pairs require a matching receipt for the exact current assessment and analysis revision."
