@@ -427,9 +427,19 @@
     "version": "66408b96f02c3f9d0909f23ff4863ba2a90e646377efccfca154215bdcd7c7d9",
     "registered_at": "2026-12-11",
     "rationale": "Разграничава процедурното решение от макроикономическата прогноза и от общия риск от отклонение.",
-    "outcome": null,
-    "eligible_for_evaluation": true,
-    "resolution": null
+    "outcome": 1,
+    "eligible_for_evaluation": false,
+    "resolution": {
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/stability-and-growth-pact-council-adopts-decisions-regarding-bulgaria-and-hungary-under-the-excessive-deficit-procedure/",
+      "resolved_at": "2026-12-16",
+      "reason": "На 11.12.2026 г. Съветът приема решение по чл. 126, параграф 8 ДФЕС (16553/26, чл. 1). Регистрацията е от същия ден. Поредността не е установена и резултатът не участва в оценката на прогнозната точност.",
+      "anchor_sha256": "8770c8b5dcb616cea9ba24f2b5370b20bec273ed5431167a79ff5d205c8fa7f7",
+      "period_anchor_sha256": "2855d2ea3f387374e4bd264593b7adb061fe91c74ed59af2b2efb36dff457d2b",
+      "source_sha256": "82c2f2f2d9bb5465cf939eaf6ffce08ec07cdc0253fa7da87409d7091829b0ef",
+      "human_review": false,
+      "act_url": "https://data.consilium.europa.eu/doc/document/ST-16553-2026-INIT/en/pdf",
+      "event_date": "2026-12-11"
+    }
   },
   {
     "id": "event-north-macedonia",
