@@ -1,7 +1,7 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "026486b907dbb6c80eac83884f0d1592fde0f247094dc9095610252ab852c2d7",
+    "observatory": "56c5bd2e693196217a35f32299aa5dddd4b703427b1882e7871cf048d41d5c35",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
     "mass": "a963e694f80473ce509f0814794a9f157230c6f45c2fce114ab64ddc56359758"
@@ -6134,7 +6134,7 @@
     {
       "risk_id": "nat-fiscal-economy",
       "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "98fcd70471e0c785cfa66953d758ee9584ebc148afeeb482e390862a4e41b75b",
+      "assessment_fingerprint": "f82a55bb617b7f00707ee55baded88ab17eac1fe303b39bcf8bddf0f73dfdf95",
       "linked_analyses": 93,
       "newer_analyses": 93,
       "candidates": [
@@ -6794,7 +6794,7 @@
     {
       "risk_id": "fiscal",
       "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "7bce2db3f721bc388e2d1b9173d0f5de9d13f13bb1e3b6757601a974c0e7f400",
+      "assessment_fingerprint": "2de29f41a1a47e8f96d17b2fbc8f94491da64aa9cfaeab4f212d2a03fa3f421d",
       "linked_analyses": 77,
       "newer_analyses": 77,
       "candidates": [
@@ -8755,7 +8755,7 @@
     {
       "risk_id": "nat-governance",
       "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "009ec90f93ba1968abd84bc2f4b0845608a37a2634b56cc314e6b7d9625d9a9d",
+      "assessment_fingerprint": "0b9e4191d96961d3c62309eb3a51e92d7735422bad3ba7b753cf50010be6bb4a",
       "linked_analyses": 59,
       "newer_analyses": 59,
       "candidates": [
@@ -10601,7 +10601,7 @@
     {
       "risk_id": "nat-eu",
       "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "e6d4421f70279e71a92c57c2930219f2a55910956c1fdd6aac00720f5d43fe4f",
+      "assessment_fingerprint": "347a7c01c072fe72bf2591a9b716a70e17b296cbfd980ac10657ae64535cb8e7",
       "linked_analyses": 26,
       "newer_analyses": 26,
       "candidates": [
@@ -11731,6 +11731,50 @@
       ]
     },
     {
+      "risk_id": "nat-obligations",
+      "assessment_date": "2026-12-16",
+      "assessment_fingerprint": "8b3871081b736de04a66e7a2779a7d2e443e25fe68a1a26cef72dc0e5db56e78",
+      "linked_analyses": 5,
+      "newer_analyses": 5,
+      "candidates": [
+        {
+          "id": "75d4d4cc92719a5076b2530dcd6c0d3ca266ba96c137a30d5e122b0e91066e06",
+          "date": "2026-12-14",
+          "revision": "documents-75.json",
+          "kind": "document",
+          "fingerprint": "9e8f866db41d9ddd362b78c8d9d69fe21fec3d14cf0042836cfddd76d826b809"
+        },
+        {
+          "id": "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
+          "date": "2026-12-12",
+          "revision": "documents-84.json",
+          "kind": "document",
+          "fingerprint": "a4046df75b0900f8312749f525554a4931b88d500682567ad7276fe8eeebf7a3"
+        },
+        {
+          "id": "f90496bab5dd2248cc9677511ac71f03d7d7caf4a82966208ff9768ad8b4435c",
+          "date": "2026-12-08",
+          "revision": "documents-f9.json",
+          "kind": "document",
+          "fingerprint": "51a81a0cc6f70a3b0f9bf2ad839b992001fad25a602968f11905d05a9deb5807"
+        },
+        {
+          "id": "3e8d096570dbc84d",
+          "date": "2026-12-05",
+          "revision": "3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json",
+          "kind": "strategic",
+          "fingerprint": "e6d13a607b7511f11e1c6f5a575a1dd7968bcd717a16de1f73adb74a9eb329b6"
+        },
+        {
+          "id": "52e2bd154a8c39ea",
+          "date": "2026-12-05",
+          "revision": "52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json",
+          "kind": "strategic",
+          "fingerprint": "ac7a481805cebf90eb0c26fc5a22c99de4db65315906c43cce34868e89a142ca"
+        }
+      ]
+    },
+    {
       "risk_id": "nat-water-food",
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "50de499551fdfda0dc19defbaeece74af7df7dd2806c5a3f848851fb0e317510",
@@ -11794,29 +11838,6 @@
           "revision": "documents-f6.json",
           "kind": "document",
           "fingerprint": "bfa0f2143edaf9360bf03d785956a820e26b843ed7b2cbc46714fee5f6ed0c52"
-        }
-      ]
-    },
-    {
-      "risk_id": "nat-obligations",
-      "assessment_date": "2026-12-05",
-      "assessment_fingerprint": "e45546daa93af0ddc80abee2277ff1c482ed91da8249a2380dd6fbbf665ad0b7",
-      "linked_analyses": 5,
-      "newer_analyses": 2,
-      "candidates": [
-        {
-          "id": "3e8d096570dbc84d",
-          "date": "2026-12-05",
-          "revision": "3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json",
-          "kind": "strategic",
-          "fingerprint": "e6d13a607b7511f11e1c6f5a575a1dd7968bcd717a16de1f73adb74a9eb329b6"
-        },
-        {
-          "id": "52e2bd154a8c39ea",
-          "date": "2026-12-05",
-          "revision": "52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json",
-          "kind": "strategic",
-          "fingerprint": "ac7a481805cebf90eb0c26fc5a22c99de4db65315906c43cce34868e89a142ca"
         }
       ]
     },
