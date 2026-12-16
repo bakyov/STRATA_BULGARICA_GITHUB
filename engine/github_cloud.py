@@ -54,6 +54,41 @@ def analytical_progress(c, live):
     visible={'analyses':len(live.get('analyses',[])), 'pending_questions':len(live.get('pending',[])), 'claims':sum(len(e.get('claims',[])) for e in entities.values()), 'changes':len(live.get('changes',[]))}
     return totals,visible
 
+def verify_g20_import(db, folder):
+    """Report exact claim IDs in the durable checkpoint, independently of the UI limit."""
+    from urllib.parse import urlsplit, urlunsplit
+    import hashlib
+    def key(*values):
+        return hashlib.sha256('|'.join(map(str, values)).encode()).hexdigest()[:24]
+    counts = {}
+    for path in sorted(folder.glob('review-*-g20-*.json')):
+        if path.is_symlink():
+            continue
+        try:
+            expected = set()
+            for row in json.loads(path.read_text(encoding='utf-8'))['records']:
+                if row['type'] != 'claim':
+                    continue
+                entity = row['entity']
+                evidence = row.get('evidence_id')
+                if not evidence:
+                    u = urlsplit(row['evidence_url'])
+                    canonical = urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path or '/', u.query, ''))
+                    evidence = key(entity, row['evidence_category'], canonical)
+                expected.add(key(entity, row['kind'], evidence, row['proposition'].strip(),
+                                 row['locator'].strip(), row.get('event_date') or None,
+                                 (row.get('actor') or entity).strip(),
+                                 (row.get('legal_status') or 'неустановен').strip(),
+                                 (row.get('bg_relevance') or 'неоценено').strip()))
+            missing = [i for i in sorted(expected) if not db.execute(
+                'SELECT 1 FROM evidence_notes n JOIN items i ON i.id=n.evidence_id '
+                'AND i.entity=n.entity WHERE n.id=?', (i,)).fetchone()]
+            counts[path.name] = {'expected':len(expected), 'present':len(expected)-len(missing),
+                                 'missing_ids':missing}
+        except (ValueError, KeyError, TypeError, AttributeError, OSError, sqlite3.Error) as exc:
+            counts[path.name] = {'error':type(exc).__name__}
+    return counts
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('mode',choices=['build','collect','full','task','packet','import-analysis','import-knowledge']);p.add_argument('--entity',default='');p.add_argument('--question',default='');p.add_argument('--job',default='');p.add_argument('--file',default='');p.add_argument('--limit',type=int,default=MAX_BATCH);a=p.parse_args()
     env=os.environ.copy();env['OPENAI_API_KEY']='';env['STRATA_PRIORITY_ONLY']='1';data=Path(env['STRATA_DATA']);source=restore(STATE,data)
@@ -90,6 +125,7 @@ def main():
     with sqlite3.connect(STATE) as c:
         stats=dict(c.execute('SELECT status,count(*) FROM sources GROUP BY status'));items=c.execute('SELECT count(*) FROM items').fetchone()[0]
         progress,visible=analytical_progress(c,live)
+        print('G20 checkpoint:', verify_g20_import(c, ROOT/'vps'/'updates'))
     info={'analytical_progress':progress,'snapshot_visible_progress':visible,'public_catalogue':catalogue,'public_analyses':analyses,'mode':a.mode,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'source_status':stats,'items':items,'paid_ai':False,'note':'Analytical progress counts durable database records; snapshot_visible_progress counts bounded exported lists. Neither proves full-text retrieval or human review.'}
     (ROOT/'site/data/github-status.json').write_text(json.dumps(info,ensure_ascii=False,indent=2),encoding='utf-8')
     print(info)

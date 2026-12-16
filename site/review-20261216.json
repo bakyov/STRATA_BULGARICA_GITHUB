@@ -2324,5 +2324,472 @@
         "analysis_id": null
       }
     ]
+  },
+  {
+    "title": "Дорал и Южният Кавказ. Какво е подписано за маршрута TRIPP",
+    "risks": [
+      "nat-regional",
+      "nat-infrastructure",
+      "black-sea",
+      "nat-global"
+    ],
+    "entities": [
+      "ARM",
+      "AZE",
+      "TUR",
+      "USA",
+      "BGR",
+      "ROU",
+      "GRC"
+    ],
+    "topics": [
+      "regional",
+      "infrastructure",
+      "global"
+    ],
+    "effect": "За България има два възможни ефекта. Товарите през Турция могат да захранят сухопътните връзки към ЕС или да заместят част от черноморските превози. Разграничете новите товари от пренасочените по еднакви начални и крайни точки.",
+    "horizon": "Преглед на 16.12.2026 г. Изразът „отваряне“ в политическия текст не удостоверява редовна услуга. Не се установява забавяне на български обект или промяна на морския риск.",
+    "intel": "7 дни – текстове за финансиране. 30 дни – график и оператор. 90 дни – договори и преводи. 180 дни – завършени участъци. 365 дни – тарифа, разписание, първи товари и срок на превоза.",
+    "decide": "3 г. – сравнете обемите през Турция и Черно море. 5 г. – проверете натоварването на връзките с Румъния и Гърция. 10 г. – проверете дали промяната се запазва след временните смущения.",
+    "rows": [
+      {
+        "source": "Правителство на Армения",
+        "url": "https://www.primeminister.am/en/press-release/item/2026/12/15/Nikol-Pashinyan-Signing-of-the-Declaration/",
+        "date": "2026-12-15",
+        "locator": "Списък на подписалите · Потвърдено подписване от шест страни · допълнение от 16.12.2026",
+        "text": "На 15 декември подписват Никол Пашинян, Доналд Тръмп, Илхам Алиев, Реджеп Тайип Ердоган, Касъм-Жомарт Токаев и Шавкат Мирзийоев.",
+        "analysis_id": null
+      },
+      {
+        "source": "Шестте правителства, текст на Белия дом",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+        "date": "2026-12-15",
+        "locator": "Абзаци 3 и 5 · Прочит на декларацията · допълнение от 16.12.2026",
+        "text": "Участниците изрично зачитат суверенитета и законите на транзитните държави. Текстът не установява извънтериториален режим.",
+        "analysis_id": null
+      },
+      {
+        "source": "Шестте правителства, текст на Белия дом",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+        "date": "2026-12-15",
+        "locator": "Абзаци 6–9 · Политическо намерение · допълнение от 16.12.2026",
+        "text": "Страните заявяват готовност за усилия и обмен на практики и канят други държави да се присъединят.",
+        "analysis_id": null
+      },
+      {
+        "source": "Шестте правителства, текст на Белия дом",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/",
+        "date": "2026-12-15",
+        "locator": "Цял текст и подписи · Проверка на обхвата · допълнение от 16.12.2026",
+        "text": "В подписания текст липсват инвестиционна сума, гарантиран тонаж и начална дата на редовни превози.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом",
+        "url": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+        "date": "2026-12-15",
+        "locator": "Мир чрез сила, TRIPP · Заявено финансиране, без доказано плащане · допълнение от 16.12.2026",
+        "text": "Белият дом представя маршрута като отворен и съобщава за обещани 350 млн. щатски долара от Казахстан и Узбекистан.",
+        "analysis_id": null
+      },
+      {
+        "source": "Стивън Бланд, The Times of Central Asia",
+        "url": "https://timesca.com/at-g20-kazakhstan-and-uzbekistan-sign-declaration-backing-trade-route-through-armenia/",
+        "date": "2026-12-16",
+        "locator": "Изказване на Тръмп при подписването · Вторичен източник · допълнение от 16.12.2026 · събитие 2026-12-15",
+        "text": "Бланд предава формулировката „над 350 млн.“ от същата американска страна. Сумата не се отчита повторно.",
+        "analysis_id": null
+      },
+      {
+        "source": "Стивън Бланд, The Times of Central Asia",
+        "url": "https://timesca.com/at-g20-kazakhstan-and-uzbekistan-sign-declaration-backing-trade-route-through-armenia/",
+        "date": "2026-12-16",
+        "locator": "Очаквани товари · Прогнозен обем · допълнение от 16.12.2026 · събитие 2026-12-15",
+        "text": "Тръмп посочва цел от поне 11 млн. тона годишно.",
+        "analysis_id": null
+      },
+      {
+        "source": "Стивън Бланд, The Times of Central Asia",
+        "url": "https://timesca.com/at-g20-kazakhstan-and-uzbekistan-sign-declaration-backing-trade-route-through-armenia/",
+        "date": "2026-12-16",
+        "locator": "Очаквано откриване · Заявен хоризонт · допълнение от 16.12.2026 · събитие 2026-12-15",
+        "text": "Според Бланд Тръмп очаква отваряне през 2027 г. Това обяснява защо политическото обявяване през 2026 г. изисква оперативна проверка.",
+        "analysis_id": null
+      },
+      {
+        "source": "Касъм-Жомарт Токаев, президентство на Казахстан",
+        "url": "https://www.akorda.kz/en/president-kassym-jomart-tokayev-takes-part-in-the-first-session-of-the-g20-leaders-summit-15114030",
+        "date": "2026-12-15",
+        "locator": "Първа сесия, транспорт · Национална позиция · допълнение от 16.12.2026 · събитие 2026-12-14",
+        "text": "Токаев заявява готовност за участие в строителството и експлоатацията на маршрута.",
+        "analysis_id": null
+      },
+      {
+        "source": "Стивън Бланд, The Times of Central Asia",
+        "url": "https://timesca.com/at-g20-kazakhstan-and-uzbekistan-sign-declaration-backing-trade-route-through-armenia/",
+        "date": "2026-12-16",
+        "locator": "Предложение на Токаев · Предложение, непотвърдено учредяване · допълнение от 16.12.2026 · събитие 2026-12-15",
+        "text": "Предлага се при необходимост да бъде създаден координационен офис в Астана.",
+        "analysis_id": null
+      }
+    ]
+  },
+  {
+    "title": "ЕС и Канада. Къде са осемте проекта за стратегически суровини",
+    "risks": [
+      "nat-global",
+      "nat-investment",
+      "nat-science"
+    ],
+    "entities": [
+      "EUR",
+      "CAN",
+      "BGR",
+      "ALB",
+      "CHN",
+      "KOR"
+    ],
+    "topics": [
+      "global",
+      "investment",
+      "science"
+    ],
+    "effect": "Три канадски проекта обхващат различни етапи при графита. Сумирането на добива и преработката би могло да отчете един материал два пъти. За България проверете произхода на суровината, мястото на преработка и достъпното за ЕС количество.",
+    "horizon": "Преглед на 16.12.2026 г. Решението предхожда Маями. Статутът не доказва осигурено финансиране или доставка. Връзка с бъдещи канадско-корейски запаси изисква договор за конкретен продукт.",
+    "intel": "7 дни – сверка на операторите. 30 дни – разрешения. 90 дни – финансиране. 180 дни – договори за изкупуване. 365 дни – реализирани доставки и цени по качество.",
+    "decide": "3 г. – сравнете реалната продукция с капацитета. 5 г. – проверете дела на независимите преработватели. 10 г. – оценете зависимостта от един доставчик след включване на вторични суровини.",
+    "rows": [
+      {
+        "source": "Правителство на Канада",
+        "url": "https://www.pm.gc.ca/en/news/readouts/2026/12/14/prime-minister-carney-meets-european-council-president-antonio-costa-and",
+        "date": "2026-12-14",
+        "locator": "Двустранна среща, суровини · Сверено с таблицата на ЕК · допълнение от 16.12.2026",
+        "text": "Карни посочва осем канадски проекта сред 19 нови стратегически проекта извън ЕС.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, решение C(2026) 9950 окончателен текст",
+        "url": "https://single-market-economy.ec.europa.eu/document/download/89eadffe-5a18-4923-85ec-95e829a0ad65_en?filename=C_2026_9950_1_EN_ACT_part1_v2.pdf&prefLang=fi#page=6",
+        "date": null,
+        "locator": "C(2026) 9950, чл. 1 и таблица · Официален акт · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Решението на ЕК е от 8 декември. Изборът на 19 проекта предхожда срещата на лидерите.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Clearwater Lithium · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Clearwater Lithium – добив на литий за батерии.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Lac Knife · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Lac Knife – добив и преработка на графит за батерии.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Liminal Cobalt Canada · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Liminal Cobalt Canada – преработка на кобалт.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Rose Lithium-Tantalum · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Rose Lithium-Tantalum – добив на литий за батерии.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Sisson · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Sisson – добив на волфрам.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Matawinie · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Matawinie – добив на графит за батерии.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Via TWO · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Via TWO – преработка на графит за батерии от Vianode.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Wicheeda · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Wicheeda – добив и преработка на редкоземни елементи за магнити.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Албания, Devolli · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Албания, Devolli – добив на кобалт и никел за батерии. Балканска възможност при доказана търговска връзка.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, таблица за стратегическите проекти",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/attachment/883252/Factsheet%20-%20Critical%20Raw%20Materials%20Acts%20Strategic%20Projects%20in%20third%20countries%20and%20OCTs%202026.pdf#page=1",
+        "date": null,
+        "locator": "Таблица, Норвегия, Via ONE · Сверен проект, без отчет за доставки · допълнение от 16.12.2026 · публикация без потвърдена дата · събитие 2026-12-08",
+        "text": "Норвегия, Via ONE – преработка и рециклиране на графит. Операторът Vianode фигурира и в Канада.",
+        "analysis_id": null
+      }
+    ]
+  },
+  {
+    "title": "САЩ и Виетнам. Защо заглавието за сделка не определя митото",
+    "risks": [
+      "eu-us-trade",
+      "nat-global",
+      "nat-investment"
+    ],
+    "entities": [
+      "USA",
+      "VNM",
+      "EUR",
+      "BGR",
+      "IND"
+    ],
+    "topics": [
+      "trade",
+      "global",
+      "investment"
+    ],
+    "effect": "Българските износители могат да сравнят условията за едни и същи стоки на виетнамския пазар едва след проверка на приложимите ставки и произход. Американската двустранна договореност не изменя автоматично режима за ЕС.",
+    "horizon": "Преглед на 16.12.2026 г. Разграничете декларацията от бъдещото споразумение, частните сделки и общата американска равносметка.",
+    "intel": "7 дни – окончателен текст. 30 дни – тарифни приложения. 90 дни – уведомления. 180 дни – митническо прилагане. 365 дни – пазарен дял по продукти.",
+    "decide": "3 г. – проверете отклоняването на търговията. 5 г. – оценете промените в производствените вериги. 10 г. – сравнете устойчивостта на алтернативните пазари.",
+    "rows": [
+      {
+        "source": "Министерство на промишлеността и търговията на Виетнам",
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "date": "2026-12-15",
+        "locator": "Начало на виетнамското съобщение · Официално потвърден етап · допълнение от 16.12.2026 · събитие 2026-12-14",
+        "text": "То Лам и Доналд Тръмп подписват съвместна декларация за приключване на преговорите по съдържанието на споразумението на 14 декември в САЩ, вече 15 декември във Виетнам.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом, справка за Виетнам",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "date": "2026-12-14",
+        "locator": "Начален абзац · Двустранно потвърждение на един акт · допълнение от 16.12.2026",
+        "text": "Американската справка също определя подписаното като съвместно изявление за съществено приключване на преговорите.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом, справка за Виетнам",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "date": "2026-12-14",
+        "locator": "Условия след финализиране · Бъдещо условие · допълнение от 16.12.2026",
+        "text": "Предвижда се премахване на мита за почти целия американски промишлен и земеделски износ за Виетнам, включително за определени медицински изделия.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом, справка за Виетнам",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "date": "2026-12-14",
+        "locator": "Нетарифни пречки · Проверете прилагането · допълнение от 16.12.2026",
+        "text": "Предвижда се признаване на американски стандарти за безопасност и емисии на превозни средства.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом",
+        "url": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+        "date": "2026-12-15",
+        "locator": "Сделки, Виетнам · Разлика в представянето · допълнение от 16.12.2026 · събитие 2026-12-14",
+        "text": "Обобщението на Белия дом описва сделката като подписана. За правния стадий се следват двете конкретни съобщения от подписването.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом, справка за Виетнам",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/",
+        "date": "2026-12-14",
+        "locator": "Търговски сделки · Съобщена стойност · допълнение от 16.12.2026",
+        "text": "САЩ обявяват близо 20 млрд. долара търговски сделки с Виетнам. Стойността включва продажби и лизинг.",
+        "analysis_id": null
+      },
+      {
+        "source": "Белият дом",
+        "url": "https://www.whitehouse.gov/releases/2026/12/blockbuster-g20-summit-delivers-historic-trade-and-security-wins-for-america/",
+        "date": "2026-12-15",
+        "locator": "Инвестиции и покупки · Припокриващи се агрегати, без събиране с двустранните суми · допълнение от 16.12.2026",
+        "text": "Белият дом съобщава общо 625 млрд. долара обявени покупки и инвестиции преди и по време на срещата, включително 58 млрд. през последния ден и половина.",
+        "analysis_id": null
+      }
+    ]
+  },
+  {
+    "title": "САЩ и Аржентина. Действие на меморандум без правна обвързаност",
+    "risks": [
+      "nat-science",
+      "nat-digital",
+      "nat-multilateral"
+    ],
+    "entities": [
+      "USA",
+      "ARG",
+      "BGR",
+      "EUR"
+    ],
+    "topics": [
+      "science",
+      "digital",
+      "multilateral"
+    ],
+    "effect": "За български научен партньор решаващи са договорът за конкретния проект, достъпът до данни и условията за интелектуална собственост. Двустранният меморандум не предоставя самостоятелно права на български организации.",
+    "horizon": "Преглед на 16.12.2026 г. Започването на сътрудничество, международноправната обвързаност и бюджетното обезпечаване се проверяват отделно.",
+    "intel": "7 дни – публикации на двете страни. 30 дни – координатори. 90 дни – покани. 180 дни – конкретни договори. 365 дни – реално финансиране.",
+    "decide": "3 г. – сравнете изпълнените проекти с намеренията. 5 г. – проверете възприемането на стандарти. 10 г. – оценете зависимостите от платформи и лицензи.",
+    "rows": [
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, начало · Изричен текст · допълнение от 16.12.2026",
+        "text": "Меморандумът започва да действа от последния подпис. Подписан е в Дорал на 14 декември.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, правно действие · Изричен текст · допълнение от 16.12.2026",
+        "text": "Текстът изрично изключва създаването на правнообвързващи задължения.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, разходи · Изричен текст · допълнение от 16.12.2026",
+        "text": "Участниците не поемат задължение да изразходват средства.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, прекратяване · Изричен текст · допълнение от 16.12.2026",
+        "text": "Всяка страна може да прекрати участието си писмено по всяко време. Поне 180 дни предизвестие е изразено намерение.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, координация · Изричен текст · допълнение от 16.12.2026",
+        "text": "За координатори са предвидени Държавният департамент и правно-техническият секретариат на аржентинското президентство.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, информация · Изричен текст · допълнение от 16.12.2026",
+        "text": "Меморандумът не разрешава прехвърляне на защитена информация. Въпросите на интелектуалната собственост се оставят за отделни договорености.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Раздел III, подписи · Изричен текст · допълнение от 16.12.2026",
+        "text": "Английският и испанският текст са еднакво валидни.",
+        "analysis_id": null
+      },
+      {
+        "source": "САЩ и Аржентина",
+        "url": "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/",
+        "date": "2026-12-14",
+        "locator": "Бележка 1 · Терминологично уточнение · допълнение от 16.12.2026",
+        "text": "За Аржентина използваното понятие за свръхинтелект означава изкуствен интелект.",
+        "analysis_id": null
+      },
+      {
+        "source": "Правителство на Аржентина",
+        "url": "https://www.argentina.gob.ar/noticias/argentina-y-estados-unidos-firmaron-una-declaracion-conjunta-sobre-cooperacion-espacial",
+        "date": "2026-12-15",
+        "locator": "Първи два абзаца · Отделен документ · допълнение от 16.12.2026",
+        "text": "На 15 декември Пабло Кирно и Марко Рубио подписват отделна декларация за космическо сътрудничество в присъствието на Хавиер Милей.",
+        "analysis_id": null
+      }
+    ]
+  },
+  {
+    "title": "Мобилност с Канада. Отделни условия за кандидатстване по KA171-HED",
+    "risks": [
+      "nat-education",
+      "nat-science"
+    ],
+    "entities": [
+      "BGR",
+      "EUR",
+      "CAN"
+    ],
+    "topics": [
+      "education",
+      "science",
+      "erasmus",
+      "opportunities"
+    ],
+    "effect": "За българско висше училище първата стъпка е да установи наличния бюджет за региона при националната агенция и да провери канадския партньор. Канадската инициатива не гарантира грант за България.",
+    "horizon": "Преглед на 16.12.2026 г. Срокът по KA171-HED се различава от този за мрежата „Жан Моне“. Не е установено отделно европейско потвърждение за размера на увеличението за Канада.",
+    "intel": "7 дни – регионален бюджет. 30 дни – партньор и признаване на кредити. 90 дни – подадени заявления. 180 дни – резултати от подбора. 365 дни – започнали мобилности.",
+    "decide": "3 г. – измерете завършените обменни периоди. 5 г. – проверете съвместните програми. 10 г. – проследете устойчивостта на академичната мрежа.",
+    "rows": [
+      {
+        "source": "Правителство на Канада",
+        "url": "https://www.pm.gc.ca/en/news/readouts/2026/12/14/prime-minister-carney-meets-european-council-president-antonio-costa-and",
+        "date": "2026-12-14",
+        "locator": "Канадска инициатива · Уточнен етап на подготовка · допълнение от 16.12.2026",
+        "text": "На 14 декември Канада посочва, че ще доразработи програмата за 25 млн. канадски долара с провинциите и териториите. Това е същата сума като в обзора от 15 декември.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, формуляр KA171-HED за 2027 г.",
+        "url": "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-11/mobility-higher-edu-students-staff-external-funds-KA171-HED.pdf#page=5",
+        "date": null,
+        "locator": "Формуляр 2027, краен срок · Проверен срок · допълнение от 16.12.2026 · публикация без потвърдена дата · предстоящ срок 2027-02-18",
+        "text": "Заявленията по KA171-HED за 2027 г. са до 18 февруари в 12 ч. брюкселско време.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, ръководство по Еразъм+",
+        "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects",
+        "date": null,
+        "locator": "Срокове за кандидатстване · Програмно условие · допълнение от 16.12.2026 · публикация без потвърдена дата · предстоящ срок 2027-08-01",
+        "text": "Ръководството предвижда начало на проектите с външни средства на 1 август в годината на кандидатстване.",
+        "analysis_id": null
+      },
+      {
+        "source": "ЕК, ръководство по Еразъм+",
+        "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects",
+        "date": null,
+        "locator": "Междуинституционални споразумения · Програмно условие · допълнение от 16.12.2026 · публикация без потвърдена дата",
+        "text": "При обмен за обучение или преподаване между висши училища споразумението между тях трябва да предхожда обмена.",
+        "analysis_id": null
+      }
+    ]
   }
 ]
