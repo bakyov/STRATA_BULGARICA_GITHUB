@@ -306,7 +306,11 @@ class TestTools(unittest.TestCase):
 
     def test_section_present(self):
         tl = self.o['tools']
-        self.assertEqual(len(tl['decisions']), 3); self.assertEqual(len(tl['whatif']), 7); self.assertEqual(len(tl['navigator']), 6)
+        self.assertCountEqual([d['id'] for d in tl['decisions']], ['sanctions','black-sea-response','north-macedonia','budget-correction'])
+        budget = next(d for d in tl['decisions'] if d['id']=='budget-correction')
+        self.assertEqual(budget['monitors'], ['fiscal'])
+        self.assertEqual(len(budget['options']), 3)
+        self.assertEqual(len(tl['whatif']), 7); self.assertEqual(len(tl['navigator']), 6)
 
     def test_ranking_and_sensitivity(self):
         d = {'options': [{'id': 'a', 'scores': {'x': 5, 'y': 1}}, {'id': 'b', 'scores': {'x': 1, 'y': 5}}]}
