@@ -1255,10 +1255,12 @@ function showEvidenceReview(){
     if(!item.risks.some(x=>ids.includes(x))&&!item.entities.some(x=>countries.includes(x))&&!item.topics.some(x=>topics.includes(x))&&!['keyfindings','developments','briefs'].includes(page))continue;
     if(!panel.children.length){
       add(panel,'h2','Основания и условия за преразглеждане');
-      add(panel,'p','Преглед от 16.12.2026 г. · Анализ с изкуствен интелект без човешка проверка. Условията за наблюдение не са задействани предупреждения. Числовите оценки се запазват.');
+      add(panel,'p','Анализ с изкуствен интелект без човешка проверка. Условията за наблюдение не са задействани предупреждения.');
     }
     const box=add(panel,'details','');box.className='scope-disclosure';
     add(box,'summary',item.title);
+    const reviewed=item.reviewed_at||'2026-12-16';
+    add(box,'p','Преглед от '+reviewed.split('-').reverse().join('.')+' г.');
     add(box,'p',item.effect);
     const sections={intel:'Наблюдение',horizon:'Прогнозна предпоставка',decide:'Сценарии и решение'};
     for(const k of [...new Set([page,'horizon','intel','decide'])]){
@@ -1268,7 +1270,7 @@ function showEvidenceReview(){
     const list=add(box,'ol','');
     for(const row of item.rows){
       const li=add(list,'li',row.text+' ');
-      const a=add(li,'a',row.source+' · '+(row.date||'без дата')+' · '+row.locator);
+      const a=add(li,'a',row.source+(item.reviewed_at?' · публикация ':' · ')+(row.date||'без дата')+' · '+row.locator);
       a.href=row.url;
       if(row.analysis_id)add(li,'a',' · Анализ в STRATA').href='analyses.html?id='+encodeURIComponent(row.analysis_id);
     }
