@@ -176,18 +176,23 @@
       "file": "review-20261217-g20-resilience.json",
       "sha256": "31bb8fcb4207fd2d7cc0b8df82c7b9532a5f0b838e902cdf7ac8b113b43a340b",
       "records": 45
+    },
+    {
+      "file": "review-20261217-g20-turkiye.json",
+      "sha256": "66f8f993ccadeab861e2866a77c6d80e2d6742223b21756bcc1781d08c6f7e57",
+      "records": 21
     }
   ],
-  "packages": 35,
-  "records": 859,
+  "packages": 36,
+  "records": 880,
   "record_types": {
-    "document": 300,
-    "claim": 532,
+    "document": 308,
+    "claim": 545,
     "analysis": 27
   },
-  "candidates": 559,
+  "candidates": 572,
   "risk_linked": 80,
-  "topic_linked": 241,
+  "topic_linked": 249,
   "skipped_packages": [],
   "rows": [
     {
@@ -9876,6 +9881,217 @@
       "evidence_ids": [],
       "title": "По думите на Тинубу партньорството предвижда покупка на калаен концентрат и подкрепа за топилно предприятие. Производството и доставките предстои да се потвърдят.",
       "excerpt": "По думите на Тинубу партньорството предвижда покупка на калаен концентрат и подкрепа за топилно предприятие. Производството и доставките предстои да се потвърдят.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "9cf3cda52309feaede2c0ac4e4bf115c3eecadab66c3affd6d78fbbd11d51e17",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2019-12-20",
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-116publ92/pdf/PLAW-116publ92.pdf",
+      "evidence_ids": [],
+      "title": "Ограничението за Министерството на отбраната на САЩ обхваща и съдействието за трансфер на F-35, части, определени данни за поддръжка и съхранение в Турция.",
+      "excerpt": "Ограничението за Министерството на отбраната на САЩ обхваща и съдействието за трансфер на F-35, части, определени данни за поддръжка и съхранение в Турция.",
+      "risk_ids": [],
+      "topic_ids": [
+        "defense"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "f431545f00947a37fc26a87609839b330500dde1df78ebeeb2c8d4c871898367",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2019-12-20",
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-116publ92/pdf/PLAW-116publ92.pdf",
+      "evidence_ids": [],
+      "title": "За изключение министрите на отбраната и външните работи на САЩ трябва съвместно да удостоверят писмено пред съответните комисии на Конгреса, че Турция вече не държи С-400 и свързаните средства и персонал, че е дала надеждни гаранции срещу бъдеща доставка и че от 31 юли 2019 г. няма допълнителни руски придобивания от посочения рисков вид.",
+      "excerpt": "За изключение министрите на отбраната и външните работи на САЩ трябва съвместно да удостоверят писмено пред съответните комисии на Конгреса, че Турция вече не държи С-400 и свързаните средства и персонал, че е дала надеждни гаранции срещу бъдеща доставка и че от 31 юли 2019 г. няма допълнителни руски придобивания от посочения рисков вид.",
+      "risk_ids": [],
+      "topic_ids": [
+        "defense"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "506ea3bf8ad6bd82dbfab73fcc85efe8d09f1c6a7bcba514ad3ed1305fcd7a23",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2019-12-20",
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-116publ92/pdf/PLAW-116publ92.pdf",
+      "evidence_ids": [],
+      "title": "По този ред изключението за F-35 може да се предостави най-рано 90 дни след внасяне на удостоверението. Срещата в Дорал не поставя начало на срока.",
+      "excerpt": "По този ред изключението за F-35 може да се предостави най-рано 90 дни след внасяне на удостоверението. Срещата в Дорал не поставя начало на срока.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a62d26ae81e93fa072e4b861b55c835534479e89931f28ec9349e5e1ea86fc83",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 5,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2021-01-01",
+      "source_url": "https://uscode.house.gov/us/usc/t22/chapter102.html",
+      "evidence_ids": [],
+      "title": "Придобиването на С-400 от Турция е квалифицирано като значителна сделка по § 231 CAATSA. Предвидените санкции са насочени към лицата, участвали съзнателно в придобиването.",
+      "excerpt": "Придобиването на С-400 от Турция е квалифицирано като значителна сделка по § 231 CAATSA. Предвидените санкции са насочени към лицата, участвали съзнателно в придобиването.",
+      "risk_ids": [],
+      "topic_ids": [
+        "trade-global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a3ff6823ce117fb3bb89e7d3c50e4d85626f1051a743a47394fac3584baa08e0",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 6,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2021-01-01",
+      "source_url": "https://uscode.house.gov/us/usc/t22/chapter102.html",
+      "evidence_ids": [],
+      "title": "След поне година от налагането по § 1241(c) президентът може да прекрати мерките спрямо конкретно лице при отделно удостоверяване пред Конгреса. Условията засягат притежанието на С-400 или следваща система, руската експлоатация и поддръжка в Турция и гаранциите срещу повторно придобиване чрез санкционируеми действия.",
+      "excerpt": "След поне година от налагането по § 1241(c) президентът може да прекрати мерките спрямо конкретно лице при отделно удостоверяване пред Конгреса. Условията засягат притежанието на С-400 или следваща система, руската експлоатация и поддръжка в Турция и гаранциите срещу повторно придобиване чрез санкционируеми действия.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ef0c04364e27c0d712d516aebf63de4ab4202d0ec8ccb15ee4814c820444dbf6",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-14",
+      "source_url": "https://www.reuters.com/world/middle-east/trump-says-turkey-wants-buy-large-number-f-35s-talks-ongoing-2026-12-14/",
+      "evidence_ids": [],
+      "title": "Тръмп заявява, че Турция е договорила освобождаване от С-400. За броя на F-35 продължават преговори.",
+      "excerpt": "Тръмп заявява, че Турция е договорила освобождаване от С-400. За броя на F-35 продължават преговори.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "cd64b63337f67c5c7ed48780460f19a101cf7953ebda2ad6f44b69f6aaa8dd3f",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-15",
+      "source_url": "https://www.cbsnews.com/news/trump-turkey-f-35-fighter-jets/",
+      "evidence_ids": [],
+      "title": "Тръмп представя F-35 и F-16 като готови за предоставяне. Думите му не удостоверяват договорен график.",
+      "excerpt": "Тръмп представя F-35 и F-16 като готови за предоставяне. Думите му не удостоверяват договорен график.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "33e1e3ea303717d59128c1f781454c31659b96f414dad630d583d0fcc8d232cc",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 12,
+      "record_type": "claim",
+      "entity": "TUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.cnnindonesia.com/internasional/20261215082802-134-1438915/turki-jual-rudal-s-400-buatan-rusia-ke-indonesia-apa-kata-kemhan-ri",
+      "evidence_ids": [],
+      "title": "Индонезийското министерство на отбраната посочва, че към 15 декември няма решение или план за придобиване на С-400.",
+      "excerpt": "Индонезийското министерство на отбраната посочва, че към 15 декември няма решение или план за придобиване на С-400.",
+      "risk_ids": [],
+      "topic_ids": [
+        "defense"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "cec0e132cbf7793d9874776a83169925d5802b4451350ef2ab4d4e5ca1d5e1cf",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-15",
+      "source_url": "https://www.interfax.ru/russia/1135709",
+      "evidence_ids": [],
+      "title": "Песков потвърждава контакти с Анкара, без да обявява руско съгласие за препродажба.",
+      "excerpt": "Песков потвърждава контакти с Анкара, без да обявява руско съгласие за препродажба.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7dc156dce140326b1cfc28631f15b1f76ba18714dc7f8e4c27fd3c6165c60afe",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 16,
+      "record_type": "claim",
+      "entity": "TUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.iletisim.gov.tr/turkce/haberler/detay/cumhurbaskani-erdogan-abd-donusunde-gazetecilerin-sorularini-yanitladi",
+      "evidence_ids": [],
+      "title": "Ердоган потвърждава контакти с Индонезия и консултации с Русия за С-400. Разговорите са съвместими с липсата на индонезийско решение към 15 декември.",
+      "excerpt": "Ердоган потвърждава контакти с Индонезия и консултации с Русия за С-400. Разговорите са съвместими с липсата на индонезийско решение към 15 декември.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "5331982c7e422e7f71ee2407660ebead40d1a98c56cb89fca9569699b0d711b9",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "TUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.iletisim.gov.tr/turkce/haberler/detay/cumhurbaskani-erdogan-abd-donusunde-gazetecilerin-sorularini-yanitladi",
+      "evidence_ids": [],
+      "title": "Ердоган оценява политическата воля за връщане на Турция в програмата F-35 като засилена.",
+      "excerpt": "Ердоган оценява политическата воля за връщане на Турция в програмата F-35 като засилена.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "30ab427c2066a58e14605285517e7e59383e22cc4225f842d86cf1ec9c524996",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 19,
+      "record_type": "claim",
+      "entity": "TUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.trthaber.com/haber/gundem/msb-f-35lerin-teslimat-takvimi-surec-ve-tedarik-gorusmeleri-neticesinde-sekillenecek-966917.html",
+      "evidence_ids": [],
+      "title": "Турското министерство смята, че след приключване на прехвърлянето на С-400 процедурите за санкциите и за преодоляване на пречките пред F-35 могат да вървят успоредно.",
+      "excerpt": "Турското министерство смята, че след приключване на прехвърлянето на С-400 процедурите за санкциите и за преодоляване на пречките пред F-35 могат да вървят успоредно.",
+      "risk_ids": [],
+      "topic_ids": [
+        "trade-global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "8ab10776529e4d86d51e15e2897aa70727e533f9081651c67ae43aec874d4a9d",
+      "package": "review-20261217-g20-turkiye.json",
+      "record_index": 20,
+      "record_type": "claim",
+      "entity": "TUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.trthaber.com/haber/gundem/msb-f-35lerin-teslimat-takvimi-surec-ve-tedarik-gorusmeleri-neticesinde-sekillenecek-966917.html",
+      "evidence_ids": [],
+      "title": "Турското министерство обвързва графика на доставките на F-35 с резултата от процедурите и преговорите.",
+      "excerpt": "Турското министерство обвързва графика на доставките на F-35 с резултата от процедурите и преговорите.",
       "risk_ids": [],
       "topic_ids": [],
       "status": "unverified_context_only"
