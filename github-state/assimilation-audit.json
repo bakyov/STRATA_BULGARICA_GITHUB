@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "8f85d838a8ccf779689db8ece15f04e3302cac683898acb2078332e3c5127dce",
+    "observatory": "7e9dc41e0a5e85518b1c0acb4f42d03db46a2a6ae1e9e47cf3cd943e849f493e",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "29a8f85f75168efb2796a695f1cf529e22857e5e2cc951a4def027b18d32b07f"
+    "mass": "cedc53e7924fdab331be09eae556c53a5f6e948e71663029cc3811a04bcc3933"
   },
-  "analysis_snapshot": "2026-12-17T01:13:32.672575+00:00",
-  "eligible": 8976,
-  "routed": 8950,
+  "analysis_snapshot": "2026-12-17T02:04:57.196098+00:00",
+  "eligible": 8983,
+  "routed": 8957,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -38,8 +38,10 @@
     "0154cef7e84d478598f53294207677ecfdc71e0656a4077c1e03c3c22de5128e"
   ],
   "no_topic": [
+    "5d9be197622073fe8867285c7446c8c52bfbda2de73e4f8d789c423580311172",
     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
     "4e99146dd7eb3ffadb743a8f4ab00b17691edf8dabe9730e4708154aa541f7fd",
+    "33734407699b395dabe02946332dec412275cde7f2b1824a73c510f9f19180f8",
     "2040053c2615acbf0e1fdad573a07b0670be36d063a9b4bb52b28089916b6587",
     "ffafebd095e1839f4152a5f19b9cb318cec941a4339f3e83dfc9fade7e509fa5",
     "ff3dca2d433869a049d3928e008cf4d0983895553258583425453bad3fc690d8",
@@ -2847,12 +2849,12 @@
   "verified_share": 0.0677491601343785,
   "instruments": {
     "entities": {
-      "records": 8939,
-      "links": 24979
+      "records": 8946,
+      "links": 24992
     },
     "topics": {
-      "records": 6174,
-      "links": 13755
+      "records": 6179,
+      "links": 13763
     },
     "risks": {
       "records": 579,
@@ -2886,7 +2888,7 @@
       "verified": 17,
       "pending": 8,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-16T02:00:50.943167+00:00"
     },
     {
@@ -2904,7 +2906,7 @@
       "verified": 6,
       "pending": 17,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 3,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
@@ -2913,7 +2915,7 @@
       "verified": 9,
       "pending": 10,
       "undated": 0,
-      "deferred": 4,
+      "deferred": 6,
       "last_review": "2026-12-14T06:36:13.387041+00:00"
     },
     {
@@ -2922,7 +2924,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 4,
+      "deferred": 5,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -2931,7 +2933,7 @@
       "verified": 0,
       "pending": 120,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -2940,7 +2942,7 @@
       "verified": 0,
       "pending": 67,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
@@ -2958,7 +2960,7 @@
       "verified": 0,
       "pending": 30,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-16T02:00:44.008448+00:00"
     },
     {
@@ -2967,7 +2969,7 @@
       "verified": 0,
       "pending": 77,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:05:08.998609+00:00"
     },
     {
@@ -2976,7 +2978,7 @@
       "verified": 0,
       "pending": 35,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:00:22.052539+00:00"
     },
     {
