@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "033d11230e675c67e6e7eb27cc8ec12131d9d6425ccc9515c14fa33059c9068e",
+    "observatory": "8f85d838a8ccf779689db8ece15f04e3302cac683898acb2078332e3c5127dce",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "61fe82ca90066924363e8032b627c71757d9892ab8f43a06698fec2db4bb4125"
+    "mass": "29a8f85f75168efb2796a695f1cf529e22857e5e2cc951a4def027b18d32b07f"
   },
-  "analysis_snapshot": "2026-12-17T00:27:32.974941+00:00",
-  "eligible": 8974,
-  "routed": 8948,
+  "analysis_snapshot": "2026-12-17T01:13:32.672575+00:00",
+  "eligible": 8976,
+  "routed": 8950,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -2841,42 +2841,42 @@
     "00e907c9116d1c923b6423571040ed7e69ab3f42803d289f3773546b2134b176",
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
-  "risk_pairs": 1789,
+  "risk_pairs": 1786,
   "verified_pairs": 121,
-  "pending_pairs": 1668,
-  "verified_share": 0.06763555058692007,
+  "pending_pairs": 1665,
+  "verified_share": 0.0677491601343785,
   "instruments": {
     "entities": {
-      "records": 8937,
-      "links": 24970
+      "records": 8939,
+      "links": 24979
     },
     "topics": {
-      "records": 6172,
-      "links": 13752
+      "records": 6174,
+      "links": 13755
     },
     "risks": {
-      "records": 580,
-      "links": 1789
+      "records": 579,
+      "links": 1786
     },
     "forecast_ids": {
-      "records": 580,
-      "links": 1688
+      "records": 579,
+      "links": 1686
     },
     "scenario_ids": {
-      "records": 580,
-      "links": 4185
+      "records": 579,
+      "links": 4179
     },
     "warning_risk_ids": {
-      "records": 580,
-      "links": 1789
+      "records": 579,
+      "links": 1786
     },
     "directions": {
-      "records": 580,
-      "links": 4520
+      "records": 579,
+      "links": 4510
     },
     "national_topics": {
-      "records": 580,
-      "links": 1395
+      "records": 579,
+      "links": 1393
     }
   },
   "risks": [
@@ -2913,7 +2913,7 @@
       "verified": 9,
       "pending": 10,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 4,
       "last_review": "2026-12-14T06:36:13.387041+00:00"
     },
     {
@@ -2922,7 +2922,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 4,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -2945,9 +2945,9 @@
     },
     {
       "risk_id": "energy",
-      "linked": 70,
+      "linked": 69,
       "verified": 0,
-      "pending": 70,
+      "pending": 69,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:01:22.989664+00:00"
@@ -3035,9 +3035,9 @@
     },
     {
       "risk_id": "nat-energy",
-      "linked": 110,
+      "linked": 109,
       "verified": 0,
-      "pending": 110,
+      "pending": 109,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:03:28.256334+00:00"
@@ -3179,9 +3179,9 @@
     },
     {
       "risk_id": "nat-hybrid-attacks",
-      "linked": 252,
+      "linked": 251,
       "verified": 8,
-      "pending": 244,
+      "pending": 243,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:02:30.708439+00:00"
