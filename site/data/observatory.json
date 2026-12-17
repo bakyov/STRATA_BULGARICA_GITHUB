@@ -1,6 +1,6 @@
 {
  "schema": "strata.observatory/1",
- "built": "2026-12-16",
+ "built": "2026-12-17",
  "asof": "2026-12-03",
  "scope": {
   "schema": "strata.scope/1",
@@ -697,7 +697,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -2132,7 +2132,7 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 12,
+     "count": 10,
      "analysis_ids": [
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -2143,9 +2143,7 @@
       "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
       "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
       "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -2449,8 +2447,16 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -2858,7 +2864,7 @@
       "origin": "Индексиран запис"
      }
     ],
-    "linked_analyses": 65,
+    "linked_analyses": 66,
     "warning": {
      "level": 4,
      "term": "висока степен на предупреждение",
@@ -2870,8 +2876,9 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 5,
+     "count": 6,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -3190,7 +3197,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -3807,8 +3814,9 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 5,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "796a7f415c18434068235bed5110efbad3f889ab785f5e87c1593cc67d6ad800",
@@ -4069,7 +4077,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-13",
@@ -4939,7 +4947,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -5346,7 +5354,7 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 17,
+     "count": 13,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -5360,11 +5368,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -5586,7 +5590,7 @@
     "impact_term": "значително",
     "score": 8,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-13",
@@ -5861,7 +5865,7 @@
     "impact_term": "умерено",
     "score": 6,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-15",
@@ -6106,7 +6110,7 @@
     "impact_term": "ограничено",
     "score": 4,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-10",
@@ -12363,7 +12367,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -15406,7 +15410,7 @@
       }
      ],
      "recent_24h_analysis_candidates": {
-      "count": 12,
+      "count": 10,
       "analysis_ids": [
        "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
        "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -15417,9 +15421,7 @@
        "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
        "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
        "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-       "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-       "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -17028,7 +17030,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 12,
+     "count": 10,
      "analysis_ids": [
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -17039,9 +17041,7 @@
       "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
       "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
       "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -17345,8 +17345,16 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -17754,7 +17762,7 @@
       "origin": "Индексиран запис"
      }
     ],
-    "linked_analyses": 66,
+    "linked_analyses": 67,
     "warning": {
      "level": 4,
      "term": "висока степен на предупреждение",
@@ -17824,6 +17832,14 @@
       "d3a403d8f572810ccc19bbda60b4f42c888ca295eac4df70e96e94d715a1b2b3"
      ],
      "context_candidates": [
+      {
+       "date": "2026-12-17",
+       "url": null,
+       "origin": "Сравнителен анализ",
+       "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+       "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+       "keyword_matches": 1
+      },
       {
        "date": "2026-12-16",
        "url": null,
@@ -18250,6 +18266,7 @@
       "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
       "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
       "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
       "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
       "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -18314,8 +18331,9 @@
       }
      ],
      "recent_24h_analysis_candidates": {
-      "count": 5,
+      "count": 6,
       "analysis_ids": [
+       "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
        "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
        "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
        "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -18345,6 +18363,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -18521,6 +18540,14 @@
      "5a42cacd41380a51a7eb3bc8eebd8c7776a51e9c8d391e4b35bdded4c5cd62d6"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -18968,8 +18995,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 5,
+     "count": 6,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -19288,7 +19316,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -20872,6 +20900,7 @@
       "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
       "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
       "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
       "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
       "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -20896,7 +20925,6 @@
       "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
       "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
       "52e2bd154a8c39ea",
-      "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
       "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
       "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
       "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -21035,6 +21063,7 @@
      "recent_24h_analysis_candidates": {
       "count": 10,
       "analysis_ids": [
+       "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
        "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
        "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -21043,8 +21072,7 @@
        "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
        "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
        "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-       "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -21054,6 +21082,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -21068,7 +21097,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -21935,8 +21963,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 5,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "796a7f415c18434068235bed5110efbad3f889ab785f5e87c1593cc67d6ad800",
@@ -22197,7 +22226,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-13",
@@ -23943,7 +23972,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-16",
@@ -24889,7 +24918,7 @@
       "f7a07860099e4308"
      ],
      "recent_24h_analysis_candidates": {
-      "count": 17,
+      "count": 13,
       "analysis_ids": [
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
        "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -24903,11 +24932,7 @@
        "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
        "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
        "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-       "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-       "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-       "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-       "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -25625,7 +25650,7 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 17,
+     "count": 13,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -25639,11 +25664,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -26930,7 +26951,7 @@
     "impact_term": "значително",
     "score": 8,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-13",
@@ -27394,7 +27415,7 @@
     "impact_term": "умерено",
     "score": 6,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-15",
@@ -27734,7 +27755,7 @@
     "impact_term": "ограничено",
     "score": 4,
     "stale": false,
-    "age_days": 6,
+    "age_days": 7,
     "signals": [
      {
       "date": "2026-12-10",
@@ -28520,7 +28541,7 @@
       }
      ],
      "recent_24h_analysis_candidates": {
-      "count": 9,
+      "count": 8,
       "analysis_ids": [
        "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
        "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -28529,8 +28550,7 @@
        "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
        "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
        "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-       "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -29520,7 +29540,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -29529,8 +29549,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -31333,6 +31352,7 @@
       "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
       "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
       "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
       "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
       "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -31357,7 +31377,6 @@
       "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
       "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
       "52e2bd154a8c39ea",
-      "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
       "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
       "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
       "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -31496,6 +31515,7 @@
      "recent_24h_analysis_candidates": {
       "count": 10,
       "analysis_ids": [
+       "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
        "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
        "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -31504,8 +31524,7 @@
        "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
        "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
        "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-       "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -32118,6 +32137,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -32142,7 +32162,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -33221,6 +33240,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -33229,8 +33249,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -41465,6 +41484,22 @@
      ],
      "context_candidates": [
       {
+       "date": "2026-12-17",
+       "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+       "origin": "Документален анализ",
+       "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+       "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+       "keyword_matches": 1
+      },
+      {
+       "date": "2026-12-17",
+       "url": null,
+       "origin": "Сравнителен анализ",
+       "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+       "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+       "keyword_matches": 2
+      },
+      {
        "date": "2026-12-16",
        "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
        "origin": "Документален анализ",
@@ -43403,7 +43438,9 @@
       "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
       "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
       "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
       "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
       "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
       "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -43591,6 +43628,8 @@
      "recent_24h_analysis_candidates": {
       "count": 25,
       "analysis_ids": [
+       "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+       "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
        "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
        "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -43613,9 +43652,7 @@
        "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
        "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
        "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-       "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-       "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -43653,6 +43690,22 @@
      "security alliance"
     ],
     "signals": [
+     {
+      "date": "2026-12-17",
+      "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+      "origin": "Документален анализ",
+      "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+      "keyword_matches": 1
+     },
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
@@ -45593,7 +45646,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -45757,7 +45812,7 @@
      "fbe366a84928d864b5eb025ee2248a4b5f6df6292e4969a3f9a3393bd22962e9",
      "ff375d625600792b01b584949ad190665e365045352587e99f7ba28d5d6d5250"
     ],
-    "linked_analyses": 257,
+    "linked_analyses": 259,
     "evidence_reviews": [
      {
       "source_url": "https://www.government.bg/bg/prestsentar/novini/premierat-rumen-radev-zavrashtaneto-na-nato-kam-osnovnata-mu-misiya-da-garantira-sigurnostta-na-stranite-chlenki-e-ot-klyuchovo-znachenie-za-stabilnostta-v-regiona",
@@ -46038,6 +46093,22 @@
      "a1738ea78b09a02d8697bbf25f5d0b4089ec2bd1b83ea825784453bea9d10bfa"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+      "origin": "Документален анализ",
+      "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+      "keyword_matches": 1
+     },
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
@@ -47939,6 +48010,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -47961,9 +48034,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -48181,12 +48252,11 @@
      ],
      "evidence_latest_date": null,
      "recent_24h_analysis_candidates": {
-      "count": 4,
+      "count": 3,
       "analysis_ids": [
        "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
        "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-       "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-       "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+       "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -48378,12 +48448,11 @@
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -49169,6 +49238,14 @@
       "f225b9522cd91dc66b3e1ebf6d1eceb4221f0dcd17e7a043cf3934669ce73432"
      ],
      "context_candidates": [
+      {
+       "date": "2026-12-17",
+       "url": null,
+       "origin": "Сравнителен анализ",
+       "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+       "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+       "keyword_matches": 2
+      },
       {
        "date": "2026-12-16",
        "url": null,
@@ -50428,6 +50505,7 @@
       "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
       "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
       "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
       "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
       "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -50590,8 +50668,9 @@
       }
      ],
      "recent_24h_analysis_candidates": {
-      "count": 19,
+      "count": 18,
       "analysis_ids": [
+       "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
        "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
        "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -50608,9 +50687,7 @@
        "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
        "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
        "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-       "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-       "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -50653,6 +50730,14 @@
      "сърбия"
     ],
     "signals": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -51913,6 +51998,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -52025,7 +52111,7 @@
      "18573f0ba763feef",
      "419a8dccd3334664c40263ae3a6ec2cfcc8ce4169e1a1f458a11c4e89b8798ca"
     ],
-    "linked_analyses": 165,
+    "linked_analyses": 166,
     "evidence_reviews": [
      {
       "source_url": "https://agerpres.ro/economic-extern/2026/12/04/ucraina-incearca-sa-evite-o-scadere-catastrofala-a-exporturilor-sale-de-produse-agricole--1619395",
@@ -52438,6 +52524,14 @@
      "102ee8806a8c5987e61dc797c3fd6c44f20a6b1500d0239eebb5fb46fa9a1033"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -53776,8 +53870,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -53794,9 +53889,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -55067,7 +55160,7 @@
       }
      ],
      "recent_24h_analysis_candidates": {
-      "count": 19,
+      "count": 15,
       "analysis_ids": [
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
        "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -55083,11 +55176,7 @@
        "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
        "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
        "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-       "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-       "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-       "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-       "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -56548,7 +56637,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -56564,11 +56653,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -56907,6 +56992,7 @@
       "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
       "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
       "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
       "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
       "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -56955,7 +57041,6 @@
       "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
       "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
       "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-      "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
       "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
       "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
       "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -56964,6 +57049,7 @@
       "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
       "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
       "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
       "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
       "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -57151,6 +57237,8 @@
      "recent_24h_analysis_candidates": {
       "count": 19,
       "analysis_ids": [
+       "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+       "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
        "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
        "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
        "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -57167,9 +57255,7 @@
        "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
        "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
        "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-       "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-       "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+       "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
       ],
       "status": "candidate_context_not_verified_risk_change"
      }
@@ -57292,6 +57378,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -57340,7 +57427,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -57349,6 +57435,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -57519,7 +57606,7 @@
      "fe78b292f393fa4b9ce4725cffd51fb582429aa51e76a2661c22a2425cbdfb35",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce"
     ],
-    "linked_analyses": 251,
+    "linked_analyses": 252,
     "evidence_reviews": [],
     "verified_signals": [],
     "analyst_package_context": [
@@ -57930,6 +58017,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -57946,9 +58035,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -58700,12 +58787,11 @@
     ],
     "evidence_latest_date": null,
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -59357,7 +59443,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -59366,8 +59452,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -60084,7 +60169,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -60100,11 +60185,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -62117,6 +62198,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -62141,7 +62223,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -62280,6 +62361,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -62288,8 +62370,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -63476,6 +63557,14 @@
      "f225b9522cd91dc66b3e1ebf6d1eceb4221f0dcd17e7a043cf3934669ce73432"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -64735,6 +64824,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -64897,8 +64987,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -64915,9 +65006,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -65443,6 +65532,22 @@
      "ec556bed0f6f429ffb99b9d9c4edcf69b25cd42aec8b431451433dbf40f25bf9"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+      "origin": "Документален анализ",
+      "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+      "keyword_matches": 1
+     },
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
@@ -67382,7 +67487,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -67570,6 +67677,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -67592,9 +67701,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -67869,6 +67976,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -67917,7 +68025,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -67926,6 +68033,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -68113,6 +68221,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -68129,9 +68239,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -68175,6 +68283,14 @@
      "d3a403d8f572810ccc19bbda60b4f42c888ca295eac4df70e96e94d715a1b2b3"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -68601,6 +68717,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -68665,8 +68782,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 5,
+     "count": 6,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -70268,7 +70386,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 12,
+     "count": 10,
      "analysis_ids": [
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -70279,9 +70397,7 @@
       "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
       "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
       "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -70817,7 +70933,7 @@
      "f7a07860099e4308"
     ],
     "recent_24h_analysis_candidates": {
-     "count": 17,
+     "count": 13,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -70831,11 +70947,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -72628,6 +72740,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -72723,6 +72836,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -72818,6 +72932,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -72898,6 +73013,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -72912,7 +73028,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -73001,6 +73116,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -73015,7 +73131,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -73104,6 +73219,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -73118,7 +73234,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -74293,7 +74408,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -74302,8 +74417,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -74407,7 +74521,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -74416,8 +74530,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -74521,7 +74634,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -74530,8 +74643,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -74744,6 +74856,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -74768,7 +74881,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -74930,6 +75042,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -74938,8 +75051,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -74963,6 +75075,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -74987,7 +75100,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -75149,6 +75261,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -75157,8 +75270,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -75182,6 +75294,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -75206,7 +75319,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -75368,6 +75480,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -75376,8 +75489,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -77245,7 +77357,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -77457,6 +77571,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -77479,9 +77595,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -77591,7 +77705,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -77803,6 +77919,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -77825,9 +77943,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -77937,7 +78053,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -78149,6 +78267,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -78171,9 +78291,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -78208,12 +78326,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -78248,12 +78365,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -78288,12 +78404,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -78500,6 +78615,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -78699,8 +78815,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -78717,9 +78834,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -78791,6 +78906,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -78990,8 +79106,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -79008,9 +79125,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -79082,6 +79197,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -79281,8 +79397,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -79299,9 +79416,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -79511,7 +79626,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -79527,11 +79642,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -79678,7 +79789,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -79694,11 +79805,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -79845,7 +79952,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -79861,11 +79968,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -79907,6 +80010,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -79955,7 +80059,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -79964,6 +80067,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -80180,6 +80284,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -80196,9 +80302,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -80240,6 +80344,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -80288,7 +80393,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -80297,6 +80401,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -80513,6 +80618,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -80529,9 +80636,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -80573,6 +80678,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -80621,7 +80727,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -80630,6 +80735,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -80846,6 +80952,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -80862,9 +80970,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -81648,37 +81754,37 @@
   },
   "recent_24h_assimilation": {
    "schema": "strata.recent-analytical-assimilation/1",
-   "generated_at": "2026-12-16T23:38:34.077571+00:00",
-   "window_start": "2026-12-15T23:38:34.077571+00:00",
-   "window_end": "2026-12-16T23:38:34.077571+00:00",
-   "entries_total": 707,
-   "exact_24h": 707,
+   "generated_at": "2026-12-17T00:37:38.862829+00:00",
+   "window_start": "2026-12-16T00:37:38.862829+00:00",
+   "window_end": "2026-12-17T00:37:38.862829+00:00",
+   "entries_total": 498,
+   "exact_24h": 498,
    "date_only_unconfirmed": 0,
-   "documents": 587,
-   "syntheses": 120,
+   "documents": 388,
+   "syntheses": 110,
    "strategic": 0,
-   "risk_linked": 53,
-   "unlinked": 654,
-   "review_pending": 53,
+   "risk_linked": 49,
+   "unlinked": 449,
+   "review_pending": 49,
    "candidate_links_by_forecast": {
-    "event-black-sea": 5,
-    "event-fiscal": 17,
-    "event-ukraine-talks": 12,
+    "event-black-sea": 6,
+    "event-fiscal": 13,
+    "event-ukraine-talks": 10,
     "nat-defense": 25,
     "nat-digital": 3,
     "nat-education": 3,
     "nat-energy": 10,
     "nat-eu": 2,
-    "nat-fiscal-economy": 19,
+    "nat-fiscal-economy": 15,
     "nat-global": 2,
-    "nat-governance": 9,
+    "nat-governance": 8,
     "nat-health": 1,
     "nat-hybrid-attacks": 19,
     "nat-infrastructure": 9,
     "nat-investment": 1,
     "nat-multilateral": 9,
-    "nat-regional": 19,
-    "nat-rights": 4,
+    "nat-regional": 18,
+    "nat-rights": 3,
     "nat-rule-of-law": 1,
     "nat-science": 2,
     "nat-welfare": 2
@@ -81699,15 +81805,15 @@
     "nat-eu-adverse": 2,
     "nat-eu-continuity": 2,
     "nat-eu-improvement": 2,
-    "nat-fiscal-economy-adverse": 19,
-    "nat-fiscal-economy-continuity": 19,
-    "nat-fiscal-economy-improvement": 19,
+    "nat-fiscal-economy-adverse": 15,
+    "nat-fiscal-economy-continuity": 15,
+    "nat-fiscal-economy-improvement": 15,
     "nat-global-adverse": 2,
     "nat-global-continuity": 2,
     "nat-global-improvement": 2,
-    "nat-governance-adverse": 9,
-    "nat-governance-continuity": 9,
-    "nat-governance-improvement": 9,
+    "nat-governance-adverse": 8,
+    "nat-governance-continuity": 8,
+    "nat-governance-improvement": 8,
     "nat-health-adverse": 1,
     "nat-health-continuity": 1,
     "nat-health-improvement": 1,
@@ -81726,12 +81832,12 @@
     "nat-public-safety-adverse": 1,
     "nat-public-safety-continuity": 1,
     "nat-public-safety-improvement": 1,
-    "nat-regional-adverse": 19,
-    "nat-regional-continuity": 19,
-    "nat-regional-improvement": 19,
-    "nat-rights-adverse": 4,
-    "nat-rights-continuity": 4,
-    "nat-rights-improvement": 4,
+    "nat-regional-adverse": 18,
+    "nat-regional-continuity": 18,
+    "nat-regional-improvement": 18,
+    "nat-rights-adverse": 3,
+    "nat-rights-continuity": 3,
+    "nat-rights-improvement": 3,
     "nat-rule-of-law-adverse": 1,
     "nat-rule-of-law-continuity": 1,
     "nat-rule-of-law-improvement": 1,
@@ -81744,55 +81850,55 @@
    },
    "candidate_links_by_warning": {
     "bg-orientation": 1,
-    "black-sea": 5,
-    "energy": 4,
-    "fiscal": 17,
+    "black-sea": 6,
+    "energy": 5,
+    "fiscal": 13,
     "nat-defense": 25,
     "nat-digital": 3,
     "nat-education": 3,
     "nat-energy": 10,
     "nat-eu": 2,
-    "nat-fiscal-economy": 19,
+    "nat-fiscal-economy": 15,
     "nat-global": 2,
-    "nat-governance": 9,
+    "nat-governance": 8,
     "nat-health": 1,
     "nat-hybrid-attacks": 19,
     "nat-infrastructure": 8,
     "nat-investment": 1,
     "nat-multilateral": 9,
     "nat-public-safety": 1,
-    "nat-regional": 19,
-    "nat-rights": 4,
+    "nat-regional": 18,
+    "nat-rights": 3,
     "nat-rule-of-law": 1,
     "nat-science": 2,
     "nat-welfare": 2,
-    "ukraine-talks": 12
+    "ukraine-talks": 10
    },
    "candidate_links_by_risk": {
     "bg-orientation": 1,
-    "black-sea": 5,
-    "energy": 4,
-    "fiscal": 17,
+    "black-sea": 6,
+    "energy": 5,
+    "fiscal": 13,
     "nat-defense": 25,
     "nat-digital": 3,
     "nat-education": 3,
     "nat-energy": 10,
     "nat-eu": 2,
-    "nat-fiscal-economy": 19,
+    "nat-fiscal-economy": 15,
     "nat-global": 2,
-    "nat-governance": 9,
+    "nat-governance": 8,
     "nat-health": 1,
     "nat-hybrid-attacks": 19,
     "nat-infrastructure": 8,
     "nat-investment": 1,
     "nat-multilateral": 9,
     "nat-public-safety": 1,
-    "nat-regional": 19,
-    "nat-rights": 4,
+    "nat-regional": 18,
+    "nat-rights": 3,
     "nat-rule-of-law": 1,
     "nat-science": 2,
     "nat-welfare": 2,
-    "ukraine-talks": 12
+    "ukraine-talks": 10
    },
    "method": "All records kept; routing links are candidate context. No risk, warning, scenario likelihood or forecast probability changes without evidence review."
   }
@@ -87348,6 +87454,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -87443,6 +87550,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -87538,6 +87646,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -87618,6 +87727,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -87632,7 +87742,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -87721,6 +87830,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -87735,7 +87845,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -87824,6 +87933,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -87838,7 +87948,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -89013,7 +89122,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -89022,8 +89131,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -89127,7 +89235,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -89136,8 +89244,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -89241,7 +89348,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -89250,8 +89357,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -89464,6 +89570,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -89488,7 +89595,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -89650,6 +89756,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -89658,8 +89765,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -89683,6 +89789,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -89707,7 +89814,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -89869,6 +89975,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -89877,8 +89984,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -89902,6 +90008,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -89926,7 +90033,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -90088,6 +90194,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -90096,8 +90203,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -91965,7 +92071,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -92177,6 +92285,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -92199,9 +92309,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -92311,7 +92419,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -92523,6 +92633,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -92545,9 +92657,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -92657,7 +92767,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -92869,6 +92981,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -92891,9 +93005,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -92928,12 +93040,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -92968,12 +93079,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -93008,12 +93118,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -93220,6 +93329,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -93419,8 +93529,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -93437,9 +93548,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -93511,6 +93620,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -93710,8 +93820,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -93728,9 +93839,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -93802,6 +93911,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -94001,8 +94111,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -94019,9 +94130,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -94231,7 +94340,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -94247,11 +94356,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -94398,7 +94503,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -94414,11 +94519,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -94565,7 +94666,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -94581,11 +94682,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -94627,6 +94724,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -94675,7 +94773,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -94684,6 +94781,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -94900,6 +94998,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -94916,9 +95016,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -94960,6 +95058,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -95008,7 +95107,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -95017,6 +95115,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -95233,6 +95332,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -95249,9 +95350,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -95293,6 +95392,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -95341,7 +95441,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -95350,6 +95449,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -95566,6 +95666,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -95582,9 +95684,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -96336,12 +96436,11 @@
     ],
     "evidence_latest_date": null,
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -96993,7 +97092,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -97002,8 +97101,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -97720,7 +97818,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -97736,11 +97834,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -99753,6 +99847,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -99777,7 +99872,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -99916,6 +100010,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -99924,8 +100019,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -101112,6 +101206,14 @@
      "f225b9522cd91dc66b3e1ebf6d1eceb4221f0dcd17e7a043cf3934669ce73432"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -102371,6 +102473,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -102533,8 +102636,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -102551,9 +102655,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -103079,6 +103181,22 @@
      "ec556bed0f6f429ffb99b9d9c4edcf69b25cd42aec8b431451433dbf40f25bf9"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+      "origin": "Документален анализ",
+      "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+      "keyword_matches": 1
+     },
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
@@ -105018,7 +105136,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -105206,6 +105326,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -105228,9 +105350,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -105505,6 +105625,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -105553,7 +105674,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -105562,6 +105682,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -105749,6 +105870,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -105765,9 +105888,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -105811,6 +105932,14 @@
      "d3a403d8f572810ccc19bbda60b4f42c888ca295eac4df70e96e94d715a1b2b3"
     ],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -106237,6 +106366,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -106301,8 +106431,9 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 5,
+     "count": 6,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -107904,7 +108035,7 @@
      }
     ],
     "recent_24h_analysis_candidates": {
-     "count": 12,
+     "count": 10,
      "analysis_ids": [
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -107915,9 +108046,7 @@
       "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
       "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
       "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -108453,7 +108582,7 @@
      "f7a07860099e4308"
     ],
     "recent_24h_analysis_candidates": {
-     "count": 17,
+     "count": 13,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -108467,11 +108596,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -111889,7 +112014,7 @@
     "analyst_package_context_ids": [],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 12,
+     "count": 10,
      "analysis_ids": [
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -111900,9 +112025,7 @@
       "47011149e14f9c70333ab8dcde889ab8dfa7cef69e1e974efc51422d5a08d9a7",
       "a2c6cd9c2553b9725af02f3ba7188ec5918f55785c1619a9f2d306b0571021a7",
       "e149a08c02132e877fbcae1f8b9289c35630eb6b3b4f60f414d6aae4bdd8e746",
-      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -111950,6 +112073,14 @@
     ],
     "evidence": [],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 1
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -112357,7 +112488,7 @@
       "origin": "Индексиран запис"
      }
     ],
-    "linked_analyses": 66,
+    "linked_analyses": 67,
     "linked_analysis_ids": [
      "01661947a654d0b11e8b0c12181a6671b4dc8d6c2aaa30a440ac4660ee1ef1e9",
      "04ea62bf14b0f9f03e253f701e715c656a2934173b6895490c22c730ec63d318",
@@ -112377,6 +112508,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5d1e8bf7b6f40b8078838f37f2321995e5ec14baa6abb8024256f7fac57de175",
      "631cb9dd3d7e2031bea3d400c5c4923e34772893e0b5a054cbf964c4e268dc0c",
      "63a5626a577d04d1fb21b97a0f465352be0db91a49889d1b3622302c7f4fbcca",
@@ -112441,8 +112573,9 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 5,
+     "count": 6,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "a3152a720be4b1969de238de103040dbf005e311c27fa1d931c5dd780256214a",
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
@@ -113101,6 +113234,7 @@
      "086039a15ebada478e973e9dcafa2f9066929155cf079af97cb2f150f8eac0cb",
      "111b8949ecc88796bdcb77f59a62a8c57a7d24fdcf5f58392307423023fddbe2",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "21973f3b1e426f070bb89839e12f4123769e17f107157e8e15b8ac5b82d65561",
      "21c78b925d55a3c8c0c848f10f9980cb33bd4e4364e23e46c8877b455ae361d4",
@@ -113115,7 +113249,6 @@
      "426ccbcaaa2423fd26146062c70c78a3e859f0e456302b52ac8d74ac94414689",
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -113188,8 +113321,9 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 5,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "796a7f415c18434068235bed5110efbad3f889ab785f5e87c1593cc67d6ad800",
@@ -114151,7 +114285,7 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 17,
+     "count": 13,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -114165,11 +114299,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -115273,7 +115403,7 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 9,
+     "count": 8,
      "analysis_ids": [
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
       "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
@@ -115282,8 +115412,7 @@
       "4dffc61819a31d22c162c58cb795d26f391300249380ff7358b5267f72aae39b",
       "878083e09ee9971bd8d9e63fde2b67efce5378afd693ef1c9fd29cc26327e9ed",
       "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -116080,6 +116209,7 @@
      "11531e67c32ac73cca73199a1e177bd1f9f930eb85f13dd6008751bc7685a388",
      "16a925d2fdf8c2a8f2f5d3913f299db826095140ca6a2d72d72d4c83e07d4f7d",
      "195f0ee02d08f035db7b440a48bd00affc1b33f50413d4f17ca5adbaefb0077d",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d9eadc59c385381bd2dfae5e60fe4b2e951e8d4ce524acefaec11ddfb165de8",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "1f468d166fcb74a9d8cc465a063308095c02573a4cb73505b2922c859f1500c2",
@@ -116104,7 +116234,6 @@
      "45e219d8828f5e6e95217258a1f194cc6114e0807075b03e0c1325aee2ff1cd9",
      "4d85ced230e7e475253ac373f0a9dd059fbc44849150d58cb0430a9fd6ac9bc0",
      "52e2bd154a8c39ea",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "592bd6023bb27112a2d3b51441294bde0d0ce5b3fe01347fd5efbc4e267c783c",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
@@ -116216,6 +116345,7 @@
     "recent_24h_analysis_candidates": {
      "count": 10,
      "analysis_ids": [
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
@@ -116224,8 +116354,7 @@
       "96402039f9cc363e3ffe7627f9c3a86c0b56e8e33404bd47484631edea57c4a7",
       "7dc9d0762d23444f6853852117a6c922aa81243ff2f0221edfd1c82d4673a755",
       "9a8749843eac4a5da2f59c24af5f264b1b8cfbd51364dce2dc1dded2d55787f6",
-      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -118422,6 +118551,22 @@
     "evidence": [],
     "context_candidates": [
      {
+      "date": "2026-12-17",
+      "url": "https://www.president.bg/archive/news9109/prezidentat-yotova-otdade-pochit-pred-pametnika-na-letetsa-po-povod-praznika-na-aviatsiyata-i-balgarskite-voennovazdushni-sili.html",
+      "origin": "Документален анализ",
+      "analysis_id": "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "title": "Президентът Йотова отдаде почит пред Паметника на летеца по повод Празника на авиацията и Българските военновъздушни сили",
+      "keyword_matches": 1
+     },
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
+     {
       "date": "2026-12-16",
       "url": "https://meduza.io/news/2026/12/10/peregovory-po-semiletnemu-byudzhetu-es-i-finansirovaniyu-ukrainy-perenesli-na-yanvar-ob-etom-poprosil-premier-ispanii-posle-proigrysha-na-vyborah",
       "origin": "Документален анализ",
@@ -120264,7 +120409,7 @@
       "origin": "Индексиран запис"
      }
     ],
-    "linked_analyses": 257,
+    "linked_analyses": 259,
     "linked_analysis_ids": [
      "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
      "01210b365c528e15ba2d603c8661ff21511402fc5713585d11c30a816faee7c8",
@@ -120360,7 +120505,9 @@
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
+     "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
      "5aa9f17a8a97b4bce5de51335018bfb288c07a2b7cb7c89cf77e7b69f178ab1c",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -120552,6 +120699,8 @@
     "recent_24h_analysis_candidates": {
      "count": 25,
      "analysis_ids": [
+      "5a97a54cf7b38147d3e46be9ca9b0e646c79368eda699fd6321fe2657c1431c1",
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
       "eb345d419bbd94ce5a02bf55427e414fa8f23f84d8a040b30c6be3bc1cde0dec",
@@ -120574,9 +120723,7 @@
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -120691,12 +120838,11 @@
     ],
     "assessment_date": "2026-12-05",
     "recent_24h_analysis_candidates": {
-     "count": 4,
+     "count": 3,
      "analysis_ids": [
       "a8666a9c435b8583cac350ef07345d342eb67ae559709205864570439bc52ab1",
       "643829efd340547b03f251f4272457e9f93ae30fb583fcd81237a8bdf9b58d44",
-      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
-      "2307697cb92b73decbef7f652cb769f73de8bb53ea139b688ee8fbd4f65f96ef"
+      "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -120850,6 +120996,14 @@
     ],
     "evidence": [],
     "context_candidates": [
+     {
+      "date": "2026-12-17",
+      "url": null,
+      "origin": "Сравнителен анализ",
+      "analysis_id": "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "title": "Румъния водее едновременен диалог на три нива с САЩ, което подсилва нейната роля като ключов НАТО партньор в Черно море и има директни резонанси за България. Президентът Никушор Дан публично призна, че присъствието на американски войски зависи изцяло от решения в Вашингтон и се съгласява с Тръмп за необходимостта от корекция на разходите за отбрана, сигнализирайки политическо подравняване с американското натискане за по-голяма европейска тежест. Паралелно, пристигането на четири автономни системи за морско наблюдение Triton в Констанца – разработени от американска компания, която планира производство в Мидия – оматериализира индустриалното сътрудничество и разширява морската домейн अवerness в региона. На 8 декември министърът на външните работи Дан Некулъеску води телефонен разговор с държавния секретар Марко Рубио, обсъждайки разширяване на двустранните връзки в отбраната, енергетиката,",
+      "keyword_matches": 2
+     },
      {
       "date": "2026-12-16",
       "url": null,
@@ -122051,7 +122205,7 @@
       "origin": "Официален документ"
      }
     ],
-    "linked_analyses": 165,
+    "linked_analyses": 166,
     "linked_analysis_ids": [
      "01661947a654d0b11e8b0c12181a6671b4dc8d6c2aaa30a440ac4660ee1ef1e9",
      "04ea62bf14b0f9f03e253f701e715c656a2934173b6895490c22c730ec63d318",
@@ -122109,6 +122263,7 @@
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
      "5754a1ec7bb17e8ad707854c7c7995d2b5eccefe63ba70960a7b53a02a47ce0c",
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "59ff61af164782657b6ead720085f5e5b8b930a3b71599a512da7652c2f6b97c",
      "5b8d377ce8f93e6b609140fdbe9a41093ae0da4ee10605fda7e423a44075d6b9",
      "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
@@ -122258,8 +122413,9 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 18,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "a1341e6739788c9665b4fc45aa8a18d1ec0134a1908402f4d2bf92cb8249bf61",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -122276,9 +122432,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
       "5f27a2db348b0cdf425481cd62cd264431fe23b87c18451ed8a31e26e544c63f",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -123026,7 +123180,7 @@
     ],
     "assessment_date": "2026-12-16",
     "recent_24h_analysis_candidates": {
-     "count": 19,
+     "count": 15,
      "analysis_ids": [
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "bef87e43bba0aede71bffd5f9902c2e4026ab9f1e92ea50f40becdd7ed52d810",
@@ -123042,11 +123196,7 @@
       "66bb8179ac4d7007727f3961bb89bf67addaa869884b57605052289fd2bc810a",
       "ee167b82792a64e7e6bf642f8b13f5752178c460d4be4143c9263922954e21b4",
       "275cccde847203c9f46aeb60f203ca3edce953a1dfc461f7aa1b11ba1366b51d",
-      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d",
-      "0ab764c6ccda5f58aa0e7dba492cbf3ffcb2733b41a0a1ca5eb5eae44511f758",
-      "01d8ea34c3329bdbfa4f6765cd4c0cc53228a16819684fdc6de8c02501fbb5e4",
-      "1143e50a944d373122fb5cebc172ddc6e187bdf2aa282ee16a95c9c40cddb666",
-      "b50e5f70e3cbd345f3b1c64b1e9004642c07af762a238d08f668c65ce64fe467"
+      "2455302140d2a32d9b5070d6528683f9067b54c8d1dc4ac75b2e0def493fab4d"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
@@ -123148,7 +123298,7 @@
       "keyword_matches": 1
      }
     ],
-    "linked_analyses": 251,
+    "linked_analyses": 252,
     "linked_analysis_ids": [
      "00addd9408854a523146a2b8f6442bb3dfefca13a823ac2abd187eea07f59f0c",
      "01661947a654d0b11e8b0c12181a6671b4dc8d6c2aaa30a440ac4660ee1ef1e9",
@@ -123176,6 +123326,7 @@
      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938",
      "18d8fb8b47507f0db5c13cd98de0727d8da4b101823a79eaf52f719380996549",
      "1a99b07b0b30465f84e40879c756b5d69dff9da4397e4a2abae1cf08a3006794",
+     "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
      "1d2b31f57f408cbed02251011de54c73109ad89cc9dec11a79ff0497e6e9c822",
      "1e3e2f5b47baea34e02d70063eceb2b0a050f4b14ddc64d24807dad8c2e5c548",
      "202072b3d4718f227aa663c8e175ce776380ce5a28cdbb66f9f428d9b7b24f13",
@@ -123224,7 +123375,6 @@
      "54b9e9fb673d9aa79a5ed2e1ab082bfbd57816080298c5766c9201a4edc771dd",
      "5666a2c4c2263e177ad71a35a472b00c58847a3d30ebd9396ec97a33fd46ac40",
      "567aafe2d70a3106611473203049abc5581e789e2179f00b361eb56ca16faa10",
-     "569149b749d5ccb236764b3abb1dfd3626de6787e92b794f6f3a63114744d8c7",
      "56dcae35be1d56f779077323dfc2e2c2a1c4c6a5f35a4051d3511b0a43f7a363",
      "56dd5014460674c1b34f4c523bd0572f15d9bcdf1c426043ed0d0e7fe3636851",
      "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
@@ -123233,6 +123383,7 @@
      "594dc4e385e914f0562fadab2a341951243a729ac1495ce8d9c8221cd5321d9a",
      "59d13ee8f05e3af688bcefaecc6dec6955b24a0865fa7680b8f2c587061ee524",
      "59e2144010633b1b915fb1718c85dbe5b5faca19fb28ae22f188dd55d46328b7",
+     "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
      "5b011ec15772035fd79950f93d3b7316f227e184b6f05a9b4358652564402bff",
      "5bd4369aa7168ee90d22c25afef09e33503fee868f40f3f6ab9062989460df2e",
      "5c5c8af9b71ba53ec77c672a7b8cc0704205a9813a06b9b4246f5c47e63d1533",
@@ -123435,6 +123586,8 @@
     "recent_24h_analysis_candidates": {
      "count": 19,
      "analysis_ids": [
+      "59f1b5c9b1d61e86cc00fc4b094205e4ba328d293cc735b134c3de095584d1e3",
+      "1bd9db46c595acd58a7d545c070c269dd61466b75967427036b541ab64de3bd8",
       "711b5c42616d261b9bcbaad6fd06302e908b7c96e7e03c22e66c8c1cc651e96b",
       "5e12367cdfcfdef6e42d79770cb41e5aa121d9d84b96aacecc7516e15ba0dc41",
       "0244a89a5df8d1939b41164850e8364417e7afe3a4a00f2cf004e2b3f931fd34",
@@ -123451,9 +123604,7 @@
       "8db01042a07cdc3780311a965d3fcfda374a03f6ade7eeb5a3503237c2b17466",
       "ae171cb01d148bb84cf4242590d304a4f1995b0116972cca0e434bc31aaa91a7",
       "f754c456611cac1455a7c467d6f07ecbf73f8c49346533747bd6a3ee6f6a71f3",
-      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144",
-      "14ca3fd245a0706fd5a0c23526b6f96385c703a19dca23b16f700dd22e0f743f",
-      "1884e6aa747d9c6d046aa09c3c1705b74031d9ad3bef35050d31ff9ac676b938"
+      "99beea851a5a7b52068188bebebbe0be65c3a6640863c5ee956e3cbde519a144"
      ],
      "status": "candidate_context_not_verified_risk_change"
     }
