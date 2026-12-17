@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "4794737c7dafe7d77f88e3ad4b2334dcd6245da0251bbdbe2e559171931bbb0d",
+    "observatory": "6351a5780741f393cced1f7c5bb46a34821dd431f5987a595cc1142ca6576e79",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "f88a9ffe9fc56ce0c31e66e2233797f4cbffc9ce1aa7b781a3dee532f7e252f5"
+    "mass": "a9c08d366b280e52febc9e655adca4b1307419bc497c7db3517fd9d48c601dfd"
   },
-  "analysis_snapshot": "2026-12-17T10:44:44.336119+00:00",
-  "eligible": 9212,
-  "routed": 9186,
+  "analysis_snapshot": "2026-12-17T11:23:39.061435+00:00",
+  "eligible": 9211,
+  "routed": 9185,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -103,6 +103,7 @@
     "2f04dab3b17bfd013993a696404549821a01f35c4e190fc3675343cda3fde6df",
     "2ee4aedca6fe1c5078869d368e2706a82d1f1a95d23c6a6fe592152a15d80dca",
     "2c4512bbad0a4c26d424688932ed810e4172422005ef19c8fe4533531b47efb9",
+    "29554cfcc1974c9e30558d468f5c691fe3193c46584d1976b8ea5cc181686746",
     "24991894fdd75c8cc70d63b4d22f71ef0ea38778a00832ae27889ac8ed55eec9",
     "242a0e528f0185ca66bc2cca61c22230dd23b6149701cd65d40b7912cd8c0598",
     "22f53a01457ed1fd1aa5b822f845fc43df57e15f79833620366197f9b93e22d3",
@@ -2913,42 +2914,42 @@
     "00e907c9116d1c923b6423571040ed7e69ab3f42803d289f3773546b2134b176",
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
-  "risk_pairs": 1861,
+  "risk_pairs": 1846,
   "verified_pairs": 120,
-  "pending_pairs": 1741,
-  "verified_share": 0.06448146157979581,
+  "pending_pairs": 1726,
+  "verified_share": 0.06500541711809317,
   "instruments": {
     "entities": {
-      "records": 9175,
-      "links": 25723
+      "records": 9174,
+      "links": 25763
     },
     "topics": {
-      "records": 6338,
-      "links": 13947
+      "records": 6336,
+      "links": 13940
     },
     "risks": {
-      "records": 597,
-      "links": 1861
+      "records": 593,
+      "links": 1846
     },
     "forecast_ids": {
-      "records": 597,
-      "links": 1754
+      "records": 593,
+      "links": 1741
     },
     "scenario_ids": {
-      "records": 597,
-      "links": 4344
+      "records": 593,
+      "links": 4311
     },
     "warning_risk_ids": {
-      "records": 597,
-      "links": 1861
+      "records": 593,
+      "links": 1846
     },
     "directions": {
-      "records": 597,
-      "links": 4665
+      "records": 593,
+      "links": 4635
     },
     "national_topics": {
-      "records": 597,
-      "links": 1448
+      "records": 593,
+      "links": 1437
     }
   },
   "risks": [
@@ -2963,27 +2964,27 @@
     },
     {
       "risk_id": "nat-infrastructure",
-      "linked": 49,
+      "linked": 48,
       "verified": 22,
-      "pending": 27,
+      "pending": 26,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-17T02:52:13.552444+00:00"
     },
     {
       "risk_id": "nat-public-safety",
-      "linked": 23,
+      "linked": 24,
       "verified": 6,
-      "pending": 17,
+      "pending": 18,
       "undated": 0,
       "deferred": 10,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
       "risk_id": "nat-education",
-      "linked": 19,
+      "linked": 18,
       "verified": 10,
-      "pending": 9,
+      "pending": 8,
       "undated": 0,
       "deferred": 6,
       "last_review": "2026-12-17T10:48:00.234908+00:00"
@@ -2994,14 +2995,14 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 6,
+      "deferred": 7,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
       "risk_id": "ukraine-talks",
-      "linked": 124,
+      "linked": 125,
       "verified": 0,
-      "pending": 124,
+      "pending": 125,
       "undated": 0,
       "deferred": 2,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
@@ -3012,52 +3013,52 @@
       "verified": 0,
       "pending": 70,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
       "risk_id": "energy",
-      "linked": 71,
+      "linked": 70,
       "verified": 1,
-      "pending": 70,
+      "pending": 69,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-17T02:51:22.348110+00:00"
     },
     {
       "risk_id": "north-macedonia",
-      "linked": 30,
+      "linked": 31,
       "verified": 0,
-      "pending": 30,
+      "pending": 31,
       "undated": 0,
       "deferred": 4,
       "last_review": "2026-12-16T02:00:44.008448+00:00"
     },
     {
       "risk_id": "fiscal",
-      "linked": 83,
+      "linked": 79,
       "verified": 1,
-      "pending": 82,
+      "pending": 78,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-17T04:43:21.814920+00:00"
     },
     {
       "risk_id": "nat-digital",
-      "linked": 34,
+      "linked": 33,
       "verified": 1,
-      "pending": 33,
+      "pending": 32,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-17T02:38:22.218144+00:00"
     },
     {
       "risk_id": "bg-orientation",
-      "linked": 21,
+      "linked": 20,
       "verified": 7,
-      "pending": 14,
+      "pending": 13,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-14T03:19:26.231178+00:00"
     },
     {
@@ -3080,9 +3081,9 @@
     },
     {
       "risk_id": "nat-governance",
-      "linked": 61,
+      "linked": 62,
       "verified": 0,
-      "pending": 61,
+      "pending": 62,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:03:17.545371+00:00"
@@ -3107,36 +3108,36 @@
     },
     {
       "risk_id": "nat-energy",
-      "linked": 110,
+      "linked": 113,
       "verified": 0,
-      "pending": 110,
+      "pending": 113,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:03:28.256334+00:00"
     },
     {
       "risk_id": "nat-global",
-      "linked": 65,
+      "linked": 64,
       "verified": 0,
-      "pending": 65,
+      "pending": 64,
       "undated": 0,
       "deferred": 1,
       "last_review": "2026-12-14T03:18:48.529120+00:00"
     },
     {
       "risk_id": "nat-eu",
-      "linked": 31,
+      "linked": 29,
       "verified": 0,
-      "pending": 31,
+      "pending": 29,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:48:22.659637+00:00"
     },
     {
       "risk_id": "nat-investment",
-      "linked": 43,
+      "linked": 44,
       "verified": 0,
-      "pending": 43,
+      "pending": 44,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:04:25.331083+00:00"
@@ -3152,9 +3153,9 @@
     },
     {
       "risk_id": "nat-multilateral",
-      "linked": 78,
+      "linked": 77,
       "verified": 0,
-      "pending": 78,
+      "pending": 77,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:02:17.494474+00:00"
@@ -3170,9 +3171,9 @@
     },
     {
       "risk_id": "nat-water-food",
-      "linked": 8,
+      "linked": 9,
       "verified": 4,
-      "pending": 4,
+      "pending": 5,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-14T09:45:36.824133+00:00"
@@ -3197,18 +3198,18 @@
     },
     {
       "risk_id": "nat-defense",
-      "linked": 272,
+      "linked": 268,
       "verified": 15,
-      "pending": 257,
+      "pending": 253,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:04:15.915414+00:00"
     },
     {
       "risk_id": "nat-rights",
-      "linked": 11,
+      "linked": 12,
       "verified": 4,
-      "pending": 7,
+      "pending": 8,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:02:10.243342+00:00"
@@ -3224,27 +3225,27 @@
     },
     {
       "risk_id": "nat-regional",
-      "linked": 174,
+      "linked": 171,
       "verified": 0,
-      "pending": 174,
+      "pending": 171,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:02:46.303747+00:00"
     },
     {
       "risk_id": "nat-civil-society",
-      "linked": 2,
+      "linked": 1,
       "verified": 0,
-      "pending": 2,
+      "pending": 1,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 1,
       "last_review": null
     },
     {
       "risk_id": "nat-fiscal-economy",
-      "linked": 98,
+      "linked": 94,
       "verified": 0,
-      "pending": 98,
+      "pending": 94,
       "undated": 0,
       "deferred": 0,
       "last_review": "2026-12-16T02:03:45.472403+00:00"
