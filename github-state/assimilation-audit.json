@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "7e9dc41e0a5e85518b1c0acb4f42d03db46a2a6ae1e9e47cf3cd943e849f493e",
+    "observatory": "54be8a94671c0666683cfa2239896ae9bd372e19274a4849f7673da31a9608b1",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "cedc53e7924fdab331be09eae556c53a5f6e948e71663029cc3811a04bcc3933"
+    "mass": "87442439c6a742e2e5950185bdad466264ba6803f63ab46b22d48e5d095aadfd"
   },
-  "analysis_snapshot": "2026-12-17T02:04:57.196098+00:00",
-  "eligible": 8983,
-  "routed": 8957,
+  "analysis_snapshot": "2026-12-17T02:42:19.928958+00:00",
+  "eligible": 8985,
+  "routed": 8959,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -2844,17 +2844,17 @@
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
   "risk_pairs": 1786,
-  "verified_pairs": 121,
-  "pending_pairs": 1665,
-  "verified_share": 0.0677491601343785,
+  "verified_pairs": 125,
+  "pending_pairs": 1661,
+  "verified_share": 0.06998880179171332,
   "instruments": {
     "entities": {
-      "records": 8946,
-      "links": 24992
+      "records": 8948,
+      "links": 25001
     },
     "topics": {
-      "records": 6179,
-      "links": 13763
+      "records": 6181,
+      "links": 13768
     },
     "risks": {
       "records": 579,
@@ -2885,20 +2885,20 @@
     {
       "risk_id": "nat-demography",
       "linked": 25,
-      "verified": 17,
-      "pending": 8,
+      "verified": 18,
+      "pending": 7,
       "undated": 0,
-      "deferred": 0,
-      "last_review": "2026-12-16T02:00:50.943167+00:00"
+      "deferred": 1,
+      "last_review": "2026-12-17T02:49:38.564444+00:00"
     },
     {
       "risk_id": "nat-infrastructure",
       "linked": 51,
-      "verified": 21,
-      "pending": 30,
+      "verified": 22,
+      "pending": 29,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-16T02:01:30.972585+00:00"
+      "last_review": "2026-12-17T02:52:13.552444+00:00"
     },
     {
       "risk_id": "nat-public-safety",
@@ -2906,7 +2906,7 @@
       "verified": 6,
       "pending": 17,
       "undated": 0,
-      "deferred": 3,
+      "deferred": 4,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
@@ -2924,7 +2924,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 5,
+      "deferred": 4,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -2933,7 +2933,7 @@
       "verified": 0,
       "pending": 120,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -2948,11 +2948,11 @@
     {
       "risk_id": "energy",
       "linked": 69,
-      "verified": 0,
-      "pending": 69,
+      "verified": 1,
+      "pending": 68,
       "undated": 0,
       "deferred": 0,
-      "last_review": "2026-12-16T02:01:22.989664+00:00"
+      "last_review": "2026-12-17T02:51:22.348110+00:00"
     },
     {
       "risk_id": "north-macedonia",
@@ -2960,7 +2960,7 @@
       "verified": 0,
       "pending": 30,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-16T02:00:44.008448+00:00"
     },
     {
@@ -2975,11 +2975,11 @@
     {
       "risk_id": "nat-digital",
       "linked": 35,
-      "verified": 0,
-      "pending": 35,
+      "verified": 1,
+      "pending": 34,
       "undated": 0,
-      "deferred": 2,
-      "last_review": "2026-12-16T02:00:22.052539+00:00"
+      "deferred": 0,
+      "last_review": "2026-12-17T02:38:22.218144+00:00"
     },
     {
       "risk_id": "bg-orientation",
