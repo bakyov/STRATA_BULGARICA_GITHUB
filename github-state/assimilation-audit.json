@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "85ebcb092765d2c98881cd981f57ec9a1a0cd9a1287f7bd9f8420819c536847f",
+    "observatory": "a1c45427b942d08a27fb2b6d4148c0b3359e7aab8535774ef56360ddc9be35f7",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "c6af7ce45086e624775f25a149b636ecd7ca05fd2e6c53e283c355e35b5df9b9"
+    "mass": "d7a9742d38c2440229d3b5dba14f4c9d28505b1accfaa5a415c1e345f2dd2c82"
   },
-  "analysis_snapshot": "2026-12-17T11:51:13.010427+00:00",
-  "eligible": 9236,
-  "routed": 9210,
+  "analysis_snapshot": "2026-12-17T12:10:45.020436+00:00",
+  "eligible": 9239,
+  "routed": 9213,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -50,6 +50,7 @@
     "d64c77356fcd580ab00a252f318101f9cd482178465513f0b277057f563575be",
     "d56cbd1638b53e7d2d9fdae50438a187b573fa3fa4113fe7cae55f643d5e9fad",
     "d3dbdd5df6e6ba83ce0e74740bc3083f7b8d8276e4824ef20322eb46f6723041",
+    "d2c91c1b9b84226752af99c875f736306f3c553f0f620b18fc2fdb949dbf506b",
     "caf25dcde656eb353d9b27df7d990b435fb5aff9443636f162ffc7bb5061703f",
     "c94f220395d3fdb1b68a6becdaccf7dd2c199a093d642236af94136dc21412c7",
     "c2dd2b53d2744ed7ede4f62d1f5cc440f900248681720d5ca49500bbe9a1d979",
@@ -2925,12 +2926,12 @@
   "verified_share": 0.06519396551724138,
   "instruments": {
     "entities": {
-      "records": 9199,
-      "links": 25926
+      "records": 9202,
+      "links": 25938
     },
     "topics": {
-      "records": 6356,
-      "links": 13990
+      "records": 6358,
+      "links": 13994
     },
     "risks": {
       "records": 597,
@@ -3000,7 +3001,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 6,
+      "deferred": 7,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -3009,7 +3010,7 @@
       "verified": 0,
       "pending": 127,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 0,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -3018,7 +3019,7 @@
       "verified": 0,
       "pending": 71,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 3,
       "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
@@ -3036,7 +3037,7 @@
       "verified": 1,
       "pending": 30,
       "undated": 0,
-      "deferred": 4,
+      "deferred": 3,
       "last_review": "2026-12-17T11:42:26.715466+00:00"
     },
     {
