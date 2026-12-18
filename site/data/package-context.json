@@ -193,6 +193,11 @@
       "records": 46
     },
     {
+      "file": "review-20261218-g20-mining.json",
+      "sha256": "aae744e286a9b908b33941d8e058bf95ca64352d6ec007da060ef77d54a34084",
+      "records": 21
+    },
+    {
       "file": "review-20261218-g20-representation.json",
       "sha256": "dab387d6d739f3d055a9b08012b737f9e8582fe8dffd6b39063dbd9aba96b923",
       "records": 35
@@ -203,16 +208,16 @@
       "records": 38
     }
   ],
-  "packages": 40,
-  "records": 1038,
+  "packages": 41,
+  "records": 1059,
   "record_types": {
-    "document": 355,
-    "claim": 656,
+    "document": 360,
+    "claim": 672,
     "analysis": 27
   },
-  "candidates": 683,
+  "candidates": 699,
   "risk_linked": 88,
-  "topic_linked": 295,
+  "topic_linked": 303,
   "skipped_packages": [],
   "rows": [
     {
@@ -11171,6 +11176,263 @@
       "excerpt": "Отчетът на КФН за проведени уебинари на 5 и 6 ноември е от 2024 г.",
       "risk_ids": [],
       "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "23a89744cf67231f474aa6feb570ad78a6aa91f09980eaab0515829868c08339",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "evidence_ids": [],
+      "title": "Лидерите заявяват намерение за обща оценка на рисковете и възможностите по веригата, включително проблемите с прозрачността, където са приложими.",
+      "excerpt": "Лидерите заявяват намерение за обща оценка на рисковете и възможностите по веригата, включително проблемите с прозрачността, където са приложими.",
+      "risk_ids": [],
+      "topic_ids": [
+        "governance"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "d4f1aba0ef528ba25048c09c9143b69bee45d795738884e38291f41418ba15ea",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "evidence_ids": [],
+      "title": "Авторите разглеждат натрупването на запаси като възможност за по-добър достъп. Не посочват минимално количество в този абзац.",
+      "excerpt": "Авторите разглеждат натрупването на запаси като възможност за по-добър достъп. Не посочват минимално количество в този абзац.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a17d2f9d6ffbf982862dd71d65bc2d0fba3ec95ee321aceceee8a72b51dcef5e",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "evidence_ids": [],
+      "title": "Текстът свързва научното и технологичното сътрудничество с подобрения от проучването и добива до рафинирането и рециклирането.",
+      "excerpt": "Текстът свързва научното и технологичното сътрудничество с подобрения от проучването и добива до рафинирането и рециклирането.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "f0f9d92ea9bc6d5104c6f29cb7c9e668a99504a2cb4f4f3bd7c086da9114f9c3",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 5,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026D2842",
+      "evidence_ids": [],
+      "title": "Решението за Беларус предвижда възможност за разрешаване на доставки за поддръжка на машини в българския добив при конкретни условия.",
+      "excerpt": "Решението за Беларус предвижда възможност за разрешаване на доставки за поддръжка на машини в българския добив при конкретни условия.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "c3ea5080cded3d7fe5bf9cefeaec5cf3dfdb36b8d35241a962e93a144df6c468",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 7,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "Компетентните органи могат при определени от тях условия да разрешат покупка, внос или трансфер на посочени стоки с произход от Беларус или изнесени оттам, както и свързаната техническа и финансова помощ.",
+      "excerpt": "Компетентните органи могат при определени от тях условия да разрешат покупка, внос или трансфер на посочени стоки с произход от Беларус или изнесени оттам, както и свързаната техническа и финансова помощ.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "85c399ec28b4d7f33a871f7f780b61b81b4a373ac5b76aae630cb755c588ae14",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "Обхванати са кодове по КН 8707 90, 8708 29, 8708 30, 8708 50, 8708 70, 8708 80, 8708 91, 8708 92, 8708 94 и 8708 99.",
+      "excerpt": "Обхванати са кодове по КН 8707 90, 8708 29, 8708 30, 8708 50, 8708 70, 8708 80, 8708 91, 8708 92, 8708 94 и 8708 99.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "3366a1a0128f352afa2dc5f412d29905084432175088b9fe9c877775e94ed20c",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "Стоките са за употреба единствено в България за поддръжка на машини за минен и кариерен добив за невоенни цели.",
+      "excerpt": "Стоките са за употреба единствено в България за поддръжка на машини за минен и кариерен добив за невоенни цели.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "bec06b98f8a57d64229f3daa4ae5832f66a06adf2a0e2c4b12f564ae3a59d4cf",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "Покупката, вносът или трансферът трябва да са необходими за изпълнението на договори, сключени преди 24 юли 2026 г., или на необходимите за изпълнението им спомагателни договори.",
+      "excerpt": "Покупката, вносът или трансферът трябва да са необходими за изпълнението на договори, сключени преди 24 юли 2026 г., или на необходимите за изпълнението им спомагателни договори.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7d97ab188565618777f936f7ad6ee265df6dd951d741a52e0bff4e408d1e0446",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 11,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "За основните договори важи по-ранната граница между изтичането им и 31 декември 2030 г.",
+      "excerpt": "За основните договори важи по-ранната граница между изтичането им и 31 декември 2030 г.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "d1610af8146ca3b89edbd590f4bcbdf63ad0689a21824f73ee635d0eb61ea7e6",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 13,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-17",
+      "source_url": "https://bnrnews.bg/main/post/574189/noviyat-paket-sanktsii-na-es-dava-izklyuchenie-na-balgariya-za-avtochasti-ot-belarus",
+      "evidence_ids": [],
+      "title": "БНР съобщава за условна възможност за разрешаване и изброява групи части. В изложението не са посочени датата на основния договор и крайният срок.",
+      "excerpt": "БНР съобщава за условна възможност за разрешаване и изброява групи части. В изложението не са посочени датата на основния договор и крайният срок.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "dee66f7e39294cf7fe3571a1d66360168fafb97db06155cc78f21ed3fe0dde88",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 15,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2846",
+      "evidence_ids": [],
+      "title": "За състезания в ЕС текстът за Русия разграничава индивидуалното участие от името или под флага на държавата от участието на отбори и делегации от нейни граждани. Запазва възможността за допълнителни национални мерки.",
+      "excerpt": "За състезания в ЕС текстът за Русия разграничава индивидуалното участие от името или под флага на държавата от участието на отбори и делегации от нейни граждани. Запазва възможността за допълнителни национални мерки.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "c34f6a2658d7be7bdaa6d0235d0304491ed85a80c9097d816fbd52daae147555",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 16,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2846",
+      "evidence_ids": [],
+      "title": "При прояви в ЕС са уредени отделно забраните за официални символи на Русия и за акредитация или присъствие в официално качество на представители на правителството.",
+      "excerpt": "При прояви в ЕС са уредени отделно забраните за официални символи на Русия и за акредитация или присъствие в официално качество на представители на правителството.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "be9d7b07091b93d5ee699124e94b7b8900d6e02aa164e8f4c5118b412b69c533",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2846",
+      "evidence_ids": [],
+      "title": "За гражданите на Русия ограниченията за управленски постове и гласуване в посочените спортни структури съдържат изключение за граждани на държава от ЕС, ЕИП или Швейцария.",
+      "excerpt": "За гражданите на Русия ограниченията за управленски постове и гласуване в посочените спортни структури съдържат изключение за граждани на държава от ЕС, ЕИП или Швейцария.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e1da707ecd7945fbe31ee9c99531515ff878ef8911505ae080e413c8bcdf3c6f",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 18,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "За състезания в ЕС текстът за Беларус разграничава индивидуалното участие от името или под флага на държавата от участието на отбори и делегации от нейни граждани. Запазва възможността за допълнителни национални мерки.",
+      "excerpt": "За състезания в ЕС текстът за Беларус разграничава индивидуалното участие от името или под флага на държавата от участието на отбори и делегации от нейни граждани. Запазва възможността за допълнителни национални мерки.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "28877fa54b5ece6e18781677ef6229c30c08bff3ce434175deb531643b5b6535",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 19,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "При прояви в ЕС са уредени отделно забраните за официални символи на Беларус и за акредитация или присъствие в официално качество на представители на правителството.",
+      "excerpt": "При прояви в ЕС са уредени отделно забраните за официални символи на Беларус и за акредитация или присъствие в официално качество на представители на правителството.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2593f2ae82c4281035dfbf4dbba5676f7a06c11ebab129f001781327e9fcdf99",
+      "package": "review-20261218-g20-mining.json",
+      "record_index": 20,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://regelex.com/legislation/32026R2845",
+      "evidence_ids": [],
+      "title": "За гражданите на Беларус ограниченията за управленски постове и гласуване в посочените спортни структури съдържат изключение за граждани на държава от ЕС, ЕИП или Швейцария.",
+      "excerpt": "За гражданите на Беларус ограниченията за управленски постове и гласуване в посочените спортни структури съдържат изключение за граждани на държава от ЕС, ЕИП или Швейцария.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions"
+      ],
       "status": "unverified_context_only"
     },
     {
