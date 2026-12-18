@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "56daecc4a0a6d8f633d5f3f1ac1a0d5937706b3a6479f97045e665bd69badc77",
+    "observatory": "425632d130122a4e4c7bb058e813473bcf2c2bf55fd078852c97fd0b007a37d5",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "a4bbecc5da8ca9662a1dec135e36e599a5445510d2a9bc47fb02443fa9a26b9f"
+    "mass": "14cc840594ae8610ea28a0bb60d97f5d5f57607669fff8a3aec629c6e0623ecd"
   },
-  "analysis_snapshot": "2026-12-18T05:26:30.877346+00:00",
-  "eligible": 9247,
-  "routed": 9221,
+  "analysis_snapshot": "2026-12-18T11:43:33.299398+00:00",
+  "eligible": 9250,
+  "routed": 9224,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -40,6 +40,7 @@
   "no_topic": [
     "e72c72345516976752d41eb49f425d1ca9390ceed99f2f41ef27eae1ef9b520c",
     "7486ae70b04efeef056a02d95d4f988d1da27913b2573f2a3acc825567e8a10a",
+    "4ef253c908b585dde27fb26a05b2fcb0769b9dfb56d34a1298cceea36053775b",
     "fed7d68bbd7ce95981ba922593872f2335e5502cb9ad925802838fcfb214437a",
     "fea301da6f6a1c5554774ca7fe3f073b9e1f1713c3adf17c2c776be5a766d54c",
     "fcad4aa094d043ccfac46dff2d8e43a86e28df20a6160d3e6a4b891b2c9cf292",
@@ -2928,12 +2929,12 @@
   "verified_share": 0.04418103448275862,
   "instruments": {
     "entities": {
-      "records": 9210,
-      "links": 25960
+      "records": 9213,
+      "links": 25971
     },
     "topics": {
-      "records": 6364,
-      "links": 14007
+      "records": 6366,
+      "links": 14011
     },
     "risks": {
       "records": 597,
@@ -3003,7 +3004,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 7,
+      "deferred": 8,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -3039,7 +3040,7 @@
       "verified": 1,
       "pending": 30,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-17T11:42:26.715466+00:00"
     },
     {
