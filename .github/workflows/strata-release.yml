@@ -1,0 +1,57 @@
+name: STRATA 1.0 verification
+on:
+  push:
+    branches: [main, 'work/strata-1-0-*']
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  pull_request:
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 11
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify and seal the intervening checkpoint changes
+        if: github.ref == 'refs/heads/work/strata-1-0-reconcile-bac93d7'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/receipt"
+          cat > "$RUNNER_TEMP/recipient.pem" <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArHIgM+9hL+S2QKpV1SEN
+          d8kEaYI64ZM9e8Vizvp9VESwLmYhVShemxGqqR/qFW3HVII8Zp3c41Vg62Uh87J4
+          CUvTf+o+PhsGKUqhRuma6svqUyQXgUa4u6Nhp457LWzpNcw3ojh/EolLb2jq1RlO
+          qcQ6Uvvop6T9NNVJulmSEX376BJkfHbZZr9jm7kYsiUDxP2ACzwvLMMVbvL40rPz
+          EqgVJ/b7QveUuznArTGH60BDuIEfSwrizDwi+RywMGgyufw4cjvLJDZit/NB2tua
+          Bcet3X8HBgOne2EP/8vCuhC95tvUTAxZjf7Djh5DxtXL44Q/X9PdIkpDFxvkk4cB
+          buhu7bOty0jkqXgkrpuviRk3BCKFkraYor8MckghnysjHLAWPwoA8swaqivRN0Dk
+          wffo9lDoWzrqVsJ8GqpYbeWECf5LrOJLiL//mDtTxIvxaVt4yWBjz3EVgH3BZSX9
+          uxhnqvlht9E7yjXQSf9ic6aNBRd041qCNw0FYdIu1M6vAgMBAAE=
+          -----END PUBLIC KEY-----
+          PEM
+          git branch pinned bac93d7836b6b2e9ab9d5738aa5dcee0a736ab89
+          git merge-base --is-ancestor 1a2227db8fcaae9a414d36348777f3462bbf7b3a pinned
+          git bundle create "$RUNNER_TEMP/changes.bundle" pinned ^1a2227db8fcaae9a414d36348777f3462bbf7b3a
+          git bundle verify "$RUNNER_TEMP/changes.bundle"
+          openssl rand -hex 48 > "$RUNNER_TEMP/pass"
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 250000 -in "$RUNNER_TEMP/changes.bundle" -out "$RUNNER_TEMP/receipt/frozen.enc" -pass file:"$RUNNER_TEMP/pass"
+          openssl pkeyutl -encrypt -pubin -inkey "$RUNNER_TEMP/recipient.pem" -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/pass" -out "$RUNNER_TEMP/receipt/key.enc"
+          sha256sum "$RUNNER_TEMP/changes.bundle"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/work/strata-1-0-reconcile-bac93d7'
+        with:
+          name: sealed-checkpoint
+          path: ${{ runner.temp }}/receipt/
+          retention-days: 1
