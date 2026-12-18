@@ -166,7 +166,9 @@ const countryKey=value=>{const dir=countryDirectory(),v=norm(value||'');return O
 const countryHref=k=>'index.html?view=zones&country='+encodeURIComponent(k);
 const geoGroups = () => [...new Set(Object.values(geoEntities()).map(e=>e.group).filter(Boolean))];
 const archiveCounts = () => ar(D.catalogue_index?.shards).reduce((a,s)=>(a[s.entity]=(a[s.entity]||0)+s.count,a),{});
-const analysisEntries = () => [...ar(D.analysis_index?.entries),...ar(D.mass_index?.entries)];
+// The research queue retains every synthesis. Public links must resolve in the reading catalogue.
+const publicMassEntries = index => ar(index?.entries).filter(e=>e.mass_type!=='synthesis'||e.editorial_public===true);
+const analysisEntries = () => [...ar(D.analysis_index?.entries),...(LAB?ar(D.mass_index?.entries):publicMassEntries(D.mass_index))];
 const topicMatches = (t,e) => contextualAnalysis?contextualAnalysis.topicIds(e,[t]).includes(t.id):ar(e.topics).includes(t.id)||ar(t.terms).some(k=>norm(e.title).includes(norm(k)));
 const arrowLink = (url, label, cls='') => '<a class="context-link '+cls+'" href="'+E(url)+'">'+E(label)+' <span aria-hidden="true">→</span></a>';
 const topicLinks = t => arrowLink('analyses.html?topic='+encodeURIComponent(t.id),'Анализи по темата')+arrowLink('catalogue.html?topic='+encodeURIComponent(t.id),'Документи');
@@ -1412,7 +1414,7 @@ async function refreshPublishedAnalyses(){
     if(next.analysis_index?.schema!=='strata.analyses/1'||next.mass_index?.schema!=='strata.mass/1'||next.strategic_topics?.schema!=='strata.strategic-topics/1'||!Array.isArray(next.analysis?.risk_register||next.analysis?.monitors))return;
     const mod=contextualAnalysis||await import('./analysis-context.mjs');
     const risks=next.analysis.risk_register?.length?next.analysis.risk_register:next.analysis.monitors;
-    const index=mod.buildIndex([...next.analysis_index.entries,...next.mass_index.entries],next.strategic_topics.topics,risks);
+    const index=mod.buildIndex([...next.analysis_index.entries,...publicMassEntries(next.mass_index)],next.strategic_topics.topics,risks);
     const y=window.scrollY;
     D=next;contextualAnalysis=mod;contextualIndex=index;publishedRevision=after.revision;render();window.scrollTo(0,y);
   }catch(err){/* A publication in progress or offline browser leaves the previous complete view intact. */}

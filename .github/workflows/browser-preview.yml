@@ -11,6 +11,12 @@ jobs:
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1672, 390]
+    env:
+      VIEWPORT_WIDTH: ${{ matrix.width }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,7 +52,9 @@ jobs:
           import assert from 'node:assert/strict';
           const browser = await chromium.launch({headless:true});
           try {
-            for (const viewport of [{width:1672,height:941},{width:390,height:844}]) {
+            const width=Number(process.env.VIEWPORT_WIDTH);
+            assert.ok(width===1672||width===390);
+            for (const viewport of [{width,height:width===390?844:941}]) {
               const page = await browser.newPage({viewport});
               const errors = [];
               page.on('pageerror', e => errors.push(e.message));
@@ -295,7 +303,7 @@ jobs:
               const analyses=JSON.parse(fs.readFileSync('site/data/analyses/index.json','utf8'));
               await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               const mass=JSON.parse(fs.readFileSync('site/data/mass/index.json','utf8'));
-              assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count+mass.entries.length));
+              assert.equal(await page.locator('#rows article').count(),Math.min(30,analyses.count+mass.entries.filter(e=>e.mass_type!=='synthesis'||e.editorial_public===true).length));
               const full=analyses.entries.find(e=>e.availability==='analysis');
               if(full){await page.goto('http://127.0.0.1:8765/analyses.html?id='+full.id);await page.locator('#rows h3').filter({hasText:'Източници'}).waitFor();assert.ok(await page.locator('#rows li a').count()>0);if(full.source_ids.length){await page.goto('http://127.0.0.1:8765/analyses.html?evidence='+full.source_ids[0]);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));assert.ok(await page.locator('#rows a[href="analyses.html?id='+full.id+'"]').count()>0);}}
               const draft=analyses.entries.find(e=>e.availability==='bibliography_only');
@@ -305,7 +313,8 @@ jobs:
               const cfg=JSON.parse(fs.readFileSync('site/strategic-topics.json','utf8'));
               const obs=JSON.parse(fs.readFileSync('site/data/observatory.json','utf8'));
               const risks=obs.analysis.risk_register||obs.analysis.monitors||[];
-              const context=buildIndex([...analyses.entries,...mass.entries],cfg.topics,risks);
+              const publicEntries=[...analyses.entries,...mass.entries.filter(e=>e.mass_type!=='synthesis'||e.editorial_public===true)];
+              const context=buildIndex(publicEntries,cfg.topics,risks);
               const risk=risks.find(m=>context.byRisk.get(m.id)?.length);
               assert.ok(risk,'Current snapshot has a contextual match');
               const expected=selectEntries(context,[risk.id]);
@@ -319,7 +328,7 @@ jobs:
               assert.ok(await attached.locator('a[href*="risks="]').count());
               assert.equal(await page.locator('#detail-assessment .viz-scale').count(),2,'Probability and impact remain intact');
               assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').count(),Math.min(6,expected.length));
-              assert.equal(await page.locator('#analysis-context-panel .scope-evidence-row a').first().getAttribute('href'),'analyses.html?id='+expected[0].id);
+              assert.deepEqual(await page.locator('#analysis-context-panel .scope-evidence-row a').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('id'))),expected.slice(0,6).map(e=>e.id),'All public risk links refer to eligible analyses');
               await page.locator('#analysis-context-panel a[href*="risks="]').click();
               await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Резултати: '));
               assert.equal(await page.locator('#status').innerText(),'Резултати: '+expected.length);
@@ -341,6 +350,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: strata-browser-preview
+          name: strata-browser-preview-${{ matrix.width }}
           path: preview/
           retention-days: 7
