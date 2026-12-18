@@ -1,7 +1,7 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "d9682b4dbb58f736b3dabc80e109ac8d0e25bdb19b1518a071de29053f45a862",
+    "observatory": "27c017acc3231f89aa8d7896e22a8f611fe72391f82165b9b8c04266b238084e",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
     "mass": "a4bbecc5da8ca9662a1dec135e36e599a5445510d2a9bc47fb02443fa9a26b9f"
@@ -10685,10 +10685,10 @@
     },
     {
       "risk_id": "nat-digital",
-      "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "9a5933d5287c275c71320893276682286a5e3c66d8ab907243dd5483402c8e18",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "49eebdd76fa12927c6dfd6ba4a28208b0da0888c22f7cb7541ea8408de3c289e",
       "linked_analyses": 33,
-      "newer_analyses": 32,
+      "newer_analyses": 33,
       "candidates": [
         {
           "id": "b7963f75c9879617fa43f35d689e7b484d624a238c1058712550f44d41fdac70",
@@ -10696,6 +10696,13 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "b9c7203d1bca4872de34dfdeefad9742fd5edbb7afaf8341dd51c083073a1b38"
+        },
+        {
+          "id": "2a0746a7b37c50c300102b2df97dcbd8e2adc5140428c96e66d7a2e8ceb1f0e7",
+          "date": "2026-12-13",
+          "revision": "documents-2a.json",
+          "kind": "document",
+          "fingerprint": "9bbb118a1331afc325edc6d1a9914a1d76bc89316ee796a524a008803a839790"
         },
         {
           "id": "90165dba6b66d6b22b02ca1aec866226952c07de914b4f799f99c1114436fc83",
@@ -12386,10 +12393,10 @@
     },
     {
       "risk_id": "nat-science",
-      "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "cd9da27d2c4c436ac77a20f658263a05fd09816c7dd938d74f8bb8f545a40b74",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "9b512c36e6f8c4fb4ecd8b8b851ed3ae48fa81b8b1772823d12b0a8ca6f995e6",
       "linked_analyses": 7,
-      "newer_analyses": 6,
+      "newer_analyses": 7,
       "candidates": [
         {
           "id": "706d580ad32f42e751de44b49827bea16bcc4cafd356ddbf32c488f0f12202af",
@@ -12397,6 +12404,13 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "c2655ef550af3f7f71bc4f6a711c0897fd9bb9209995d1755ea4a04c14281563"
+        },
+        {
+          "id": "1825d7151a368531e3afe1e558589d0e89e127b1856b797ffc512880d45f94c8",
+          "date": "2026-12-13",
+          "revision": "documents-18.json",
+          "kind": "document",
+          "fingerprint": "a729391f3c3e0bd9d4f1e6bbd9d4964a7dc619203492eca84655fba06d7db6d9"
         },
         {
           "id": "8d89f98ed8374aad93cf6c149ba49284aaa3dc9bc1e473238169b33bf442df36",
