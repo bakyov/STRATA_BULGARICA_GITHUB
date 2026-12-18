@@ -17,6 +17,38 @@ const kicker=s=>cls('div','kicker',s);
 const h=(s,n=2)=>el('h'+n,s);
 const link=(s,href)=>Object.assign(el('a',s),{href});
 const fold=(s,...items)=>el('details',el('summary',s),...items);
+const menu=$('#workspace-menu');
+function toggleMenu(open){
+  if(menu)menu.setAttribute('aria-expanded',String(open));
+}
+if(menu){
+  menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+  document.addEventListener('keydown',e=>{
+    if(modal.open||!state.active||e.defaultPrevented)return;
+    if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+      toggleMenu(false);
+      menu.focus();
+    }else if(e.code==='Slash'&&e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&
+        !e.target.closest('input,textarea,select,form,[contenteditable]')){
+      e.preventDefault();
+      const input=main.querySelector('input[type=search]');
+      if(input)input.focus();
+      else go('Search').then(()=>main.querySelector('input[type=search]')?.focus()).catch(warn);
+    }
+  });
+}
+function navigationButton(name){
+  const control=button(name,()=>{section=0;return go(name)},page===name?'current':'');
+  if(page===name)control.setAttribute('aria-current','page');
+  if(name==='Search'){
+    control.setAttribute('aria-label',name);
+    control.setAttribute('aria-keyshortcuts','Alt+/');
+    control.title='Search (Alt+/)';
+  }
+  const icon=$('#nav-'+name.toLowerCase().replaceAll(' ','-'));
+  if(icon)control.prepend(icon.content.cloneNode(true));
+  return control;
+}
 const obj=(data)=>el('dl',...Object.entries(data).flatMap(([k,v])=>[
   el('dt',label(k)),el('dd',v==null||v===''?'—':typeof v==='object'?obj(v):String(v))]));
 function notice(text,error=false){
@@ -39,7 +71,7 @@ function button(text,action,style='light'){
 function dialogue(title,...content){
   const heading=h(title);
   heading.id='dialog-heading';
-  modal.replaceChildren(button('Close',()=>modal.close()),heading,...content);
+  modal.replaceChildren(button('Close',()=>modal.close()),heading,...content.filter(Boolean));
   if(!modal.open)modal.showModal();
   modal.scrollTop=0;
 }
@@ -82,6 +114,7 @@ function form(title,fields,submit,handler,values={},hint=''){
     if(select)type.forEach(x=>input.append(new Option(x||'—',x)));
     else if(type!=='textarea'){
       input.type=type;
+      if(type==='email')input.autocomplete=title==='Sign in'?'username':'email';
       if(type==='password')input.autocomplete=key==='current'||title==='Sign in'?'current-password':'new-password';
     }
     input.required=!optional;
@@ -102,7 +135,9 @@ function form(title,fields,submit,handler,values={},hint=''){
 }
 function login(){
   ++cycle;state={};nav.replaceChildren();$('#identity').replaceChildren();modal.close();
-  main.replaceChildren(kicker('Private workspace'),
+  document.title='Sign in | STRATA BULGARICA';
+  toggleMenu(false);
+  main.replaceChildren(kicker('Institutional access'),
     form('Sign in',{email:'email',password:'password'},'Sign in','login',{},
       'Use the account issued by your administrator.'),
     fold('Forgotten password',form('',{email:'email'},'Request a reset','forgot',{},
@@ -214,7 +249,11 @@ function openTool(n,q='',start=0){
   section=Number(n);query=q;offset=start;
   return go('Instruments');
 }
-const jump=n=>button(state.catalogue[n],()=>openTool(n));
+function jump(n){
+  const control=button(state.catalogue[n],()=>openTool(n));
+  control.setAttribute('aria-label',state.catalogue[n]);
+  return control;
+}
 function riskMatrix(rows){
   const area=box(kicker('Likelihood and impact · current selection'));
   const cohorts=new Map();
@@ -464,7 +503,11 @@ function overview(){
   const live=state.publications.filter(r=>r.stage==='Published');
   const due=queue.filter(r=>r.deadline<=state.today);
   const metrics=cls('section','overview',kicker((state.staff?'Editorial overview':'Reading room')+' · '+state.today+' UTC'));
-  function stat(n,title,to){return button(n+'  ·  '+title,()=>go(to),'stat')}
+  function stat(n,title,to){
+    const b=button('',()=>go(to),'stat');
+    b.replaceChildren(el('b',n.toLocaleString('en-GB')),el('span',title));
+    return b;
+  }
   metrics.append(flex(state.commissions&&stat(queue.length,'Open requests','Requests'),
     state.staff?stat(state.publications.filter(x=>x.stage==='Approved').length,'Awaiting release','Publications'):stat(live.length,'Released editions','Publications'),
     stat(state.bookmarks.filter(x=>x.category==='Watchlist').length,'Watched records','Watchlist'),
@@ -498,7 +541,8 @@ async function draw(){
   document.title=page+' | STRATA BULGARICA';
   $('#identity').replaceChildren(state.demo?'DEMONSTRATION · '+u.role:u.role,button('Sign out',()=>update('logout')));
   nav.replaceChildren();
-  const route=s=>button(s,()=>{section=0;return go(s)},page===s?'current':'');
+  toggleMenu(false);
+  const route=navigationButton;
   const group=(name,...pages)=>{
     const shelf=fold(name,...pages.map(route));
     shelf.open=pages.includes(page);
@@ -509,7 +553,7 @@ async function draw(){
     if(state.commissions)nav.append(route('Requests'));
     nav.append(route('Publications'),route('Watchlist'),route('Instruments'));
     group('My workspace','My briefings','Saved',...(state.institution?['Institution']:[]),'Settings');
-    if(state.staff){nav.append(route('Assessment desk'));group('Editorial team','Research desk','Operations')}
+    if(state.staff){nav.append(route('Evidence lab'),route('Assessment desk'));group('Editorial team','Research desk','Operations')}
     if(state.users)group('Administration','People',...(state.roles?['Subscriptions','Accounts','Enquiries']:[]));
   }else nav.append(route('Settings'));
   nav.className=state.active?'active':'';
@@ -523,6 +567,7 @@ async function draw(){
        'Enter your current password followed by a new password of 14–256 characters.'));
     return;
   }
+  if(page==='Evidence lab'&&state.staff){await evidenceLab(ticket);return}
   if(page==='Assessment desk'&&state.staff){await assessmentDesk(ticket);return}
   if(page==='Requests'&&state.commissions){serviceDesk();return}
   if(page==='Dashboard'){
@@ -573,6 +618,93 @@ function search(){
   main.append(form('',{search:'search',optional_kind:['',...state.kinds],optional_confidence:['','High','Moderate','Low','Insufficient evidence']},
     'Search all records',d=>find(d),{},'Search across instruments and publication titles. Type and confidence filters apply to records.'),output);
 }
-function go(name){page=name;return draw()}
+async function evidenceLab(ticket,offset=0){
+  const desk=await request('lab?offset='+offset);
+  if(ticket!==cycle)return;
+  const count=desk.counts;
+  const load=()=>go('Evidence lab');
+  const more=el('section');
+  const upload=form('Import a document',{title:'text',issuer:'text',url:'url',date:'date',scope:'textarea',optional_topics:'text'},
+    'Extract and check passages',async data=>{
+      const file=choose.files[0];
+      if(!file||file.size>16777216)throw Error('Choose a file up to 16 MiB.');
+      const bytes=new Uint8Array(await file.arrayBuffer());let raw='';
+      for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+      const result=await request('lab',{...data,action:'upload',filename:file.name,content:btoa(raw)});
+      await load();await source(result.id);notice(result.message);
+    },{},'Use an HTTPS reference and English metadata. Describe the available scope and any omissions. Separate topics with commas. The original stays in the private database.');
+  const choose=el('input');choose.type='file';choose.required=true;choose.accept='.txt,.md,.csv,.json,.html,.htm,.docx,.pdf';
+  upload.insertBefore(el('label','Original document · up to 16 MiB',choose),upload.querySelector('button'));
+  const rehearsal=button('Run historical replay',()=>update('lab',{action:'replay'}),'');
+  main.append(box(kicker('Private source ledger'),h(count.source+' sources · '+count.passage+' passages'),
+    p((count.impact-count.review)+' possible impacts await decisions. '+count.review+' decisions recorded.'),
+    p('Replay the Danube case and price series from stored sources. This leaves live forecasts and publications untouched.'),
+    flex(rehearsal,button('Review proposals',()=>go('Research desk')))),
+    fold('Add a document',upload));
+  if(desk.migration_gaps.length)main.append(fold('Legacy submissions requiring attention',obj(desk.migration_gaps)));
+  if(desk.items.length){
+    const b=desk.benchmark;
+    const downloads=['decision','forecast'].map(k=>box(kicker('Unsigned · '+k+' review'),
+      flex(...['pdf','html'].map(ext=>link('Save '+ext.toUpperCase(),'/api/rehearsal?case='+k+'&ext='+ext)))));
+    main.append(h('Historical evidence'),grid(...downloads),
+      fold('Forecast replay · '+b.model.eligible+' months',p(b.question),p(b.limitations),
+        obj({seasonal:b.model.mean_brier,trailing:b.recent.mean_brier,expanding:b.baseline.mean_brier,
+             review_months:b.review_months,discrepancies:b.cross_check.differences,calibration:b.model.calibration,annual:b.annual})),
+      fold('Competing hypotheses · evidence by stance',...desk.hypotheses.map(x=>box(h(x.title,3),p(x.test),
+        ...x.evidence.map(e=>fold(label(e.stance)+' · '+e.issuer,p(e.reason),button('Inspect source',()=>source(e.source))))))),
+      fold('Opposing uses of the same evidence · '+desk.oppositions.length,
+        p('These pairs expose competing readings. Neither side is automatically rejected.'),
+        ...desk.oppositions.map(e=>box(h(e.support+' / '+e.challenge,3),p(e.supporting_reason),p(e.contrary_reason),
+          button('Inspect source',()=>source(e.source))))),
+      fold('Case file · '+count.node+' dated entries',...desk.items.map(i=>fold(i.as_of+' · '+label(i.kind)+' · '+i.title,p(i.statement),
+        obj(Object.fromEntries(Object.entries(i).filter(([key])=>!['statement','title','citations'].includes(key)))),
+        ...i.citations.map(c=>box(kicker(c.stance+' · '+c.file),el('blockquote',c.quote),p(c.reason)))))));
+  }
+  main.append(fold('Live forecast performance',p('Revisions and unresolved probabilities are excluded from the score.'),obj(desk.forecast)),
+    h('Source register'),small(count.archive+' archive entries screened by address and reference · '+desk.archive_matches+' with matches. Metadata alone cannot support a conclusion.'),more);
+  function list(data,start){
+    more.replaceChildren(...data.sources.map(s=>box(kicker(s.date+' · '+s.issuer),h(s.title,3),
+       p(s.passages+' passages · '+s.pending+' open impacts'),button('Inspect source',()=>source(s.id)))),
+       flex(start>0&&button('Previous sources',()=>move(start-30)),data.more&&button('Next sources',()=>move(start+30))));
+  }
+  async function move(start){list(await request('lab?offset='+start),start);more.scrollIntoView()}
+  list(desk,offset);
+  async function source(id,start=0,term=''){
+    const d=await request('lab?'+new URLSearchParams({source:id,start,term}));
+    if(page!=='Evidence lab'||!state.staff)return;
+    const impacts=fold('Impact review · '+d.impacts.length,p(d.screen),...d.impacts.map(i=>{
+      const file=desk.items.find(x=>'CASE-'+x.id===i.target);
+      const record=file?fold(file.title,p(file.statement),p(file.test)):button('Read target',()=>show(i.target));
+      return box(kicker(i.kind+' · '+i.target+' · version '+i.version),h(i.signal,3),p(i.reason),record,
+         i.decision?obj({decision:i.decision,rationale:i.rationale,date:i.decided}):
+         state.user.role==='Analyst'?small('Awaiting independent editorial review.'):
+         fold('Record a disposition',form('',{decision:['','Retain','Refer for revision','Unrelated'],reason:'textarea'},
+           'Record review',async data=>{
+              const r=await request('lab',{action:'review',impact:String(i.n),...data});
+              await load();await source(id,start,term);notice(r.message);
+           },{},'A different editor must assess the evidence. Explain any unchanged judgement. Revisions require a separate proposal.')));
+    }));
+    dialogue(d.meta.title,small(d.meta.issuer+' · '+d.meta.date),p(d.meta.scope),link('Open original reference ↗',d.meta.url),
+      fold('Provenance',obj({source:id,sha256:d.sha,filename:d.filename,extractor:d.version,ingested_utc:d.created})),
+      impacts,d.citations.length?fold('Claims and challenges',obj(d.citations)):null,
+      d.proposals.length?fold('Editorial proposals',...d.proposals.map(r=>button(r.proposal,()=>show(r.proposal)))):null,
+      form('',{optional_find:'search'},'Find passages',f=>source(id,0,f.optional_find),{optional_find:term}),
+      ...d.passages.map(r=>box(kicker(r.locator+' · '+r.start+'–'+r.end),el('blockquote',r.text),
+        fold('Propose this passage',form('',{excerpt:'textarea',tier:['','Official primary sources','Academic research','Strategic and specialist analysis','Professional media and commentary'],
+          finding:'textarea',target_id:'text',relevance:'textarea',effect:['Review for change','No change','Contradiction']},
+          'Submit for review',async data=>{
+            const result=await request('lab',{action:'propose',source:id,passage:r.id,...data});
+            await load();await source(id,start,term);notice(result.message);
+          },{excerpt:r.text,target_id:'NEW'},'Use a verbatim extract and an English finding. Enter a register ID or NEW.')))),
+      !d.passages.length?p('No matching passage.'):null,
+      flex(start>0&&button('Previous passages',()=>source(id,start-20,term)),d.more&&button('Next passages',()=>source(id,start+20,term))));
+  }
+}
+
+async function go(name){
+  page=name;
+  await draw();
+  if(page===name&&!modal.open)main.focus?.({preventScroll:true});
+}
 request('me').then(data=>{state=data;return draw()}).catch(e=>{login();if(e.message!=='Please sign in.')warn(e)});
 

@@ -141,6 +141,21 @@ def checks(db,pid,body):
         r=trace(db,key,True)
         if basis!=r['basis'] or n!=(r['review'] or {}).get('n',0):
             problems.append(key+' · Source or review changed. Create a revision.')
+        # Include the citation chain. Only strong source matches block automatically.
+        for target,version in r['versions'].items():
+            issue=db.execute('''SELECT i.n FROM lab_impact i JOIN lab_source s ON i.source=s.id
+                LEFT JOIN lab_review v ON v.impact=i.n
+                WHERE i.target=? AND i.version=? AND (
+                    v.decision='Refer for revision' OR (v.n IS NULL AND
+                    (json_extract(s.meta,'$.channel')='upload' OR
+                     (json_extract(s.meta,'$.channel')='legacy' AND json_extract(s.meta,'$.effect')!='No change'))
+                    AND (instr(i.reason,'Same resource address') OR instr(i.reason,'Explicit referral')
+                         OR i.signal='Check possible contradiction'))) LIMIT 1''',(target,version)).fetchone()
+            proposal=db.execute('''SELECT p.id FROM an_objects p WHERE p.kind='Proposal'
+                 AND p.status='Pending review' AND json_extract(p.data,'$.details.Target')=?
+                 AND json_extract(p.data,'$.details."Proposed disposition"')!='No change' LIMIT 1''',(target,)).fetchone()
+            if issue or proposal:
+                problems.append(target+' · Resolve the evidence referral before release.')
         if r['kind'] in EXCLUDED or not r['evidence']:problems.append(key+' · No eligible evidence chain.')
         if r['decision'] in ('Withhold','Review due','Evidence changed'):problems.append(key+' · '+r['decision'])
         if r['decision']=='Unreviewed' and (r['kind']!='Evidence' or r['warnings']):

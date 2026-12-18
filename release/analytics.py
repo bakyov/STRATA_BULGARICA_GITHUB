@@ -149,6 +149,8 @@ def init(db, include_private=True):
       """CREATE TRIGGER IF NOT EXISTS an_preserve BEFORE DELETE ON an_objects BEGIN SELECT RAISE(ABORT,'Append a correction'); END""",
       *[f"""CREATE TRIGGER IF NOT EXISTS an_history_{op} BEFORE {op} ON an_history BEGIN SELECT RAISE(ABORT,'Immutable history'); END""" for op in ('UPDATE','DELETE')]]:
         db.execute(sql)
+    import lab
+    lab.init(db)
     db.execute("CREATE INDEX IF NOT EXISTS an_review ON an_objects(review)")
     if not db.execute("SELECT value FROM an_settings WHERE key='seed-1'").fetchone():
         db.execute("INSERT INTO an_settings VALUES('seed-1','2026-12-18')")
@@ -340,7 +342,8 @@ def performance(records):
         if score is None or r['details'].get('Parent'):
             continue
         p=float(r['details']['Probability'])
-        band=min(int(p*10),9)
+        from calibration import band_index
+        band=band_index(p)
         group=buckets.setdefault(band,[0,0,0])
         group[0]+=1
         group[1]+=p
@@ -474,7 +477,7 @@ def _validate(r):
     if r['kind'] in ('Event','Decision'):
         date.fromisoformat(d.get('Event date',''))
 
-def _action(db,p,role,email):
+def _action(db,p,role,email,selected=None):
     when=today()
     options={x['action']:x['fields'] for x in forms(db,role)}
     a=p.get('action')
@@ -533,8 +536,11 @@ def _action(db,p,role,email):
         doc=None
         if existing:
             # Capture syndication separately without treating a repeat as independent confirmation.
-            for row in db.execute('SELECT id FROM an_raw WHERE digest=?',(fingerprint,)):
-                if _get(db,row[0],True)['url']==p['url']:
+            for row in db.execute('SELECT id,body FROM an_raw WHERE digest=?',(fingerprint,)):
+                existing_doc=_get(db,row[0],True)
+                if (row[1]==p['passage'] and existing_doc['url']==p['url'] and existing_doc['title']==p['title']
+                    and existing_doc['origin']==p['publisher'] and
+                    existing_doc['details'].get('Publication date')==p['publication_date']):
                     doc=row[0]
                     break
         if not doc:
@@ -543,7 +549,7 @@ def _action(db,p,role,email):
                     'Retrieved',[source],{'Publication date':p['publication_date'],'Passage fingerprint':fingerprint,
                     'Text match':existing[0] if existing else 'No exact match'},url=p['url'],origin=p['publisher'])
             db.execute('INSERT INTO an_raw VALUES(?,?,?)',(doc,fingerprint,p['passage']))
-        signature=_fingerprint(_json([doc,p['excerpt'],target['id']]))
+        signature=_fingerprint(_json([doc,p['excerpt'],target['id'],*(selected or ())]))
         old=db.execute("""SELECT id FROM an_objects WHERE kind='Proposal'
                      AND json_extract(data,'$.details.Fingerprint')=?""",(signature,)).fetchone()
         if old:
@@ -557,7 +563,7 @@ def _action(db,p,role,email):
             check+=' · duplicate passage detected'
         affected=[i for i,t in enumerate(TOOLS,1) if target['kind'] in t[1].split('|')]
         key=add('Proposal','Review '+target['title'],p['relevance'],'Pending review',[proof]+([target['id']] if target['id']!='NEW' else [])+other,
-                {'Target':target['id'],'Version':target['version'],'Evidence':proof,'Fingerprint':signature,
+                {'Target':target['id'],'Version':target['version'],'Evidence':proof,'Selected passage':selected,'Fingerprint':signature,
                  'Corroboration':check,'Other evidence':other,'Affected instruments':affected,
                  'Impact screen':{dim:p['effect'] if dim.lower() in p['relevance'].lower() or dim==target['kind']
                                   else 'Review required' for dim in DIMENSIONS},
@@ -571,6 +577,13 @@ def _action(db,p,role,email):
         reason=p['reason']
         choice=p['decision']
         if choice!='Reject':
+            if d.get('Selected passage'):
+                author=db.execute('SELECT author FROM an_history WHERE id=? AND v=1',(proposal['id'],)).fetchone()[0]
+                origin=db.execute('SELECT actor FROM lab_source WHERE id=?',(d['Selected passage'][0],)).fetchone()
+                if not origin or email in (author,origin[0]):
+                    raise ValueError('A separate editor must check a lab submission.')
+            if db.execute('SELECT 1 FROM lab_exception WHERE proposal=?',(proposal['id'],)).fetchone():
+                raise ValueError('This legacy submission has an unresolved passage. Resubmit a specific extract.')
             if (choice=='Approve citation')!=(d['Target']=='NEW'):
                 raise ValueError('Approve citation applies only to stand-alone evidence.')
             target=_get(db,d['Target'],True) if d['Target']!='NEW' else {'released':True,'links':[],'next_review':''}
@@ -648,14 +661,17 @@ def _action(db,p,role,email):
         key=add(p['kind'],p['title'],p['summary'],p['status'],links,d,confidence=confidence,review=review)
     return key,'Draft registered for editorial review.'
 
-def action(db,payload,role,email):
+def action(db,payload,role,email,*,selected=None):
     if not isinstance(payload,dict):
         raise ValueError('Use a form object.')
     if not db.in_transaction:
         db.execute('BEGIN IMMEDIATE')
     db.execute('SAVEPOINT analytical_action')
     try:
-        key,message=_action(db,payload,role,email)
+        key,message=_action(db,payload,role,email,selected)
+        if payload['action']=='ingest':
+            import lab
+            lab.refer(db,key,email,selected)
         db.execute('RELEASE analytical_action')
         return {'id':key,'message':message+' '+key}
     except Exception:

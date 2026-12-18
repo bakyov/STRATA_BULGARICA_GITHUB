@@ -13,6 +13,10 @@ const python=process.env.PYTHON||'python';
 const settings={cwd,env};
 class Node {
  setAttribute(name,val){this[name]=val}
+ getAttribute(k){return this[k]}
+ focus(){this.focused=true}
+ querySelector(key){return [...this.walk()].find(n=>key==='button'?n.tag==='button':n.type==='search')}
+ insertBefore(node,ref){this.children.splice(this.children.indexOf(ref),0,node)}
  constructor(tag){this.tag=tag;this.children=[];this.value=''}
  append(...xs){this.children.push(...xs);if(this.tag==='select'&&this.children.length)this.value=this.children[0].value}
  replaceChildren(...xs){this.children=xs}
@@ -24,10 +28,10 @@ class Node {
  showModal(){this.open=true}
  click(){if(this.tag==='a')assert.ok(this.href.startsWith('blob:'));return this.onclick?.()}
 }
-const roots=Object.fromEntries(['main','nav','#notice','#identity','dialog'].map(x=>[x,new Node(x)]));
+const roots=Object.fromEntries(['main','nav','#notice','#identity','dialog','#workspace-menu'].map(x=>[x,new Node(x)]));
 let cookie='';
 const context=vm.createContext({
- document:{createElement:t=>new Node(t),querySelector:t=>roots[t]},window:{scrollTo(){}},
+ document:{addEventListener(key,fn){this[key]=fn},createElement:t=>new Node(t),querySelector:t=>roots[t]},window:{scrollTo(){}},
  Option:class extends Node{constructor(t,v){super('option');this.textContent=t;this.value=v}},
  FormData:class{constructor(f){return Object.entries(f.elements).map(([k,x])=>[k,x.value])}},
  fetch:async(url,params={})=>{
@@ -66,6 +70,23 @@ async function submit(label,values){
   await js(fs.readFileSync(path.join(cwd,'portal.js'),'utf8'));
   await submit('Sign in',{email:credentials.at(-2),password:credentials.at(-1)});
   assert.match(roots.main.textContent,/Latest assessments/);
+  const menu=roots['#workspace-menu'];
+  assert.equal(menu['aria-expanded'],'false');
+  menu.onclick(); assert.equal(menu['aria-expanded'],'true');
+  await context.document.keydown({key:'Escape'});
+  assert.equal(menu['aria-expanded'],'false');assert.ok(menu.focused);
+  menu.onclick();await click('Instruments');
+  assert.equal(menu['aria-expanded'],'false');
+  assert.ok(buttons().find(b=>b['aria-current']==='page'&&b.textContent==='Instruments'));
+  await context.document.keydown({code:'Slash',altKey:true,target:{closest:()=>false},preventDefault(){}});
+  await sleep(20);
+  assert.ok(roots.main.querySelector('input[type=search]').focused);
+  console.log('Mobile disclosure, Escape, Alt + /, route auto-collapse, current and focus passed');
+  await click('Evidence lab');
+  await click('Run historical replay');
+  assert.match(roots.main.textContent,/207 passages/);
+  assert.match(roots.main.textContent,/120 months/);
+  await click('Inspect source');assert.match(roots.dialog.textContent,/Impact review/);await click('Close');
   await click('Assessment desk');await click('Inspect basis');
   assert.match(roots.dialog.textContent,/Editorial challenge/);await click('Close');
   await click('Search');await submit('Search all records',{search:'E-EDP'});

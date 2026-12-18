@@ -14,7 +14,7 @@ import app
 
 SITE = Path(__file__).resolve().parents[1] / 'public'
 MANIFEST = {
-    'index.html','symbol.svg','strata.svg','research.html','note.js','note.css','enquiry.txt', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
+    'index.html','relief.js','reading.js','cover.js','symbol.svg','strata.svg','research.html','note.js','note.css','enquiry.txt', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
     'sofia-brief.html', 'commitment-note.html', 'extract.css'
 }
 

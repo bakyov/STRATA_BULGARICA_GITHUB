@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import re
 import secrets
 import sqlite3
@@ -17,11 +18,12 @@ from urllib.parse import parse_qsl, urlsplit
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 import analytics
 import intelligence
+import lab
 import budget
 import bridge
 import editions
@@ -93,6 +95,7 @@ def connect():
     db = sqlite3.connect(DB, timeout=15)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
+    db.execute("PRAGMA recursive_triggers=ON")
     return db
 
 def demo(db):
@@ -115,6 +118,17 @@ def initialise(new_demo=False):
         analytics.init(db,include_private=not demo(db))
         if not demo(db):
             synchronise(db,"Startup")
+        for key, actor in db.execute("""SELECT p.id,h.author FROM an_objects p JOIN an_history h ON h.id=p.id AND h.v=1
+                LEFT JOIN lab_referral l ON p.id=l.proposal LEFT JOIN lab_exception g ON p.id=g.proposal
+                WHERE p.kind='Proposal' AND l.proposal IS NULL AND g.proposal IS NULL""").fetchall():
+            db.execute("SAVEPOINT old_receipt")
+            try:
+                lab.refer(db,key,actor)
+            except (ValueError,TypeError,KeyError) as exc:
+                db.execute("ROLLBACK TO old_receipt")
+                db.execute("INSERT INTO lab_exception(proposal,reason) VALUES(?,?)",
+                           (key,"Review legacy source and submit an unambiguous passage. "+type(exc).__name__))
+            db.execute("RELEASE old_receipt")
         intelligence.init(db)
         intelligence.search_index(db)
         budget.setup(db)
@@ -510,6 +524,14 @@ def verified(db,row,ext,edition):
             "The file has failed integrity verification. Restore the original copy.",409)
     return path
 
+def editorial_date(utc_value):
+    instant=datetime.fromisoformat(utc_value).replace(tzinfo=timezone.utc)
+    try:
+        return instant.astimezone(ZoneInfo('Europe/Sofia')).date().isoformat()
+    except KeyError:
+        return instant.date().isoformat()
+
+
 def publication(db,user,op,data):
     email,role = user["email"],user["role"]
     require(role in STAFF)
@@ -548,7 +570,7 @@ def publication(db,user,op,data):
             out = DB.parent/"editions"/folder
             out.mkdir(parents=True,mode=0o700)
             paths = editions.draft(prior["product"],prior["title"],prior["period"],prior["version"],
-                                  prior["body"],json.loads(prior["evidence"]),out,cutoff=prior["created"][:10])
+                                  prior["body"],json.loads(prior["evidence"]),out,cutoff=editorial_date(prior["created"]))
             require(all(Path(p).is_file() for p in paths),"Rendering failed.",500)
             remember_files(db,pid,paths,"Draft")
             db.execute("UPDATE publications SET folder=? WHERE id=?",(folder,pid))
@@ -572,7 +594,7 @@ def publication(db,user,op,data):
                     out = DB.parent/"editions"/prior["folder"]/"approved"
                     out.mkdir(mode=0o700,exist_ok=True)
                     paths=editions.draft(prior["product"],prior["title"],prior["period"],prior["version"],
-                                   prior["body"],json.loads(prior["evidence"]),out,signed=True,cutoff=prior["created"][:10])
+                                   prior["body"],json.loads(prior["evidence"]),out,signed=True,cutoff=editorial_date(prior["created"]))
                     remember_files(db,pid,paths,"Approved")
                 stage="Published"
             else:
@@ -624,6 +646,22 @@ def handle(db,request,data):
         result.delete_cookie(COOKIE,secure=SECURE,httponly=True,samesite="strict")
         return result
     require(active(user,terms(db,user)),"Your access is inactive. Please contact the administrator.",403)
+    if route=="lab":
+        require(staff)
+        if not post:
+            return lab.dashboard(db,data)
+        result=lab.command(db,user,data)
+        log(db,email,"Evidence lab",data["action"]+" "+result.get("id",""))
+        return result
+    if route=="rehearsal" and not post:
+        require(staff)
+        import rehearsal
+        which=one(data.get("case"),["decision","forecast"])
+        ext=one(data.get("ext"),["pdf","html"])
+        document=rehearsal.prepare(db)[int(which=="forecast")]
+        body=editions.pdf(document) if ext=="pdf" else editions.html(document)
+        return Response(body,media_type="application/pdf" if ext=="pdf" else "text/html",
+            headers={"Content-Disposition":"attachment; filename=strata-"+which+"-draft."+ext})
     if not post:
         if route=="intelligence":
             require(staff)
@@ -734,7 +772,7 @@ def process(request,data):
             with db:
                 limit(db,"all"+request.client.host,360)
                 response = handle(db,request,data)
-                return response if isinstance(response,(FileResponse,JSONResponse)) else JSONResponse(response)
+                return response if isinstance(response,Response) else JSONResponse(response)
         except Invalid as exc:
             return JSONResponse({"error":str(exc)},status_code=exc.code)
         except sqlite3.IntegrityError:
@@ -742,7 +780,7 @@ def process(request,data):
         except PermissionError:
             return JSONResponse({"error":"Permission denied."},status_code=403)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:
-            message = str(exc)[:240] if request.path_params["route"] in ("analysis","challenge","trace") and isinstance(exc,ValueError) else "Check the submitted values."
+            message = str(exc)[:240] if request.path_params["route"] in ("analysis","challenge","trace","lab") and isinstance(exc,ValueError) else "Check the submitted values."
             return JSONResponse({"error":message},status_code=422)
         except Exception as exc:
             with db:
@@ -754,9 +792,19 @@ async def api(request):
     if request.method=="POST":
         if request.headers.get("origin")!=ORIGIN:
             return JSONResponse({"error":"Invalid request origin."},status_code=403)
+        maximum = 550000
+        if request.path_params['route']=='lab':
+            # Avoid buffering large files unless the session and CSRF token are valid.
+            with closing(connect()) as db:
+                row=db.execute("""SELECT s.csrf,a.role,a.enabled FROM sessions s JOIN accounts a ON s.email=a.email
+                        WHERE s.hash=? AND s.expires>?""",(digest(request.cookies.get(COOKIE,"")),time.time())).fetchone()
+                if not row or row[1] not in STAFF or not row[2] or not secrets.compare_digest(
+                        request.headers.get("x-csrf","").encode(),row[0].encode()):
+                    return JSONResponse({"error":"Staff access required."},status_code=403)
+            maximum=22500000
         raw = bytearray()
         async for block in request.stream():
-            if len(raw)+len(block)>550000:
+            if len(raw)+len(block)>maximum:
                 return JSONResponse({"error":"Request too large."},status_code=413)
             raw.extend(block)
         try:
@@ -764,6 +812,8 @@ async def api(request):
                 data = dict(parse_qsl(raw.decode(),max_num_fields=50))
             else:
                 data = json.loads(raw)
+            if len(raw)>550000 and (not isinstance(data,dict) or data.get("action")!="upload"):
+                raise ValueError()
             if not isinstance(data,dict) or not all(isinstance(v,str) for v in data.values()):
                 raise ValueError()
         except (ValueError,RecursionError):

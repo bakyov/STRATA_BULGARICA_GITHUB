@@ -142,6 +142,8 @@ def run(db,folder):
             if db.execute('SELECT dst FROM an_edges LEFT JOIN an_objects ON dst=id WHERE id IS NULL').fetchone():
                 raise ValueError('Incomplete historical index. Restore the matching protected package.')
             db.execute('INSERT INTO an_settings VALUES(?,?)',(tag,'1'))
+    import lab
+    lab.archive_screen(db)
     proposals=intake(db,HERE/'intake')
     return {'indexed':n,'proposals':proposals}
 

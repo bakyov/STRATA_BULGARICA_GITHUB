@@ -38,7 +38,17 @@ def check():
         if p.suffix.lower() not in ['.html','.js','.css','.py','.md','.svg','.json','.yaml','.txt']: continue
         src=p.read_text(encoding='utf-8')
         text_files+=1
-        assert not re.search(r'[\u0400-\u052f]',src),f'Check language in {p}'
+        english=src
+        if p.parent==HERE/'casebook':
+            if p.suffix=='.txt':
+                english=''  # Verbatim source extracts. Tests pin them to the citation paths.
+            elif p.name=='schengen.json':
+                book=json.loads(src)
+                for item in book['items']:
+                    for citation in item['citations']:
+                        citation.pop('quote')
+                english=json.dumps(book,ensure_ascii=False)
+        assert not re.search(r'[\u0400-\u052f]',english),f'Check language in {p}'
         assert not re.search(r'(?:sk-or-v1-|ghp_|github_pat_|sk-proj-)[A-Za-z0-9_-]{18,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----',src),f'Check secrets in {p}'
         if p.suffix=='.html':
             page=Document()
