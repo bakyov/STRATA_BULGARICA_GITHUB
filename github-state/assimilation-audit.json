@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "666d9cd9567dafd37e7923e469175847d84cd8b499cf215b967860c0de76cf7c",
+    "observatory": "d9682b4dbb58f736b3dabc80e109ac8d0e25bdb19b1518a071de29053f45a862",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "b887ac9824797b668eb7325bf35d8e67227461ea91f2674fbf1e78423c674a23"
+    "mass": "a4bbecc5da8ca9662a1dec135e36e599a5445510d2a9bc47fb02443fa9a26b9f"
   },
-  "analysis_snapshot": "2026-12-18T00:25:06.570230+00:00",
-  "eligible": 9244,
-  "routed": 9218,
+  "analysis_snapshot": "2026-12-18T05:26:30.877346+00:00",
+  "eligible": 9247,
+  "routed": 9221,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -39,6 +39,7 @@
   ],
   "no_topic": [
     "e72c72345516976752d41eb49f425d1ca9390ceed99f2f41ef27eae1ef9b520c",
+    "7486ae70b04efeef056a02d95d4f988d1da27913b2573f2a3acc825567e8a10a",
     "fed7d68bbd7ce95981ba922593872f2335e5502cb9ad925802838fcfb214437a",
     "fea301da6f6a1c5554774ca7fe3f073b9e1f1713c3adf17c2c776be5a766d54c",
     "fcad4aa094d043ccfac46dff2d8e43a86e28df20a6160d3e6a4b891b2c9cf292",
@@ -2922,17 +2923,17 @@
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
   "risk_pairs": 1856,
-  "verified_pairs": 97,
-  "pending_pairs": 1759,
-  "verified_share": 0.052262931034482756,
+  "verified_pairs": 98,
+  "pending_pairs": 1758,
+  "verified_share": 0.052801724137931036,
   "instruments": {
     "entities": {
-      "records": 9207,
-      "links": 25953
+      "records": 9210,
+      "links": 25960
     },
     "topics": {
-      "records": 6362,
-      "links": 14002
+      "records": 6364,
+      "links": 14007
     },
     "risks": {
       "records": 597,
@@ -2984,7 +2985,7 @@
       "verified": 6,
       "pending": 18,
       "undated": 0,
-      "deferred": 5,
+      "deferred": 3,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
@@ -2993,7 +2994,7 @@
       "verified": 10,
       "pending": 8,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-17T10:48:00.234908+00:00"
     },
     {
@@ -3002,7 +3003,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 4,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -3011,7 +3012,7 @@
       "verified": 0,
       "pending": 127,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -3026,11 +3027,11 @@
     {
       "risk_id": "energy",
       "linked": 70,
-      "verified": 1,
-      "pending": 69,
+      "verified": 2,
+      "pending": 68,
       "undated": 0,
-      "deferred": 1,
-      "last_review": "2026-12-17T02:51:22.348110+00:00"
+      "deferred": 0,
+      "last_review": "2026-12-18T05:34:57.714597+00:00"
     },
     {
       "risk_id": "north-macedonia",
@@ -3101,7 +3102,7 @@
       "verified": 1,
       "pending": 5,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 1,
       "last_review": "2026-12-11T14:41:09.420225+00:00"
     },
     {
@@ -3245,7 +3246,7 @@
       "verified": 0,
       "pending": 1,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": null
     },
     {
