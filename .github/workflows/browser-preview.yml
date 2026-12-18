@@ -119,7 +119,10 @@ jobs:
               }
               assert.equal(await page.locator('.sf-story-art:visible').count(),0,'No editorial imagery on homepage');
               assert.ok(await page.evaluate(()=>document.querySelector('.sf-architecture').getBoundingClientRect().bottom<=document.querySelector('.sf-map').getBoundingClientRect().top),'Thematic bar precedes the map');
-              assert.ok(await page.locator('.sf-forecast-body:visible').count(),'Probability instrument visible on desktop and phone');
+              assert.ok(await page.locator('.sf-forecast .sf-portfolio-meta strong:visible').count(),'Forecast cohort visible on desktop and phone');
+              assert.ok(Number(await page.locator('.sf-forecast .sf-portfolio-meta strong').innerText())>0,'Non-empty forecast cohort');
+              assert.ok(await page.locator('.sf-forecast .sf-portfolio-list a[href*="view=monitor"] small:visible').count(),'Visible likelihood and horizon for linked questions');
+              assert.equal(await page.locator('.sf-forecast .sf-card-link a[href*="view=horizon"]:visible').count(),1,'Link to the complete register');
               assert.equal(await page.locator('.sf-corpus-links a').count(),3);
               assert.equal(await page.locator('.sf-mobile-nav').isVisible(),viewport.width===390);
               assert.equal(await page.locator('.sf-mobile-tool:visible').count(),0);
