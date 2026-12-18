@@ -188,6 +188,11 @@
       "records": 39
     },
     {
+      "file": "review-20261218-g20-financial-literacy.json",
+      "sha256": "c8eaa2bb2d597a5dbd2d73f6129668d3dac2f6fee684d446424ef762b52c1405",
+      "records": 46
+    },
+    {
       "file": "review-20261218-g20-representation.json",
       "sha256": "dab387d6d739f3d055a9b08012b737f9e8582fe8dffd6b39063dbd9aba96b923",
       "records": 35
@@ -198,16 +203,16 @@
       "records": 38
     }
   ],
-  "packages": 39,
-  "records": 992,
+  "packages": 40,
+  "records": 1038,
   "record_types": {
-    "document": 344,
-    "claim": 621,
+    "document": 355,
+    "claim": 656,
     "analysis": 27
   },
-  "candidates": 648,
-  "risk_linked": 83,
-  "topic_linked": 273,
+  "candidates": 683,
+  "risk_linked": 88,
+  "topic_linked": 295,
   "skipped_packages": [],
   "rows": [
     {
@@ -10572,6 +10577,598 @@
       "evidence_ids": [],
       "title": "При проверката на доказателствата за произход се отчитат партньорите от приложение LI и оборимата презумпция за нетните износители на съответната суровина през предходната календарна година.",
       "excerpt": "При проверката на доказателствата за произход се отчитат партньорите от приложение LI и оборимата презумпция за нетните износители на съответната суровина през предходната календарна година.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "fa67397595c7c67e24cb0078642692904002509e5ef6a47f76ce17bdf3ce6e28",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "На срещата в Ашвил от 31 август до 1 септември са поканени Нидерландия, Полша, Сингапур, Катар, Швейцария и ОАЕ. Отделно са посочени FATF, FSB, МВФ, ОИСР и Световната банка.",
+      "excerpt": "На срещата в Ашвил от 31 август до 1 септември са поканени Нидерландия, Полша, Сингапур, Катар, Швейцария и ОАЕ. Отделно са посочени FATF, FSB, МВФ, ОИСР и Световната банка.",
+      "risk_ids": [],
+      "topic_ids": [
+        "multilateral"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "73f7d611099510a1b484608b332748a34f8e6ac3a39b397b625de2459e5af33e",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 2,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Председателството отчита възражение на Китай по т. 4 за веригите за доставки и корабоплаването, включително Ормуз. Не посочва коя формулировка е оспорена.",
+      "excerpt": "Председателството отчита възражение на Китай по т. 4 за веригите за доставки и корабоплаването, включително Ормуз. Не посочва коя формулировка е оспорена.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "08945390e15d6aa7adda5b01b259c92c56bc9c8ba96d02db1f16e4034f2893aa",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Председателството отчита възражение на Китай по т. 10 за дисбалансите и трансграничните им ефекти. Не посочва коя формулировка е оспорена.",
+      "excerpt": "Председателството отчита възражение на Китай по т. 10 за дисбалансите и трансграничните им ефекти. Не посочва коя формулировка е оспорена.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "89bc6fcd8e8b0bcd0db38b086aef16ccbd49e40468ea7e6cca85548f306a670c",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 4,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Председателството отчита възражение на Китай по т. 11 за надзора на МВФ върху дисбалансите. Не посочва коя формулировка е оспорена.",
+      "excerpt": "Председателството отчита възражение на Китай по т. 11 за надзора на МВФ върху дисбалансите. Не посочва коя формулировка е оспорена.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6f204d4bd5f0fbd0a125be5e01f6f47d184090cdce1b9a6926f36a7804c96f33",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 5,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Председателството отчита възражение на Китай по т. 13 за дълговата устойчивост и общата рамка. Не посочва коя формулировка е оспорена.",
+      "excerpt": "Председателството отчита възражение на Китай по т. 13 за дълговата устойчивост и общата рамка. Не посочва коя формулировка е оспорена.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions",
+        "fiscal-economy",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "d6288099bc80ea18b93f2800c7bbbf3fdd4f21cc0cb7e7624e426b42a699985f",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 6,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Изявлението от Ашвил има изрично изключение за Китай по т. 4, 10, 11 и 13. Сред тях отсъства т. 12 за финансовата грамотност.",
+      "excerpt": "Изявлението от Ашвил има изрично изключение за Китай по т. 4, 10, 11 и 13. Сред тях отсъства т. 12 за финансовата грамотност.",
+      "risk_ids": [],
+      "topic_ids": [
+        "education",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a9400bba785893101695c1ce11cf9ed18b67f168a89492533d7e232916f8fbb0",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 7,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Председателството насърчава обучение през целия живот, основано на проверени практики, включително разпознаване на опити за измама.",
+      "excerpt": "Председателството насърчава обучение през целия живот, основано на проверени практики, включително разпознаване на опити за измама.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ee7c96db548e4efb69d360b884d5e4100bb62d1ea8dc0b496e23cc479df280ec",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "За октомврийските годишни срещи на МВФ и Световната банка в Банкок е предвидено представяне на победителите във Financial Literacy Solutions Sprint.",
+      "excerpt": "За октомврийските годишни срещи на МВФ и Световната банка в Банкок е предвидено представяне на победителите във Financial Literacy Solutions Sprint.",
+      "risk_ids": [],
+      "topic_ids": [
+        "education"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "1331f474e8c9d4e317f736faf5c040163a35616d966a0ad05f4712c60b07fdf0",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Австралия и Република Корея са съпредседатели на изследователската група за глобалните дисбаланси. Според председателството тя е приключила работния си план за 2026 г. през юни.",
+      "excerpt": "Австралия и Република Корея са съпредседатели на изследователската група за глобалните дисбаланси. Според председателството тя е приключила работния си план за 2026 г. през юни.",
+      "risk_ids": [],
+      "topic_ids": [
+        "positions"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a0acfc3344abcafd2334948ed1df2109cb6444d69f1405eb88bb01ef1acf48e6",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-09-01",
+      "source_url": "https://home.treasury.gov/news/press-releases/sb0620/",
+      "evidence_ids": [],
+      "title": "Текстът разглежда ограниченията на вътрешното потребление и зависимостта от износа при трайни прекомерни излишъци. При трайни прекомерни дефицити насочва към спестявания и фискална консолидация.",
+      "excerpt": "Текстът разглежда ограниченията на вътрешното потребление и зависимостта от износа при трайни прекомерни излишъци. При трайни прекомерни дефицити насочва към спестявания и фискална консолидация.",
+      "risk_ids": [],
+      "topic_ids": [
+        "dependencies",
+        "fiscal-economy"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "aaff274a4ec96172008d4d7ef8a8dbbe65509a024e9c5be205e2e781cc92433b",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 12,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-18",
+      "source_url": "https://m.mof.gov.cn/tpbd/202609/t20260902_3996477.htm",
+      "evidence_ids": [],
+      "title": "Китайската делегация е водена от заместник-министър Ляо Мин. Той призовава за цялостна, обективна и балансирана оценка на глобалните дисбаланси.",
+      "excerpt": "Китайската делегация е водена от заместник-министър Ляо Мин. Той призовава за цялостна, обективна и балансирана оценка на глобалните дисбаланси.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "4331c6ff8e3b5e4d870c01a412f5d98c17b56d119899163931bf4b482db0880e",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 13,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-18",
+      "source_url": "https://m.mof.gov.cn/tpbd/202609/t20260902_3996477.htm",
+      "evidence_ids": [],
+      "title": "Ляо Мин предлага проблемът с дълга на развиващите се страни да се решава чрез развитие. Китайското изложение не установява отказ от всяка форма на координация с кредитори.",
+      "excerpt": "Ляо Мин предлага проблемът с дълга на развиващите се страни да се решава чрез развитие. Китайското изложение не установява отказ от всяка форма на координация с кредитори.",
+      "risk_ids": [],
+      "topic_ids": [
+        "fiscal-economy",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "fe8dd23e9b635720d55877dd7a023574792f4a6d00691b2f0626a04d1c7db65f",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-18",
+      "source_url": "https://m.mof.gov.cn/tpbd/202609/t20260902_3996477.htm",
+      "evidence_ids": [],
+      "title": "Ляо Мин защитава свободната търговия и сътрудничеството за ограничаване на цифровото разделение при внедряването на изкуствен интелект.",
+      "excerpt": "Ляо Мин защитава свободната търговия и сътрудничеството за ограничаване на цифровото разделение при внедряването на изкуствен интелект.",
+      "risk_ids": [],
+      "topic_ids": [
+        "ai-governance",
+        "digital"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6a0b597a7e0913153e4585dada3f58b39b1646db1e10dedd3af842a557621c7e",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 15,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-12-18",
+      "source_url": "https://m.mof.gov.cn/tpbd/202609/t20260902_3996477.htm",
+      "evidence_ids": [],
+      "title": "Китай съобщава за контакти със САЩ, Австралия, Великобритания, ЕС, Саудитска Арабия, Индия, Канада, Русия, Бразилия, Сингапур, Полша, Нидерландия, Световната банка и МВФ.",
+      "excerpt": "Китай съобщава за контакти със САЩ, Австралия, Великобритания, ЕС, Саудитска Арабия, Индия, Канада, Русия, Бразилия, Сингапур, Полша, Нидерландия, Световната банка и МВФ.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b158c9d5a72f1aa21841288acd8753827e3951d9ad5fe9de0bd97ec4a9c27193",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-10-15",
+      "source_url": "https://bgt.mof.gov.cn/zhuantilanmu/rdwyh/czyw/202610/t20261015_4002905.htm",
+      "evidence_ids": [],
+      "title": "На 15 октомври в Банкок министър Лан Фоан, придружен от Ляо Мин, настоява за консенсус и зачитане на опасенията преди срещата на лидерите.",
+      "excerpt": "На 15 октомври в Банкок министър Лан Фоан, придружен от Ляо Мин, настоява за консенсус и зачитане на опасенията преди срещата на лидерите.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "78725d85fdef3e80644ce1f0f07ab4ae4b6d1974e8b2cd7390f58f1d682bc247",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 18,
+      "record_type": "claim",
+      "entity": "CHN",
+      "date": "2026-10-15",
+      "source_url": "https://bgt.mof.gov.cn/zhuantilanmu/rdwyh/czyw/202610/t20261015_4002905.htm",
+      "evidence_ids": [],
+      "title": "Китай отчита контакти с Тайланд, Русия, Великобритания, Сингапур, Саудитска Арабия, Индонезия, Пакистан и Катар в Банкок. Посочва участие на Ляо Мин и Чан Дзюнхун.",
+      "excerpt": "Китай отчита контакти с Тайланд, Русия, Великобритания, Сингапур, Саудитска Арабия, Индонезия, Пакистан и Катар в Банкок. Посочва участие на Ляо Мин и Чан Дзюнхун.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "db437d14b10dfb93f2bc504e8ceefa6e1e0c032d112f0b0a0d2813418f736324",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 20,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "Според CGAP от четирима финалисти Monny и Vitto са избрани за представяне в Банкок и са участвали в срещите там.",
+      "excerpt": "Според CGAP от четирима финалисти Monny и Vitto са избрани за представяне в Банкок и са участвали в срещите там.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "beca26c643c0a4da79142c2bc92ee0c1977eb9f3b4e1aac1fd814752c62b8ac7",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 21,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "Monny използва банкови данни за персонализирани ежедневни насоки.",
+      "excerpt": "Monny използва банкови данни за персонализирани ежедневни насоки.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b754d07630a930f9caa289a283231e471155ae9132da41d151ae5059ae6b0802",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 22,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "Vitto работи с кредитори за подготовка на малки предприятия за кредит. Съоснователят Капил Патил поставя акцент върху практическите решения.",
+      "excerpt": "Vitto работи с кредитори за подготовка на малки предприятия за кредит. Съоснователят Капил Патил поставя акцент върху практическите решения.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "f8a7f5726bd072c051cbd0f06eb57a8611e40a3e1ae8f13ed2566b69763f4185",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 23,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "Финалистът WODI използва местни магазини, за да обяснява такси и рискове преди сделка.",
+      "excerpt": "Финалистът WODI използва местни магазини, за да обяснява такси и рискове преди сделка.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "db3dc20d30f52206e25249015a3176b581733b6cbfc01a2f06fb7621d7779988",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 24,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "Бразилската FEBRABAN и централната банка си сътрудничат по инициатива, която предвижда оценка чрез официални кредитни данни.",
+      "excerpt": "Бразилската FEBRABAN и централната банка си сътрудничат по инициатива, която предвижда оценка чрез официални кредитни данни.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "459323932f6cc326b488c2715b491c0d1230cc27fabb4a54518513fc3979c9ee",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 25,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-12-18",
+      "source_url": "https://www.cgap.org/financial-literacy-solutions-sprint",
+      "evidence_ids": [],
+      "title": "За победителите са предвидени до три месеца техническа помощ и подкрепа за пилотно прилагане между октомври и декември. Окончателни резултати за ползвателите не са установени.",
+      "excerpt": "За победителите са предвидени до три месеца техническа помощ и подкрепа за пилотно прилагане между октомври и декември. Окончателни резултати за ползвателите не са установени.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "cc65b66a71125a403024f4d5e7f8921080d73ca480e444e63a254c797cf532ea",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 27,
+      "record_type": "claim",
+      "entity": "NLD",
+      "date": "2026-12-18",
+      "source_url": "https://getmonny.com/blog/monny-bij-de-g20-winnaar-financiele-geletterdheid-prijs/",
+      "evidence_ids": [],
+      "title": "Участникът Monny описва пътуването до Банкок и отличието на Г-20. Това е разказ на самия победител.",
+      "excerpt": "Участникът Monny описва пътуването до Банкок и отличието на Г-20. Това е разказ на самия победител.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "93195e13bc957e714dfa29702e2c62edeeba9827b1e64caca40dbe90544460d1",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 29,
+      "record_type": "claim",
+      "entity": "USA",
+      "date": "2026-11-26",
+      "source_url": "https://groupofnations.com/g20/g20-financial-literacy-sprint-winners-move-into-pilots-as-the-finance-track-year-closes/",
+      "evidence_ids": [],
+      "title": "Редакцията описва преминаване към пилотно прилагане, позовавайки се на графика на CGAP. В този откъс няма измерени резултати от пилотите.",
+      "excerpt": "Редакцията описва преминаване към пилотно прилагане, позовавайки се на графика на CGAP. В този откъс няма измерени резултати от пилотите.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6442c7525e0ac05a3e21e29a875099ba7f34936642d5f31359dbed1914df0790",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 31,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "evidence_ids": [],
+      "title": "Текстът свързва участието в работната сила с повишаване на квалификацията, преквалификация и учене през целия живот.",
+      "excerpt": "Текстът свързва участието в работната сила с повишаване на квалификацията, преквалификация и учене през целия живот.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "8c069ff0aba3461cffda6ca4e748f4d4ed1fa205fbc1733aad5882c823cb22d5",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 32,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-15",
+      "source_url": "https://www.consilium.europa.eu/media/n2rp40no/doral-declaration.pdf",
+      "evidence_ids": [],
+      "title": "Лидерите поставят акцент върху обективността, качеството и широкия достъп при обучението за спестяване и инвестиране. В абзаца няма количествена цел или срок.",
+      "excerpt": "Лидерите поставят акцент върху обективността, качеството и широкия достъп при обучението за спестяване и инвестиране. В абзаца няма количествена цел или срок.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "0b26137e72f73abb7989e7526773b1ebd7773c5b6a37b174cb93595e7fc5b401",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 34,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/youth-financial-education-in-south-east-europe_f2ace562/487753a6-en.pdf#page=18",
+      "evidence_ids": [],
+      "title": "При PISA 2018 близо 40% от българските участници са със слаби резултати по финансова грамотност.",
+      "excerpt": "При PISA 2018 близо 40% от българските участници са със слаби резултати по финансова грамотност.",
+      "risk_ids": [
+        "nat-education"
+      ],
+      "topic_ids": [
+        "education"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "54d301c38ccea0f55ec49b0d14c2649f03ae7a1540a850e8bc4f7e6e61905a21",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 35,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/youth-financial-education-in-south-east-europe_f2ace562/487753a6-en.pdf#page=18",
+      "evidence_ids": [],
+      "title": "При PISA 2018 разликата по финансова грамотност в България между учениците в по-благоприятно и по-неблагоприятно социално положение е 108 точки.",
+      "excerpt": "При PISA 2018 разликата по финансова грамотност в България между учениците в по-благоприятно и по-неблагоприятно социално положение е 108 точки.",
+      "risk_ids": [
+        "nat-education"
+      ],
+      "topic_ids": [
+        "education"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "469acf5806e71db7a9cccc3bcb326f2669d8e1039a82f07ef9315d33a67b9291",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 36,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/youth-financial-education-in-south-east-europe_f2ace562/487753a6-en.pdf#page=18",
+      "evidence_ids": [],
+      "title": "При PISA 2018 момичетата в България изпреварват момчетата по финансова грамотност.",
+      "excerpt": "При PISA 2018 момичетата в България изпреварват момчетата по финансова грамотност.",
+      "risk_ids": [
+        "nat-education"
+      ],
+      "topic_ids": [
+        "education"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e045438864df96148d8f913f3e53d7dc21b4a6b00cfbcbf4040793afe751f448",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 37,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/youth-financial-education-in-south-east-europe_f2ace562/487753a6-en.pdf#page=18",
+      "evidence_ids": [],
+      "title": "В PISA 2018 ОИСР отчита за България най-голямата разлика между градски и селски ученици по финансовите умения сред участниците.",
+      "excerpt": "В PISA 2018 ОИСР отчита за България най-голямата разлика между градски и селски ученици по финансовите умения сред участниците.",
+      "risk_ids": [
+        "nat-education",
+        "nat-multilateral"
+      ],
+      "topic_ids": [
+        "education",
+        "multilateral"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "47982d76ba20d932f17e628ad3a8cc1c425cf25c5c1511c58c786e8933d879ad",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 38,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/10/youth-financial-education-in-south-east-europe_f2ace562/487753a6-en.pdf#page=18",
+      "evidence_ids": [],
+      "title": "ОИСР свързва по-честите семейни разговори за пари с по-добро представяне след отчитане на пол, социален и миграционен произход.",
+      "excerpt": "ОИСР свързва по-честите семейни разговори за пари с по-добро представяне след отчитане на пол, социален и миграционен произход.",
+      "risk_ids": [],
+      "topic_ids": [
+        "public-safety",
+        "multilateral"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "46ca3397a37178fe369173f3c2463ac5963298b229f4162a71c1eca3211efa0d",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 40,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.oecd.org/en/publications/pisa-2025-results-volume-i-country-notes_2d4ff9ea-en/bulgaria_27a0d152-en.html",
+      "evidence_ids": [],
+      "title": "Сравняването на два маршрута и превалутирането са примери за приложение на математиката на ниво 2. Делът достигнали поне това ниво е 43% за България при 65% средно за ОИСР.",
+      "excerpt": "Сравняването на два маршрута и превалутирането са примери за приложение на математиката на ниво 2. Делът достигнали поне това ниво е 43% за България при 65% средно за ОИСР.",
+      "risk_ids": [
+        "nat-multilateral"
+      ],
+      "topic_ids": [
+        "multilateral"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "280d6e45be0379df4f101a1933087f85329720c726a19728622ab7ced842c1d1",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 42,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-11-12",
+      "source_url": "https://www.fsc.bg/kfn-otnovo-obuchava-hilyadi-ucheniczi-na-finansova-kultura/",
+      "evidence_ids": [],
+      "title": "КФН обявява за 17 и 18 ноември уебинар за ученици от X до XII клас с акцент върху избора на пенсионноосигурително дружество. Посочените над 1000 ученици са обичаен обхват на програмата.",
+      "excerpt": "КФН обявява за 17 и 18 ноември уебинар за ученици от X до XII клас с акцент върху избора на пенсионноосигурително дружество. Посочените над 1000 ученици са обичаен обхват на програмата.",
+      "risk_ids": [],
+      "topic_ids": [
+        "education",
+        "welfare"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "98a5e56170c44a6d9fbcc07363cbab2e7e1b167475a56756746deb7acb2b0ece",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 43,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-11-12",
+      "source_url": "https://www.fsc.bg/kfn-otnovo-obuchava-hilyadi-ucheniczi-na-finansova-kultura/",
+      "evidence_ids": [],
+      "title": "КФН предвижда възможност за проверка на знанията чрез въпросници след обучението. В обявата липсва резултат от последващо измерване.",
+      "excerpt": "КФН предвижда възможност за проверка на знанията чрез въпросници след обучението. В обявата липсва резултат от последващо измерване.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "b044186297c6465a765a65d3fd7ac97d86863bd44ed7ca985132800b872f8ed2",
+      "package": "review-20261218-g20-financial-literacy.json",
+      "record_index": 45,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-18",
+      "source_url": "https://www.fsc.bg/kfn-provede-uebinar-za-ucheniczi-na-tema-investiczii-zastrahovki-i-pensionno-osiguritelni-produkti-vazmozhnosti-i-riskove/",
+      "evidence_ids": [],
+      "title": "Отчетът на КФН за проведени уебинари на 5 и 6 ноември е от 2024 г.",
+      "excerpt": "Отчетът на КФН за проведени уебинари на 5 и 6 ноември е от 2024 г.",
       "risk_ids": [],
       "topic_ids": [],
       "status": "unverified_context_only"
