@@ -60,6 +60,11 @@ def check(origin,credentials):
             click(title)
             expect(page.locator('main h1')).to_have_text(title)
             expect(page.get_by_role('button',name='Export displayed records')).to_be_visible()
+            if title=='Strategic Risk Observatory':
+                views(page,'risk')
+                page.locator('.matrix button').first.click()
+                expect(page.locator('dialog')).to_be_visible()
+                click('Close')
             if title=='Commitment and Implementation Monitor':
                 views(page,'commitments')
                 click('Open evidence and history')

@@ -71,9 +71,13 @@ def check(d):
         raise ValueError('Unknown publication series.')
     _plain(d['title'])
     _plain(d['period'])
+    if 'notes' in d:
+        _plain(d['notes'])
     if not isinstance(d['version'],int) or d['version'] < 1:
         raise ValueError('Expected a positive version number.')
     cutoff=date.fromisoformat(d['cutoff'])
+    if d.get('prepared') and date.fromisoformat(d['prepared'])<cutoff:
+        raise ValueError('The preparation date must follow or equal the evidence cut-off.')
     registry=set()
     for s in d['sources']:
         if s['id'] in registry or not re.fullmatch(r'[A-Za-z0-9._-]{1,80}',s['id']):
@@ -89,6 +93,8 @@ def check(d):
     used=set()
     for part in d['sections']:
         _plain(part['title'])
+        if 'topic' in part:
+            _plain(part['topic'])
         if not part['paragraphs'] or not part['references']:
             raise ValueError('Each section needs text and a reference.')
         used.update(part['references'])
@@ -173,7 +179,7 @@ def pdf(d,*,_approved=False):
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import (Paragraph, PageBreak, SimpleDocTemplate, Table,
                                     TableStyle, KeepTogether, Spacer)
-    from reportlab.graphics.shapes import Drawing, Rect, String
+    from reportlab.graphics.shapes import Drawing, Rect
     import reportlab
     check(d)
     fonts=Path(reportlab.__file__).parent/'fonts'
@@ -270,7 +276,7 @@ def pdf(d,*,_approved=False):
         items.append(PageBreak())
     items.append(p('Sources and notes',18,21,ink,'Times-Bold',10,7,True))
     for index,s in enumerate(d['sources']):
-        if d.get('new_bibliography') and len(d['sources'])>22 and index==(len(d['sources'])+1)//2:
+        if d.get('new_bibliography') and len(d['sources'])>26 and index==(len(d['sources'])+1)//2:
             items.extend([PageBreak(),p('Sources and notes, continued',18,21,ink,'Times-Bold',0,10,True)])
         a=escape(_caption(s))
         if s.get('url'):
@@ -337,7 +343,10 @@ def prepare(product,title,period,version,body,evidence,cutoff=None):
                f'[{code}]  Status  /  {row.get("status") or "Pending review"}   ·   Confidence  /  {row.get("confidence") or "Unassessed"}'])
     for s in sections:
         if not s['references']:
-            s['references']=[x['id'] for x in refs if '['+x['id']+']' in ' '.join(s['paragraphs'])] or [x['id'] for x in refs]
+            explicit=set(re.findall(r'\[(E\d+)\]',' '.join(s['paragraphs'])))
+            if explicit-set(x['id'] for x in refs):
+                raise ValueError('Unresolved evidence marker in editorial text.')
+            s['references']=[x['id'] for x in refs if not explicit or x['id'] in explicit]
     return dict(product=product,title=title,period=period,version=int(version),cutoff=cutoff or date.today().isoformat(),
         sections=sections,sources=refs,notes='Evidence dates refer to register checks. References are an editorial selection. Confirm each claim against the original before circulation. AI-assisted material requires human review.')
 
@@ -384,9 +393,11 @@ def import_private(db,root):
                     _plain(note) if note else 'Publication reference. Check the original before relying on it.',
                     'Reviewed' if note else 'Pending review',sorted(set(known.get(url,[]))),
                     'Moderate' if note else 'Insufficient evidence',
-                    {'Publication date':src.get('date') or 'Unknown','Tier':src.get('tier','Unclassified'),
+                    {'Publication date':src.get('date') or src.get('date_or_version') or 'Unknown',
+                     'Tier':src.get('tier','Unclassified'),
+                     'Access':src.get('access_status','See edition notes for access limitations.'),
                      'Scope':'Editorial source note. Matching URLs do not confer independent corroboration.'},
-                    url,'Publication desk',d['cutoff'],review='',released=False)
+                    url,'Publication desk',d.get('prepared',d['cutoff']),review='',released=False)
                 if not note:
                     obj['last_checked']=obj['last_evidence']=obj['last_change']=''
                 analytics._write(db,obj,'Publication desk','Source used in private edition')
@@ -395,8 +406,8 @@ def import_private(db,root):
                   for i,s in enumerate(d['sections'],1)}
         publication=analytics._base(key,'Publication',d['title'],d['product']+' / '+d['period'],
             'Internal draft',list(links.values()),'Moderate',{'Edition':path.stem,
-            'Version':str(d['version']),'Input SHA-256':sourcehash,**digests,**evidence},
-            origin='Publication desk',checked=d['cutoff'],review='',released=False)
+            'Version':str(d['version']),'Input SHA-256':sourcehash,'Evidence cut-off':d['cutoff'],**digests,**evidence},
+            origin='Publication desk',checked=d.get('prepared',d['cutoff']),review='',released=False)
         analytics._write(db,publication,'Publication desk','Archived unsigned review copy')
         imported+=1
     return imported

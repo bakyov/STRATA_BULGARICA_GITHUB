@@ -58,3 +58,9 @@ dialog>button:first-child{float:right;margin:0 0 1rem 1rem}
 code{font-size:1rem;display:block;padding:1rem;background:#efefeb;user-select:all}
 @media(max-width:850px){#shell{display:block;margin:1.5rem auto}nav{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1.5rem}nav button{width:auto;border:1px solid var(--line);background:white;font-size:.82rem}nav .kicker,header>span{display:none}#identity{margin-left:0}h1{font-size:2rem}form,article,details,.panel{padding:1rem}dl{display:block}dt{border:none;padding-bottom:0}dd{padding-top:.1rem}}
 
+.matrix-scroll{overflow:auto;max-width:100%;margin-bottom:1rem}
+.matrix th,.matrix td{text-align:center;min-width:5rem;vertical-align:middle}
+.matrix td{background:#edf4f2}
+.matrix td button{background:#155f59;color:#fff;border:1px solid #155f59;min-width:3.2rem}
+.matrix td button:hover{background:#102b40}
+.matrix th:first-child{min-width:9rem;text-align:left}

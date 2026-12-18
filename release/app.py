@@ -95,6 +95,8 @@ def initialise(new_demo=False):
     DB.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with closing(connect()) as db, db:
         db.executescript(SCHEMA)
+        if "audience" not in {row[1] for row in db.execute("PRAGMA table_info(publications)")}:
+            db.execute("ALTER TABLE publications ADD COLUMN audience TEXT NOT NULL DEFAULT ''")
         os.chmod(DB, 0o600)
         db.executemany("INSERT OR IGNORE INTO plans VALUES(?,1)", [(n,) for n in PLANS])
         if new_demo:
@@ -256,6 +258,16 @@ def auth(db, route, data):
     response.set_cookie(COOKIE,token,max_age=28800,secure=SECURE,httponly=True,samesite="strict")
     return response
 
+VISIBLE_EDITION = "(? OR (p.stage='Published' AND (p.audience='' OR p.audience=?)))"
+
+def readership(user):
+    assigned=user["institution"] if user["role"] in (MEMBER,MANAGER) else ""
+    return (user["role"] in STAFF,assigned)
+
+def institutions(db):
+    return [r[0] for r in db.execute("""SELECT DISTINCT institution FROM accounts
+            WHERE institution<>'' AND role IN (?,?) ORDER BY institution""",(MEMBER,MANAGER))]
+
 def details(db, user, csrf):
     role,email = user["role"],user["email"]
     term = terms(db,user)
@@ -265,11 +277,13 @@ def details(db, user, csrf):
     if not ok:
         return result
     result.update(catalogue=analytics.catalogue(),kinds=analytics.KINDS,
-                  bookmarks=rows(db,"SELECT category,item,title FROM bookmarks WHERE email=?",email),
-                  publications=rows(db,"""SELECT id,series,version,product,title,period,stage,created,folder IS NOT NULL AS folder
-                      FROM publications WHERE stage='Published' OR ? ORDER BY id DESC""",role in STAFF))
+                  bookmarks=rows(db,"""SELECT category,item,title FROM bookmarks WHERE email=? AND
+                      (category!='My briefings' OR EXISTS(SELECT 1 FROM publications p
+                      WHERE p.id=bookmarks.item AND """+VISIBLE_EDITION+"))",email,*readership(user)),
+                  publications=rows(db,"""SELECT id,series,version,product,title,period,stage,audience,created,folder IS NOT NULL AS folder
+                      FROM publications p WHERE """+VISIBLE_EDITION+" ORDER BY id DESC",*readership(user)))
     if role in STAFF:
-        result.update(products=PRODUCTS,operations=analytics.dashboard(db),forms=analytics.forms(db,role),
+        result.update(products=PRODUCTS,institutions=institutions(db),operations=analytics.dashboard(db),forms=analytics.forms(db,role),
                       samples=sorted(p.name for p in (ROOT/"protected").glob("*")
                                      if p.is_file() and p.suffix.lower() in (".pdf",".html") and not p.is_symlink()))
         result["operations"]["Last analytical action (UTC)"] = db.execute(
@@ -414,6 +428,9 @@ def publication(db,user,op,data):
         prior = db.execute("SELECT * FROM publications WHERE id=?",(field(data,"id",12),)).fetchone()
         require(prior,"Unknown publication.",404)
     if op=="draft":
+        audience = field(data,"audience",180,True) if "audience" in data else (prior["audience"] if prior else "")
+        require(not audience or audience in institutions(db),"Choose an existing institution.",422)
+        require(not prior or audience==prior["audience"],"A revision must retain its circulation.",422)
         series = prior["series"] if prior else secrets.token_hex(12)
         version = db.execute("SELECT COALESCE(MAX(version),0)+1 FROM publications WHERE series=?",(series,)).fetchone()[0]
         product = one(data.get("product"),PRODUCTS)
@@ -425,8 +442,8 @@ def publication(db,user,op,data):
         body = field(data,"body",250000,True) or "\n\n".join(
             f"# {r['title']}\n{r['summary']} [E{i}]" for i,r in enumerate(selected,1))
         require(not re.search(r"[\u0400-\u04ff]",title+period+body),"Use English editorial text.",422)
-        pid = db.execute("""INSERT INTO publications(series,version,product,title,period,body,evidence,stage,author)
-               VALUES(?,?,?,?,?,?,?,'Draft',?)""",(series,version,product,title,period,body,json.dumps(selected),email)).lastrowid
+        pid = db.execute("""INSERT INTO publications(series,version,product,title,period,body,evidence,stage,author,audience)
+               VALUES(?,?,?,?,?,?,?,'Draft',?,?)""",(series,version,product,title,period,body,json.dumps(selected),email,audience)).lastrowid
         db.executemany("INSERT INTO edition_links VALUES(?,?)",[(pid,k) for k in ids])
     else:
         pid = prior["id"]
@@ -451,6 +468,9 @@ def publication(db,user,op,data):
             elif op=="publish":
                 require(role==ADMIN and db.execute("SELECT 1 FROM portal_meta WHERE name='owner' AND value=?",(email,)).fetchone())
                 require(stage=="Approved" and data.get("consent")=="Release to subscribers","Approval required.",422)
+                audience=prior["audience"]
+                require(data.get("audience","")==audience and (not audience or audience in institutions(db)),
+                        "Confirm the current circulation before release.",422)
                 db.execute("UPDATE publications SET stage='Archived' WHERE series=? AND stage='Published'",(prior["series"],))
                 if not demo(db):
                     for ext in ("html","pdf"):
@@ -526,9 +546,9 @@ def handle(db,request,data):
         if route=="record":
             result = analytics.record(db,field(data,"id"),staff=staff)
             require(result,"Record unavailable.",404)
-            result["editions"]=rows(db,"""SELECT p.id,p.product,p.title,p.stage,p.version
+            result["editions"]=rows(db,"""SELECT p.id,p.product,p.title,p.stage,p.version,p.audience
                 FROM publications p JOIN edition_links e ON p.id=e.publication
-                WHERE object_id=? AND (p.stage='Published' OR ?)""",result["id"],staff)
+                WHERE object_id=? AND """+VISIBLE_EDITION,result["id"],*readership(user))
             return result
         if route=="sample":
             require(staff and not demo(db))
@@ -538,8 +558,8 @@ def handle(db,request,data):
                     "Sample unavailable.",404)
             return FileResponse(path,filename=name)
         if route in ("edition","file"):
-            row = db.execute("SELECT * FROM publications WHERE id=? AND (stage='Published' OR ?)",
-                             (field(data,"id",12),staff)).fetchone()
+            row = db.execute("SELECT * FROM publications p WHERE id=? AND "+VISIBLE_EDITION,
+                             (field(data,"id",12),*readership(user))).fetchone()
             require(row,"Publication unavailable.",404)
             if route=="edition":
                 require(staff)
@@ -563,7 +583,7 @@ def handle(db,request,data):
         category = one(data.get("category"),["Saved","Watchlist","My briefings"])
         if not db.execute("DELETE FROM bookmarks WHERE email=? AND category=? AND item=?",(email,category,item)).rowcount:
             if category=="My briefings":
-                record = db.execute("SELECT title FROM publications WHERE id=? AND (stage='Published' OR ?)",(item,staff)).fetchone()
+                record = db.execute("SELECT title FROM publications p WHERE id=? AND "+VISIBLE_EDITION,(item,*readership(user))).fetchone()
             else:
                 record = analytics.record(db,item,staff=staff)
             require(record,"Record unavailable.",404)

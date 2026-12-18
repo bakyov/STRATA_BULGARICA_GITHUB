@@ -12,6 +12,7 @@ const env={...process.env,STRATA_ORIGIN:origin,STRATA_DB:path.join(tmp,'demo.sql
 const python=process.env.PYTHON||'python';
 const settings={cwd,env};
 class Node {
+ setAttribute(name,val){this[name]=val}
  constructor(tag){this.tag=tag;this.children=[];this.value=''}
  append(...xs){this.children.push(...xs);if(this.tag==='select'&&this.children.length)this.value=this.children[0].value}
  replaceChildren(...xs){this.children=xs}
@@ -92,6 +93,13 @@ async function submit(label,values){
   assert.match(roots.main.textContent,/Local test/);
   await click('Sign out');
   assert.match(roots.main.textContent,/Sign in/);
+  const institution=log.trim().split('\n')[3].split(' ');
+  await submit('Sign in',{email:institution.at(-2),password:institution.at(-1)});
+  await click('Institution');
+  assert.match(roots.main.textContent,/Shared reading room/);
+  await click('Open dossier');await click('Close');
+  await click('People');assert.match(roots.main.textContent,/Demonstration only/);
+  await click('Sign out');
   console.log('Portal handlers and ASGI service passed. Rendering was not assessed by this test.');
  }finally{
   if(service&&service.exitCode===null){service.kill();await new Promise(r=>service.once('exit',r))}

@@ -259,6 +259,8 @@ def _expand(db,r,staff):
          (SELECT src AS id FROM an_edges WHERE dst=? UNION SELECT dst AS id FROM an_edges WHERE src=?) e
          ON x.id=e.id WHERE x.released OR ? ORDER BY x.id""",(key,key,staff))
     r['links']=[x[0] for x in edges]
+    if staff:
+        r['details']['Visibility']='Subscribers' if r['released'] else 'Internal only'
     r['history']=[]
     for v,checked,reason,data in db.execute('SELECT v,checked,reason,data FROM an_history WHERE id=? ORDER BY v DESC',(key,)):
         older=json.loads(data)
@@ -275,8 +277,44 @@ def _expand(db,r,staff):
             r['status']='Resolved'
     return r
 
+def _observations(db,r,staff):
+    """Provide an audit of direct support without upgrading the confidence judgement."""
+    data=db.execute("""SELECT d.kind,d.data FROM an_edges e JOIN an_objects d ON e.dst=d.id
+                   WHERE e.src=? AND (d.released OR ?) ORDER BY d.id""",(r['id'],staff))
+    direct=[json.loads(d) for k,d in data if k=='Evidence']
+    if direct:
+        r['details']['Evidence by publisher']=dict(sorted(Counter(d['origin'] for d in direct).items()))
+        r['details']['Evidence by tier']=dict(sorted(Counter(d['details'].get('Tier','Unclassified') for d in direct).items()))
+        r['details']['Evidential scope']='Direct citations only. Publishers can share the same underlying source.'
+    if r['kind']=='Commitment':
+        deadline=r['details'].get('Applicable deadline','')
+        try:
+            target=date.fromisoformat(deadline)
+        except (ValueError,TypeError):
+            return
+        days=(target-date.fromisoformat(today())).days
+        if r['status'] in ('Implemented','Reversed','Superseded'):
+            timeline='Closed for this recorded test'
+        elif days<0:
+            timeline=f'Deadline passed {abs(days)} days ago. Check the latest substantive finding.'
+        else:
+            timeline=f'{days} days to the recorded test.'
+        r['details']['Deadline check']=timeline
+    elif r['kind']=='Forecast':
+        if r['details']['Outcome']=='Unresolved':
+            r['details']['Resolution window']='Review due' if r['next_review']<today() else 'Observation period open'
+    elif r['kind']=='Indicator':
+        r['details']['Check status']='Overdue' if r['next_review'] and r['next_review']<today() else 'Within the recorded review window'
+    elif r['kind']=='Scenario':
+        linked=db.execute("""SELECT d.title FROM (SELECT id,json_extract(data,'$.title') AS title FROM an_objects
+                          WHERE kind='Indicator' AND status='Triggered' AND (released OR ?)) d
+                          JOIN an_edges e ON d.id=e.dst WHERE e.src=?""",(staff,r['id']))
+        r['details']['Triggered indicators cited directly']=[row[0] for row in linked] or ['No directly cited trigger has been marked as reached.']
+
 def record(db,id,staff=False):
     r=_expand(db,_get(db,id,staff),staff)
+    if r['kind'] not in ('Source','Document','Evidence','Archive'):
+        _observations(db,r,staff)
     if staff and r['kind'] in ('Document','Evidence'):
         raw=db.execute('SELECT body FROM an_raw WHERE id=?',(id,)).fetchone()
         if raw and _english(raw[0]):
@@ -299,7 +337,7 @@ def performance(records):
     scores=[]
     for r in records:
         score=r['details'].get('Brier score')
-        if score is None:
+        if score is None or r['details'].get('Parent'):
             continue
         p=float(r['details']['Probability'])
         band=min(int(p*10),9)
@@ -345,7 +383,7 @@ def instrument(db,number,staff=False,q='',offset=0):
         result['performance']=stats
         result['rows']=rows[offset:offset+100]
         if not stats['eligible']:
-            result['method']+=' Insufficient evidence. No quantified forecasts in this selection have a verified binary outcome.'
+            result['method']+=' Insufficient evidence. No quantified original forecasts in this selection have a verified binary outcome.'
         else:
             result['method']+=f" Mean Brier score {stats['mean_brier']} across {stats['eligible']} forecasts. Excluded {stats['excluded']}."
             for b in stats['calibration']:
@@ -361,7 +399,10 @@ def dashboard(db):
     return {'Documents':n("kind='Document'"),'New documents today':n("kind='Document' AND status!='Pending review' AND json_extract(data,'$.created')=?",now),
             'Reviewed documents':n("kind='Document' AND status IN ('Reviewed','Analysed')"),
             'Analysed source entries (including excerpts)':n("kind='Document' AND status='Analysed'"),
-            'Evidence in use':n("kind='Evidence' AND status IN ('Used in assessment','Corroborated','Disputed')"),
+            'Evidence in use':n("""kind='Evidence' AND id IN (
+                SELECT e.dst FROM an_edges e JOIN an_objects a ON a.id=e.src
+                WHERE a.kind NOT IN ('Proposal','Source','Archive','Document','Evidence')
+                AND (a.released=1 OR a.id LIKE 'PR-%' OR a.id LIKE 'BG-%'))"""),
             'Independent cross-checks recorded':n("kind='Evidence' AND status='Corroborated'"),
             'Unverified archive entries':n("kind='Archive'"),'References awaiting review':n("kind='Document' AND status='Pending review'"),
             'Private pilot dossiers':n("kind='Commitment' AND id LIKE 'BG-%'"),

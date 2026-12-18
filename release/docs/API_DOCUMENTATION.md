@@ -22,10 +22,10 @@ Submit POST requests as UTF-8 JSON objects of strings or URL-encoded fields. The
 | GET /api/sample | name | Internal review copies, staff only, excluded in demo |
 | POST /api/analysis | action and fields from the forms returned by /api/me | Staff and editorial permission checks |
 | GET /api/edition | id | Staff access to frozen manuscript, source snapshot and file digests |
-| POST /api/draft | product, title, period, evidence, optional body and parent id | New immutable manuscript version |
+| POST /api/draft | product, title, period, evidence, optional audience, body and parent id | New immutable manuscript version |
 | POST /api/render | id | Staff generate two draft files |
 | POST /api/approve | id | Editor or administrator checks rendered copies |
-| POST /api/publish | id, consent equal to Release to subscribers | Owner approval, freezes released files and archives the preceding release |
+| POST /api/publish | id, consent equal to Release to subscribers, matching audience | Owner approval, freezes released files and archives the preceding release |
 | POST /api/archive | id | Editor or administrator withdraws an edition |
 | POST /api/invite | email, role, institution as applicable | Administrator creates a user, local managers restricted to their own members |
 | POST /api/toggle | email | Suspend or restore eligible account |
@@ -40,9 +40,11 @@ Submit POST requests as UTF-8 JSON objects of strings or URL-encoded fields. The
 | POST /api/backup | Empty object | Verified database snapshot on host |
 | POST /api/sync | Empty object | Private archive intake, disabled for demo |
 
-The last ten routes require system administration rights. GET parameters use normal query encoding. The server validates exact option strings returned by the application. Unknown or invalid records can return 404 or 422. Other error codes include 400 for malformed input, 401 for a missing or expired session, 403 for denied access or origin mismatch, 409 for conflicting data or an integrity failure, 413 for excessive size, 429 for throttling and 500 for a service error. API errors carry an English error field.
+The final administration routes from /api/role onwards require system administration rights. GET parameters use normal query encoding. The server validates exact option strings returned by the application. Unknown or invalid records can return 404 or 422. Other error codes include 400 for malformed input, 401 for a missing or expired session, 403 for denied access or origin mismatch, 409 for conflicting data or an integrity failure, 413 for excessive size, 429 for throttling and 500 for a service error. API errors carry an English error field.
 
 The default request counters allow 360 API operations per source address per minute, 12 attempts per unauthenticated route per address per five minutes and eight login attempts per email per five minutes. Review trusted proxy settings before external use. Rate-limit counters use hashed subjects. Raw session and activation tokens are never stored.
+
+An empty audience denotes common circulation. Staff can select one exact existing institution name from the institutions array in /api/me. A draft revision inherits its parent’s audience. Changes of audience within the same series are refused. For restricted editions the publication request must explicitly supply the stored audience. The server filters editions before the client can search the collection. The same access rule applies to saved briefings, reverse citations and file retrieval. An inaccessible edition returns 404.
 
 The Python tests exercise a disposable SQLite installation. Run `python -m unittest discover -s tests -p test_portal.py` with httpx installed. Run `node tests/test_portal_ui.js` with Node 22 or later to exercise JavaScript handlers against a loopback service. The separate `python tests/portal_browser.py` test needs Playwright and its Chromium installation. It takes viewport screenshots of the isolated demonstration.
 

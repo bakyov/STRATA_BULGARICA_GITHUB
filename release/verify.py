@@ -65,7 +65,14 @@ def check():
             assert local.is_relative_to(HERE) and local.is_file(),(p,link)
             if u.fragment and local in pages:
                 assert unquote(u.fragment) in pages[local].ids,(local,link)
-    for required in ('app.py','portal.html','public/index.html','Dockerfile','compose.yaml','requirements.txt','analytics.py','bridge.py','editions.py','budget.py','register.json'):
+    for doc in ('ADMIN_GUIDE ANALYST_GUIDE API_DOCUMENTATION ARCHITECTURE AUTOMATION_GUIDE '
+                'BACKUP_AND_RESTORE CHANGELOG CLIENT_GUIDE COMMITMENT_MONITOR_METHODOLOGY '
+                'COST_CONTROL DATA_DICTIONARY DEPLOYMENT DOMAIN_SETUP EDITORIAL_GUIDE '
+                'FORECASTING_METHODOLOGY INSTALLATION KNOWN_LIMITATIONS LOCAL_SETUP METHODOLOGY '
+                'MIGRATION_REPORT PRODUCTION_READINESS RELEASE_NOTES SECURITY SERVER_MIGRATION '
+                'SOURCE_POLICY TEST_REPORT').split():
+        assert (HERE/'docs'/(doc+'.md')).stat().st_size>200,doc
+    for required in ('README.md','PROJECT_STATE.md','app.py','portal.html','public/index.html','Dockerfile','compose.yaml','requirements.txt','analytics.py','bridge.py','editions.py','budget.py','register.json'):
         assert (HERE/required).stat().st_size>0
     print(f'{text_files} text files, {len(pages)} HTML pages, internal paths and anchors passed. {len(external)} external URLs require independent checks.')
 

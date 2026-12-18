@@ -17,7 +17,7 @@ Use **Institutional Access** on your installation to submit a request to its adm
 
 ## Publications and sharing
 
-The download centre opens **Publications**. Search by product, period or title. Choose PDF for reading and HTML for a local accessible copy. **Add to my briefings** places the selected edition in a personal list. A withdrawal or expiry can remove access. Respect the circulation terms agreed with your institution.
+The download centre opens **Publications**. Public extracts are available separately. Search authorised editions by product, period or title. A circulation label distinguishes the common reading room from editions restricted to your institution. Institutional access covers enabled members of the named organisation during its active term. Choose PDF for reading and HTML for a local accessible copy. **Add to my briefings** places the selected edition in a personal list. A withdrawal or expiry can remove access. Respect the circulation terms agreed with your institution.
 
 Institutional administrators can review members, invite a new subscriber and suspend or restore ordinary members under **People**. They cannot change subscription dates or grant research privileges. Direct access questions to the system administrator. Sign out after use, especially on a shared device.
 

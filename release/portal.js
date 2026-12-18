@@ -151,6 +151,43 @@ function openTool(n,q='',start=0){
   return go('Instruments');
 }
 const jump=n=>button(state.catalogue[n],()=>openTool(n));
+function riskMatrix(rows){
+  const area=box(kicker('Likelihood and impact · current selection'));
+  const cohorts=new Map();
+  for(const row of rows){
+    const group=row.status.startsWith('Historical')?'Historical scale · likelihood out of 7 and impact out of 5':'Current qualitative judgements';
+    if(!cohorts.has(group))cohorts.set(group,[]);
+    cohorts.get(group).push(row);
+  }
+  for(const [name,items] of cohorts){
+    area.append(h(name,3));
+    const axis=k=>[...new Set(items.map(r=>r.details[k]||'Unassessed'))].sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true}));
+    const impacts=axis('Impact'),likelihoods=axis('Likelihood');
+    const chart=cls('table','matrix');
+    const top=el('tr',el('th','Likelihood ↓ / Impact →'),...impacts.map(x=>el('th',x)));
+    chart.append(el('thead',top));
+    const body=el('tbody');
+    for(const level of likelihoods){
+      const row=el('tr',el('th',level));
+      for(const effect of impacts){
+        const group=items.filter(o=>(o.details.Likelihood||'Unassessed')===level&&(o.details.Impact||'Unassessed')===effect);
+        const cell=el('td');
+        if(!group.length)cell.append('—');
+        else{
+          const trigger=button(String(group.length),()=>dialogue(level+' · '+effect,...group.map(item)));
+          trigger.setAttribute('aria-label',level+' likelihood, '+effect+' impact, '+group.length+' records');
+          cell.append(trigger);
+        }
+        row.append(cell);
+      }
+      body.append(row);
+    }
+    chart.append(body);
+    area.append(cls('div','matrix-scroll',chart));
+  }
+  area.append(small('Select a count to inspect the records. Axes show observed categories. Unassessed means evidence is insufficient. The historical categories are separate from current judgements.'));
+  return area;
+}
 async function instrument(ticket){
   const n=section;
   if(!n){main.append(grid(...Object.keys(state.catalogue).map(jump)));return}
@@ -178,7 +215,7 @@ async function instrument(ticket){
     const records=t.rows.filter(r=>Object.entries(values).every(([k,v])=>v==='All'||r[k]===v));
     out.replaceChildren(flex(small(records.length+' displayed · '+t.total+' matching the search'),
       button('Export displayed records',()=>exportData({...t,rows:records},'instrument-'+n))),
-      ...records.map(item));
+      ...(n===7&&records.length?[riskMatrix(records)]:[]),...records.map(item));
   }
   if(t.rows.length)main.append(fold('Filter this page by type, status or confidence',filter));
   refresh({});
@@ -187,6 +224,7 @@ async function instrument(ticket){
 }
 function publication(row){
   const {id,stage,folder}=row;
+  const circulation=row.audience?'Restricted to '+row.audience:'Common reading room';
   const actions=flex();
   if(folder)['pdf','html'].forEach(ext=>actions.append(link('Download '+ext.toUpperCase(),'/api/file?id='+id+'&ext='+ext)));
   actions.append(mark('My briefings',id));
@@ -198,7 +236,7 @@ function publication(row){
       window.scrollTo(0,0);
     }));
     const apply=(text,path)=>button(text,()=>{
-      if(confirm(text+' — '+row.title+'?'))return update(path,{id:String(id),consent:'Release to subscribers'});
+      if(confirm(text+' — '+row.title+' · '+circulation+'?'))return update(path,{id:String(id),audience:row.audience,consent:'Release to subscribers'});
     });
     if(!folder&&stage==='Draft')actions.append(apply('Render files','render'));
     if(state.user.role!=='Analyst'){
@@ -207,14 +245,14 @@ function publication(row){
       if(stage!=='Archived')actions.append(apply('Archive','archive'));
     }
   }
-  return el('article',kicker(row.product+' / '+stage+' / v'+row.version),h(row.title,3),p(row.period),actions);
+  return el('article',kicker(row.product+' / '+stage+' / v'+row.version),h(row.title,3),p(row.period),small(circulation),actions);
 }
 function draft(data={}){
   const f=form(data.id?'New revision':'Create an edition',
-    {product:state.products,title:'text',period:'text',evidence:'text',optional_body:'textarea'},
+    {product:state.products,optional_institution:data.id?[data.audience]:['',...state.institutions],title:'text',period:'text',evidence:'text',optional_body:'textarea'},
     'Save a new draft',d=>update('draft',{id:String(data.id||''),product:d.product,title:d.title,
-      period:d.period,evidence:d.evidence,body:d.optional_body}),{...data,optional_body:data.body},
-    'Separate evidence IDs with spaces. Leave the body blank to generate a draft. Use # at the start of a heading and [E1], [E2] for references. Each save creates a new version.');
+      period:d.period,evidence:d.evidence,body:d.optional_body,audience:d.optional_institution}),{...data,optional_institution:data.audience||'',optional_body:data.body},
+    'Leave institution blank for the common reading room or select one existing institution for restricted circulation. Revisions retain their original audience. Separate evidence IDs with spaces. Leave the body blank to generate a draft. Use # at the start of a heading and [E1], [E2] for references. Each save creates a new version.');
   f.elements.optional_body.rows=12;
   return f;
 }
@@ -228,6 +266,8 @@ function library(){
   }
   select();
   main.append(form('',{optional_search:'search'},'Search editions',d=>select(d.optional_search)),output);
+  if(page==='Publications')main.append(h('Public extracts'),
+    flex(link('Sofia Brief','/sofia-brief.html'),link('Commitment Monitor','/commitment-note.html')));
   if(state.staff&&page!=='My briefings'){
     main.append(fold('Create a publication',draft()));
     if(state.samples.length)main.append(h('Private review copies'),p('Unsigned files for internal review only.'),

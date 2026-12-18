@@ -34,3 +34,22 @@ class Transition(unittest.TestCase):
                 self.assertEqual(backup.restore(t/'data.zip',t/'staging'),2)
                 with self.assertRaises(FileExistsError): backup.restore(t/'data.zip',t/'staging')
                 self.assertEqual((t/'staging'/'protected'/'test.txt').read_text(),'fixture')
+
+class HistoricalPack(unittest.TestCase):
+    def test_graph(self):
+        path=bridge.HERE/'protected'/'historical.json'
+        if not path.exists():
+            self.skipTest('Historical collection is private')
+        with sqlite3.connect(':memory:') as db:
+            db.row_factory=sqlite3.Row
+            analytics.init(db)
+            bridge.run(db,path.parent/'index')
+            self.assertEqual(0,bridge.run(db,path.parent/'index')['indexed'])
+            self.assertEqual(36,analytics.instrument(db,7,True)['total'])
+            self.assertEqual(2,analytics.instrument(db,7,False)['total'])
+            self.assertEqual(30,analytics.instrument(db,11,True)['total'])
+            self.assertIsNone(analytics.instrument(db,11,True)['performance']['mean_brier'])
+            self.assertEqual('Yes',analytics.record(db,'PR-H-F-event-fiscal',True)['details']['Outcome'])
+            self.assertIsNone(db.execute('SELECT dst FROM an_edges LEFT JOIN an_objects ON dst=id WHERE id IS NULL').fetchone())
+            self.assertEqual(107,db.execute("SELECT COUNT(*) FROM an_objects WHERE id LIKE 'PR-H-NOTE-%'").fetchone()[0])
+            self.assertEqual(0,db.execute("SELECT COUNT(*) FROM an_objects WHERE id LIKE 'PR-H-%' AND released=1").fetchone()[0])

@@ -160,6 +160,33 @@ class PortalTest(unittest.TestCase):
             self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
             self.assertFalse(db.execute('PRAGMA foreign_key_check').fetchall())
 
+    def test_restricted_edition(self):
+        self.assertEqual(self.login('owner')['institutions'],['A','B'])
+        data=dict(product='Sofia Brief',title='Mission A only',period='December 2026',evidence='E-EDP')
+        self.post('draft',422,**data,audience='Unknown')
+        key=str(self.post('draft',**data,audience='A').json()['id'])
+        self.post('draft',422,**data,id=key,audience='')
+        self.post('render',id=key)
+        self.post('approve',id=key)
+        self.post('publish',422,id=key,consent='Release to subscribers')
+        self.post('publish',id=key,consent='Release to subscribers',audience='A')
+        for person in ('member','manager'):
+            self.assertEqual(self.login(person)['publications'][0]['audience'],'A')
+            self.assertEqual(self.get('record?id=E-EDP').json()['editions'][0]['title'],data['title'])
+            self.get('file?id='+key+'&ext=pdf')
+            self.post('bookmark',category='My briefings',item=key)
+        for person in ('other','trial','single'):
+            self.assertFalse(self.login(person)['publications'])
+            self.assertFalse(self.get('record?id=E-EDP').json()['editions'])
+            self.assertNotIn(data['title'],self.get('search?q=Mission').text)
+            self.get('file?id='+key+'&ext=html',404)
+            self.get('file?id='+key+'&ext=pdf',404)
+            self.get('edition?id='+key,404)
+            self.post('bookmark',404,category='My briefings',item=key)
+        self.login('owner')
+        self.post('archive',id=key)
+        self.assertFalse(self.login('member')['bookmarks'])
+
     def test_workflow(self):
         self.login('analyst')
         data=dict(product='Sofia Brief',title='Review copy',period='December 2026',evidence='E-EDP E-LIMIT',body='')

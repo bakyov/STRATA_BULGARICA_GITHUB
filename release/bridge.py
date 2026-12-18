@@ -127,9 +127,21 @@ def intake(db,folder):
 
 def run(db,folder):
     n=0
-    for name in ('catalogue','library'):
+    for name in ('catalogue','library','anchors'):
         p=Path(folder)/(name+'.jsonl.gz')
         if p.exists(): n+=load_index(db,p)
+    history=Path(folder).parent/'historical.json'
+    if history.exists() and not history.is_symlink() and (Path(folder)/'library.jsonl.gz').is_file():
+        tag='historical:'+sha(history.read_bytes())
+        if not db.execute("SELECT 1 FROM an_settings WHERE key=?",(tag,)).fetchone():
+            for record in json.loads(history.read_bytes()):
+                if record['released'] or not record['id'].startswith('PR-H-') or record['kind'] not in ('Forecast','Risk','Review','Document'):
+                    raise ValueError('Invalid historical scope')
+                analytics._validate(record)
+                analytics._write(db,record,'Migration','Historical record. No new judgement.')
+            if db.execute('SELECT dst FROM an_edges LEFT JOIN an_objects ON dst=id WHERE id IS NULL').fetchone():
+                raise ValueError('Incomplete historical index. Restore the matching protected package.')
+            db.execute('INSERT INTO an_settings VALUES(?,?)',(tag,'1'))
     proposals=intake(db,HERE/'intake')
     return {'indexed':n,'proposals':proposals}
 
