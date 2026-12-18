@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 510" fill="#f3f5f3" stroke="#1b374a" stroke-width="1">
+ <title>Architectural study of the National Assembly at the Largo in Sofia</title>
+ <defs>
+ <pattern id="dash" width="3.1" height="3.1" patternUnits="userSpaceOnUse"><path d="M0 0h3.1" stroke-width="1.25"/></pattern>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1L1-1M0 4L4 0M3 5L5 3" stroke-width=".8"/></pattern>
+ <pattern id="accent" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke-width="3"/></pattern>
+ <pattern id="sand" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 .5h32M0 7.5h32M3 1v6m16 0v7" stroke-width=".36"/></pattern>
+ <pattern id="rail" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M2 0v8M4 0v8M6 0v8" stroke-width=".85"/></pattern>
+ <pattern id="egg" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M.8 1h5.4Q3.5 10 .8 1Z" stroke-width=".9"/></pattern>
+ <pattern id="dent" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M.5 0v6H6M4 0v4h2" stroke-width="1.4"/></pattern>
+ <linearGradient id="wash"><stop stop-color="#f3f5f3" offset="0"/><stop stop-color="#f3f5f3" stop-opacity="0" offset=".23"/><stop stop-color="#f3f5f3" stop-opacity="0" offset=".82"/><stop stop-color="#f3f5f3" offset="1"/></linearGradient>
+ <g id="window">
+ <rect x="-11" y="-2" width="22" height="31"/><rect x="-8" width="16" height="27" fill="#19384c"/><path d="M-7 1H7V25H-7Z M-7 10H7M-2.5 1V25M2.5 1V25" fill="url(#hatch)" stroke="#d4dcd8"/>
+ <path d="M-13 30h26v2h-26zM-11 34h20" stroke-width="1.2"/></g>
+ <g id="wing">
+ <rect x="-33" y="215" width="231" height="259"/><rect x="-33" y="215" width="231" height="259" fill="url(#sand)"/>
+ <rect x="-34" y="417" width="231" height="44" fill="url(#hatch)"/>
+ <rect x="-33" y="216" width="230" height="7" fill="url(#rail)"/>
+ <path d="M-33 213h230v4H-33zm0 12h230v5H-33zm0 4h230v6H-33zm0 138h230v8H-33zm0 43h230v7H-33z"/>
+ <path d="M-33 238h230m-230 125h230m-230 18h230m-230 45h230m-230 40h230" stroke-width="3.5"/>
+ <g id="stack">
+ <use xlink:href="#window" y="244"/><use xlink:href="#window" y="284"/><use xlink:href="#window" y="324"/><use xlink:href="#window" y="379"/><use xlink:href="#window" y="427"/>
+ <path d="M-15 242v119M15 242v119M-13 239v122M12 239v122" stroke-width=".8"/>
+ </g>
+ <use xlink:href="#stack" x="35"/><use xlink:href="#stack" x="70"/><use xlink:href="#stack" x="105"/><use xlink:href="#stack" x="140"/><use xlink:href="#stack" x="175"/>
+ </g>
+ <g id="post">
+ <rect x="-19" y="183" width="38" height="253" stroke-width="2"/><rect x="-18" y="184" width="33" height="249" fill="url(#sand)"/>
+ <rect x="14" y="180" width="5" height="254" fill="url(#accent)"/>
+ <use xlink:href="#window" y="208"/><use xlink:href="#window" y="250"/><use xlink:href="#window" y="292"/><use xlink:href="#window" y="334"/>
+ <path d="M-21 377H21V436H-21Z"/><rect x="-20" y="377" width="40" height="57" fill="url(#sand)"/>
+ <path d="M-20 382h40m-40 3h40m-40 31h40M-22 429H22V438H-22ZM-20 439H20V456H-20Z" stroke-width="1.7"/>
+ <path d="M-16 387h31v24h-31zm2 2h27v20h-27zm-5 53h38" fill="none"/>
+ </g>
+ <g id="central">
+ <rect x="-20" y="180" width="40" height="257" fill="url(#accent)"/>
+ <use xlink:href="#window" y="212"/><use xlink:href="#window" y="255"/><use xlink:href="#window" y="298"/><use xlink:href="#window" y="341"/>
+ <path d="M-15 437v-49h30v49" stroke-width="3" fill="url(#hatch)"/>
+ <path d="M-13 437v-43h26v43M0 394v43M-13 403h26M-13 425h26" fill="#1d384b" stroke="#e8ece8"/>
+ </g>
+ <g id="column">
+ <path d="M-9 206h18l3 208h-24z" stroke-width="2.6"/>
+ <path d="M-9 208l-2.5 202M-6 209l-1.6 201M-3 209l-.5 201M0 209v201M3 209l.6 201M6 209l1.7 201M9 209l2.4 201" stroke-width="1.2"/>
+ <path d="M3 212h6l3 199H3Z" fill="url(#dash)" stroke="none"/>
+ <path d="M-15 186v4l6 17H9l6-17v-4zM-17 183H17V187H-17ZM-11 205H11V208H-11Z" stroke-width="1.6"/>
+ <path d="M-10 202l-2-9q4-3 6 3l2 7-1-8q3-7 4 0l1 7 1-7q1-7 4 0l-1 8 2-7q2-6 6-3l-2 9M-14 189h28M-10 211h20" fill="url(#hatch)"/>
+ <circle r="2.5" cx="-13" cy="191"/><circle r="2.5" cx="13" cy="191"/>
+ <path d="M-13 412H13V416H-13ZM-15 416H15V420H-15ZM-16 420H16V430H-16ZM-18 429H18V436H-18Z" stroke-width="1.65"/>
+ <path d="M-14 422h28v6h-28zM-16 431h32" fill="url(#hatch)"/>
+ </g>
+ </defs>
+ <path d="M55 485h675M390 16v472M105 132h600M66 459h640M158 173h469M182 210v260M596 210v260" fill="none" stroke="#957344" stroke-width=".6" stroke-dasharray="14 3 2 3"/>
+ <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(780) scale(-1 1)"/>
+ <path d="M390 12v79" stroke-width="2"/><circle cx="390" cy="11" r="2"/>
+ <path d="M391 16c18 2 29-8 54 4l9 23c-34-9-44-1-63-4z"/>
+ <path d="M391 24c18 2 29-7 57 4l3 8c-29-11-40-2-60-4z" fill="#467366" stroke="none"/>
+ <path d="M391 32c19 2 32-7 60 4l3 7c-34-9-44-1-63-4z" fill="#9d5149" stroke="none"/>
+ <path d="M345 102V78h10v-8h8v-6h10v-7h34v7h10v6h8v8h10v24" stroke-width="1.5"/>
+ <path d="M347 79h85v12h-85zm11-8h65v6h-65zm9-6h46v4h-46zm11-7h25v5h-25z" fill="url(#rail)"/>
+ <path d="M191 194v-73h22v-12h11v-7h124v-9h84v9h124v7h11v12h22v73z" stroke-width="2"/>
+ <path d="M204 117h371v8H204zm19-13h334v6H223" fill="url(#rail)"/>
+ <rect x="179" y="162" width="422" height="291" fill="url(#dash)"/>
+ <use xlink:href="#post" x="186"/><use xlink:href="#post" x="227"/><use xlink:href="#post" x="553"/><use xlink:href="#post" x="594"/>
+ <use xlink:href="#central" x="270"/><use xlink:href="#central" x="310"/><use xlink:href="#central" x="350"/><use xlink:href="#central" x="390"/><use xlink:href="#central" x="430"/><use xlink:href="#central" x="470"/><use xlink:href="#central" x="510"/>
+ <path d="M159 130h462v55H159z" stroke-width="1.8"/>
+ <path d="M153 124h474v7H153zm6 9h461v5H159zm1 8h459v7H160zm-1 25h461v7H159zm1 9h459v7H160z" fill="url(#dent)"/>
+ <path d="M158 149h465m-465 16h465m-465 12h465" stroke-width="2"/>
+ <rect x="160" y="151" width="460" height="12" fill="url(#sand)"/>
+ <path d="M246 141L390 82l144 59z" stroke-width="3"/>
+ <path d="M253 141L390 88l137 53z" fill="url(#dent)"/><path d="M267 140l123-46 123 46z" stroke-width="2.2"/>
+ <path d="M280 138l110-41 110 41z" fill="url(#hatch)"/>
+ <path d="M299 136l34-11 9 2 20-9 9 6 6-4-1-9 7 4 7-11 7 11 7-4-1 9 6 4 9-6 20 9 9-2 34 11z" stroke-width="1.75"/>
+ <path d="M244 142h292v6H244zm4 10h284v9H248zm0 15h284v7H248zm-4 9h292v6H244z" fill="url(#egg)"/>
+ <circle cx="390" cy="124" r="11" fill="url(#rail)" stroke-width="1.6"/>
+ <use xlink:href="#column" x="250"/><use xlink:href="#column" x="290"/><use xlink:href="#column" x="330"/><use xlink:href="#column" x="370"/><use xlink:href="#column" x="410"/><use xlink:href="#column" x="450"/><use xlink:href="#column" x="490"/><use xlink:href="#column" x="530"/>
+ <rect x="139" y="457" width="502" height="18" stroke-width="2.5" fill="url(#sand)"/>
+ <path d="M204 475l38-39h296l38 39z" stroke-width="2" fill="url(#dash)"/>
+ <path d="M61 476h640m-675 5h217m260 0h209m-549 7h485m-537 6h173m184 1h138m-336 6h118" stroke-width="1.4"/>
+ <rect width="760" height="510" fill="url(#wash)" stroke="none"/>
+</svg>

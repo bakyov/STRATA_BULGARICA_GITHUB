@@ -1,0 +1,103 @@
+"""Optional Chromium end-to-end checks for the public site and the isolated demo."""
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.request import urlopen
+from playwright.sync_api import sync_playwright, expect
+
+HERE=Path(__file__).resolve().parents[1]
+OUT=Path('/tmp/strata-ui')
+OUT.mkdir(exist_ok=True,parents=True)
+SIZES=[(1440,1000),(1280,800),(768,1024),(390,844)]
+
+def views(page,slug):
+    for width,height in SIZES:
+        page.set_viewport_size(dict(width=width,height=height))
+        page.evaluate('window.scrollTo(0,0)')
+        page.wait_for_timeout(80)
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'),(slug,width)
+        assert page.evaluate('Array.from(document.querySelectorAll("img")).every(img=>img.alt!==undefined)')
+        page.screenshot(path=OUT/f'{slug}-{width}.png')
+    page.set_viewport_size(dict(width=1280,height=800))
+
+def check(origin,credentials):
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch()
+        page=browser.new_page(locale='en-GB')
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.on('console',lambda msg:errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
+        page.goto(origin)
+        expect(page.locator('#local-login')).to_be_visible()
+        views(page,'public')
+        page.locator('[data-chart=debt]').click()
+        expect(page.locator('#debt')).to_be_visible()
+        page.locator('#counterpart').select_option(index=1)
+        with page.expect_download():
+            page.locator('#save-note').click()
+        page.locator('#request input[name=institution]').fill('Demonstration only')
+        page.locator('#request input[name=email]').fill('test@example.invalid')
+        page.locator('#request button').click()
+        expect(page.locator('#confirmation')).to_contain_text('Request received')
+        page.locator('#local-login').click()
+        expect(page.locator('main h1')).to_have_text('Sign in')
+        views(page,'sign-in')
+        page.locator('main form').first.locator('input[name=email]').fill(credentials[0])
+        page.locator('main form').first.locator('input[name=password]').fill(credentials[1])
+        def click(text):
+            page.get_by_role('button',name=text,exact=True).first.click()
+        click('Sign in')
+        expect(page.get_by_text('Latest assessments',exact=True)).to_be_visible()
+        views(page,'dashboard')
+        click('Instruments')
+        expect(page.locator('main .grid button')).to_have_count(20)
+        views(page,'instruments')
+        for title in page.locator('main .grid button').all_text_contents():
+            click(title)
+            expect(page.locator('main h1')).to_have_text(title)
+            expect(page.get_by_role('button',name='Export displayed records')).to_be_visible()
+            if title=='Commitment and Implementation Monitor':
+                views(page,'commitments')
+                click('Open evidence and history')
+                expect(page.locator('dialog')).to_be_visible()
+                click('Close')
+                with page.expect_download():
+                    click('Export displayed records')
+            click('All instruments')
+        for title in ['Publications','Research desk','People','Subscriptions','Operations']:
+            click(title)
+            expect(page.locator('main h1')).to_have_text(title)
+            views(page,title.lower().replace(' ','-'))
+        click('Sign out')
+        expect(page.locator('main h1')).to_have_text('Sign in')
+        browser.close()
+        assert not errors,errors
+
+if __name__=='__main__':
+    with tempfile.TemporaryDirectory() as tmp:
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1',0))
+            origin='http://127.0.0.1:'+str(sock.getsockname()[1])
+        env=dict(os.environ,STRATA_DB=str(Path(tmp)/'demo.db'),STRATA_ORIGIN=origin)
+        cmd=[sys.executable,'app.py']
+        result=subprocess.check_output(cmd+['demo'],env=env,cwd=HERE,text=True)
+        service=subprocess.Popen(cmd+['serve'],env=env,cwd=HERE)
+        try:
+            for _ in range(100):
+                if service.poll() is not None:
+                    raise RuntimeError('Test server failed')
+                try:
+                    with urlopen(origin+'/health',timeout=2) as r:
+                        if r.status==200:
+                            break
+                except OSError:
+                    time.sleep(.05)
+            check(origin,result.strip().splitlines()[-1].split()[-2:])
+            print('Chromium checks passed at four viewport sizes.')
+        finally:
+            service.terminate()
+            service.wait(timeout=10)

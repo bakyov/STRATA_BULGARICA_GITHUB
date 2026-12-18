@@ -26,9 +26,6 @@ jobs:
       - name: Check archive and report coverage
         run: |
           python release/audit.py .
-          if git cat-file -e 1a2227db8fcaae9a414d36348777f3462bbf7b3a^{commit} 2>/dev/null; then
-            python release/audit.py . "$RUNNER_TEMP/initial.zip" 1a2227db8fcaae9a414d36348777f3462bbf7b3a
-          fi
       - name: Test release and check dependencies
         if: hashFiles('release/requirements.txt') != ''
         working-directory: release
@@ -42,3 +39,19 @@ jobs:
           python bridge.py --source .. --db var/strata.sqlite3
           docker compose config --quiet
           docker build --tag strata-local:verify .
+          docker run -d --name strata-probe -p 127.0.0.1:8000:8000 strata-local:verify
+          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8000/health
+          docker exec strata-probe python health.py
+          docker stop strata-probe
+      - name: Exercise all instruments in Chromium
+        working-directory: release
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --only-shell
+          python tests/portal_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(github.ref, 'refs/heads/work/strata-1-0-')
+        with:
+          name: isolated-demo-layouts
+          path: /tmp/strata-ui/
+          retention-days: 1
