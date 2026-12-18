@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "37cff8b494cd8a51c255a09e711c1e33d8e50899831c30a402699a6ba6e72908",
+    "observatory": "666d9cd9567dafd37e7923e469175847d84cd8b499cf215b967860c0de76cf7c",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "d16285fd8700e136157387d3a7ad661908b9e000593f5e60b5ef3697a4fe6bfb"
+    "mass": "b887ac9824797b668eb7325bf35d8e67227461ea91f2674fbf1e78423c674a23"
   },
-  "analysis_snapshot": "2026-12-17T23:45:21.342425+00:00",
-  "eligible": 9239,
-  "routed": 9213,
+  "analysis_snapshot": "2026-12-18T00:25:06.570230+00:00",
+  "eligible": 9244,
+  "routed": 9218,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -38,6 +38,7 @@
     "0154cef7e84d478598f53294207677ecfdc71e0656a4077c1e03c3c22de5128e"
   ],
   "no_topic": [
+    "e72c72345516976752d41eb49f425d1ca9390ceed99f2f41ef27eae1ef9b520c",
     "fed7d68bbd7ce95981ba922593872f2335e5502cb9ad925802838fcfb214437a",
     "fea301da6f6a1c5554774ca7fe3f073b9e1f1713c3adf17c2c776be5a766d54c",
     "fcad4aa094d043ccfac46dff2d8e43a86e28df20a6160d3e6a4b891b2c9cf292",
@@ -2926,12 +2927,12 @@
   "verified_share": 0.052262931034482756,
   "instruments": {
     "entities": {
-      "records": 9202,
-      "links": 25943
+      "records": 9207,
+      "links": 25953
     },
     "topics": {
-      "records": 6358,
-      "links": 13994
+      "records": 6362,
+      "links": 14002
     },
     "risks": {
       "records": 597,
@@ -2965,7 +2966,7 @@
       "verified": 18,
       "pending": 9,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T02:49:38.564444+00:00"
     },
     {
@@ -2974,7 +2975,7 @@
       "verified": 22,
       "pending": 26,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T02:52:13.552444+00:00"
     },
     {
@@ -2983,7 +2984,7 @@
       "verified": 6,
       "pending": 18,
       "undated": 0,
-      "deferred": 4,
+      "deferred": 5,
       "last_review": "2026-12-15T06:30:41.265785+00:00"
     },
     {
@@ -2992,7 +2993,7 @@
       "verified": 10,
       "pending": 8,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T10:48:00.234908+00:00"
     },
     {
@@ -3001,7 +3002,7 @@
       "verified": 5,
       "pending": 15,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 2,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -3010,7 +3011,7 @@
       "verified": 0,
       "pending": 127,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -3019,7 +3020,7 @@
       "verified": 0,
       "pending": 71,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 2,
       "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
@@ -3028,7 +3029,7 @@
       "verified": 1,
       "pending": 69,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T02:51:22.348110+00:00"
     },
     {
@@ -3046,7 +3047,7 @@
       "verified": 0,
       "pending": 79,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T04:43:21.814920+00:00"
     },
     {
@@ -3055,7 +3056,7 @@
       "verified": 1,
       "pending": 32,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-17T02:38:22.218144+00:00"
     },
     {
