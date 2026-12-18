@@ -62,7 +62,7 @@
      const matches=t=>words.every(w=>t.toLowerCase().includes(w));
      const found=book.items.filter(i=>matches(JSON.stringify(i)+' '+i.citations.map(c=>docs[c.file].issuer).join(' ')));
      const links=[['Forecast evaluation · Consumer prices, HICP and inflation',performanceView],
-       ['Sofia Brief · Fiscal decisions','sofia-brief.html'],['Commitment Monitor · Recovery payment','commitment-note.html'],
+       ['Sofia Brief · Black Sea shipping','sofia-brief.html'],['Commitment Monitor · Recovery payment','commitment-note.html'],
        ['Earlier research · Economy, defence and Black Sea','research.html']].filter(([title])=>matches(title));
      holder.replaceChildren(...links.map(([title,url])=>typeof url==='string'?anchor(title+' ↗',url):act(title,url)),...found.map(i=>row(i.id,false)));
      total.textContent=(found.length+links.length)+' results in the public reading copy.';
@@ -74,7 +74,7 @@
  function toggle(x){menu.setAttribute('aria-expanded',String(x));nav.classList.toggle('open',x)}
  menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape')toggle(false);
+   if(e.key==='Escape'){toggle(false);if(dialog.open){e.preventDefault();dialog.close()}return}
    if(!dialog.open&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select')){
      e.preventDefault();search();
    }

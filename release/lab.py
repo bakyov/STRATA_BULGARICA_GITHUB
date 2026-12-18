@@ -212,7 +212,7 @@ def attach(db, item, files):
     for edge in item['citations']:
         source = files[edge['file']]
         quote = edge['quote']
-        hits = [p for p,t in db.execute('SELECT id,text FROM lab_passage WHERE source=?',(source,)) if quote in t]
+        hits = [p for p,t in db.execute('SELECT id,text FROM lab_passage WHERE source=?',(source,)) if quote in t and (not edge.get('passage') or edge['passage']==p)]
         if len(hits)!=1 or not quote.strip() or not edge['reason'].strip() or edge['stance'] not in {'supports','challenges','context'}:
             raise ValueError('Each citation needs one identifiable passage, an explicit stance and a reason.')
         links.append((key,source,hits[0],edge['stance'],quote,edge['reason']))

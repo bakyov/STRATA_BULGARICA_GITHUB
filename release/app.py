@@ -646,10 +646,25 @@ def handle(db,request,data):
         result.delete_cookie(COOKIE,secure=SECURE,httponly=True,samesite="strict")
         return result
     require(active(user,terms(db,user)),"Your access is inactive. Please contact the administrator.",403)
+    if route=="packets" and not post:
+        require(staff and not demo(db))
+        import packet_review
+        return packet_review.dashboard(ROOT/"protected"/"staging"/"packets.sqlite3",data)
+    if route=="countercheck":
+        require(staff)
+        import challenge
+        if not post:
+            if data.get("mode")=="opportunities":
+                return {"rows":challenge.opportunities(db)}
+            return challenge.search(db,data)
+        result=challenge.create(db,user,data)
+        log(db,email,"Competing hypotheses",json.dumps(result["ids"]))
+        return result
     if route=="lab":
         require(staff)
         if not post:
-            return lab.dashboard(db,data)
+            return dict(lab.dashboard(db,data),packets=not demo(db) and
+                        (ROOT/"protected"/"staging"/"packets.sqlite3").is_file())
         result=lab.command(db,user,data)
         log(db,email,"Evidence lab",data["action"]+" "+result.get("id",""))
         return result
@@ -780,7 +795,7 @@ def process(request,data):
         except PermissionError:
             return JSONResponse({"error":"Permission denied."},status_code=403)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:
-            message = str(exc)[:240] if request.path_params["route"] in ("analysis","challenge","trace","lab") and isinstance(exc,ValueError) else "Check the submitted values."
+            message = str(exc)[:240] if request.path_params["route"] in ("analysis","challenge","trace","lab","countercheck","packets") and isinstance(exc,ValueError) else "Check the submitted values."
             return JSONResponse({"error":message},status_code=422)
         except Exception as exc:
             with db:

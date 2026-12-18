@@ -642,7 +642,65 @@ async function evidenceLab(ticket,offset=0){
     flex(rehearsal,button('Review proposals',()=>go('Research desk')))),
     fold('Add a document',upload));
   if(desk.migration_gaps.length)main.append(fold('Legacy submissions requiring attention',obj(desk.migration_gaps)));
-  if(desk.items.length){
+  if(desk.packets){
+    const results=el('section');
+    async function recordPacket(id){
+      const {record:r}=await request('packets?record='+id);
+      dialogue('Original packet · '+r.id,kicker(r.kind+' · '+r.scope+' · '+r.state),
+        p(r.title),p(r.text),small(r.locator),fold('Provenance',obj({branch:r.branch,path:r.path,revision:r.commit_sha,blob:r.blob_sha,sha256:r.sha256})),
+        fold('Evidence links',obj(r.references)),fold('Original entry',obj(r.raw)),
+        ...r.related.map(x=>button(x.reason+' · '+x.id,()=>recordPacket(x.id))));
+    }
+    async function packets(fields,start=0){
+      const query=new URLSearchParams({term:fields.optional_term,scope:fields.optional_scope,kind:fields.optional_kind,flag:fields.optional_flag,offset:start});
+      const data=await request('packets?'+query);
+      results.replaceChildren(fold('Index totals',obj(data.counts)),
+        ...data.rows.map(r=>box(kicker(r.scope+' · '+r.kind+' · '+r.state),h(r.title||r.entity,3),p(r.excerpt),
+          small(r.flags.join(' · ')),button('Inspect packet '+r.id,()=>recordPacket(r.id)))),
+        data.rows.length===0&&p('No matching entries.'),
+        flex(start>0&&button('Earlier entries',()=>packets(fields,start-20)),data.more&&button('More entries',()=>packets(fields,start+20))));
+    }
+    main.append(fold('Search original research packets',p('Read-only documents, claims and analyses in the original language. Branch material remains unreviewed.'),
+      form('',{optional_term:'search',optional_scope:['','current','branch'],optional_kind:['','analysis','claim','document'],
+       optional_flag:['','duplicate','context','attribution','unresolved']},'Search packets',data=>packets(data)),results));
+  }
+  const contrary=el('section'),gaps=el('section'),selected=[null,null],comparison=el('section');
+  function selectPassage(r,index){
+    selected[index]=r;
+    comparison.replaceChildren(...selected.map((hit,i)=>box(kicker('Passage '+(i+1)),
+        hit?p(hit.title+' · '+hit.locator):p('Select an extract below.'),hit&&el('blockquote',hit.text))));
+    if(!selected.every(Boolean))return;
+    const fields={topic:'text'};
+    for(const k of ['a','b']){
+      fields['title_'+k]='text';fields['statement_'+k]='textarea';fields['test_'+k]='textarea';
+      for(const i of [1,2]){
+        fields['stance_'+k+i]=['','supports','challenges'];
+        fields['reason_'+k+i]='textarea';
+      }
+    }
+    comparison.append(form('Compare two explanations',fields,'Register the competing hypotheses',
+      async data=>{
+        const result=await request('countercheck',{...data,source1:selected[0].source,source2:selected[1].source,
+          passage1:selected[0].passage,passage2:selected[1].passage});
+        await load();notice(result.message);
+      },{},'For each explanation state a test that could disprove it. Assess the two passages separately and identify contrary evidence for each explanation.'));
+  }
+  async function countersearch(fields){
+    const data=await request('countercheck?'+new URLSearchParams({term:fields.search}));
+    contrary.replaceChildren(p(data.notice),small(data.matched+' matches · '+data.scanned+' searched'),
+       ...data.hits.map(r=>box(kicker(r.kind+' · '+r.date),h(r.title,3),small(r.locator),p(r.text),p(r.reason),
+         r.passage?flex(button('Use as passage 1',()=>selectPassage(r,0)),button('Use as passage 2',()=>selectPassage(r,1)),
+           button('Inspect source',()=>source(r.source))):button('Read approved record',()=>show(r.source)))));
+  }
+  main.append(fold('Search for contrary evidence',p('Search the retained text for an alternative account. Select one passage, then repeat the search to choose a second.'),
+    form('',{search:'search'},'Search for counterpoints',countersearch),comparison,contrary),
+    fold('Strategic opportunities',button('Check implementation gaps',async()=>{
+      const data=await request('countercheck?mode=opportunities');
+      gaps.replaceChildren(...data.rows.map(r=>box(kicker(r.status),h(r.title,3),p(r.reason),p(r.test),
+        button('Inspect the commitment',()=>show(r.target)),...r.evidence.map(id=>button(id,()=>show(id))))));
+      if(!data.rows.length)gaps.append(p('No qualifying evidence-linked gaps in this selection.'));
+    }),gaps));
+  if(desk.counts.run){
     const b=desk.benchmark;
     const downloads=['decision','forecast'].map(k=>box(kicker('Unsigned · '+k+' review'),
       flex(...['pdf','html'].map(ext=>link('Save '+ext.toUpperCase(),'/api/rehearsal?case='+k+'&ext='+ext)))));
@@ -656,10 +714,11 @@ async function evidenceLab(ticket,offset=0){
         p('These pairs expose competing readings. Neither side is automatically rejected.'),
         ...desk.oppositions.map(e=>box(h(e.support+' / '+e.challenge,3),p(e.supporting_reason),p(e.contrary_reason),
           button('Inspect source',()=>source(e.source))))),
-      fold('Case file · '+count.node+' dated entries',...desk.items.map(i=>fold(i.as_of+' · '+label(i.kind)+' · '+i.title,p(i.statement),
+      fold('Case file · '+count.node+' dated entries',...desk.items.map(i=>fold((i.as_of||'Staff draft')+' · '+label(i.kind)+' · '+i.title,p(i.statement),
         obj(Object.fromEntries(Object.entries(i).filter(([key])=>!['statement','title','citations'].includes(key)))),
         ...i.citations.map(c=>box(kicker(c.stance+' · '+c.file),el('blockquote',c.quote),p(c.reason)))))));
   }
+  if(!desk.counts.run&&desk.items.length)main.append(fold('Research hypotheses',...desk.items.map(i=>fold(i.title,p(i.statement),obj(i.citations)))));
   main.append(fold('Live forecast performance',p('Revisions and unresolved probabilities are excluded from the score.'),obj(desk.forecast)),
     h('Source register'),small(count.archive+' archive entries screened by address and reference · '+desk.archive_matches+' with matches. Metadata alone cannot support a conclusion.'),more);
   function list(data,start){

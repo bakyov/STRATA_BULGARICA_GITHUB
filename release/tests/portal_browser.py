@@ -28,6 +28,7 @@ def check(origin,credentials):
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         page=browser.new_page(locale='en-GB')
+        page.set_default_timeout(10000)
         errors=[]
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.on('console',lambda msg:errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
@@ -85,6 +86,10 @@ def check(origin,credentials):
         page.locator('main button:text-is("Inspect source"):visible').first.click()
         expect(page.locator('dialog')).to_be_visible()
         click('Close')
+        page.locator('summary:text-is("Search for contrary evidence")').click()
+        page.get_by_role('textbox',name='Search',exact=True).or_(page.get_by_role('searchbox',name='Search',exact=True)).first.fill('Schengen')
+        click('Search for counterpoints')
+        expect(page.get_by_text('Use as passage 1',exact=True).first).to_be_visible()
         click('Instruments')
         expect(page.locator('main .grid button')).to_have_count(20)
         views(page,'instruments')
@@ -111,6 +116,26 @@ def check(origin,credentials):
             views(page,title.lower().replace(' ','-'))
         click('Sign out')
         expect(page.locator('main h1')).to_have_text('Sign in')
+        # The portable journal runs without an authenticated origin or outside connections.
+        sys.path.insert(0,str(HERE))
+        from reading import standalone
+        with tempfile.TemporaryDirectory() as target:
+            journal=Path(target)/'journal.html'
+            journal.write_text(standalone(),encoding='utf-8')
+            remote=[]
+            page.on('request',lambda r:remote.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
+            page.goto(journal.as_uri())
+            expect(page.locator('#signin')).to_be_hidden()
+            page.locator('#sources').click()
+            expect(page.locator('#reader .source')).to_have_count(11)
+            page.locator('#close').click()
+            page.locator('.library a').first.click()
+            expect(page.frame_locator('#archivePreview iframe').locator('h1')).to_contain_text('safer shipping')
+            page.locator('#leaveArchive').click()
+            page.locator('.library a').last.click()
+            expect(page.frame_locator('#archivePreview iframe').locator('#save-note')).to_be_visible()
+            page.locator('#leaveArchive').click()
+            assert not remote,remote
         browser.close()
         assert not errors,errors
 

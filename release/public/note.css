@@ -151,3 +151,5 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:355px){header .word{font-size:14px;gap:4px}.word img{width:23px}.tools{gap:4px}#find,#menu{width:25px}figcaption{font-size:8px}.storyActions .cta{font-size:12px}.storyActions{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{header .tools,nav,.storyActions,.strip,#access,footer,.skip{display:none}body:has(dialog[open])> :not(dialog){display:none}dialog[open]{display:block;position:static;width:auto;max-height:none;height:auto;overflow:visible}.rail{display:none}.night,.night p{background:white;color:var(--ink)}}
+
+.phone{display:none}@media(max-width:720px){.phone{display:block}}
