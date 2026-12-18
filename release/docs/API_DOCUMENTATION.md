@@ -2,7 +2,7 @@
 
 The ASGI application serves public assets at / and the authenticated reading room at /portal. GET /health returns HTTP 200 with service strata and status ok when the schema is available. The API uses the same origin. Responses are private and marked no-store. There is no cross-origin browser API.
 
-Submit POST requests as UTF-8 JSON objects of strings or URL-encoded fields. The maximum body size is 550,000 bytes. Use the exact configured Origin. Successful login sets an opaque HttpOnly, SameSite Strict cookie for eight hours. HTTPS origins use a Secure host-only cookie. Supply the csrf value obtained from GET /api/me in X-CSRF on every authenticated POST. No token belongs in a URL.
+Submit POST requests as UTF-8 JSON objects of strings or URL-encoded fields. Ordinary requests allow up to 550,000 bytes. A staff upload to /api/lab permits a 22,500,000-byte request including base64, subject to a 16 MiB decoded file limit. Session, staff role and anti-forgery checks precede large body processing. Use the exact configured Origin. Successful login sets an opaque HttpOnly, SameSite Strict cookie for eight hours. HTTPS origins use a Secure host-only cookie. Supply the csrf value obtained from GET /api/me in X-CSRF on every authenticated POST. No token belongs in a URL.
 
 | Route | Request | Result or restriction |
 | --- | --- | --- |
@@ -48,3 +48,20 @@ An empty audience denotes common circulation. Staff can select one exact existin
 
 The Python tests exercise a disposable SQLite installation. Run `python -m unittest discover -s tests -p test_portal.py` with httpx installed. Run `node tests/test_portal_ui.js` with Node 22 or later to exercise JavaScript handlers against a loopback service. The separate `python tests/portal_browser.py` test needs Playwright and its Chromium installation. It takes viewport screenshots of the isolated demonstration.
 
+## Evidence and analysis
+
+All routes below require an active staff session except the filtered trace. Keep query logs private. Original text and officer decisions may contain sensitive material.
+
+| Route | Request | Result |
+| --- | --- | --- |
+| GET /api/lab | Optional source, start, term or offset | Ledger, pending impacts and historical replay, or a page of extracted passages |
+| POST /api/lab | action of upload, replay, propose or review | Local source retention and screening, fixed replay, evidence proposal or reasoned decision |
+| GET /api/gaps | No arguments | Unsupported files, accessible references and possible source matches |
+| GET /api/originals | kind, term, offset or record | Original catalogue, note or research job in a private installation only |
+| GET /api/packets | kind, term, offset, scope, flag or record | Research packet review in a private installation only |
+| GET /api/countercheck | term or mode=opportunities | Candidate counterevidence or reviewable opportunities |
+| POST /api/countercheck | Topic, hypotheses, tests, passage identities, stances and reasons | Atomic pair of private hypotheses |
+| GET /api/trace | id | Authorised evidence trace. Only staff receive decision history and the latest 100 impact entries |
+| GET /api/rehearsal | case of decision or forecast and ext of pdf or html | Unsigned staff download from a verified fixed replay |
+
+The upload request needs title, issuer, url, date, scope, filename and base64 content, with optional_topics for comma-separated English terms. Proposals require an exact extract from a stored source and passage. The [operating guide](STRATA_3.md) details the decision boundaries. The test fixtures show request bodies and rejected transitions.

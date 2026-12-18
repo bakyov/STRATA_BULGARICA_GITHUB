@@ -1,6 +1,6 @@
 # Historical documentation for the earlier reading room
 
-For the current release see [Institutional workspace](INSTITUTIONAL_WORKSPACE.md). The following description concerns the earlier research site.
+For the current journal see [the version 3 guide](STRATA_3.md). The following description concerns the earlier research site.
 # The public edition
 
 **Release 1.0.0 candidate, 18 December 2026.** The owner-only demonstration hosts the eight files in `public/` with no client records, account credentials, full subscription documents, editor tools or analytics trackers. The demonstration contains unsigned public extracts. A successful demonstration deployment does not constitute external release, an editorial signature or a commercial launch.

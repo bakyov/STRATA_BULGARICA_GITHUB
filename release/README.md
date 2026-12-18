@@ -1,8 +1,9 @@
 # STRATA BULGARICA
 ## Bulgaria in International Affairs
 
-**3.0.0 · Institutional edition · 19 December 2026**
- 
+**3.0 · Evidence and institutional edition · 19 December 2026**
+
+Read [the verified results](docs/VERIFICATION.md), [project state](PROJECT_STATE.md), [reconciliation](docs/INVENTORY.md) and [engineering decisions](docs/DECISIONS.md). After launching a demo, sign in with a staff account and open **Evidence lab → Run historical replay**. Select **What each new observation changed** to compare the same forecast target with and without the newest eligible data. The owner edition also searches the retained [originals](docs/ARCHIVE_SEARCH.md) and [research packets](docs/PACKET_REVIEW.md).
 The [Version 3 guide](docs/STRATA_3.md) explains the assessment desk, source grouping, challenge record, edition controls and reproducible offline audit.
 
 Open http://127.0.0.1:8000/ after startup. Select Sign in for the institutional workspace. See [the operating guide](docs/INSTITUTIONAL_WORKSPACE.md).

@@ -1,4 +1,8 @@
-# Release assessment · 1.0.0
+# Release assessment · 3.0
+
+Ready for local work, historical replay and a controlled institutional demonstration. Consult [verification](VERIFICATION.md) for the tested scope, [current state](../PROJECT_STATE.md) for unresolved checks and the [deployment guide](DEPLOYMENT.md) before migration. No public backend, owner activation, payment, signed issue or production acceptance is part of this test. The earlier assessment below describes its own snapshot.
+
+## Historical release assessment · 1.0.0
 
 | Area | Status | Scope |
 | --- | --- | --- |

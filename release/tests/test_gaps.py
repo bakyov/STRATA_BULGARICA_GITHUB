@@ -1,5 +1,7 @@
 """Private, read-only gap register. All added records live in a disposable demo."""
 from contextlib import closing
+from datetime import date, timedelta
+import review_export
 import json
 import unittest
 
@@ -99,9 +101,12 @@ class EvidenceGaps(unittest.TestCase):
             add(db, key)
             basis = intelligence.trace(db, key, True)['basis']
             review = dict(target=key, previous='0', basis=basis, optional_counter_id='E-EDP',
-                          verdict='Withhold', due='2027-01-19', alternative='Another explanation.',
+                          verdict='Withhold', due=(date.fromisoformat(analytics.today())+timedelta(days=30)).isoformat(), alternative='Another explanation.',
                           contrary='The linked record challenges this claim.', trigger='Find a primary source.',
                           rationale='No positive evidence has yet been identified.')
             intelligence.submit(db, {'role':app.EDITOR,'email':'editor@example.invalid'},
                                 review, app.field, app.require)
             self.assertEqual([r['id'] for r in lab.gaps(db)['items']], [key])
+            html=review_export.render(db)
+            self.assertIn('data-gap="1" data-kind="Claim" data-one="0"',html)
+            self.assertIn('<strong>1</strong>No support',html)

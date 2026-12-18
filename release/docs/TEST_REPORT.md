@@ -1,4 +1,6 @@
-# Test report · 18 December 2026
+# Historical test report · 18 December 2026
+
+Use the [dated verification register](VERIFICATION.md) for version 3.0.
 
 Tests use separate disposable databases and synthetic identities. No real messages, payment transactions or live model requests were used.
 

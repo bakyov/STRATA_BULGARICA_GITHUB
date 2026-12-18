@@ -22,15 +22,15 @@ def render(db):
         warning=' · '.join(x['warnings'])
         last=x['review']
         reason=''.join(f'<p><b>{k}</b> {e(last[v])}</p>' for k,v in [('Alternative','alternative'),('Contrary evidence','contrary'),('Rationale','rationale'),('Reversal test','trigger'),('Due','due')]) if last else '<p>Awaiting an explicit version 3 challenge.</p>'
-        rows.append(f"""<details data-gap="{int(not evidence)}" data-kind="{e(x['kind'])}" data-one="{int(bool(evidence) and x['groups']==1)}">
+        rows.append(f"""<details data-gap="{int(not f['supporting'])}" data-kind="{e(x['kind'])}" data-one="{int(bool(f['supporting']) and x['groups']==1)}">
         <summary><span><b>{e(x['kind'])} / {e(x['id'])}</b><br>{e(x['title'])}</span><span>{x['groups']} groups · {len(evidence)} citations</span></summary>
         <div><b>{e(x['decision'])} · {e(x['confidence'])} · Last checked {e(x['checked'] or 'unknown')}</b><p>{e(x['summary'])}</p>
         <p class="warning">{e(warning)}</p>{reason}<h3>Source trace</h3>
         <p>{x['remaining']} citations remain after removing the largest group.</p>
         <ol>{''.join(evidence)}</ol></div></details>""")
     kinds=sorted(Counter(x['kind'] for x in data['items']))
-    n=len(rows); gaps=sum(not x['citations'] for x in data['items'])
-    one=sum(x['groups']==1 for x in data['items'])
+    n=len(rows); gaps=sum(not x['supporting'] for x in data['items'])
+    one=sum(x['groups']==1 and bool(x['supporting']) for x in data['items'])
     print(dict(files=n,gaps=gaps,one_group=one,archive=data['archive'],evidence=data['evidence'],pending=data['pending'],counts=data['counts']))
     return '''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STRATA BULGARICA · Internal evidence audit</title>
@@ -51,10 +51,10 @@ details div{padding:24px;background:white;border-left:3px solid #b48653;margin-b
 </style></head><body>'''+f"""
 <header><small>STRATA BULGARICA &nbsp; / &nbsp; 03 &nbsp; · &nbsp; Internal use only &nbsp; / &nbsp; {e(data['as_of'])}</small>
 <h1>Evidence under review</h1><p>Private snapshot of the installed register. The date describes this audit. Individual assessments retain their own dates. Text is preserved as recorded and has not been independently reverified.</p>
-<section class="metrics"><span><strong>{n}</strong>Analytical files</span><span><strong>{gaps}</strong>No trace</span><span><strong>{one}</strong>One source group</span><span><strong>{data['evidence']}</strong>Evidence records</span><span><strong>{data['archive']:,}</strong>Archive entries</span></section></header>
-<main><p>Trace follows up to three directed links. A gap may reflect missing links or a historical record. Groups indicate possible reuse, not verified independence. Counts do not measure truth or confidence.</p>
+<section class="metrics"><span><strong>{n}</strong>Analytical files</span><span><strong>{gaps}</strong>No support</span><span><strong>{one}</strong>One source group</span><span><strong>{data['evidence']}</strong>Evidence records</span><span><strong>{data['archive']:,}</strong>Archive entries</span></section></header>
+<main><p>Trace follows up to three directed links. A gap may reflect missing links or a historical record. A counterpoint alone leaves the gap open. A group can contain several versions of one source. Counts do not measure truth or confidence.</p>
 <form onsubmit="return false"><input aria-label="Search" placeholder="Search title, source or ID"><select aria-label="Type"><option value="">All file types</option>{''.join('<option>'+e(k)+'</option>' for k in kinds)}</select>
-<select aria-label="Coverage"><option value="">All coverage</option><option value="gap">No traceable evidence</option><option value="one">One source group</option><option value="more">Multiple groups</option></select><button type="reset">Reset</button><button type="button" id="print">Print selection</button></form>
+<select aria-label="Coverage"><option value="">All coverage</option><option value="gap">No supporting citation</option><option value="one">One source group</option><option value="more">Multiple groups</option></select><button type="reset">Reset</button><button type="button" id="print">Print selection</button></form>
 <p id="count" role="status"></p>{''.join(rows)}</main>"""+'''<script>
 const form=document.querySelector('form'),entries=[...document.querySelectorAll('details')];
 function filter(){
@@ -71,7 +71,7 @@ document.querySelector('#print').onclick=()=>{const old=entries.map(x=>x.open);e
 
 if __name__=='__main__':
     dest=Path(sys.argv[1]).resolve()
-    if not app.DB.is_file() or dest.is_relative_to(app.ROOT/'public'):raise SystemExit('Use an installed database and a private output directory.')
+    if not app.DB.is_file() or any(dest.is_relative_to(root) for root in (app.ROOT/'public',app.ROOT.parent/'site')):raise SystemExit('Use an installed database and a private output directory.')
     with closing(app.connect()) as db:
         db.execute('BEGIN')
         result=render(db)

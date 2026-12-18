@@ -1,8 +1,12 @@
 # Engineering decisions · 19 December 2026
 
-1. Start at `0c0f814adec714aef2fe68303f067b6131c500b0`, three commits ahead of main at intake. Retain the full base tree, release code and previous storage formats. Stage changes on `engineering/strata-3-intelligence` only. No workflow edits or new schedules.
+1. Start at `0c0f814adec714aef2fe68303f067b6131c500b0`, three commits ahead of main at intake. Retain the full base tree, release code and previous storage formats. Keep `engineering/strata-3-intelligence` authoritative. Mirror tested code to `work/strata-1-0-compatibility-3-0` for the inherited push test filter. The mirror runs tests on an isolated public fixture. No workflow edits or new schedules.
 2. Keep one application in `release/`, one SQLite transaction boundary and the existing owner publication controls. The historical database remains a read-only input. Additional tables use the same connection, backup and permissions. Never copy the protected distribution into the repository.
 3. Store the bytes and extraction version. Require a reproducible passage before admitting an analytical link. Preserve source language. Distinguish extraction integrity, issuer authenticity, analytical fit and editorial approval.
 4. Screen a new source against registered assessments, then retain possible matches for decision. A lexical miss records the limits of the search. Every decision to retain a judgement requires reasons. Separate numerical replay from the original forecast register.
 5. Present a historical crossing as a consultable public case. Keep contemporary research and original publications available. Use a locally drawn illustration, no remote assets, data trackers or live feed indicators.
 6. Keep the installation useful offline. The included case and performance replay use deterministic computation and no model credits. Paid inference and external delivery remain opt-in outside this exercise.
+
+7. Expose read-only, hash-checked projections of the original catalogue and research packets to staff only. The 19 additional packets retain their origin and their pending state. Use a matched address to open a candidate passage. An opposing citation cannot supply the missing support.
+8. Compare two information sets for the same monthly historical question. Bind entering, departing, cut-off and outcome rows to passages. Preserve reasons for identical estimates. A model replay never supplies a past publication time or a human signature.
+9. Keep the public journal usable on a local disk. Inline its approved assets and earlier reading material for the single-file distribution. Keep the live institutional application on a separate authenticated origin when previewing offline.

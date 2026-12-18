@@ -1,6 +1,6 @@
-# STRATA BULGARICA | Institutional workspace 2.1
+# STRATA BULGARICA | Institutional workspace 3.0
 
-The public site presents the team, disciplines and method. The owner-only preview contains only five static files and produces an unsent enquiry. The full installation serves the portal and accepts enquiries. Earlier reading materials retain their original dates and status.
+The public journal presents the case, forecast evaluation, method, publications and access options. The portable journal prepares an unsent enquiry. Staff use the [Evidence lab](STRATA_3.md) in the running application. The full installation serves the portal and accepts enquiries. Earlier reading materials retain their original dates and status.
 
 ## Start and upgrade
 
