@@ -1,7 +1,7 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "cdbcf3a2dc06a1e5f7a68b27ad31b76c05bc520b2d2254777933f584b360c854",
+    "observatory": "49545d77c29f41db622b4e60dab2322dba46928f260171eb74e06d5bd8709664",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
     "mass": "6409f7cfc5f11aaef7170058b172ba0e94929d49d98390892712bf84092f5e83"
@@ -7951,7 +7951,7 @@
     {
       "risk_id": "nat-multilateral",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "356b0868c30311fe316f07701750b25af241f44a67e67761d9b564eaf1c76f86",
+      "assessment_fingerprint": "e6694f87bfbce9dd6476fe37c8fcb35db5872e6a0761290188a22c83ee5642f7",
       "linked_analyses": 77,
       "newer_analyses": 77,
       "candidates": [
@@ -9497,7 +9497,7 @@
     {
       "risk_id": "nat-global",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "6458b6de9a4407661f1eb84166f26865e14a6256370021968c4ce256c3dd64d5",
+      "assessment_fingerprint": "5d5cfd1a61f3bf3792ca48f7d1897da68ef359403fded68d7f5ba0bb0bd65c1a",
       "linked_analyses": 64,
       "newer_analyses": 64,
       "candidates": [
@@ -10403,8 +10403,8 @@
     },
     {
       "risk_id": "nat-investment",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "c43c80c60c0441fe2d2f131801885dbbc0e89125f1d09063e054c30f013ed912",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "2ef76b8e728bd25965f4e8000711ef62930f85bf9a33c06d90c91decd7e8296a",
       "linked_analyses": 45,
       "newer_analyses": 45,
       "candidates": [
@@ -10728,9 +10728,9 @@
     {
       "risk_id": "nat-digital",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "49eebdd76fa12927c6dfd6ba4a28208b0da0888c22f7cb7541ea8408de3c289e",
+      "assessment_fingerprint": "02de18b9c4260be765d5711976185cfb0ab87cbf1bb2128f4e7d51c2898f2189",
       "linked_analyses": 33,
-      "newer_analyses": 32,
+      "newer_analyses": 33,
       "candidates": [
         {
           "id": "b7963f75c9879617fa43f35d689e7b484d624a238c1058712550f44d41fdac70",
@@ -10738,6 +10738,13 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "b9c7203d1bca4872de34dfdeefad9742fd5edbb7afaf8341dd51c083073a1b38"
+        },
+        {
+          "id": "2a0746a7b37c50c300102b2df97dcbd8e2adc5140428c96e66d7a2e8ceb1f0e7",
+          "date": "2026-12-13",
+          "revision": "documents-2a.json",
+          "kind": "document",
+          "fingerprint": "9bbb118a1331afc325edc6d1a9914a1d76bc89316ee796a524a008803a839790"
         },
         {
           "id": "90165dba6b66d6b22b02ca1aec866226952c07de914b4f799f99c1114436fc83",
@@ -10961,7 +10968,7 @@
     {
       "risk_id": "nat-eu",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "aeb77a5d8c5184a5327e5aa314afc04d54cf7d624741a2169b2d9d61b7a6cd5f",
+      "assessment_fingerprint": "ae00ce286fbf4477697d3e04f247ac96bfa578917d225ec9cf41f30c4cd6b82a",
       "linked_analyses": 29,
       "newer_analyses": 29,
       "candidates": [
@@ -12728,11 +12735,18 @@
     },
     {
       "risk_id": "nat-obligations",
-      "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "8b3871081b736de04a66e7a2779a7d2e443e25fe68a1a26cef72dc0e5db56e78",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "de6558c683510eb0d765ee76409ccaa26257388af9c4d0302778e41c2079a554",
       "linked_analyses": 5,
-      "newer_analyses": 4,
+      "newer_analyses": 5,
       "candidates": [
+        {
+          "id": "75d4d4cc92719a5076b2530dcd6c0d3ca266ba96c137a30d5e122b0e91066e06",
+          "date": "2026-12-14",
+          "revision": "documents-75.json",
+          "kind": "document",
+          "fingerprint": "9e8f866db41d9ddd362b78c8d9d69fe21fec3d14cf0042836cfddd76d826b809"
+        },
         {
           "id": "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
           "date": "2026-12-12",
@@ -12795,8 +12809,8 @@
     },
     {
       "risk_id": "eu-us-trade",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "062a0ca20a741cb36a4e1a92a30d99fc913edf1ecc8222f9824b66bc66fc16dd",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "ed990f77b9494c6e7a6927874a57bf0684a03000ee3a604efd9bf4e66990c6fc",
       "linked_analyses": 1,
       "newer_analyses": 1,
       "candidates": [
