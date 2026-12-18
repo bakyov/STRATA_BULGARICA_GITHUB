@@ -1,0 +1,42 @@
+name: STRATA 1.0 verification
+on:
+  push:
+    branches: [main, 'work/strata-1-0-*']
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  pull_request:
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check archive and report coverage
+        run: python release/audit.py .
+      - name: Test release and check dependencies
+        if: hashFiles('release/requirements.txt') != ''
+        working-directory: release
+        run: |
+          python -m pip install -r requirements.txt httpx==0.28.1
+          python -m pip check
+          python -m unittest discover -s tests -v
+          python verify.py
+          python app.py init
+          python bridge.py --source .. --db var/strata.sqlite3
+          python bridge.py --source .. --db var/strata.sqlite3
+          docker compose config --quiet
+          docker build --tag strata-local:verify .
