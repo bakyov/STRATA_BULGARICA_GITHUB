@@ -1,7 +1,7 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "425632d130122a4e4c7bb058e813473bcf2c2bf55fd078852c97fd0b007a37d5",
+    "observatory": "a613ad05e0d1de6e8c1d6487b826f133a9ea70575a3cdf91ffdad7c00f158a87",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
     "mass": "14cc840594ae8610ea28a0bb60d97f5d5f57607669fff8a3aec629c6e0623ecd"
@@ -6686,8 +6686,8 @@
     },
     {
       "risk_id": "nat-fiscal-economy",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "00f6c7cd9a2e79a33ed5e46818eb01530a007334747f8214de37b92a30ac0a1f",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "749d047a6f7f9f99e23733c640b02286e31fb6f860d3ad4eb2edd32a550bc0b4",
       "linked_analyses": 96,
       "newer_analyses": 96,
       "candidates": [
@@ -7367,8 +7367,8 @@
     },
     {
       "risk_id": "fiscal",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "ddbbbda76527e66e471e14297926845d2399c7258d6855c1986af8d4d99fab39",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "e48837052a71f75fb20b5212729b364276fa024b4a17dec6d08cfdbfa77931a7",
       "linked_analyses": 79,
       "newer_analyses": 79,
       "candidates": [
@@ -7930,7 +7930,7 @@
     {
       "risk_id": "nat-multilateral",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "bd8cd86756932440dbb43664ddf50e620585bf03146df11565e62e7266a020b2",
+      "assessment_fingerprint": "356b0868c30311fe316f07701750b25af241f44a67e67761d9b564eaf1c76f86",
       "linked_analyses": 76,
       "newer_analyses": 76,
       "candidates": [
@@ -8471,7 +8471,7 @@
     {
       "risk_id": "black-sea",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "f8c126d210083f7d7f2603cd0fe3e5236b91ed58382e546bf4623d061132b3f3",
+      "assessment_fingerprint": "40c8ee66a0dc4af39462d717d655971d6fff19c7207c9a0660995dfaf882de30",
       "linked_analyses": 71,
       "newer_analyses": 71,
       "candidates": [
@@ -9462,7 +9462,7 @@
     {
       "risk_id": "nat-global",
       "assessment_date": "2026-12-18",
-      "assessment_fingerprint": "f60091c9a6f498c3b7f764f0ffa575aea2e5f3c061d7ef033ef5e7cacbf811aa",
+      "assessment_fingerprint": "6458b6de9a4407661f1eb84166f26865e14a6256370021968c4ce256c3dd64d5",
       "linked_analyses": 64,
       "newer_analyses": 64,
       "candidates": [
@@ -12360,6 +12360,78 @@
       ]
     },
     {
+      "risk_id": "nat-water-food",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "ab772ad3a7e340404ba3e13b22195f97d42258db5f8fcd603e36d86c2fcef3b1",
+      "linked_analyses": 9,
+      "newer_analyses": 9,
+      "candidates": [
+        {
+          "id": "05a57124e5f6d74e747fa93c01c9b7ac0479973f5cabdac2734cf394abe3eeef",
+          "date": "2026-12-17",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "ab67da33c8605cba60ccab2bf9dd991ad765dd93e1e2b6447458239e073b41b3"
+        },
+        {
+          "id": "99083a05b4399251f7eba1b947bea70277251fa4ade48b4373f3ac39345aa1c9",
+          "date": "2026-12-13",
+          "revision": "documents-99.json",
+          "kind": "document",
+          "fingerprint": "e15cafae5e9a8c958aa6782aa4564ff097eea29903be22b94c9394e7391d4cb3"
+        },
+        {
+          "id": "8a11e89b31530a58450c433da3b6cf4e6200e8ccd33a4ea9d1a30ab140a58529",
+          "date": "2026-12-12",
+          "revision": "documents-8a.json",
+          "kind": "document",
+          "fingerprint": "7d59f5fec1027f4c0e7f5ff07253a48a1a07ce620dd6eafc0ac27e1f5c41f12a"
+        },
+        {
+          "id": "8e9c9f56ebade78fb2447123eee3d281eb8927806aebc0beff72c56772345fbd",
+          "date": "2026-12-12",
+          "revision": "documents-8e.json",
+          "kind": "document",
+          "fingerprint": "54ecae1bb451a4ebd3b0d2802f4e14d2ca89afc1e7eccb7a0924089472e61418"
+        },
+        {
+          "id": "c11d3405346c6dc5d5453e1990b2f30e1ede123e85f5a978771f200a66f3d05c",
+          "date": "2026-12-12",
+          "revision": "documents-c1.json",
+          "kind": "document",
+          "fingerprint": "6b3af85abb7044bdc48b16ee6a07503e0e2b5e0e1ad0ae26c1d825be5bf3bb13"
+        },
+        {
+          "id": "dafe759125cd4f858a72170ff255fcb3427df07c920d896c2ccd033cd55811b7",
+          "date": "2026-12-10",
+          "revision": "documents-da.json",
+          "kind": "document",
+          "fingerprint": "35d7ca4feba9a815687e2a657bc346d1504421f48cb997996c6f68e261f241aa"
+        },
+        {
+          "id": "9356fb6cba8044a26118b2b5e03ba240cf5a013bc2cab1465a19847a31dcd730",
+          "date": "2026-12-09",
+          "revision": "documents-93.json",
+          "kind": "document",
+          "fingerprint": "8943dbc410a23ba9260de0e8e56cb6c3939a219075683336333d13eb1b414391"
+        },
+        {
+          "id": "c79b30f91be04a67bb709ee819863f3523051ee91c0721e195a383890573686c",
+          "date": "2026-12-09",
+          "revision": "documents-c7.json",
+          "kind": "document",
+          "fingerprint": "a71a2430bd68152168c598b2456ed04ce5793b08678e4fcea37a75f0ab7fad5c"
+        },
+        {
+          "id": "5ccfc63b5dde9e924e00d983ebcdbb752a4d812356091e09f521b4eed9ca651a",
+          "date": "2026-12-07",
+          "revision": "documents-5c.json",
+          "kind": "document",
+          "fingerprint": "210f76f50230166c92358c1a352ce56b9d7e167b250aae324b82e1aa9438cbc1"
+        }
+      ]
+    },
+    {
       "risk_id": "nat-health",
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "f23c14e97df5bf4e1ccc563244591fed160a6f9e68779547d80571f0134b1cdb",
@@ -12632,50 +12704,6 @@
           "revision": "52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json",
           "kind": "strategic",
           "fingerprint": "ac7a481805cebf90eb0c26fc5a22c99de4db65315906c43cce34868e89a142ca"
-        }
-      ]
-    },
-    {
-      "risk_id": "nat-water-food",
-      "assessment_date": "2026-12-05",
-      "assessment_fingerprint": "50de499551fdfda0dc19defbaeece74af7df7dd2806c5a3f848851fb0e317510",
-      "linked_analyses": 9,
-      "newer_analyses": 5,
-      "candidates": [
-        {
-          "id": "05a57124e5f6d74e747fa93c01c9b7ac0479973f5cabdac2734cf394abe3eeef",
-          "date": "2026-12-17",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "ab67da33c8605cba60ccab2bf9dd991ad765dd93e1e2b6447458239e073b41b3"
-        },
-        {
-          "id": "99083a05b4399251f7eba1b947bea70277251fa4ade48b4373f3ac39345aa1c9",
-          "date": "2026-12-13",
-          "revision": "documents-99.json",
-          "kind": "document",
-          "fingerprint": "e15cafae5e9a8c958aa6782aa4564ff097eea29903be22b94c9394e7391d4cb3"
-        },
-        {
-          "id": "c11d3405346c6dc5d5453e1990b2f30e1ede123e85f5a978771f200a66f3d05c",
-          "date": "2026-12-12",
-          "revision": "documents-c1.json",
-          "kind": "document",
-          "fingerprint": "6b3af85abb7044bdc48b16ee6a07503e0e2b5e0e1ad0ae26c1d825be5bf3bb13"
-        },
-        {
-          "id": "dafe759125cd4f858a72170ff255fcb3427df07c920d896c2ccd033cd55811b7",
-          "date": "2026-12-10",
-          "revision": "documents-da.json",
-          "kind": "document",
-          "fingerprint": "35d7ca4feba9a815687e2a657bc346d1504421f48cb997996c6f68e261f241aa"
-        },
-        {
-          "id": "9356fb6cba8044a26118b2b5e03ba240cf5a013bc2cab1465a19847a31dcd730",
-          "date": "2026-12-09",
-          "revision": "documents-93.json",
-          "kind": "document",
-          "fingerprint": "8943dbc410a23ba9260de0e8e56cb6c3939a219075683336333d13eb1b414391"
         }
       ]
     },
