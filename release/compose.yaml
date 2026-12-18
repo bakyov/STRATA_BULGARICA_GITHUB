@@ -1,0 +1,36 @@
+name: strata
+services:
+  app:
+    build: .
+    image: strata-local:1.0.0-rc
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    environment:
+      STRATA_ORIGIN: ${STRATA_ORIGIN:-http://127.0.0.1:8000}
+      STRATA_MODEL_ACCESS: disabled
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - data:/srv/strata/var
+      - ./protected:/srv/strata/protected:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+  proxy:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["80:80", "443:443"]
+    environment:
+      STRATA_DOMAIN: ${STRATA_DOMAIN:-example.invalid}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - config:/config
+volumes:
+  data:
+  config:
+  certs:

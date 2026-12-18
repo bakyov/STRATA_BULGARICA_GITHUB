@@ -1,0 +1,74 @@
+name: STRATA 1.0 verification
+on:
+  push:
+    branches: [main, 'work/strata-1-0-*']
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  pull_request:
+    paths: ['release/**', '.github/workflows/strata-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check archive and report coverage
+        run: |
+          python release/audit.py .
+      - name: Test release and check dependencies
+        if: hashFiles('release/requirements.txt') != ''
+        working-directory: release
+        run: |
+          python -m pip install -r requirements.txt httpx==0.28.1
+          python -m pip check
+          python -m unittest discover -s tests -v
+          node tests/test_portal_ui.js
+          python verify.py
+          python app.py init
+          python bridge.py --source .. --db var/strata.sqlite3
+          python bridge.py --source .. --db var/strata.sqlite3
+          docker compose config --quiet
+          docker build --tag strata-local:verify .
+          docker run -d --name strata-probe -p 127.0.0.1:8000:8000 strata-local:verify
+          curl --retry 12 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8000/health || { docker logs strata-probe; exit 1; }
+          docker exec strata-probe python health.py
+          docker stop strata-probe
+      - name: Build offline wheel set
+        if: startsWith(github.ref, 'refs/heads/work/strata-1-0-')
+        working-directory: release
+        run: |
+          python -m pip download --only-binary=:all: -r requirements.txt -d /tmp/wheels/linux
+          python -m pip download --only-binary=:all: --platform win_amd64 --python-version 3.12 -r requirements.txt colorama==0.4.6 -d /tmp/wheels/windows
+          python -m venv /tmp/clean
+          /tmp/clean/bin/python -m pip install --no-index --find-links=/tmp/wheels/linux -r requirements.txt
+          STRATA_DB=/tmp/clean/data.db /tmp/clean/bin/python app.py init
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/heads/work/strata-1-0-')
+        with:
+          name: offline-wheels
+          path: /tmp/wheels/
+          retention-days: 1
+      - name: Exercise all instruments in Chromium
+        if: always()
+        working-directory: release
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium --only-shell
+          python tests/portal_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always() && startsWith(github.ref, 'refs/heads/work/strata-1-0-')
+        with:
+          name: isolated-demo-layouts
+          path: /tmp/strata-ui/
+          retention-days: 1

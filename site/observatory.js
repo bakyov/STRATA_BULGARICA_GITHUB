@@ -166,7 +166,9 @@ const countryKey=value=>{const dir=countryDirectory(),v=norm(value||'');return O
 const countryHref=k=>'index.html?view=zones&country='+encodeURIComponent(k);
 const geoGroups = () => [...new Set(Object.values(geoEntities()).map(e=>e.group).filter(Boolean))];
 const archiveCounts = () => ar(D.catalogue_index?.shards).reduce((a,s)=>(a[s.entity]=(a[s.entity]||0)+s.count,a),{});
-const analysisEntries = () => [...ar(D.analysis_index?.entries),...ar(D.mass_index?.entries)];
+// The research queue retains every synthesis. Public links must resolve in the reading catalogue.
+const publicMassEntries = index => ar(index?.entries).filter(e=>e.mass_type!=='synthesis'||e.editorial_public===true);
+const analysisEntries = () => [...ar(D.analysis_index?.entries),...(LAB?ar(D.mass_index?.entries):publicMassEntries(D.mass_index))];
 const topicMatches = (t,e) => contextualAnalysis?contextualAnalysis.topicIds(e,[t]).includes(t.id):ar(e.topics).includes(t.id)||ar(t.terms).some(k=>norm(e.title).includes(norm(k)));
 const arrowLink = (url, label, cls='') => '<a class="context-link '+cls+'" href="'+E(url)+'">'+E(label)+' <span aria-hidden="true">→</span></a>';
 const topicLinks = t => arrowLink('analyses.html?topic='+encodeURIComponent(t.id),'Анализи по темата')+arrowLink('catalogue.html?topic='+encodeURIComponent(t.id),'Документи');
@@ -1333,6 +1335,14 @@ function go(p, opts = {}) {
   page = p;
   if(publicNavigation()){
     if(p!=='overview')P.set('view',p);
+    // Carry explicit filters only between related instruments in the shared menu.
+    const instruments = ['risk','riskmatrix','intel','horizon','decide'];
+    if (opts.menu && instruments.includes(prior.page) && instruments.includes(p) && p!==prior.page) {
+      const previous = new URLSearchParams(prior.params);
+      for (const key of ['focus','group','direction','risk']) {
+        if (previous.get(key)) P.set(key, previous.get(key));
+      }
+    }
     if(p==='entity')P.set('id',ent);
     if(p==='monitor'&&monId)P.set('id',monId);
     if(p==='brief'&&briefId)P.set('id',briefId);
@@ -1347,7 +1357,7 @@ function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo}); if (d.searchFocus) $('search').focus(); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo,menu:!!b.closest('#nav')}); if (d.searchFocus) $('search').focus(); }
     else if ((LAB || d.wsel || d.print) && intelClick(d)) {}
     else if(d.topic){location.href=hrefTopic(d.topic);}
     else if(d.country){location.href='index.html?view=zones&country='+encodeURIComponent(d.country);}
@@ -1404,7 +1414,7 @@ async function refreshPublishedAnalyses(){
     if(next.analysis_index?.schema!=='strata.analyses/1'||next.mass_index?.schema!=='strata.mass/1'||next.strategic_topics?.schema!=='strata.strategic-topics/1'||!Array.isArray(next.analysis?.risk_register||next.analysis?.monitors))return;
     const mod=contextualAnalysis||await import('./analysis-context.mjs');
     const risks=next.analysis.risk_register?.length?next.analysis.risk_register:next.analysis.monitors;
-    const index=mod.buildIndex([...next.analysis_index.entries,...next.mass_index.entries],next.strategic_topics.topics,risks);
+    const index=mod.buildIndex([...next.analysis_index.entries,...publicMassEntries(next.mass_index)],next.strategic_topics.topics,risks);
     const y=window.scrollY;
     D=next;contextualAnalysis=mod;contextualIndex=index;publishedRevision=after.revision;render();window.scrollTo(0,y);
   }catch(err){/* A publication in progress or offline browser leaves the previous complete view intact. */}

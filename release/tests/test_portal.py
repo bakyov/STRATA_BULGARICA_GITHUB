@@ -1,0 +1,219 @@
+"""Integration tests exercise the real ASGI stack against isolated, disposable data."""
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from starlette.testclient import TestClient
+import app
+
+class PortalTest(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root=Path(tmp.name)
+        self.enterContext(patch.object(app,'DB',self.root/'a.sqlite3'))
+        self.enterContext(patch.object(app,'ORIGIN','http://127.0.0.1:8000'))
+        self.enterContext(patch.object(app,'SECURE',False))
+        self.enterContext(patch.object(app,'LOCAL',True))
+        self.enterContext(patch.object(app,'COOKIE','strata'))
+        self.c=self.enterContext(TestClient(app.app,base_url=app.ORIGIN,headers={'origin':app.ORIGIN}))
+        self.key=app.secrets.token_urlsafe(22)
+        hashed=app.password(self.key)
+        with app.closing(app.connect()) as db,db:
+            db.execute("INSERT INTO portal_meta VALUES('owner','owner@example.invalid')")
+            for name,role,org in [('owner',app.ADMIN,''),('editor',app.EDITOR,''),('analyst',app.ANALYST,''),
+                                  ('member',app.MEMBER,'A'),('manager',app.MANAGER,'A'),('other',app.MEMBER,'B'),
+                                  ('trial',app.ROLES[0],''),('single',app.ROLES[1],'')]:
+                email=name+'@example.invalid'
+                db.execute("INSERT INTO accounts(email,password,role,institution) VALUES(?,?,?,?)",(email,hashed,role,org))
+                if role not in app.STAFF:
+                    db.execute("INSERT OR REPLACE INTO access_terms VALUES(?,?,?,?,?)",(
+                        app.principal(app.account(db,email)),app.PLANS[0],'2020-01-01','2099-12-31','Active'))
+
+    def login(self,name):
+        response=self.post('login',email=name+'@example.invalid',password=self.key)
+        self.assertIn('HttpOnly',response.headers['set-cookie'])
+        state=self.get('me').json()
+        self.c.headers['x-csrf']=state['csrf']
+        return state
+
+    def post(self,path,status=200,**body):
+        response=self.c.post('/api/'+path,json=body)
+        self.assertEqual(response.status_code,status,response.text[:300])
+        return response
+
+    def get(self,path,status=200):
+        response=self.c.get('/api/'+path)
+        self.assertEqual(response.status_code,status,response.content[:160])
+        return response
+
+    def test_public_and_guards(self):
+        self.assertEqual(self.c.get('/health').json(),dict(status='ok',service='strata'))
+        for path in ('/portal','/portal.js','/portal.css'):
+            r=self.c.get(path)
+            self.assertEqual(r.status_code,200)
+            self.assertIn("frame-ancestors 'none'",r.headers['content-security-policy'])
+        self.get('me',401)
+        self.get('file?id=1&ext=pdf',401)
+        self.post('login',401,email='none@example.invalid',password=self.key)
+        self.assertEqual(self.c.get('/health',headers={'host':'another.invalid'}).status_code,400)
+        self.post('access',422,email='bad',institution='X')
+        self.post('access',email='reader@example.invalid',institution='X',note='<text only>')
+        self.assertEqual(self.login('owner')['leads'][0]['note'],'<text only>')
+        self.assertEqual(self.c.post('/api/backup',json={},headers={'origin':'https://else.invalid'}).status_code,403)
+        self.assertEqual(self.c.post('/api/backup',json={},headers={'x-csrf':'bad'}).status_code,403)
+        self.assertEqual(self.c.post('/api/backup',content=b'x'*551000).status_code,413)
+        self.get('sample?name=v8-commitments.json',404)
+        self.post('logout')
+        self.get('me',401)
+
+    def test_role_boundaries(self):
+        result=self.login('manager')
+        self.assertEqual(result['institution']['enabled_accounts'],2)
+        self.assertEqual({u['institution'] for u in result['users']},{'A'})
+        self.post('toggle',403,email='other@example.invalid')
+        self.post('role',403,email='member@example.invalid',role=app.ADMIN)
+        self.post('code',403,email='member@example.invalid')
+        self.post('backup',403)
+        self.post('invite',email='new@example.invalid',role=app.ADMIN,institution='B')
+        invited=next(u for u in self.get('me').json()['users'] if u['email'].startswith('new'))
+        self.assertEqual((invited['role'],invited['institution']),(app.MEMBER,'A'))
+        self.post('toggle',email='member@example.invalid')
+        self.post('login',401,email='member@example.invalid',password=self.key)
+        self.post('toggle',email='member@example.invalid')
+        for person in ('trial','single','member'):
+            state=self.login(person)
+            self.assertFalse(state['staff'])
+            self.assertNotIn('users',state)
+            self.post('analysis',403,action='create')
+            self.post('budget',403,plan='Extended')
+            self.get('sample?name=a.pdf',403)
+            self.post('draft',403,title='Test')
+        self.assertIn('forms',self.login('analyst'))
+        self.post('budget',403,plan='Standard')
+        self.post('analysis',422,action='release',record_id='E-EDP',reason='Test')
+        self.login('editor')
+        self.post('subscription',403,email='trial@example.invalid')
+
+    def test_instruments(self):
+        state=self.login('trial')
+        self.assertEqual(len(state['catalogue']),20)
+        for n in range(1,21):
+            data=self.get('tool?n='+str(n)).json()
+            self.assertEqual(data['title'],state['catalogue'][str(n)])
+            self.assertIn('chart',data)
+            self.assertIn('limitations',data)
+        self.assertGreater(self.get('tool?n=14&q=E-EDP').json()['total'],0)
+        self.assertTrue(self.get('search?q=E-EDP&kind=Evidence').json()['rows'])
+        self.assertFalse(self.get('search?q=Archive&kind=Archive').json()['rows'])
+        self.get('record?id=E-EDP')
+        self.post('bookmark',category='Saved',item='E-EDP')
+        self.post('bookmark',category='Watchlist',item='E-EDP')
+        self.assertEqual(len(self.get('me').json()['bookmarks']),2)
+        self.assertFalse(self.login('single')['bookmarks'])
+
+    def test_reset_and_rate_limit(self):
+        self.post('forgot',email='trial@example.invalid')
+        self.login('owner')
+        token=self.post('code',email='trial@example.invalid').json()['token']
+        self.post('logout')
+        self.post('reset',422,token=token,password='small')
+        key=app.secrets.token_urlsafe(21)
+        self.post('reset',token=token,password=key)
+        self.post('reset',400,token=token,password=key)
+        self.post('login',email='trial@example.invalid',password=key)
+        self.c.headers['x-csrf']=self.get('me').json()['csrf']
+        self.post('password',current=key,password=self.key)
+        self.get('me',401)
+        for _ in range(11):
+            self.post('forgot',email='none@example.invalid')
+        self.post('forgot',429,email='none@example.invalid')
+
+    def test_billing_access_and_backup(self):
+        self.login('owner')
+        self.post('plan',name='Pilot',state='Enabled')
+        self.post('sync')
+        self.post('budget',plan='Professional')
+        self.assertEqual(self.get('me').json()['budget']['monthly_eur'],200)
+        fields=dict(email='member@example.invalid',plan='Pilot',starts='2026-01-01',ends='2099-01-01')
+        self.post('subscription',**fields,state='Suspended')
+        self.assertFalse(self.login('manager')['active'])
+        self.get('tool?n=1',403)
+        self.login('owner')
+        self.post('subscription',**fields,state='Active')
+        payment=dict(email='member@example.invalid',euros='123.45',billing='Test fixture')
+        self.post('payment',**payment,reference='T',channel='Test provider')
+        self.post('confirm',422,reference='T')
+        self.post('payment',**payment,reference='B',channel='Bank transfer')
+        self.post('confirm',reference='B')
+        self.post('confirm',422,reference='B')
+        self.assertEqual({x['cents'] for x in self.get('me').json()['payments']},{12345})
+        self.post('backup')
+        snapshot=next((self.root/'backups').glob('*.sqlite3'))
+        self.post('subscription',**fields,state='Terminated')
+        app.restore(snapshot)
+        self.get('me',401)
+        self.assertTrue(self.login('manager')['active'])
+        app.initialise()
+        with app.closing(app.connect()) as db:
+            self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
+            self.assertFalse(db.execute('PRAGMA foreign_key_check').fetchall())
+
+    def test_restricted_edition(self):
+        self.assertEqual(self.login('owner')['institutions'],['A','B'])
+        data=dict(product='Sofia Brief',title='Mission A only',period='December 2026',evidence='E-EDP')
+        self.post('draft',422,**data,audience='Unknown')
+        key=str(self.post('draft',**data,audience='A').json()['id'])
+        self.post('draft',422,**data,id=key,audience='')
+        self.post('render',id=key)
+        self.post('approve',id=key)
+        self.post('publish',422,id=key,consent='Release to subscribers')
+        self.post('publish',id=key,consent='Release to subscribers',audience='A')
+        for person in ('member','manager'):
+            self.assertEqual(self.login(person)['publications'][0]['audience'],'A')
+            self.assertEqual(self.get('record?id=E-EDP').json()['editions'][0]['title'],data['title'])
+            self.get('file?id='+key+'&ext=pdf')
+            self.post('bookmark',category='My briefings',item=key)
+        for person in ('other','trial','single'):
+            self.assertFalse(self.login(person)['publications'])
+            self.assertFalse(self.get('record?id=E-EDP').json()['editions'])
+            self.assertNotIn(data['title'],self.get('search?q=Mission').text)
+            self.get('file?id='+key+'&ext=html',404)
+            self.get('file?id='+key+'&ext=pdf',404)
+            self.get('edition?id='+key,404)
+            self.post('bookmark',404,category='My briefings',item=key)
+        self.login('owner')
+        self.post('archive',id=key)
+        self.assertFalse(self.login('member')['bookmarks'])
+
+    def test_workflow(self):
+        self.login('analyst')
+        data=dict(product='Sofia Brief',title='Review copy',period='December 2026',evidence='E-EDP E-LIMIT',body='')
+        key=str(self.post('draft',**data).json()['id'])
+        self.assertTrue(self.get('edition?id='+key).json()['body'])
+        self.post('render',id=key)
+        self.post('approve',403,id=key)
+        self.login('editor')
+        self.post('approve',id=key)
+        self.post('publish',403,id=key,consent='Release to subscribers')
+        self.assertFalse(self.login('member')['publications'])
+        self.get('file?id='+key+'&ext=pdf',404)
+        self.login('owner')
+        self.post('publish',422,id=key)
+        self.post('publish',id=key,consent='Release to subscribers')
+        self.assertEqual(self.login('member')['publications'][0]['stage'],'Published')
+        self.get('edition?id='+key,403)
+        self.assertTrue(self.get('file?id='+key+'&ext=pdf').content.startswith(b'%PDF'))
+        self.assertIn('Georgi Bakyov, PhD',self.get('file?id='+key+'&ext=html').text)
+        self.assertEqual(self.get('record?id=E-EDP').json()['editions'][0]['title'],data['title'])
+        path=next((self.root/'editions').glob('*/approved/*.pdf'))
+        path.write_bytes(b'changed test fixture')
+        self.get('file?id='+key+'&ext=pdf',409)
+        self.login('owner')
+        self.post('archive',id=key)
+        self.login('member')
+        self.get('file?id='+key+'&ext=html',404)
+
+if __name__=='__main__':
+    unittest.main()

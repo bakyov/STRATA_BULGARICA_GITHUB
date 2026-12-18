@@ -41,8 +41,19 @@ const coreContexts = new Map([
 const coreRevisions=new Map([["324402f67eb6ea28","324402f67eb6ea28-4d844039ec9448084d374baed346ffa95c263b33b4f0b3723b914d9009c19597.json"],["3e8d096570dbc84d","3e8d096570dbc84d-9dcaa52239b844a7467c10368c7e4f94385265ea23c462bac1561e215b921d33.json"],["7a5fc80d62cc8483","7a5fc80d62cc8483-f67c8488dccde29a814c059aff4e7634e8c745af50ebc76e8474e363deaaaeda.json"],["f7a07860099e4308","f7a07860099e4308-70257f5e294fcd75ec144eab3202c287c86bd3ec91bd705581e797d25536bc73.json"],["67b9d1588b35ba00","67b9d1588b35ba00-47c8c5d3e72681753b2ec21d911004afc1dc8756bc627e06c6c905e2ca830ce0.json"],["875a6a094742bd96","875a6a094742bd96-d09d5be5fa12555029b4425fdb741131dfa06fd52a19f4568dd19e6e7c16ccff.json"],["b0a310f517c7942c","b0a310f517c7942c-7df89775589f98eb621b9c4a53d4287af5687f12ae15790a537f82e9e19b177c.json"],["b935966a0a6af14c","b935966a0a6af14c-3108c73521bab5606e66eca5f4512afe2d1dd1c7ac01a56c6689812f95964bbb.json"],["3a6596861fc7fab3","3a6596861fc7fab3-474601df2337fe113d53956e2eda34a7527aaeb45720825e01c4f28e6321323b.json"],["52e2bd154a8c39ea","52e2bd154a8c39ea-864ea890873c736b2cebeb78a6a3e5c089717806f1b15a2a9e5b05e0b64c76e3.json"],["fd64d85b6a042300","fd64d85b6a042300-0810ba0fadd30a1acf148832ddf5069be7bcb959bab4e710f62c7adb63120437.json"]]);
 const genericTerms=new Set(['мрежи','управление','устойчивост','технолог','science','migration','migration policy','научн','криза','кризи','children','детск','съдебн','trade','търгов','investment','инвестици','accession','конвенция','convention']);
 const directBG=/българ|bulgar|bulgarien|bulgarie|bulgaristan|българија|бугар|bălgari/;
+// Only taxonomy terms are cached. Never retain full document text here.
+const termCache = new Map();
+function normalTerm(term){
+  if (termCache.has(term)) return termCache.get(term);
+  const out=norm(term);
+  if (termCache.size>=4096) termCache.clear();
+  termCache.set(term,out);
+  return out;
+}
 function termHit(hay,k){
-  return typeof k==='string' && k.trim().length>=4 && !genericTerms.has(norm(k)) && hay.includes(norm(k));
+  if(typeof k!=='string'||k.trim().length<4)return false;
+  const term=normalTerm(k);
+  return !genericTerms.has(term)&&hay.includes(term);
 }
 export function topicIds(entry, topics) {
   const known = new Set(array(topics).map(t=>t.id));
@@ -58,7 +69,7 @@ export function topicIds(entry, topics) {
   // Independently discover well-supported subjects even if the extraction missed a tag.
   // This is contextual classification, never a new factual finding.
   const corroborated=array(topics).filter(t=> {
-    const terms=[...new Set(array(t.terms).map(norm))];
+    const terms=[...new Set(array(t.terms).map(normalTerm))];
     return terms.some(k=>termHit(title,k)) || terms.some(k=>termHit(hay,k));
   }).map(t=>t.id);
   if(entry.mass_type) return [...new Set([...explicit,...discovered,...corroborated,...array(entry.topics).filter(id=>{
@@ -69,9 +80,9 @@ export function topicIds(entry, topics) {
   })])];
   return array(topics).filter(t=>array(t.terms).some(k=>termHit(hay,k))).map(t=>t.id);
 }
-export function riskMatches(entry, risk, topics, classified=topicIds(entry,topics)) {
+export function riskMatches(entry, risk, topics, classified=topicIds(entry,topics),prepared=null) {
   if(!valid(entry) || !risk || typeof risk.id!=='string') return false;
-  const es=entities(entry), hay=text(entry);
+  const es=prepared?.entities??entities(entry), hay=prepared?.text??text(entry);
   if(risk.kind==='national' || risk.id.startsWith('nat-')) {
     // Direct Bulgarian risk matches require a concrete country and risk term.
     // Indirect cross-border candidates are permitted only through explicit,
@@ -105,8 +116,11 @@ export function buildIndex(entries, topics, risks) {
     if(seen.has(entry.id)){duplicates++;continue;}
     seen.add(entry.id);rows.set(entry.id,{entry,topics:[...new Set(topicIds(entry,effective))],risks:[]});
   }
-  for(const row of rows.values()) for(const risk of array(risks)){
-    if(riskMatches(row.entry,risk,effective,row.topics)){row.risks.push(risk.id);byRisk.get(risk.id).push(row.entry);}
+  for(const row of rows.values()){
+    const prepared={entities:entities(row.entry),text:text(row.entry)};
+    for(const risk of array(risks)){
+      if(riskMatches(row.entry,risk,effective,row.topics,prepared)){row.risks.push(risk.id);byRisk.get(risk.id).push(row.entry);}
+    }
   }
   const sort=(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) ||
     Number(Boolean(a.mass_type))-Number(Boolean(b.mass_type)) || a.id.localeCompare(b.id);
