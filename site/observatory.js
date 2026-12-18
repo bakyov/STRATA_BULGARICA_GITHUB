@@ -1333,6 +1333,14 @@ function go(p, opts = {}) {
   page = p;
   if(publicNavigation()){
     if(p!=='overview')P.set('view',p);
+    // Carry explicit filters only between related instruments in the shared menu.
+    const instruments = ['risk','riskmatrix','intel','horizon','decide'];
+    if (opts.menu && instruments.includes(prior.page) && instruments.includes(p) && p!==prior.page) {
+      const previous = new URLSearchParams(prior.params);
+      for (const key of ['focus','group','direction','risk']) {
+        if (previous.get(key)) P.set(key, previous.get(key));
+      }
+    }
     if(p==='entity')P.set('id',ent);
     if(p==='monitor'&&monId)P.set('id',monId);
     if(p==='brief'&&briefId)P.set('id',briefId);
@@ -1347,7 +1355,7 @@ function wire() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (!e.target.closest('.search')) $('results').hidden = true; return; }
     const d = b.dataset;
-    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo}); if (d.searchFocus) $('search').focus(); }
+    if (d.go) { if (d.tool) toolTab = d.tool; if (d.wselgo) { warnSel = d.wselgo; intelTab = 'warn'; } go(d.go,{selection:d.wselgo,menu:!!b.closest('#nav')}); if (d.searchFocus) $('search').focus(); }
     else if ((LAB || d.wsel || d.print) && intelClick(d)) {}
     else if(d.topic){location.href=hrefTopic(d.topic);}
     else if(d.country){location.href='index.html?view=zones&country='+encodeURIComponent(d.country);}
