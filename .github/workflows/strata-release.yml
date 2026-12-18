@@ -5,8 +5,6 @@ on:
     paths: ['release/**', '.github/workflows/strata-release.yml']
   pull_request:
     paths: ['release/**', '.github/workflows/strata-release.yml']
-  schedule:
-    - cron: '41 5 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,15 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - uses: actions/setup-python@v5
+          fetch-depth: 3
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Check archive and report coverage
-        run: python release/audit.py .
+        run: |
+          python release/audit.py .
+          if git cat-file -e 1a2227db8fcaae9a414d36348777f3462bbf7b3a^{commit} 2>/dev/null; then
+            python release/audit.py . "$RUNNER_TEMP/initial.zip" 1a2227db8fcaae9a414d36348777f3462bbf7b3a
+          fi
       - name: Test release and check dependencies
         if: hashFiles('release/requirements.txt') != ''
         working-directory: release
