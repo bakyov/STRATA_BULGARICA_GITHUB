@@ -145,7 +145,11 @@ jobs:
                 if(route==='risk'){
                   assert.equal(await page.locator('.risk-editorial-overview').count(),1);
                   assert.ok(!(await page.locator('main').innerText()).includes('Съпоставка на аналитичните оценки'));
-                  assert.ok(await page.locator('.risk-editorial-overview .instrument-direction').count()<=4);
+                  const register=JSON.parse(fs.readFileSync('site/data/observatory.json','utf8')).analysis;
+                  const eligible=(register.risk_register||register.monitors).filter(r=>['up','flat','down'].includes(r.trend)).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,8);
+                  const directions=await page.locator('.risk-editorial-overview .instrument-direction:visible').evaluateAll(nodes=>nodes.map(a=>new URL(a.href).searchParams.get('id')));
+                  assert.ok(directions.length>0,'Current snapshot has rated trends');
+                  assert.deepEqual(directions.sort(),eligible.map(r=>r.id).sort(),'The expanded portfolio links each of the top eight known trends');
                   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Risk overview must fit viewport');
                 }
                 if(route==='risk'||route==='riskmatrix'){
