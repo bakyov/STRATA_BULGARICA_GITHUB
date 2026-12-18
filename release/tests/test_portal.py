@@ -101,6 +101,59 @@ class PortalTest(unittest.TestCase):
         self.login('other')
         self.post('acknowledge',404,item='E-EDP',version=str(change['version']))
 
+    def test_trace_and_stale_review(self):
+        import json
+        self.login('member')
+        self.get('intelligence',403)
+        self.get('trace?id=PRIVATE-UNKNOWN',404)
+        view=self.get('trace?id=R-FISC').json()
+        self.assertNotIn('review',view)
+        self.assertNotIn('trail',view)
+        self.assertTrue(view['evidence'])
+        self.assertEqual(self.get('search?q=E-EDP').json()['rows'][0]['id'],'E-EDP')
+        self.login('analyst')
+        data=dict(target='R-FISC',verdict='Retain',alternative='Timing could reflect implementation.',
+                  contrary='An alternative source was checked.',trigger='A subsequent instrument changes the basis.',
+                  rationale='The operative act is the relevant record.',due='2099-12-01',previous='0')
+        data['basis']=self.get('trace?id=R-FISC').json()['basis']
+        self.post('challenge',403,**data)
+        self.login('owner')
+        self.post('challenge',422,**dict(data,due='2000-01-01'))
+        self.post('challenge',**data)
+        self.post('challenge',409,**data)
+        pub=dict(product='Sofia Brief',title='Internal test',period='2026',evidence='R-FISC')
+        pid=str(self.post('draft',**pub).json()['id'])
+        self.assertEqual(self.get('preflight?id='+pid).json()['issues'],[])
+        self.post('render',id=pid)
+        self.post('approve',id=pid)
+        with app.closing(app.connect()) as db,db:
+            old=json.loads(db.execute("SELECT data FROM an_objects WHERE id='E-EDP'").fetchone()[0])
+            updated=dict(old,summary='A changed source.')
+            app.analytics._write(db,updated,'editor','Review',previous=old)
+        self.post('publish',409,id=pid,consent='Release to subscribers')
+        self.assertTrue(self.get('intelligence').json()['impact'])
+        self.assertEqual(self.get('trace?id=R-FISC').json()['decision'],'Evidence changed')
+        self.login('member')
+        self.assertNotIn('review',self.get('trace?id=R-FISC').json())
+        self.get('preflight?id='+pid,403)
+
+    def test_qualifications_and_repeats(self):
+        self.login('owner')
+        basis=self.get('trace?id=R-FISC').json()['basis']
+        data=dict(target='R-FISC',basis=basis,verdict='Qualify',alternative='Alternative explanation.',
+                  contrary='Scope limitation.',trigger='A corrected decision.',optional_counter_id='E-AMEND',
+                  rationale='Scope remains uncertain.',due='2099-12-01',previous='0')
+        self.post('challenge',**data)
+        trace=self.get('trace?id=R-FISC').json()
+        self.assertTrue(any(x['relation']=='Counterpoint' for x in trace['evidence']))
+        for body,ok in [('Uncited.',False),('Source [E1].',False),('Scope remains uncertain. [E1]',True)]:
+            pid=str(self.post('draft',product='Sofia Brief',title='Test',period='2026',body=body,evidence='R-FISC').json()['id'])
+            self.assertEqual(not self.get('preflight?id='+pid).json()['issues'],ok)
+        rows=[{'url':'https://example.invalid/a?utm_source=x'}, {'url':'https://example.invalid/a','digest':'same'},
+              {'digest':'same','url':'https://other.invalid/doc'}, {'url':'https://different.invalid/doc'}]
+        self.assertEqual(app.intelligence.families(rows),2)
+        self.assertEqual(rows[0]['group'],rows[2]['group'])
+
     def test_public_and_guards(self):
         self.assertEqual(self.c.get('/health').json(),dict(status='ok',service='strata'))
         for path in ('/portal','/portal.js','/portal.css'):

@@ -1,7 +1,9 @@
 # STRATA BULGARICA
 ## Bulgaria in International Affairs
 
-**2.1.0 · Release Candidate · 19 December 2026**
+**3.0.0 · Institutional edition · 19 December 2026**
+ 
+The [Version 3 guide](docs/STRATA_3.md) explains the assessment desk, source grouping, challenge record, edition controls and reproducible offline audit.
 
 Open http://127.0.0.1:8000/ after startup. Select Sign in for the institutional workspace. See [the operating guide](docs/INSTITUTIONAL_WORKSPACE.md).
 

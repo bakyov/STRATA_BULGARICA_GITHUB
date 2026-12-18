@@ -63,6 +63,7 @@ async function update(path,data={}){
     state=await request('me');
     if(path==='login')page='Dashboard';
     if(path==='draft')page='Publications';
+    if(path==='challenge')page='Assessment desk';
     await draw();
   }
   if(result.token)dialogue('One-use code',p(result.message),el('code',result.token));
@@ -130,12 +131,74 @@ function mark(category,id){
   return button(text,()=>update('bookmark',{category,item:String(id)}));
 }
 const read=id=>request('record?id='+encodeURIComponent(id));
+async function openTrace(id){
+  const t=await request('trace?id='+encodeURIComponent(id));
+  const top=cls('section','introtile',kicker(t.kind+'  /  '+t.id+'  /  v'+t.version),p(t.summary),
+    small('Confidence · '+t.confidence+'   /   Last checked · '+(t.checked||'Unknown')));
+  const body=el('section',top,flex(button('Open record',()=>show(id)),button('Export trace',()=>exportData(t,'source-trace'))));
+  if(t.warnings.length)body.append(cls('p','caution',t.warnings.join('  ·  ')));
+  if(t.evidence.length){
+    body.append(h('Source dependence'),p(t.evidence.length+' citations in '+t.groups+' source groups. Removing the largest group leaves '+t.remaining+' citations.'),
+      small('Shared documents, matching extracts and normalised links are grouped. A separate group does not prove independence. A link does not imply agreement.'));
+    for(const x of t.evidence){
+      const a=/^https:\/\//.test(x.url)?link('Original ↗',x.url):null;
+      if(a){a.target='_blank';a.rel='noopener noreferrer'}
+      body.append(cls('section','sourceentry',kicker('Group '+x.group+'  /  '+x.relation+'  /  '+x.status),h(x.title,3),
+        small([x.origin,x.tier,x.locator||'Locator missing'].filter(Boolean).join(' · ')),
+        flex(button(x.id+' · v'+x.version,()=>show(x.id)),a)));
+    }
+  }
+  if(t.edges.length)body.append(fold('Directed references · up to three links',table(t.edges)));
+  if(state.staff){
+    const r=t.review;
+    body.append(h('Editorial challenge'),kicker(t.decision));
+    if(r)body.append(obj({alternative:r.alternative,contrary_evidence:r.contrary,decision:r.verdict,rationale:r.rationale,
+      reversal_test:r.trigger,review_due:r.due}),fold('Review history',table(t.trail)));
+    if(state.user.role!=='Analyst'&&!['Archive','Document','Source','Proposal','Review','Publication'].includes(t.kind)){
+      const message=el('output');
+      const f=form('Record a reasoned decision',{alternative:'textarea',contrary:'textarea',optional_counter_id:'text',trigger:'textarea',rationale:'textarea',
+        verdict:['','Retain','Qualify','Withhold'],due:'date'},'Save editorial decision',async data=>{
+        try{await update('challenge',{...data,target:id,basis:t.basis,previous:String(r?.n||0)})}
+        catch(e){message.textContent=e.message}
+      },{optional_counter_id:r?.counter_id||''},
+      'State the strongest alternative and the evidence against your own view. If none was found, record the scope and limits of the search. For Qualify, write the exact qualification in Rationale. This review remains internal.');
+      const names=['Strongest alternative','Contrary evidence and search limits','Counterpoint evidence ID (optional)','What observation would reverse the judgement?','Rationale or required qualification','Decision','Next review'];
+      if(f.querySelectorAll)f.querySelectorAll('label').forEach((l,i)=>l.firstChild.textContent=names[i]);
+      f.append(message);body.append(fold('New editorial decision',f));
+    }
+  }
+  dialogue(t.title,body);
+}
+async function assessmentDesk(ticket){
+  main.append(p('Checking the evidence register…'));
+  const d=await request('intelligence');
+  if(ticket!==cycle)return;
+  const summary=cls('div','overview',kicker('Internal review  /  '+d.as_of+'  /  Sofia'),
+    cls('div','counters',...[[d.items.length,'Analytical files'],[d.evidence,'Evidence entries'],[d.archive,'Archive records'],[d.pending,'Pending proposals']].map(([n,s])=>el('div',el('b',n.toLocaleString('en-GB')),el('span',s)))));
+  main.replaceChildren(kicker('Editorial team'),h('Assessment desk',1),summary);
+  if(d.impact.length)main.append(h('Editions requiring attention'),...d.impact.map(x=>fold(x.stage+' · '+x.title,...x.issues.map(p0=>p(p0)),button('Review edition',()=>go('Publications')))));
+  const area=el('section');
+  function filter(status='All',q=''){
+    const rows=d.items.filter(x=>(status==='All'||x.decision===status||status==='Source gaps'&&(!x.citations||x.warnings.length))&&
+      (x.kind+' '+x.id+' '+x.title).toLowerCase().includes(q.trim().toLowerCase()));
+    area.replaceChildren(kicker(rows.length+' files · changed and overdue reviews first'));
+    for(const x of rows)area.append(cls('section','intelrow',
+      el('div',kicker(x.kind+'  /  '+x.id),h(x.title,3),small(x.citations+' citations · '+x.groups+' groups'+(x.due?' · Due '+x.due:'')),
+       x.warnings.length?cls('p','caution',x.warnings.join(' · ')):null),
+      el('div',kicker(x.decision),button('Inspect basis',()=>openTrace(x.id),''))));
+  }
+  const filters=form('',{status:['All','Source gaps',...Object.keys(d.counts)],optional_search:'search'},'Filter files',x=>filter(x.status,x.optional_search));
+  filters.className='intelsearch';
+  main.append(flex(button('Export review queue',()=>exportData(d,'internal-review')),button('Register or assess material',()=>go('Research desk'))),filters,area);
+  filter();
+}
+
 async function show(id){
   const r=await read(id);
   const url=/^https:\/\//i.test(r.url)?link('Open original source',r.url):null;
   if(url){url.target='_blank';url.rel='noopener noreferrer'}
   dialogue(r.title,kicker(r.kind+' · '+r.id+' · v'+r.version),p(r.summary),
-    flex(mark('Saved',r.id),mark('Watchlist',r.id),url,button('Export record',()=>exportData(r,'record'))),
+    flex(button('Trace evidence',()=>openTrace(r.id),''),mark('Saved',r.id),mark('Watchlist',r.id),url,button('Export record',()=>exportData(r,'record'))),
     obj({status:r.status,confidence:r.confidence,origin:r.origin,created:r.created,
       last_checked:r.last_checked,last_evidence_received:r.last_evidence,last_assessment_change:r.last_change,
       next_scheduled_review:r.next_review}),obj(r.details),
@@ -240,6 +303,12 @@ function publication(row){
   if(folder)['pdf','html'].forEach(ext=>actions.append(link('Download '+ext.toUpperCase(),'/api/file?id='+id+'&ext='+ext)));
   actions.append(mark('My briefings',id));
   if(state.staff){
+    actions.append(button('Check sources',async()=>{
+      const result=await request('preflight?id='+id);
+      dialogue('Release checks',h(row.title,3),result.issues.length?result.issues.map(x=>cls('p','caution',x)):
+        p('No automated block detected. Verify the argument and both files before release.'),
+        ...result.pins.map(x=>button(x.target,()=>openTrace(x.target))),fold('Recorded source versions',table(result.pins)));
+    }));
     actions.append(button('Open or revise',async()=>{
       const data=await request('edition?id='+id);
       data.evidence=JSON.parse(data.evidence).map(r=>r.id).join(' ');
@@ -405,6 +474,7 @@ function overview(){
   if(queue.length)main.append(h(due.length?'Due or overdue · '+due.length:'Next deadline'),
     ...queue.slice(0,3).map(r=>box(kicker(deadline(r)+' · '+r.stage),h(r.question,3),small(r.institution),flex(button('View requests',()=>go('Requests'))))));
   if(state.staff){
+    main.append(flex(button('Review evidence and exposure',()=>go('Assessment desk'),''),button('Research desk',()=>go('Research desk'))));
     const pending=state.publications.filter(x=>['Approved','Draft'].includes(x.stage)).sort((a,b)=>a.stage.localeCompare(b.stage));
     if(pending.length)main.append(h('Editorial queue'),...pending.slice(0,3).map(publication));
     if(state.leads){
@@ -439,7 +509,7 @@ async function draw(){
     if(state.commissions)nav.append(route('Requests'));
     nav.append(route('Publications'),route('Watchlist'),route('Instruments'));
     group('My workspace','My briefings','Saved',...(state.institution?['Institution']:[]),'Settings');
-    if(state.staff)group('Editorial team','Research desk','Operations');
+    if(state.staff){nav.append(route('Assessment desk'));group('Editorial team','Research desk','Operations')}
     if(state.users)group('Administration','People',...(state.roles?['Subscriptions','Accounts','Enquiries']:[]));
   }else nav.append(route('Settings'));
   nav.className=state.active?'active':'';
@@ -453,6 +523,7 @@ async function draw(){
        'Enter your current password followed by a new password of 14–256 characters.'));
     return;
   }
+  if(page==='Assessment desk'&&state.staff){await assessmentDesk(ticket);return}
   if(page==='Requests'&&state.commissions){serviceDesk();return}
   if(page==='Dashboard'){
     overview();

@@ -21,6 +21,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 import analytics
+import intelligence
 import budget
 import bridge
 import editions
@@ -114,6 +115,8 @@ def initialise(new_demo=False):
         analytics.init(db,include_private=not demo(db))
         if not demo(db):
             synchronise(db,"Startup")
+        intelligence.init(db)
+        intelligence.search_index(db)
         budget.setup(db)
         if demo(db) and not LOCAL:
             raise RuntimeError("A demonstration database cannot be deployed.")
@@ -531,10 +534,14 @@ def publication(db,user,op,data):
         require(not re.search(r"[\u0400-\u04ff]",title+period+body),"Use English editorial text.",422)
         pid = db.execute("""INSERT INTO publications(series,version,product,title,period,body,evidence,stage,author,audience)
                VALUES(?,?,?,?,?,?,?,'Draft',?,?)""",(series,version,product,title,period,body,json.dumps(selected),email,audience)).lastrowid
+        intelligence.pin(db,pid,selected)
         db.executemany("INSERT INTO edition_links VALUES(?,?)",[(pid,k) for k in ids])
     else:
         pid = prior["id"]
         stage = prior["stage"]
+        if op in ("approve","publish"):
+            problems=intelligence.checks(db,pid,prior["body"])
+            require(not problems," / ".join(problems[:4]),409)
         if op=="render":
             require(stage=="Draft" and not prior["folder"],"Render a fresh draft.",422)
             folder = secrets.token_hex(16)
@@ -618,16 +625,26 @@ def handle(db,request,data):
         return result
     require(active(user,terms(db,user)),"Your access is inactive. Please contact the administrator.",403)
     if not post:
+        if route=="intelligence":
+            require(staff)
+            return dict(intelligence.queue(db),impact=intelligence.impact(db))
+        if route=="trace":
+            key=field(data,"id")
+            require(db.execute("SELECT 1 FROM an_objects WHERE id=? AND (released=1 OR ?)",(key,staff)).fetchone(),"Record unavailable.",404)
+            result=intelligence.trace(db,key,staff)
+            if staff:
+                result["trail"]=rows(db,"SELECT * FROM intel_reviews WHERE target=? ORDER BY n DESC",key)
+            return result
+        if route=="preflight":
+            require(staff)
+            pid=int(field(data,"id",12))
+            row=db.execute("SELECT body FROM publications WHERE id=?",(pid,)).fetchone()
+            require(row,"Edition unavailable.",404)
+            return dict(issues=intelligence.checks(db,pid,row[0]),pins=rows(db,
+                "SELECT target,basis,review FROM intel_pins WHERE edition=?",pid))
         if route=="search":
-            terms_q = field(data,"q",180).lower().split()[:10]
-            parameters = [int(staff),*terms_q]
-            sql=" FROM an_objects WHERE (released=1 OR ?)"+" AND instr(lower(data),?)>0"*len(terms_q)
-            for column,key in (("kind","kind"),("json_extract(data,'$.confidence')","confidence")):
-                if data.get(key):
-                    sql += " AND "+column+"=?"
-                    parameters.append(field(data,key))
-            start=max(0,int(data.get("offset","0")))
-            found=db.execute("SELECT id"+sql+" ORDER BY at DESC,id LIMIT 51 OFFSET ?",(*parameters,start)).fetchall()
+            found=intelligence.find(db,field(data,"q",180),staff,field(data,"kind",100,True),
+                field(data,"confidence",100,True),max(0,int(data.get("offset","0"))))
             keys=("id","kind","title","status","summary","confidence","last_checked")
             matches=[]
             for row in found[:50]:
@@ -665,6 +682,10 @@ def handle(db,request,data):
             path=verified(db,row,ext,"Approved" if which else "Draft")
             return FileResponse(path,filename=path.name)
         raise Invalid("Unknown resource.",404)
+    if route=="challenge":
+        key=intelligence.submit(db,user,data,field,require)
+        log(db,email,"Editorial challenge",key)
+        return {"message":"Review recorded. Check affected editions before release.","id":key}
     if route=="analysis":
         require(staff)
         result=analytics.action(db,data,role,email)
@@ -721,7 +742,7 @@ def process(request,data):
         except PermissionError:
             return JSONResponse({"error":"Permission denied."},status_code=403)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:
-            message = str(exc)[:240] if request.path_params["route"]=="analysis" and isinstance(exc,ValueError) else "Check the submitted values."
+            message = str(exc)[:240] if request.path_params["route"] in ("analysis","challenge","trace") and isinstance(exc,ValueError) else "Check the submitted values."
             return JSONResponse({"error":message},status_code=422)
         except Exception as exc:
             with db:

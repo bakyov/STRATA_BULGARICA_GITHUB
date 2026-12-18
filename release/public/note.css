@@ -56,3 +56,11 @@ footer span{color:#bfccce}
 @media(max-width:880px){header{height:auto;align-items:flex-start;flex-direction:column;gap:12px;padding:20px 0 8px}nav{width:100%;flex-wrap:wrap;gap:10px}.enter{padding-left:12px}.hero{grid-template-columns:55% 45%}h1{font-size:8vw}.word{font-size:17px}.word img{width:32px}.split,.director{grid-template-columns:1fr;gap:28px}.split{padding:62px 0}.steps p,.split p{max-width:65ch}}
 @media(max-width:680px){.hero{grid-template-columns:1fr;padding:48px 0 36px}h1{font-size:clamp(54px,13.4vw,85px);margin:22px 0}.hero p{font-size:16px}.eyebrow{font-size:10px}.hero figure{margin:24px auto 0;width:min(88%,375px)}figure img{width:100%;margin:0}figcaption{font-size:9px}nav{font-size:14px}.word{font-size:15px}.cta{font-size:15px;padding:14px 19px}.steps section{grid-template-columns:34px 1fr}footer .wrap{align-items:flex-start;flex-direction:column;gap:14px}h2{font-size:41px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button,summary{transition:color .2s,background .2s}}
+.methodlist{counter-reset:method}
+.methodlist details{counter-increment:method}
+.methodlist summary{font-size:clamp(23px,2vw,31px);line-height:1.16;justify-content:start}
+.methodlist summary:before{content:counter(method,decimal-leading-zero);color:var(--bronze);font:500 12px Arial;letter-spacing:.08em;margin-right:8px}
+.methodlist summary:after{margin-left:auto}
+.methodlist p{padding-left:36px}
+@media(min-width:881px){.hero{padding-block:clamp(32px,5vh,84px)}}
+@media(max-width:500px){.methodlist p{padding-left:0}}

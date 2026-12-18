@@ -106,3 +106,17 @@ main h2{margin-top:2rem}
  nav.active details button{white-space:normal;padding:.65rem}
  #shell{display:block}
 }
+.counters{display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0 0;gap:14px}
+.counters div{display:grid;gap:5px;border-left:1px solid #a68c62;padding-left:16px}
+.counters b{font:normal clamp(1.7rem,3vw,2.7rem) Georgia,serif;color:#f6e8cd}
+.counters span{font-size:.85rem;color:#d4dfdc}
+.intelrow,.intelsearch{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:16px;align-items:center}
+.intelrow,.sourceentry{border-top:1px solid #c1caca;padding:1.2rem .15rem}
+.intelrow h3,.sourceentry h3{margin:.35rem 0}
+.intelrow button{width:100%}
+.intelsearch{grid-template-columns:1fr 1.4fr auto;align-items:end;margin:1.5rem 0}
+.intelsearch select,.intelsearch input{margin-bottom:0}
+.caution,form output:not(:empty){display:block;font-size:.88rem;color:#864015;padding:.5rem .85rem;background:#fff0dd;border-left:2px solid #b78a54;margin:.5rem 0}
+.introtile{background:#e8eeed;padding:1.2rem;margin:1.4rem 0}
+.introtile p{font:1.27rem/1.48 Georgia,serif}
+@media(max-width:740px){.counters{grid-template-columns:1fr 1fr}.intelrow,.intelsearch{grid-template-columns:1fr}.intelrow button{width:auto}}

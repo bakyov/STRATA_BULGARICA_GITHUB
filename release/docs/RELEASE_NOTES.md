@@ -1,3 +1,7 @@
+# Version 3.0.0 · 19 December 2026
+
+See [the version 3 operating guide](STRATA_3.md) for current scope, controls, live-service limitations and the evidence audit. The notes below record prior releases.
+
 # STRATA BULGARICA 1.0.0 · Release Candidate
 
 **Bulgaria in International Affairs** is an independent research service led by Georgi Bakyov, PhD. Begin with the public decision, implementation and outlook sections. The local portal adds record-level evidence, saved work, institutional access, alert preferences, edition history and an editorial desk.

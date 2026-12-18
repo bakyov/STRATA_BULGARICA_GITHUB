@@ -1,3 +1,5 @@
+**Current status, 19 December 2026.** The three ChatGPT monitoring tasks are paused. The following is a reference for an eventual restart after priorities have been defined. No schedule is enabled by this guide.
+
 # Collection, coordination and editorial intake
 
 There is one GitHub collection scheduler, .github/workflows/cloud.yml. Its five-minute schedule is an opportunity to run. Check actual run receipts before quoting freshness. It selects full, collect or mass modes, uses the existing public opt-in and preserves writer serialisation. The release workflow runs on relevant changes and manual dispatch, with read-only repository permissions. It never writes to the original collection.

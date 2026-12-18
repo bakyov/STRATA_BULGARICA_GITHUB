@@ -2,7 +2,7 @@ name: strata
 services:
   app:
     build: .
-    image: strata-local:1.0.0-rc
+    image: strata-local:3.0.0
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
