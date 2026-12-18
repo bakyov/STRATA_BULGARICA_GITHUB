@@ -34,7 +34,8 @@ jobs:
                 assert.ok(await page.locator('#search').isVisible());
                 await page.keyboard.press('Escape');
                 assert.ok(!(await page.locator('#search').isVisible()));
-                assert.equal(await page.locator('.head-inner a[href="support.html"]').count(),1);
+                assert.equal(await page.locator('a[href="support.html"]').count(),1,'One support link');
+                assert.ok(await page.locator('body > footer a[href="support.html"][aria-label]').isVisible(),'Accessible support link in footer');
               }
               const layout=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+2&&getComputedStyle(e).position!=='fixed'}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right}))}));
               assert.ok(layout.scroll<=width+2,JSON.stringify(layout));

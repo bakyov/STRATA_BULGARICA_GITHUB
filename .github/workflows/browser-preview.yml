@@ -58,7 +58,8 @@ jobs:
               assert.ok(await page.locator('#search').isVisible(),'Search opens from magnifier');
               await page.keyboard.press('Escape');
               assert.ok(!(await page.locator('#search').isVisible()),'Search closes with Escape');
-              assert.equal(await page.locator('.head-inner a[href="support.html"]').count(),1,'Support in header');
+              assert.equal(await page.locator('a[href="support.html"]').count(),1,'One support link');
+              assert.ok(await page.locator('body > footer a[href="support.html"][aria-label]').isVisible(),'Accessible support link in footer');
               await page.locator('.strategic-front').waitFor();
               assert.equal(await page.locator('.sf-map-svg svg').count(),1);
               assert.equal(await page.locator('.sf-map-svg svg').evaluate(e=>getComputedStyle(e).transform),'none','Map must not be scaled by CSS');
