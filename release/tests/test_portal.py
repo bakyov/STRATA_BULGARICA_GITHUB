@@ -48,6 +48,59 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(response.status_code,status,response.content[:160])
         return response
 
+    def test_institution_request_flow(self):
+        self.login('member')
+        info=dict(question='Editorial question',deadline='2099-12-01')
+        self.post('commission',422,**dict(info,deadline='2001-01-01'))
+        key=str(self.post('commission',**info,institution='B').json()['id'])
+        self.post('commission',409,**info)
+        move=lambda step,stage,status=200,edition='': self.post('commission-stage',status,id=key,revision=str(step),stage=stage,note='Update',edition=edition)
+        move(1,'Accepted',403)
+        self.assertEqual(self.login('manager')['commissions'][0]['institution'],'A')
+        self.assertFalse(self.login('other')['commissions'])
+        self.login('single')
+        self.post('commission',403,**info)
+        self.login('analyst')
+        move(1,'Delivered',422)
+        move(1,'Accepted')
+        move(1,'In review',409)
+        move(2,'In review')
+        move(3,'Delivered',403)
+        self.login('owner')
+        for org in ('B','','A'):
+            edition=str(self.post('draft',product='Sofia Brief',title='Internal test',period='2026',evidence='E-EDP',audience=org).json()['id'])
+            move(3,'Delivered',422,edition)
+            self.post('render',id=edition)
+            self.post('approve',id=edition)
+            self.post('publish',id=edition,consent='Release to subscribers',audience=org)
+            move(3,'Delivered',200 if org=='A' else 422,edition)
+        result=self.login('member')['commissions'][0]
+        self.assertEqual(result['edition'],int(edition))
+        self.assertEqual(len(result['history']),4)
+        self.get('file?id='+edition+'&ext=pdf')
+        self.login('owner')
+        self.post('archive',id=edition)
+        result=self.login('manager')['commissions'][0]
+        self.assertEqual(result['stage'],'In review')
+        self.assertIsNone(result['edition'])
+
+    def test_watch_read_boundary(self):
+        import json
+        self.login('member')
+        self.post('bookmark',item='E-EDP',category='Watchlist')
+        self.assertFalse(self.get('me').json()['changes'])
+        with app.closing(app.connect()) as db,db:
+            old=json.loads(db.execute("SELECT data FROM an_objects WHERE id='E-EDP'").fetchone()[0])
+            updated=dict(old,summary='A revised assessment.')
+            app.analytics._write(db,updated,'editor','Review',previous=old)
+        change=self.get('me').json()['changes'][0]
+        self.assertEqual(change['delta'][0]['before'],old['summary'])
+        self.post('acknowledge',409,item='E-EDP',version='0')
+        self.post('acknowledge',item='E-EDP',version=str(change['version']))
+        self.assertFalse(self.get('me').json()['changes'])
+        self.login('other')
+        self.post('acknowledge',404,item='E-EDP',version=str(change['version']))
+
     def test_public_and_guards(self):
         self.assertEqual(self.c.get('/health').json(),dict(status='ok',service='strata'))
         for path in ('/portal','/portal.js','/portal.css'):

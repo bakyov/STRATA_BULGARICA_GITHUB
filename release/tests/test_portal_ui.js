@@ -95,6 +95,9 @@ async function submit(label,values){
   assert.match(roots.main.textContent,/Sign in/);
   const institution=log.trim().split('\n')[3].split(' ');
   await submit('Sign in',{email:institution.at(-2),password:institution.at(-1)});
+  await click('Requests');
+  await submit('Submit request',{question:'Portal service check',deadline:'2099-12-01'});
+  assert.match(roots.main.textContent,/Portal service check/);
   await click('Institution');
   assert.match(roots.main.textContent,/Shared reading room/);
   await click('Open dossier');await click('Close');

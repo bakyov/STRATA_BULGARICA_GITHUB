@@ -1,3 +1,6 @@
+# Historical documentation for the earlier reading room
+
+For the current release see [Institutional workspace](INSTITUTIONAL_WORKSPACE.md). The following description concerns the earlier research site.
 # The Sofia Note | Editorial review, 19 December 2026
 
 ## The decision

@@ -62,6 +62,7 @@ async function update(path,data={}){
   else{
     state=await request('me');
     if(path==='login')page='Dashboard';
+    if(path==='draft')page='Publications';
     await draw();
   }
   if(result.token)dialogue('One-use code',p(result.message),el('code',result.token));
@@ -190,7 +191,17 @@ function riskMatrix(rows){
 }
 async function instrument(ticket){
   const n=section;
-  if(!n){main.append(grid(...Object.keys(state.catalogue).map(jump)));return}
+  if(!n){
+    const sections=[
+      ['Position and influence',[1,2,3,12,18]],
+      ['Commitments and delivery',[5,6,17,20]],
+      ['Dependencies and risks',[4,7,8,19]],
+      ['Evidence and comparison',[13,14,15,16]],
+      ['Scenarios and accountability',[9,10,11]]
+    ];
+    for(const [title,ids] of sections)main.append(h(title),grid(...ids.map(jump)));
+    return;
+  }
   const t=await request('tool?'+new URLSearchParams({n,q:query,offset}));
   if(ticket!==cycle)return;
   main.replaceChildren(button('All instruments',()=>openTool(0)),h(t.title,1),p(t.method),
@@ -266,8 +277,7 @@ function library(){
   }
   select();
   main.append(form('',{optional_search:'search'},'Search editions',d=>select(d.optional_search)),output);
-  if(page==='Publications')main.append(h('Public extracts'),
-    flex(link('Sofia Brief','/sofia-brief.html'),link('Commitment Monitor','/commitment-note.html')));
+  if(page==='Publications'&&state.staff)main.append(fold('Earlier public edition',link('Research archive','/research.html')));
   if(state.staff&&page!=='My briefings'){
     main.append(fold('Create a publication',draft()));
     if(state.samples.length)main.append(h('Private review copies'),p('Unsigned files for internal review only.'),
@@ -320,6 +330,96 @@ function administration(){
       break;
   }
 }
+function deadline(r){
+  return r.deadline+(r.stage==='Delivered'||r.stage==='Declined'?'':r.deadline<state.today?' · Overdue':r.deadline===state.today?' · Due today':'');
+}
+function commissionCard(r){
+  const card=el('article',kicker('Request '+r.id+'  /  '+r.stage+'  /  '+deadline(r)),h(r.question,3),p(r.institution));
+  card.append(fold('History · UTC',...r.history.map(e=>p(small(e.created+' · '+e.stage),el('br'),e.note))));
+  const issue=state.publications.find(x=>x.id===r.edition);
+  if(issue)card.append(h(issue.title,3),flex(...['pdf','html'].map(ext=>link('Download '+ext.toUpperCase(),'/api/file?id='+issue.id+'&ext='+ext))));
+  if(state.staff){
+    const actions=flex();
+    if(['Accepted','In review'].includes(r.stage)){
+      actions.append(button('Prepare restricted edition',()=>{
+        const f=draft({audience:r.institution,product:'Sofia Brief',period:state.today});
+        f.elements.optional_institution.replaceChildren(new Option(r.institution,r.institution));
+        main.replaceChildren(button('Back to requests',()=>go('Requests')),h('Request '+r.id,1),p(r.question),p('Restricted to '+r.institution),f);
+        window.scrollTo(0,0);
+      }));
+    }
+    for(const stage of r.moves)actions.append(button(({Accepted:'Accept',Declined:'Decline','In review':'Move to review',Delivered:'Deliver edition'})[stage],()=>{
+      const fields={note:'textarea'};
+      if(stage==='Delivered'){
+        const editions=state.publications.filter(x=>x.audience===r.institution&&x.stage==='Published'&&x.folder);
+        if(!editions.length)return dialogue('Awaiting publication',p('Release a restricted edition for '+r.institution+' first.'));
+        fields.edition=['',...editions.map(e=>e.id+' · '+e.title+' · v'+e.version)];
+      }
+      dialogue('Request '+r.id+' · '+stage,p(r.question),form('',fields,'Confirm',d=>update('commission-stage',{
+        id:String(r.id),revision:String(r.revision),stage,note:d.note,edition:(d.edition||'').split(' · ')[0]
+      }),{},'Visible to everyone in '+r.institution+'. Use a short service update, up to 600 characters.'));
+    }));
+    card.append(actions);
+  }
+  return card;
+}
+function serviceDesk(){
+  const output=el('section');
+  if(!state.staff){
+    const f=form('New request',{question:'textarea',deadline:'date'},'Submit request','commission',{},
+      'Use unclassified information only. Your institution and the editorial team can read this request. The requested date is in UTC and requires editorial acceptance.');
+    f.elements.deadline.min=state.today;f.elements.question.maxLength=1200;
+    main.append(f);
+  }
+  const select=(status='Open',words='')=>{
+    const rows=state.commissions.filter(r=>(status==='All'||(status==='Open'?!['Delivered','Declined'].includes(r.stage):r.stage===status))&&
+      (r.id+' '+r.question+' '+r.institution).toLowerCase().includes(words.toLowerCase()));
+    output.replaceChildren(h(status+' · '+rows.length),...rows.map(commissionCard));
+    if(!rows.length)output.append(p('No requests in this view.'));
+  };
+  main.append(form('',{status:['All','Open','Received','Accepted','In review','Delivered','Declined'],optional_search:'search'},'Filter requests',d=>select(d.status,d.optional_search)),output);
+  select('All');
+}
+function revisionCards(){
+  if(!state.changes.length)return;
+  main.append(h('Watchlist updates · '+state.changes.length));
+  for(const r of state.changes.slice(0,page==='Dashboard'?3:state.changes.length)){
+    main.append(box(kicker(r.id+' · v'+r.version),h(r.title,3),
+      r.delta.length?table(r.delta):p(r.baseline?'A new revision is available. Open the history to inspect the full record.':'Review this version to establish a starting point.'),
+      flex(button('Compare history',()=>show(r.id)),button('Mark as read',()=>update('acknowledge',{item:r.id,version:String(r.version)})))));
+  }
+  if(page==='Dashboard'&&state.changes.length>3)main.append(button('View all changes',()=>go('Watchlist')));
+}
+function overview(){
+  const queue=(state.commissions||[]).filter(r=>!['Delivered','Declined'].includes(r.stage));
+  const live=state.publications.filter(r=>r.stage==='Published');
+  const due=queue.filter(r=>r.deadline<=state.today);
+  const metrics=cls('section','overview',kicker((state.staff?'Editorial overview':'Reading room')+' · '+state.today+' UTC'));
+  function stat(n,title,to){return button(n+'  ·  '+title,()=>go(to),'stat')}
+  metrics.append(flex(state.commissions&&stat(queue.length,'Open requests','Requests'),
+    state.staff?stat(state.publications.filter(x=>x.stage==='Approved').length,'Awaiting release','Publications'):stat(live.length,'Released editions','Publications'),
+    stat(state.bookmarks.filter(x=>x.category==='Watchlist').length,'Watched records','Watchlist'),
+    button('Refresh',async()=>{state=await request('me');await draw()})));
+  main.append(metrics);
+  if(state.user.alerts!=='Off')revisionCards();
+  if(queue.length)main.append(h(due.length?'Due or overdue · '+due.length:'Next deadline'),
+    ...queue.slice(0,3).map(r=>box(kicker(deadline(r)+' · '+r.stage),h(r.question,3),small(r.institution),flex(button('View requests',()=>go('Requests'))))));
+  if(state.staff){
+    const pending=state.publications.filter(x=>['Approved','Draft'].includes(x.stage)).sort((a,b)=>a.stage.localeCompare(b.stage));
+    if(pending.length)main.append(h('Editorial queue'),...pending.slice(0,3).map(publication));
+    if(state.leads){
+      const n=state.leads.filter(x=>x.stage==='New').length;
+      if(n)main.append(button(n+' new access enquiries',()=>go('Enquiries')));
+    }
+  }else if(live.length){
+    const featured=live.find(x=>x.audience)||live[0];
+    main.append(h(featured.audience?'For your institution':'Latest edition'),publication(featured));
+  }
+  if(state.attention.length&&(state.staff||state.user.alerts!=='Off'))main.append(h(state.staff?'Reviews due':'Watchlist reviews due'),
+    p('Review dates indicate work due. They do not confirm a change in the assessment.'),
+    ...state.attention.map(r=>cls('div','reviewline',small(r.due+' · '+r.kind),button(r.title||r.id,()=>show(r.id)))));
+}
+
 async function draw(){
   const ticket=++cycle;
   const u=state.user;
@@ -328,15 +428,21 @@ async function draw(){
   document.title=page+' | STRATA BULGARICA';
   $('#identity').replaceChildren(state.demo?'DEMONSTRATION · '+u.role:u.role,button('Sign out',()=>update('logout')));
   nav.replaceChildren();
+  const route=s=>button(s,()=>{section=0;return go(s)},page===s?'current':'');
   const group=(name,...pages)=>{
-    nav.append(kicker(name),...pages.map(s=>button(s,()=>{section=0;return go(s)},page===s?'current':'')));
+    const shelf=fold(name,...pages.map(route));
+    shelf.open=pages.includes(page);
+    nav.append(shelf);
   };
   if(state.active){
-    group('Reading room','Dashboard',...(state.institution?['Institution']:[]),'Search','Instruments','Publications','My briefings','Saved','Watchlist');
-    if(state.staff)group('Editorial','Research desk','Operations');
+    nav.append(route('Dashboard'),route('Search'));
+    if(state.commissions)nav.append(route('Requests'));
+    nav.append(route('Publications'),route('Watchlist'),route('Instruments'));
+    group('My workspace','My briefings','Saved',...(state.institution?['Institution']:[]),'Settings');
+    if(state.staff)group('Editorial team','Research desk','Operations');
     if(state.users)group('Administration','People',...(state.roles?['Subscriptions','Accounts','Enquiries']:[]));
-  }
-  group('My account','Settings');
+  }else nav.append(route('Settings'));
+  nav.className=state.active?'active':'';
   main.replaceChildren(kicker(u.institution||'STRATA BULGARICA'),h(page,1));
   window.scrollTo(0,0);
   if(page==='Settings'){
@@ -347,10 +453,11 @@ async function draw(){
        'Enter your current password followed by a new password of 14–256 characters.'));
     return;
   }
+  if(page==='Requests'&&state.commissions){serviceDesk();return}
   if(page==='Dashboard'){
-    main.append(p('Follow Bulgarian decisions, examine the evidence and track the commitments that matter to your institution.'),
-      grid(...[5,7,8,10,14,17].map(jump)));
-    if(u.alerts==='Watchlist on dashboard'){
+    overview();
+    main.append(flex(button('Find an assessment',()=>go('Search')),button('Browse instruments',()=>openTool(0))));
+    if(u.alerts==='Watchlist on dashboard'&&state.bookmarks.some(r=>r.category==='Watchlist')){
       main.append(h('Your watchlist'),...state.bookmarks.filter(r=>r.category==='Watchlist').map(r=>button(r.title,()=>show(r.item))));
     }
     if(u.alerts!=='Off'){
@@ -370,7 +477,13 @@ async function draw(){
   else if(page==='Instruments')await instrument(ticket);
   else if(['Publications','My briefings'].includes(page))library();
   else if(['Saved','Watchlist'].includes(page)){
+    if(page==='Watchlist')revisionCards();
     const records=state.bookmarks.filter(x=>x.category===page);
+    if(state.staff&&page==='Saved'&&records.length)main.append(button('Prepare edition from saved records',()=>{
+      main.replaceChildren(button('Back to saved records',()=>go('Saved')),h('Evidence selection',1),
+        p('Check the record IDs below. Only released evidence can be cited.'),draft({evidence:records.slice(0,40).map(x=>x.item).join(' '),period:state.today}));
+      if(records.length>40)notice('Only the first 40 saved records were selected.');
+    }));
     if(!records.length)main.append(p('Save or watch a record from any instrument to add it here.'));
     for(const entry of records)main.append(box(h(entry.title,3),flex(button('Open record',()=>show(entry.item)),mark(page,entry.item))));
   }else administration();

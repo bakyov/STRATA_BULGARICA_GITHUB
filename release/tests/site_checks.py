@@ -14,7 +14,7 @@ import app
 
 SITE = Path(__file__).resolve().parents[1] / 'public'
 MANIFEST = {
-    'index.html','research.html','note.js','note.css','enquiry.txt', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
+    'index.html','symbol.svg','strata.svg','research.html','note.js','note.css','enquiry.txt', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
     'sofia-brief.html', 'commitment-note.html', 'extract.css'
 }
 
@@ -100,7 +100,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(amounts,[1761953650,60796105])
         self.assertEqual(sum(amounts),1822749755)
         for value in amounts:
-            self.assertIn(f'€{value:,}', (SITE/'index.html').read_text(encoding='utf-8'))
+            self.assertIn(f'€{value:,}', (SITE/'research.html').read_text(encoding='utf-8'))
 
     def test_application_boundary(self):
         temp = self.enterContext(tempfile.TemporaryDirectory())

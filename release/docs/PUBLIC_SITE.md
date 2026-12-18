@@ -1,3 +1,6 @@
+# Historical documentation for the earlier reading room
+
+For the current release see [Institutional workspace](INSTITUTIONAL_WORKSPACE.md). The following description concerns the earlier research site.
 # The public edition
 
 **Release 1.0.0 candidate, 18 December 2026.** The owner-only demonstration hosts the eight files in `public/` with no client records, account credentials, full subscription documents, editor tools or analytics trackers. The demonstration contains unsigned public extracts. A successful demonstration deployment does not constitute external release, an editorial signature or a commercial launch.
@@ -21,7 +24,7 @@ Opening **Sign In** in the local application leads to `/portal`. The request for
 
 Both legacy Sites were checked out for inspection without saving new versions to them. The institutional history contains six revisions and the separate review site has one. The earlier saved V1 and V2 public home pages have matching content. V3 emphasises briefing preparation and the later V6 and V7 editions lead with a decision case. V8 also links to director material. The new edition retains briefing preparation, evidence links and publication comparison in English. It omits access to all old private reading rooms, director pages and multilingual drafts. An original architectural drawing replaces the photographic treatment. The design uses local system fonts, a navy and brass palette and text equivalents beside chart values.
 
-The public edition is deliberately dated. It does not synchronise with private ingestion or republish edits from the subscriber portal. To change it, review the source records, revise the dated copy in `public/index.html` and the relevant extract, and update the regression values in `tests/site_checks.py`. Check the external documents manually, then run the checks below. Publish only the validated contents of `public/` as an explicit new static deployment.
+The public edition is deliberately dated. It does not synchronise with private ingestion or republish edits from the subscriber portal. To change it, review the source records, revise the dated copy in `public/research.html` and the relevant extract, and update the regression values in `tests/site_checks.py`. Check the external documents manually, then run the checks below. Publish only the validated contents of `public/` as an explicit new static deployment.
 
 ## Checks performed
 

@@ -73,6 +73,16 @@ CREATE TABLE IF NOT EXISTS publication_files(
 CREATE TABLE IF NOT EXISTS edition_links(
  publication INTEGER REFERENCES publications(id), object_id TEXT, PRIMARY KEY(publication,object_id));
 CREATE INDEX IF NOT EXISTS edition_by_record ON edition_links(object_id);
+CREATE TABLE IF NOT EXISTS watched_versions(
+ email TEXT REFERENCES accounts(email), item TEXT, seen INTEGER, PRIMARY KEY(email,item));
+CREATE TABLE IF NOT EXISTS commissions(
+ id INTEGER PRIMARY KEY, institution TEXT NOT NULL, question TEXT NOT NULL, deadline TEXT NOT NULL,
+ stage TEXT NOT NULL DEFAULT 'Received', edition INTEGER REFERENCES publications(id),
+ revision INTEGER NOT NULL DEFAULT 1, created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS commission_scope ON commissions(institution,stage,deadline);
+CREATE TABLE IF NOT EXISTS commission_history(
+ request INTEGER REFERENCES commissions(id), revision INTEGER NOT NULL, stage TEXT NOT NULL,
+ note TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(request,revision));
 CREATE TABLE IF NOT EXISTS logbook(
  id INTEGER PRIMARY KEY, actor TEXT, event TEXT, subject TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
 INSERT OR IGNORE INTO portal_meta VALUES('schema','1');
@@ -268,6 +278,60 @@ def institutions(db):
     return [r[0] for r in db.execute("""SELECT DISTINCT institution FROM accounts
             WHERE institution<>'' AND role IN (?,?) ORDER BY institution""",(MEMBER,MANAGER))]
 
+FLOW = {"Received":["Accepted","Declined"], "Accepted":["In review","Declined"],
+        "In review":["Accepted","Delivered","Declined"], "Delivered":["In review"], "Declined":[]}
+
+def service_queue(db,user):
+    staff=user["role"] in STAFF
+    result=rows(db,"""SELECT c.*,p.title AS edition_title FROM commissions c LEFT JOIN publications p
+        ON p.id=c.edition AND p.stage='Published' AND p.audience=c.institution
+        WHERE ? OR c.institution=? ORDER BY c.stage IN ('Delivered','Declined'),c.deadline,c.id""",
+        staff,user["institution"])
+    index={r["id"]:r for r in result}
+    for r in result:
+        r["history"]=[]
+        if not r["edition_title"]:
+            r["edition"]=None
+        if staff:
+            r["moves"]=[v for v in FLOW[r["stage"]] if user["role"]!=ANALYST or v in ("Accepted","In review")]
+    for event in rows(db,"""SELECT h.* FROM commission_history h JOIN commissions c ON c.id=h.request
+            WHERE ? OR c.institution=? ORDER BY h.request,h.revision""",staff,user["institution"]):
+        index[event["request"]]["history"].append(event)
+    return result
+
+def commission(db,user,op,data):
+    if op=="commission":
+        require(user["role"] in (MEMBER,MANAGER) and user["institution"])
+        question=field(data,"question",1200)
+        due=date.fromisoformat(field(data,"deadline",10))
+        require(datetime.now(timezone.utc).date()<=due,"Choose today or a later date (UTC).",422)
+        require(not db.execute("""SELECT 1 FROM commissions WHERE institution=? AND question=?
+            AND deadline=? AND stage NOT IN ('Delivered','Declined')""",
+            (user["institution"],question,due.isoformat())).fetchone(),"This request is already open.",409)
+        key=db.execute("INSERT INTO commissions(institution,question,deadline) VALUES(?,?,?)",
+            (user["institution"],question,due.isoformat())).lastrowid
+        revision,stage,note=1,"Received","Awaiting editorial assessment."
+    else:
+        require(user["role"] in STAFF)
+        key=int(field(data,"id",12))
+        row=db.execute("SELECT * FROM commissions WHERE id=?",(key,)).fetchone()
+        require(row,"Unknown request.",404)
+        require(str(row["revision"])==field(data,"revision",12),"The request has changed. Refresh first.",409)
+        stage=one(field(data,"stage"),FLOW[row["stage"]])
+        require(user["role"]!=ANALYST or stage in ("Accepted","In review"))
+        note=field(data,"note",600)
+        edition=None
+        if stage=="Delivered":
+            edition=int(field(data,"edition",12))
+            require(db.execute("""SELECT 1 FROM publications WHERE id=? AND audience=? AND stage='Published'
+                AND folder IS NOT NULL""",(edition,row["institution"])).fetchone(),
+                "Select a released edition for this institution.",422)
+        revision=row["revision"]+1
+        db.execute("UPDATE commissions SET stage=?,revision=?,edition=? WHERE id=?",(stage,revision,edition,key))
+    db.execute("INSERT INTO commission_history(request,revision,stage,note) VALUES(?,?,?,?)",(key,revision,stage,note))
+    log(db,user["email"],"Commission",str(key)+" / "+stage)
+    return {"id":key,"message":f"Request {key} · {stage}"}
+
 def details(db, user, csrf):
     role,email = user["role"],user["email"]
     term = terms(db,user)
@@ -276,10 +340,33 @@ def details(db, user, csrf):
     result = dict(user=user,csrf=csrf,term=term,active=bool(ok),demo=demo(db),staff=role in STAFF,owner=owner)
     if not ok:
         return result
+    today=datetime.now(timezone.utc).date().isoformat()
+    result["today"]=today
+    if role in STAFF or (role in (MANAGER,MEMBER) and user["institution"]):
+        result["commissions"]=service_queue(db,user)
+    result["changes"]=[]
+    for r in rows(db,"""SELECT o.id,o.v,o.data,h.data AS previous,w.seen FROM bookmarks b
+        JOIN an_objects o ON b.item=o.id LEFT JOIN watched_versions w ON w.email=b.email AND w.item=b.item
+        LEFT JOIN an_history h ON h.id=o.id AND h.v=w.seen
+        WHERE b.email=? AND b.category='Watchlist' AND (o.released=1 OR ?)
+        AND o.v>COALESCE(w.seen,0) ORDER BY o.at DESC,o.id""",email,role in STAFF):
+        now=json.loads(r["data"])
+        old=json.loads(r["previous"] or '{}')
+        if role not in STAFF and not old.get("released"):
+            old={}
+        delta=[dict(field=k,before=old.get(k),after=now.get(k)) for k in
+            ("status","confidence","summary","last_checked","next_review") if old and old.get(k)!=now.get(k)]
+        result["changes"].append(dict(id=r["id"],title=now["title"],version=r["v"],
+            baseline=bool(old),delta=delta))
+    result["attention"]=rows(db,"""SELECT o.id,json_extract(o.data,'$.title') AS title,o.review AS due,
+        o.kind FROM an_objects o WHERE o.review<>'' AND o.review<=? AND
+        (? OR (o.released=1 AND EXISTS(SELECT 1 FROM bookmarks b WHERE b.email=? AND b.item=o.id
+        AND b.category='Watchlist'))) ORDER BY o.review,o.id LIMIT 8""",today,role in STAFF,email)
     result.update(catalogue=analytics.catalogue(),kinds=analytics.KINDS,
                   bookmarks=rows(db,"""SELECT category,item,title FROM bookmarks WHERE email=? AND
+                      (category='My briefings' OR EXISTS(SELECT 1 FROM an_objects o WHERE o.id=bookmarks.item AND (o.released OR ?))) AND
                       (category!='My briefings' OR EXISTS(SELECT 1 FROM publications p
-                      WHERE p.id=bookmarks.item AND """+VISIBLE_EDITION+"))",email,*readership(user)),
+                      WHERE p.id=bookmarks.item AND """+VISIBLE_EDITION+"))",email,role in STAFF,*readership(user)),
                   publications=rows(db,"""SELECT id,series,version,product,title,period,stage,audience,created,folder IS NOT NULL AS folder
                       FROM publications p WHERE """+VISIBLE_EDITION+" ORDER BY id DESC",*readership(user)))
     if role in STAFF:
@@ -484,6 +571,14 @@ def publication(db,user,op,data):
             else:
                 stage="Archived"
             db.execute("UPDATE publications SET stage=? WHERE id=?",(stage,pid))
+    if op in ("archive","publish"):
+        withdrawn=rows(db,"""SELECT c.id,c.revision FROM commissions c JOIN publications p
+             ON c.edition=p.id WHERE p.stage='Archived' AND c.stage='Delivered'""")
+        for r in withdrawn:
+            db.execute("UPDATE commissions SET stage='In review',edition=NULL,revision=revision+1 WHERE id=?",(r["id"],))
+            db.execute("INSERT INTO commission_history(request,revision,stage,note) VALUES(?,?,?,?)",
+                (r["id"],r["revision"]+1,"In review","Edition withdrawn or superseded. Editorial review reopened."))
+            log(db,email,"Commission reopened",r["id"])
     log(db,email,op,pid)
     return {"message":f"Publication {pid} updated.","id":pid}
 
@@ -575,6 +670,17 @@ def handle(db,request,data):
         result=analytics.action(db,data,role,email)
         log(db,email,"Analysis",data.get("action"))
         return result
+    if route in ("commission","commission-stage"):
+        return commission(db,user,route,data)
+    if route=="acknowledge":
+        item=field(data,"item")
+        current=db.execute("""SELECT o.v FROM an_objects o JOIN bookmarks b ON b.item=o.id
+            WHERE b.category='Watchlist' AND b.email=? AND o.id=? AND (o.released=1 OR ?)""",
+            (email,item,staff)).fetchone()
+        require(current,"Record unavailable.",404)
+        require(field(data,"version",12)==str(current[0]),"A new revision is available. Refresh first.",409)
+        db.execute("INSERT OR REPLACE INTO watched_versions VALUES(?,?,?)",(email,item,current[0]))
+        return {"message":"Revision marked as read."}
     if route=="preference":
         mode = one(data.get("alerts"),["Dashboard only","Watchlist on dashboard","Off"])
         db.execute("UPDATE accounts SET alerts=? WHERE email=?",(mode,email))
@@ -588,6 +694,10 @@ def handle(db,request,data):
                 record = analytics.record(db,item,staff=staff)
             require(record,"Record unavailable.",404)
             db.execute("INSERT INTO bookmarks VALUES(?,?,?,?)",(email,category,item,record["title"]))
+        if category=="Watchlist":
+            db.execute("DELETE FROM watched_versions WHERE email=? AND item=?",(email,item))
+            db.execute("""INSERT INTO watched_versions SELECT b.email,b.item,o.v FROM bookmarks b
+                JOIN an_objects o ON o.id=b.item WHERE b.email=? AND b.item=? AND b.category='Watchlist'""",(email,item))
     elif route in ("invite","role","toggle","code"):
         return users(db,user,route,data)
     elif route in ("draft","render","approve","publish","archive"):

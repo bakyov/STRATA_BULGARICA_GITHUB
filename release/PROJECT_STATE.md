@@ -1,8 +1,8 @@
 # STRATA BULGARICA · Project state
 
-**19 December 2026 · 2.0.0 · Release Candidate**
+**19 December 2026 · 2.1.0 · Release Candidate**
 
-The Sofia Note is the front page. The earlier reading room is at /research.html. The following baseline describes the inherited 1.0 release. The service and acceptance criteria are in docs/SOFIA_NOTE.md.
+The independent analytical team is the focus of the institutional site. Version 2.1 adds request tracking, edition delivery and personal watchlist comparisons. Earlier public research remains at /research.html. The following baseline describes the inherited 1.0 release.
 
 The English application is in the release directory. It can operate independently of the legacy collectors. A separate owner-only preview presents the public edition. The application stores private accounts, documents, evidence, analysis and editorial decisions on the operator's machine. The public repository deliberately omits the private package. Use the private owner distribution for the complete reading set.
 

@@ -32,13 +32,12 @@ def check(origin,credentials):
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.on('console',lambda msg:errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
         page.goto(origin)
-        expect(page.locator('h1')).to_have_text('The Sofia Note')
-        page.locator('#roles button').last.click()
-        page.locator('#replies button').nth(1).click()
-        expect(page.locator('#line')).to_contain_text('project authority')
-        with page.expect_download():
-            page.locator('#save').click()
-        page.locator('nav a').nth(1).click()
+        expect(page.locator('h1')).to_contain_text('Bulgaria')
+        expect(page.locator('#signin')).to_be_visible()
+        views(page,'institution')
+        page.locator('#expertise details').nth(1).locator('summary').click()
+        expect(page.locator('#expertise details').nth(1).locator('p').first).to_be_visible()
+        page.goto(origin+'/research.html')
         expect(page.locator('#local-login')).to_be_visible()
         views(page,'public')
         page.locator('[data-chart=debt]').click()
@@ -56,6 +55,9 @@ def check(origin,credentials):
         page.locator('main form').first.locator('input[name=email]').fill(credentials[0])
         page.locator('main form').first.locator('input[name=password]').fill(credentials[1])
         def click(text):
+            for shelf in page.locator('nav details').all():
+                if text in shelf.locator('button').all_text_contents() and shelf.get_attribute('open') is None:
+                    shelf.locator('summary').click()
             page.get_by_role('button',name=text,exact=True).first.click()
         click('Sign in')
         expect(page.get_by_text('Latest assessments',exact=True)).to_be_visible()
