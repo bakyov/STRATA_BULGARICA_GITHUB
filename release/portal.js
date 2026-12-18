@@ -185,6 +185,7 @@ async function openTrace(id){
   }
   if(t.edges.length)body.append(fold('Directed references · up to three links',table(t.edges)));
   if(state.staff){
+    if(t.impacts?.length)body.append(fold('New evidence and decisions · latest 100',table(t.impacts)));
     const r=t.review;
     body.append(h('Editorial challenge'),kicker(t.decision));
     if(r)body.append(obj({alternative:r.alternative,contrary_evidence:r.contrary,decision:r.verdict,rationale:r.rationale,
@@ -214,7 +215,7 @@ async function assessmentDesk(ticket){
   if(d.impact.length)main.append(h('Editions requiring attention'),...d.impact.map(x=>fold(x.stage+' · '+x.title,...x.issues.map(p0=>p(p0)),button('Review edition',()=>go('Publications')))));
   const area=el('section');
   function filter(status='All',q=''){
-    const rows=d.items.filter(x=>(status==='All'||x.decision===status||status==='Source gaps'&&(!x.citations||x.warnings.length))&&
+    const rows=d.items.filter(x=>(status==='All'||x.decision===status||status==='Source gaps'&&(!x.supporting||x.warnings.length))&&
       (x.kind+' '+x.id+' '+x.title).toLowerCase().includes(q.trim().toLowerCase()));
     area.replaceChildren(kicker(rows.length+' files · changed and overdue reviews first'));
     for(const x of rows)area.append(cls('section','intelrow',
@@ -642,6 +643,41 @@ async function evidenceLab(ticket,offset=0){
     flex(rehearsal,button('Review proposals',()=>go('Research desk')))),
     fold('Add a document',upload));
   if(desk.migration_gaps.length)main.append(fold('Legacy submissions requiring attention',obj(desk.migration_gaps)));
+  const missing=el('section');
+  main.append(fold('Evidence gaps',button('Trace unresolved files',async()=>{
+    const result=await request('gaps');
+    missing.replaceChildren(h(result.items.length+' files without an eligible evidence chain',3),
+      p(result.with_references+' have reference addresses. '+result.with_matches+' match a retained source address. Review each match before relying on it.'),
+      flex(button('Save the gap register',()=>exportData(result,'evidence-gaps')),small(Object.entries(result.counts).map(([k,v])=>v+' '+k).join(' · '))),
+      ...result.items.map(i=>fold(i.kind+' · '+i.title,p(i.reason),button('Inspect '+i.id,()=>show(i.id)),
+        ...i.possible_sources.map(s=>button('Compare · '+s.title,()=>source(s.source))),
+        ...i.references.map(r=>p(Object.assign(link(r.title+' ↗',r.url),{target:'_blank',rel:'noopener noreferrer'}))))));
+  }),missing));
+  if(desk.originals){
+    const hits=el('section');
+    async function openOriginal(id){
+      const {record}=await request('originals?record='+encodeURIComponent(id));
+      const related=[...(record.references||[]),...(record.jobs||[])];
+      if(record.evidence_id)related.push({id:record.evidence_id,title:'Source record'});
+      dialogue('Original archive · '+record.id,kicker(record.kind+' · '+(record.entity||'Source record')),
+        p('Original-language material. Check the original source before use.'),
+        /^https:\/\//.test(record.url||'')?Object.assign(link('Open reference ↗',record.url),{target:'_blank',rel:'noopener noreferrer'}):null,
+        obj(Object.fromEntries(Object.entries(record).filter(([k])=>!['notes','jobs','references'].includes(k)))),
+        record.legacy_id&&button('View catalogue history',()=>show(record.legacy_id)),
+        ...related.map(x=>button(x.title||x.question||x.id,()=>openOriginal(x.id))),
+        ...(record.notes||[]).map(r=>fold(r.locator||'No recorded locator',p(r.proposition),obj(r))));
+    }
+    async function archive(query,start=0){
+      const data=await request('originals?'+new URLSearchParams({term:query.optional_term,kind:query.kind,offset:start}));
+      hits.replaceChildren(fold('Collection and origin',obj(data.counts),obj(data.origin)),
+        ...data.rows.map(r=>box(kicker(r.entity+' · '+r.kind+' · '+(r.status||'Unreviewed')),h(r.title||r.id,3),
+          p(r.excerpt),button('Open original entry',()=>openOriginal(r.id)))),
+        data.rows.length===0&&p('No matching entries.'),
+        flex(start>0&&button('Earlier entries',()=>archive(query,start-20)),data.more&&button('More entries',()=>archive(query,start+20))));
+    }
+    main.append(fold('Search the original catalogue',p('Search in the source language. An item can be a catalogue record without the full document.'),
+      form('',{optional_term:'search',kind:['item','note','job']},'Search originals',data=>archive(data)),hits));
+  }
   if(desk.packets){
     const results=el('section');
     async function recordPacket(id){
@@ -708,6 +744,11 @@ async function evidenceLab(ticket,offset=0){
       fold('Forecast replay · '+b.model.eligible+' months',p(b.question),p(b.limitations),
         obj({seasonal:b.model.mean_brier,trailing:b.recent.mean_brier,expanding:b.baseline.mean_brier,
              review_months:b.review_months,discrepancies:b.cross_check.differences,calibration:b.model.calibration,annual:b.annual})),
+      b.revisions&&fold('What each new observation changed',p('One target at a time, compare the trailing estimate before and after the next eligible observation. These are historical simulations.'),
+        obj(b.reassessments),button('Save the calculation trail',()=>exportData(b.revisions,'historical-revisions')),
+        ...b.revisions.slice().reverse().map(r=>fold(r.target+'  ·  '+(100*r.before).toFixed(1)+'% → '+(100*r.after).toFixed(1)+'%',
+          p(r.reason),p('Month entering the calculation · '+r.admitted+'   /   Month leaving · '+r.dropped),
+          flex(button('Inspect incoming value',()=>source(b.series,0,r.admitted)),button('Inspect outgoing value',()=>source(b.series,0,r.dropped)))))),
       fold('Competing hypotheses · evidence by stance',...desk.hypotheses.map(x=>box(h(x.title,3),p(x.test),
         ...x.evidence.map(e=>fold(label(e.stance)+' · '+e.issuer,p(e.reason),button('Inspect source',()=>source(e.source))))))),
       fold('Opposing uses of the same evidence · '+desk.oppositions.length,

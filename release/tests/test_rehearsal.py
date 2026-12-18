@@ -77,7 +77,16 @@ class DraftRehearsal(unittest.TestCase):
             self.assertEqual("HICP-" + lab.digest(history), receipt["historical_run"])
             self.assertEqual(history["model"]["eligible"], 120)
             self.assertEqual(history["model"]["events"], 39)
+            self.assertEqual(sum(history["reassessments"].values()),120)
+            series=history['inputs']['bulgaria_hicp.csv']['rows']
             for row in history["rows"]:
+                shift=row['revision']
+                self.assertEqual(shift['after'],row['recent'])
+                self.assertLess(shift['dropped'],shift['previous_cutoff'])
+                self.assertLess(shift['previous_cutoff'],shift['admitted'])
+                self.assertEqual(shift['admitted_passage'],row['through_passage'])
+                self.assertEqual(series[shift['dropped']],shift['dropped_passage'])
+                self.assertTrue(shift['reason'])
                 self.assertLess(row["trained_through"], row["month"])
                 self.assertNotEqual(row["through_passage"], row["outcome_passage"])
             for name, metadata in receipt["files"].items():

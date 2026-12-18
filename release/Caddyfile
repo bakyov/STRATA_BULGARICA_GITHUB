@@ -4,7 +4,12 @@
     -Server
     Strict-Transport-Security "max-age=86400"
   }
-  request_body {
+  @upload path /api/lab
+  @other not path /api/lab
+  request_body @upload {
+    max_size 22500000
+  }
+  request_body @other {
     max_size 2MB
   }
   reverse_proxy app:8000

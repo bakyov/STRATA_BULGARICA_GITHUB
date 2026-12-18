@@ -128,6 +128,7 @@ def _forecast(run, result, sources):
     stress = next(w for w in result["leave_one_year_out"] if w["omitted"] == "2022")
     shock = next(w for w in result["annual"] if w["year"] == "2022")
     event = next(w for w in cross["differences"] if w["month"] == "2025-09" and w["measure"] == "annual_percent")
+    totals = result["reassessments"]
     bands = [["Estimate", "Months", "Mean forecast", "Observed"]]
     for b in values["calibration"]:
         bands.append([b["band"], str(b["count"]), f'{b["mean_probability"]:.1%}', f'{b["event_rate"]:.1%}'])
@@ -148,14 +149,14 @@ def _forecast(run, result, sources):
                  "This was the only reversal in ten annual omission checks. All training histories stayed intact.",
                  f'The post-release screen flagged {result["alerts"]} unusual monthly changes against the prior '
                  f'36 observations. Review months were {", ".join(result["review_months"])}. '
-                 'The screen detects unusual observations after publication. Its lead time remains untested.'),
+                 'Lead time is untested.',
+                 f'The newest eligible month raised {totals["raised"]} trailing estimates and lowered {totals["lowered"]}. '
+                 f'For {totals["retained"]}, it replaced a month in the same class. The estimate held steady.'),
         _section("Calibration", "Where the seasonal model fell short", ["H1"],
-                 "Each row groups forecasts by stated probability. The first band shows the danger of treating "
-                 "a low estimate as reassurance. Few high-probability observations limit the upper bands.",
+                 "Six of sixteen events in the lowest band occurred. The upper bands have small samples.",
                  {"table": bands},
-                 f'The average absolute gap, weighted by band size, was {values["ece"]:.2%}. '
-                 "For each target, the last available observation was two months earlier. "
-                 "Each rate adds one event and two trials to the observed counts.", new=True),
+                 f'The weighted absolute gap was {values["ece"]:.2%}. Inputs end two months before the target. '
+                 "Each rate adds one event and two trials to the counts.", new=True),
         _section("Source comparison", "One discrepancy remains open", ["H1", "H2"],
                  f'Of {cross["compared"]} monthly and annual changes for 2025, {cross["matched"]} matched the '
                  f'published Bulgarian figures at one decimal place. The September annual rate reconstructed '

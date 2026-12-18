@@ -153,7 +153,14 @@ def _replay(points):
         seasonal = [y for date, y, _ in known if date[-2:] == month[-2:]]
         # Diagnosis occurs after release, distinct from a forward prediction.
         evidence = anomaly([v for _, _, v in changes[i-36:i]], pct)
-        yield dict(month=month, trained_through=known[-1][0], outcome=observed,
+        # Keep the target fixed. Admit one more eligible month into a twelve-month window.
+        incoming, outgoing = known[-1], known[-13]
+        reason = ('The incoming and outgoing months both reached the threshold.' if incoming[1] else
+                  'Both incoming and outgoing months were below the threshold.') if incoming[1]==outgoing[1] else (
+                  'A threshold event replaced a non-event.' if incoming[1] else 'A non-event replaced a threshold event.')
+        revision = dict(previous_cutoff=known[-2][0], dropped=outgoing[0], admitted=incoming[0],
+                        before=_rate(outcomes[-13:-1]), after=_rate(outcomes[-12:]), reason=reason)
+        yield dict(month=month, trained_through=known[-1][0], outcome=observed, revision=revision,
                    model=_rate(seasonal), baseline=_rate(outcomes), recent=_rate(outcomes[-12:]),
                    change_pct=round(pct, 6), diagnostic=evidence)
 

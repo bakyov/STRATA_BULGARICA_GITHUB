@@ -90,7 +90,7 @@ def trace(db,key,staff=False,counter=None):
     groups=families(proof)
     for r in proof:r.pop('digest',None)
     fingerprint=hashlib.sha256(json.dumps([seen,counter],sort_keys=True).encode()).hexdigest()
-    if not proof:status.append('No traceable evidence')
+    if not any(r['relation']!='Counterpoint' for r in proof):status.append('No traceable evidence')
     if groups<len(proof):status.append('Possible repeated sourcing')
     if limits:status.append('Depth limit reached')
     if any(not x['locator'] or not canonical(x['url']) for x in proof):status.append('Incomplete reference')
@@ -170,6 +170,7 @@ def queue(db):
         ('Evidence','Source','Document','Archive','Proposal','Review','Publication') ORDER BY id"""):
         x=trace(db,row[0],True)
         items.append(dict(id=x['id'],kind=x['kind'],title=x['title'],decision=x['decision'],
+             supporting=sum(e['relation']!='Counterpoint' for e in x['evidence']),
              citations=len(x['evidence']),groups=x['groups'],warnings=x['warnings'],due=(x['review'] or {}).get('due','')))
     priority={'Evidence changed':0,'Review due':1,'Withhold':2,'Unreviewed':3}
     items.sort(key=lambda i:(priority.get(i['decision'],4),-len(i['warnings']),i['id']))

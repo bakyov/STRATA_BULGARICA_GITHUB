@@ -11,6 +11,19 @@ import calibration as c
 
 
 class ForecastScores(unittest.TestCase):
+    def test_replay_one_observation_changes_only_the_available_information(self):
+        points=c._series()
+        events=[int(q*200>=p*201) for (_,p),(_,q) in zip(points,points[1:])]
+        for idx,r in enumerate(c._replay(points),60):
+            before,after=(sum(events[idx-14:idx-2])+1)/14,(sum(events[idx-13:idx-1])+1)/14
+            self.assertEqual(r['revision']['before'],before)
+            self.assertEqual(r['revision']['after'],after)
+            self.assertEqual((before==after),events[idx-14]==events[idx-2])
+            self.assertEqual(r['revision']['admitted'],points[idx-1][0])
+        alternate=list(points)
+        alternate[-2:]=[('2025-11',90000),('2025-12',2000)]
+        self.assertEqual(list(c._replay(alternate))[-1]['revision'],r['revision'])
+
     def test_exact_band_edges(self):
         for i in range(1, 10):
             point = i / 10

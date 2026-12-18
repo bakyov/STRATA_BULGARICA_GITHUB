@@ -646,6 +646,13 @@ def handle(db,request,data):
         result.delete_cookie(COOKIE,secure=SECURE,httponly=True,samesite="strict")
         return result
     require(active(user,terms(db,user)),"Your access is inactive. Please contact the administrator.",403)
+    if route=="originals" and not post:
+        require(staff and not demo(db))
+        import archive_search
+        return archive_search.dashboard(ROOT/"protected"/"staging"/"originals.sqlite3",data)
+    if route=="gaps" and not post:
+        require(staff)
+        return lab.gaps(db)
     if route=="packets" and not post:
         require(staff and not demo(db))
         import packet_review
@@ -663,7 +670,8 @@ def handle(db,request,data):
     if route=="lab":
         require(staff)
         if not post:
-            return dict(lab.dashboard(db,data),packets=not demo(db) and
+            return dict(lab.dashboard(db,data),originals=not demo(db) and
+                        (ROOT/"protected"/"staging"/"originals.sqlite3").is_file(),packets=not demo(db) and
                         (ROOT/"protected"/"staging"/"packets.sqlite3").is_file())
         result=lab.command(db,user,data)
         log(db,email,"Evidence lab",data["action"]+" "+result.get("id",""))
@@ -686,6 +694,10 @@ def handle(db,request,data):
             require(db.execute("SELECT 1 FROM an_objects WHERE id=? AND (released=1 OR ?)",(key,staff)).fetchone(),"Record unavailable.",404)
             result=intelligence.trace(db,key,staff)
             if staff:
+                result["impacts"]=rows(db,"""SELECT i.version, json_extract(s.meta,'$.title') AS source,
+                    i.n AS referral,i.signal,i.reason,r.decision,r.reason AS rationale,s.created AS received_utc
+                    FROM lab_impact i JOIN lab_source s ON s.id=i.source LEFT JOIN lab_review r ON r.impact=i.n
+                    WHERE i.target=? ORDER BY i.n DESC LIMIT 100""",key)
                 result["trail"]=rows(db,"SELECT * FROM intel_reviews WHERE target=? ORDER BY n DESC",key)
             return result
         if route=="preflight":

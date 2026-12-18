@@ -262,8 +262,14 @@ def evaluate(db):
         inputs[file]=dict(source=key,rows={p['text'].split(',')[0]:p['id'] for p in rows[1:]})
     series=inputs['bulgaria_hicp.csv']
     for target in result['rows']:
+        revision=target['revision']
+        for field in ('previous_cutoff','dropped','admitted'):
+            revision[field+'_passage']=series['rows'][revision[field]]
         target['through_passage']=series['rows'][target['trained_through']]
         target['outcome_passage']=series['rows'][target['month']]
+    result['reassessments']=dict(Counter(
+        'raised' if r['recent']>r['revision']['before'] else 'lowered' if r['recent']<r['revision']['before']
+        else 'retained' for r in result['rows']))
     result['inputs']=inputs
     run='HICP-'+digest(result)
     db.execute('INSERT OR IGNORE INTO lab_run(id,data) VALUES(?,?)',(run,dump(result)))
@@ -342,6 +348,9 @@ def dashboard(db, query):
     items=[json.loads(r[0]) for r in db.execute('SELECT data FROM lab_node ORDER BY rowid')]
     run=db.execute('SELECT id,data FROM lab_run ORDER BY rowid DESC LIMIT 1').fetchone()
     benchmark=json.loads(run[1]) if run else {}
+    if benchmark.get('reassessments'):
+        benchmark['revisions']=[dict(target=r['month'],**r['revision']) for r in benchmark['rows']]
+        benchmark['series']=benchmark['inputs']['bulgaria_hicp.csv']['source']
     for key in ('inputs','rows'):
         benchmark.pop(key,None)
     return dict(migration_gaps=_rows(db,'SELECT * FROM lab_exception'),counts=counts,sources=sources[:30],more=len(sources)>30,items=items,
@@ -381,3 +390,50 @@ def command(db,user,data):
                     publication_date=doc['date'],passage=row[0],locator=doc['scope']+' · '+row[1]+' · '+passage)
         return analytics.action(db,payload,user['role'],user['email'],selected=(source,passage))
     raise ValueError('Unknown evidence operation.')
+
+
+def gaps(db):
+    """Show weak paths explicitly, including held sources without evidential promotion."""
+    def address(url):
+        key=intelligence.canonical(url)
+        # Match PDF and HTML representations of the same official ELI instrument.
+        if key.startswith('eur-lex.europa.eu/eli/'):
+            return key.removesuffix('/pdf')
+        return key
+    source_map=defaultdict(list)
+    for source,meta in db.execute('SELECT id,meta FROM lab_source'):
+        m=json.loads(meta)
+        if address(m['url']):
+            source_map[address(m['url'])].append(dict(source=source,title=m['title']))
+    out=[]
+    for row in intelligence.queue(db)['items']:
+        if row['supporting']:
+            continue
+        key=row['id']
+        # Follow stored outgoing references only. Stop at archive and document identities.
+        todo=[(key,0)]
+        seen=set()
+        found={}
+        docs=[]
+        for k,depth in todo:
+            if k in seen:
+                continue
+            seen.add(k)
+            item=analytics._get(db,k,True)
+            url=item.get('url')
+            if url:
+                if analytics._url(url):
+                    docs.append(dict(record=k,title=item['title'],url=url))
+                for source in source_map[address(url)]:
+                    found[source['source']]=source
+            if depth<3 and item['kind'] not in {'Document','Archive','Source','Evidence'}:
+                todo.extend((x,depth+1) for x in item['links'])
+        reason=('Compare the retained text with the original instrument and submit the operative passage.' if found
+                else 'Inspect the original reference. Its address alone cannot establish the finding.' if docs
+                else 'Recover a dated source and locator before relying on this file.')
+        out.append(dict(id=key,kind=row['kind'],title=row['title'],references=docs,
+                        possible_sources=list(found.values()),reason=reason))
+    out.sort(key=lambda r:(not r['possible_sources'],r['kind'],r['id']))
+    return dict(items=out,counts=dict(Counter(r['kind'] for r in out)),
+                with_references=sum(bool(r['references']) for r in out),
+                with_matches=sum(bool(r['possible_sources']) for r in out))
