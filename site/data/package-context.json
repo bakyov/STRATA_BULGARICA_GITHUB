@@ -183,6 +183,11 @@
       "records": 21
     },
     {
+      "file": "review-20261218-g20-black-sea.json",
+      "sha256": "3e8974e1537e3ff94c683271609935419cfb527be6b170cb7db1ba613128770c",
+      "records": 39
+    },
+    {
       "file": "review-20261218-g20-representation.json",
       "sha256": "dab387d6d739f3d055a9b08012b737f9e8582fe8dffd6b39063dbd9aba96b923",
       "records": 35
@@ -193,16 +198,16 @@
       "records": 38
     }
   ],
-  "packages": 38,
-  "records": 953,
+  "packages": 39,
+  "records": 992,
   "record_types": {
-    "document": 333,
-    "claim": 593,
+    "document": 344,
+    "claim": 621,
     "analysis": 27
   },
-  "candidates": 620,
-  "risk_linked": 80,
-  "topic_linked": 261,
+  "candidates": 648,
+  "risk_linked": 83,
+  "topic_linked": 273,
   "skipped_packages": [],
   "rows": [
     {
@@ -10102,6 +10107,471 @@
       "evidence_ids": [],
       "title": "Турското министерство обвързва графика на доставките на F-35 с резултата от процедурите и преговорите.",
       "excerpt": "Турското министерство обвързва графика на доставките на F-35 с резултата от процедурите и преговорите.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "eaacaae23f5f539c394351c9066169e97f8154c654a37c7866dfe6604419b737",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 1,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-17",
+      "source_url": "https://www.interfax.ru/russia/1136203",
+      "evidence_ids": [],
+      "title": "Песков посочва, че в изложените от руското министерство на отбраната параметри липсва изрично споменаване на Черно море.",
+      "excerpt": "Песков посочва, че в изложените от руското министерство на отбраната параметри липсва изрично споменаване на Черно море.",
+      "risk_ids": [],
+      "topic_ids": [
+        "regional",
+        "defense"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6f82a5febba8b104f724f8e76e61a2071b78fb8230794825c8ce5ea0b9e2dd0b",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 3,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-17",
+      "source_url": "https://www.interfax.ru/amp/1136287",
+      "evidence_ids": [],
+      "title": "Песков включва Черно море в обявените временни паузи при условие, че украинската страна не нанася удари там.",
+      "excerpt": "Песков включва Черно море в обявените временни паузи при условие, че украинската страна не нанася удари там.",
+      "risk_ids": [],
+      "topic_ids": [
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "8390ba78ed24882cf861899a907c1e80c2cccc4fe8f9537aa15cb76b74e68f25",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 4,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-17",
+      "source_url": "https://www.interfax.ru/amp/1136287",
+      "evidence_ids": [],
+      "title": "Според Песков руските военни ще реагират незабавно при нарушение.",
+      "excerpt": "Според Песков руските военни ще реагират незабавно при нарушение.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a8aa6a63e7df3ed696ab47dd1d4d72c9912163f2806af99178f3fb9835210c63",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 6,
+      "record_type": "claim",
+      "entity": "UKR",
+      "date": "2026-12-17",
+      "source_url": "https://kyivindependent.com/black-sea-excluded-from-proposed-christmas-new-year-ceasefire-kremlin-claims/",
+      "evidence_ids": [],
+      "title": "Редакцията тълкува ранния отговор като изключване на морето, а последвалия като обрат. В първия цитат на Интерфакс се установява само липса на изрично споменаване.",
+      "excerpt": "Редакцията тълкува ранния отговор като изключване на морето, а последвалия като обрат. В първия цитат на Интерфакс се установява само липса на изрично споменаване.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "97a85cf8d7c4b3da68b5e12643470ff25e42876fde3f163b48855f4a74eb07cc",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 8,
+      "record_type": "claim",
+      "entity": "UKR",
+      "date": "2026-12-17",
+      "source_url": "https://www.ukrinform.ua/rubric-polytics/4196451-kiiv-vidpoviv-peskovu-dla-deeskalacii-u-cornomu-mori-e-tri-gotovi-propozicii.html",
+      "evidence_ids": [],
+      "title": "Тихий посочва Турция като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "excerpt": "Тихий посочва Турция като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "risk_ids": [
+        "black-sea",
+        "nat-defense",
+        "nat-regional",
+        "nat-hybrid-attacks"
+      ],
+      "topic_ids": [
+        "warning",
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a60867fc68316d2cf3967412b272e49d4445924ba09d60bd849e9259d0d809d5",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 9,
+      "record_type": "claim",
+      "entity": "UKR",
+      "date": "2026-12-17",
+      "source_url": "https://www.ukrinform.ua/rubric-polytics/4196451-kiiv-vidpoviv-peskovu-dla-deeskalacii-u-cornomu-mori-e-tri-gotovi-propozicii.html",
+      "evidence_ids": [],
+      "title": "Тихий посочва Египет като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "excerpt": "Тихий посочва Египет като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "risk_ids": [
+        "black-sea",
+        "nat-defense",
+        "nat-regional",
+        "nat-hybrid-attacks"
+      ],
+      "topic_ids": [
+        "warning",
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "d3302ee6efce60da171adfe72ff3227d43dd1f808af590fde69da0134b78312b",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 10,
+      "record_type": "claim",
+      "entity": "UKR",
+      "date": "2026-12-17",
+      "source_url": "https://www.ukrinform.ua/rubric-polytics/4196451-kiiv-vidpoviv-peskovu-dla-deeskalacii-u-cornomu-mori-e-tri-gotovi-propozicii.html",
+      "evidence_ids": [],
+      "title": "Тихий посочва Индия като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "excerpt": "Тихий посочва Индия като автор на предложение за взаимна деескалация в Черно море и възстановяване на свободата на корабоплаването.",
+      "risk_ids": [
+        "black-sea",
+        "nat-defense",
+        "nat-regional",
+        "nat-hybrid-attacks"
+      ],
+      "topic_ids": [
+        "warning",
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "71a11d751009eb54f930878347bc5e642435276e12592a5bbb3a0e2293d22437",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 11,
+      "record_type": "claim",
+      "entity": "UKR",
+      "date": "2026-12-17",
+      "source_url": "https://www.ukrinform.ua/rubric-polytics/4196451-kiiv-vidpoviv-peskovu-dla-deeskalacii-u-cornomu-mori-e-tri-gotovi-propozicii.html",
+      "evidence_ids": [],
+      "title": "Тихий споменава отделно предложения по линия на ООН. Няма установено съвпадение на условията с тези на Москва.",
+      "excerpt": "Тихий споменава отделно предложения по линия на ООН. Няма установено съвпадение на условията с тези на Москва.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "de462b83f8596ee51767cf6afc6bc37b332a91ed5089df4473e1135764aeba82",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 13,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-14",
+      "source_url": "https://tass.ru/armiya-i-opk/28415573",
+      "evidence_ids": [],
+      "title": "Обявеният на 14 декември интервал 24–26.12 от 00:01 до 00:01 московско време съответства на 23–25.12.2026 от 23:01 до 23:01 в София.",
+      "excerpt": "Обявеният на 14 декември интервал 24–26.12 от 00:01 до 00:01 московско време съответства на 23–25.12.2026 от 23:01 до 23:01 в София.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "1ee69bd1c9cb6998b0b06096ac13764c414c8efb98278b078e8b2319034bcbe5",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 14,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-14",
+      "source_url": "https://tass.ru/armiya-i-opk/28415573",
+      "evidence_ids": [],
+      "title": "Обявеният на 14 декември интервал 31.12–02.01 от 00:01 до 00:01 московско време съответства на 30.12.2026–01.01.2027 от 23:01 до 23:01 в София.",
+      "excerpt": "Обявеният на 14 декември интервал 31.12–02.01 от 00:01 до 00:01 московско време съответства на 30.12.2026–01.01.2027 от 23:01 до 23:01 в София.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e5621f7413670d6d89f8de6a6ebffd83066797b513638cc6dafc8dda8ff1b3d6",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 15,
+      "record_type": "claim",
+      "entity": "RUS",
+      "date": "2026-12-14",
+      "source_url": "https://tass.ru/armiya-i-opk/28415573",
+      "evidence_ids": [],
+      "title": "Обявеният на 14 декември интервал 06–08.01 от 00:01 до 00:01 московско време съответства на 05–07.01.2027 от 23:01 до 23:01 в София.",
+      "excerpt": "Обявеният на 14 декември интервал 06–08.01 от 00:01 до 00:01 московско време съответства на 05–07.01.2027 от 23:01 до 23:01 в София.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "c19442519077cdbd8a2c6886dc67dfc4d18f0156a140c1e2e1bfa4c83dc570c6",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 17,
+      "record_type": "claim",
+      "entity": "FRA",
+      "date": "2026-11-09",
+      "source_url": "https://www.cma-cgm.com/local/singapore/news/253/black-sea-region-war-risk-surcharge",
+      "evidence_ids": [],
+      "title": "CMA CGM обявява 35 щ.д. за двадесетфутов контейнер (TEU) за коносаменти от 9 ноември, включително за Варна, Бургас, Констанца и Поти, при приложимите изисквания за тарифно заявяване.",
+      "excerpt": "CMA CGM обявява 35 щ.д. за двадесетфутов контейнер (TEU) за коносаменти от 9 ноември, включително за Варна, Бургас, Констанца и Поти, при приложимите изисквания за тарифно заявяване.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e781c3ccfd700b58e7039c8cb328eebb6c2364c9f3b0c0a220ee8cc0354ad77d",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 19,
+      "record_type": "claim",
+      "entity": "ISR",
+      "date": "2026-12-17",
+      "source_url": "https://www.zim.com/pt/customer-updates/black-sea-war-risk-surcharge-wr",
+      "evidence_ids": [],
+      "title": "ZIM обявява от 17 декември до последващо известие 39 щ.д./TEU в двете посоки между Черно море и Северна и Централна Америка, Карибите и западния бряг на Южна Америка. Добавката е над базовото навло.",
+      "excerpt": "ZIM обявява от 17 декември до последващо известие 39 щ.д./TEU в двете посоки между Черно море и Северна и Централна Америка, Карибите и западния бряг на Южна Америка. Добавката е над базовото навло.",
+      "risk_ids": [],
+      "topic_ids": [
+        "regional"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "e0c9e8f5b91329423b4da29fa0017944ccca362d5c98e3a6cdcb2ad4e750e2bf",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 20,
+      "record_type": "claim",
+      "entity": "ISR",
+      "date": "2026-11-19",
+      "source_url": "https://www.zim.com/pt/customer-updates/black-sea-war-risk-surcharge-wr",
+      "evidence_ids": [],
+      "title": "ZIM свързва добавката с повишени премии за военен риск. Липсва разбивка на застрахователната цена за отделно българско пристанище.",
+      "excerpt": "ZIM свързва добавката с повишени премии за военен риск. Липсва разбивка на застрахователната цена за отделно българско пристанище.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "bd437506748fe1e593d50bfcab355c05ba6d4dd50afd6199a510c39ab4853a59",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 22,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-14",
+      "source_url": "https://government.bg/special/bg/prestsentar/novini/balgariya-i-rumaniya-rabotyat-za-dogovor-za-predproektno-prouchvane-za-nov-most-na-reka-dunav-mezhdu-ruse-i-gyurgevo-obyavi-rumen-radev-na-savmestna-preskonferentsiya-s-rumanskiya-premier-luka-nikulesku",
+      "evidence_ids": [],
+      "title": "Радев посочва обещани от ЕК 50 млн. евро за центъра във Варна и Констанца.",
+      "excerpt": "Радев посочва обещани от ЕК 50 млн. евро за центъра във Варна и Констанца.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "57886f6258a5bf2517d08329117556780dbb0d1ae1c7adb2145b028f97042c1c",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 23,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-14",
+      "source_url": "https://government.bg/special/bg/prestsentar/novini/balgariya-i-rumaniya-rabotyat-za-dogovor-za-predproektno-prouchvane-za-nov-most-na-reka-dunav-mezhdu-ruse-i-gyurgevo-obyavi-rumen-radev-na-savmestna-preskonferentsiya-s-rumanskiya-premier-luka-nikulesku",
+      "evidence_ids": [],
+      "title": "Според Радев основният недостиг е откриването и проследяването на нисколетящи обекти. До придобиване на съвместни способности се разчита на съюзници.",
+      "excerpt": "Според Радев основният недостиг е откриването и проследяването на нисколетящи обекти. До придобиване на съвместни способности се разчита на съюзници.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "f9b9f59156c47c176baed14748642073110a59bc547a24d8ca854c6c77d06bf5",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 24,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-14",
+      "source_url": "https://government.bg/special/bg/prestsentar/novini/balgariya-i-rumaniya-rabotyat-za-dogovor-za-predproektno-prouchvane-za-nov-most-na-reka-dunav-mezhdu-ruse-i-gyurgevo-obyavi-rumen-radev-na-savmestna-preskonferentsiya-s-rumanskiya-premier-luka-nikulesku",
+      "evidence_ids": [],
+      "title": "Българският премиер заявява цел за договор за проучване на втори мост Русе–Гюргево през първото тримесечие на 2027 г.",
+      "excerpt": "Българският премиер заявява цел за договор за проучване на втори мост Русе–Гюргево през първото тримесечие на 2027 г.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "16d2ba827135885aefd1a1ce2fb75be1ab84a6e08945f520323f77c6d5c158e3",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 25,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-14",
+      "source_url": "https://government.bg/special/bg/prestsentar/novini/balgariya-i-rumaniya-rabotyat-za-dogovor-za-predproektno-prouchvane-za-nov-most-na-reka-dunav-mezhdu-ruse-i-gyurgevo-obyavi-rumen-radev-na-savmestna-preskonferentsiya-s-rumanskiya-premier-luka-nikulesku",
+      "evidence_ids": [],
+      "title": "На 14 декември Румен Радев оценява предложените 36 месеца като непродуктивни с оглед на мирните преговори и поставя въпроса за критичните суровини.",
+      "excerpt": "На 14 декември Румен Радев оценява предложените 36 месеца като непродуктивни с оглед на мирните преговори и поставя въпроса за критичните суровини.",
+      "risk_ids": [],
+      "topic_ids": [
+        "investment"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "53ccb64d1d7b77f8b723fe7d1f3cbe0c2ae03d64b0e24e913b6352f1a626b478",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 27,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-13",
+      "source_url": "https://bnrnews.bg/main/post/571875/balgariya-s-derogatsiya-za-minniya-sektor-po-noviya-paket-sanktsii-sreshtu-rusiya",
+      "evidence_ids": [],
+      "title": "Петрова съобщава за договорена дерогация за части от Беларус за тежкото минно производство. Точният обхват и издаването на разрешения остават за проверка.",
+      "excerpt": "Петрова съобщава за договорена дерогация за части от Беларус за тежкото минно производство. Точният обхват и издаването на разрешения остават за проверка.",
+      "risk_ids": [],
+      "topic_ids": [
+        "obligations"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "7710487a639fca2f9fc22ed61cb237dcd8693b91dc0a03e169a8d6a7e6498cdf",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 28,
+      "record_type": "claim",
+      "entity": "BGR",
+      "date": "2026-12-13",
+      "source_url": "https://bnrnews.bg/main/post/571875/balgariya-s-derogatsiya-za-minniya-sektor-po-noviya-paket-sanktsii-sreshtu-rusiya",
+      "evidence_ids": [],
+      "title": "Петрова съобщава за оттегляне на възражението по спортните мерки при запазена отделна декларация.",
+      "excerpt": "Петрова съобщава за оттегляне на възражението по спортните мерки при запазена отделна декларация.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "2719f076c139d628d3b5affcd407793748224e4a95fd8f34b9504bd9d19ab48b",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 30,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+      "evidence_ids": [],
+      "title": "На 17 декември Съветът приема 22-рия пакет и съобщава удължаване на икономическите санкции за 36 месеца до края на декември 2029 г. Посочва Решение (ОВППС) 2026/2847 и Регламент (ЕС) 2026/2846.",
+      "excerpt": "На 17 декември Съветът приема 22-рия пакет и съобщава удължаване на икономическите санкции за 36 месеца до края на декември 2029 г. Посочва Решение (ОВППС) 2026/2847 и Регламент (ЕС) 2026/2846.",
+      "risk_ids": [],
+      "topic_ids": [
+        "trade-global",
+        "eu-law"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ed6e81d303625eabeaa96406bb8e59f9a71d5fdbe73865145d3fbe9f4a81942f",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 31,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+      "evidence_ids": [],
+      "title": "Кая Калас потвърждава ограничения за участието на руски и беларуски спортисти.",
+      "excerpt": "Кая Калас потвърждава ограничения за участието на руски и беларуски спортисти.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "d85ba4372c739dc831d0df585c55fb61640225d1aeb01c54ba1cadae0ce67533",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 32,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+      "evidence_ids": [],
+      "title": "Съветът отчита още 63 финансови и кредитни институции под забрана за сделки, включително субекти в Сърбия.",
+      "excerpt": "Съветът отчита още 63 финансови и кредитни институции под забрана за сделки, включително субекти в Сърбия.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "ea20b1fd94f29ab54754de2be7dcb014a179e6cc62a5e13ff31c55c01ce32af3",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 33,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+      "evidence_ids": [],
+      "title": "ЕС добавя 74 и заличава 11 кораба. Нетното увеличение е 63 до общо 735.",
+      "excerpt": "ЕС добавя 74 и заличава 11 кораба. Нетното увеличение е 63 до общо 735.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "6b2020a186a89f12fa8a787c240854803ca9e5325bd87f1699a60e32998e6ced",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 34,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+      "evidence_ids": [],
+      "title": "Съветът разширява критериите и към кораби, доставящи нефт и нефтопродукти в Русия, и към подпомагащите ги лица.",
+      "excerpt": "Съветът разширява критериите и към кораби, доставящи нефт и нефтопродукти в Русия, и към подпомагащите ги лица.",
+      "risk_ids": [],
+      "topic_ids": [
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "331ff372f2655099bb0388fc27c59829d85cfa87c43b81462678c727ac9bb4a2",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 36,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://epvotes.com/documents/32026R2846",
+      "evidence_ids": [],
+      "title": "От 19 март 2027 г. забраните по чл. 3s, § 1 от Регламент 833/2014 се разширяват към танкери за суров нефт, нефтопродукти или ВПГ по КН ex 8901 20 с P&I покритие от лице, образувание или орган, установен в Русия.",
+      "excerpt": "От 19 март 2027 г. забраните по чл. 3s, § 1 от Регламент 833/2014 се разширяват към танкери за суров нефт, нефтопродукти или ВПГ по КН ex 8901 20 с P&I покритие от лице, образувание или орган, установен в Русия.",
+      "risk_ids": [],
+      "topic_ids": [
+        "eu-law",
+        "global"
+      ],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "a8fdd1be422ee6d143bb327adff322c567fd303ddc3ceb8e0eb8f999f87e004f",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 37,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://epvotes.com/documents/32026R2846",
+      "evidence_ids": [],
+      "title": "От 19 март 2027 г. ограничението при покупка, внос или трансфер в ЕС на продукти по КН 2710 обхваща и получените в трета държава от мазут или вакуумен газьол с руски произход.",
+      "excerpt": "От 19 март 2027 г. ограничението при покупка, внос или трансфер в ЕС на продукти по КН 2710 обхваща и получените в трета държава от мазут или вакуумен газьол с руски произход.",
+      "risk_ids": [],
+      "topic_ids": [],
+      "status": "unverified_context_only"
+    },
+    {
+      "id": "97fe50bbaa44f1cfac85a1a3ce9e43b4e9fe62c4c0f8c9b3135e7f28d9c4d4c7",
+      "package": "review-20261218-g20-black-sea.json",
+      "record_index": 38,
+      "record_type": "claim",
+      "entity": "EUR",
+      "date": "2026-12-17",
+      "source_url": "https://epvotes.com/documents/32026R2846",
+      "evidence_ids": [],
+      "title": "При проверката на доказателствата за произход се отчитат партньорите от приложение LI и оборимата презумпция за нетните износители на съответната суровина през предходната календарна година.",
+      "excerpt": "При проверката на доказателствата за произход се отчитат партньорите от приложение LI и оборимата презумпция за нетните износители на съответната суровина през предходната календарна година.",
       "risk_ids": [],
       "topic_ids": [],
       "status": "unverified_context_only"

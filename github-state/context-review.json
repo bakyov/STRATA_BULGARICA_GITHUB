@@ -1,7 +1,7 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "01cded22bebd2f1ce669f1787e9c3ff4b23847450ee89eb666a86bb71097b7df",
+    "observatory": "d296100c03ad06cf675240086bae30378aef4e8252c4d6e4fdd751eb10a4e35b",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
     "mass": "a4bbecc5da8ca9662a1dec135e36e599a5445510d2a9bc47fb02443fa9a26b9f"
@@ -15,12 +15,12 @@
     "links": 1856
   },
   "review_count": 34,
-  "receipt_count": 540,
+  "receipt_count": 542,
   "reviews": [
     {
       "risk_id": "nat-defense",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "471e982c4770d98c5fe4c2795e1d210495bcd8381701ed97f4d18a5e21a29871",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "8ffcaac2b2a56e518161f8a68556ede5ccf65206c16b45bfbd7dfc1d1f4e1b67",
       "linked_analyses": 271,
       "newer_analyses": 271,
       "candidates": [
@@ -3782,8 +3782,8 @@
     },
     {
       "risk_id": "nat-regional",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "a5764a0e5bb96de9596898752c2573a5aad7acdb09bdd1e6e99f0777e2a5e01c",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "ead284b25fb5149e774a6cbdfb64c363de76fd1b64d2060b53b73552bfa7a71d",
       "linked_analyses": 171,
       "newer_analyses": 171,
       "candidates": [
@@ -4988,8 +4988,8 @@
     },
     {
       "risk_id": "ukraine-talks",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "6861f91b41d9036d00a14a34f28391499ff1e90872704843f7615be945970e85",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "147c63c50d9d5270b7efe8db3ce8a2c2f129b739aeb222e1bc4dc57b553ddce8",
       "linked_analyses": 127,
       "newer_analyses": 127,
       "candidates": [
@@ -5886,8 +5886,8 @@
     },
     {
       "risk_id": "nat-energy",
-      "assessment_date": "2026-12-16",
-      "assessment_fingerprint": "109cd904ac985c18aa7b97d57e0060e296f4ba895c3ce0a09a5dd509f5919807",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "1f8f70d1a9f291fdbcee340131219e8b9a42a8579674d80b34b79883e931f487",
       "linked_analyses": 113,
       "newer_analyses": 113,
       "candidates": [
@@ -8470,8 +8470,8 @@
     },
     {
       "risk_id": "black-sea",
-      "assessment_date": "2026-12-17",
-      "assessment_fingerprint": "cb275c130834d741293c360a6f86ceebadbbd092524053d07e3c1174394d82bf",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "f8c126d210083f7d7f2603cd0fe3e5236b91ed58382e546bf4623d061132b3f3",
       "linked_analyses": 71,
       "newer_analyses": 71,
       "candidates": [
@@ -10688,7 +10688,7 @@
       "assessment_date": "2026-12-18",
       "assessment_fingerprint": "49eebdd76fa12927c6dfd6ba4a28208b0da0888c22f7cb7541ea8408de3c289e",
       "linked_analyses": 33,
-      "newer_analyses": 33,
+      "newer_analyses": 32,
       "candidates": [
         {
           "id": "b7963f75c9879617fa43f35d689e7b484d624a238c1058712550f44d41fdac70",
@@ -10696,13 +10696,6 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "b9c7203d1bca4872de34dfdeefad9742fd5edbb7afaf8341dd51c083073a1b38"
-        },
-        {
-          "id": "2a0746a7b37c50c300102b2df97dcbd8e2adc5140428c96e66d7a2e8ceb1f0e7",
-          "date": "2026-12-13",
-          "revision": "documents-2a.json",
-          "kind": "document",
-          "fingerprint": "9bbb118a1331afc325edc6d1a9914a1d76bc89316ee796a524a008803a839790"
         },
         {
           "id": "90165dba6b66d6b22b02ca1aec866226952c07de914b4f799f99c1114436fc83",
@@ -11539,19 +11532,154 @@
       ]
     },
     {
+      "risk_id": "bg-orientation",
+      "assessment_date": "2026-12-18",
+      "assessment_fingerprint": "44f8053d419e5a30b4cf02b3a593785611e33b472929c7c81046f90fb084b2d3",
+      "linked_analyses": 19,
+      "newer_analyses": 19,
+      "candidates": [
+        {
+          "id": "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
+          "date": "2026-12-17",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "c61c364cf15b7de38bf634cfdc2fa24b4fd6f1b14473d75c529a4de2d6c2b298"
+        },
+        {
+          "id": "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
+          "date": "2026-12-17",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "4fcaf9326631546d14f44404079efc482b4a0a22371513d4beedfa6bdaef4bfe"
+        },
+        {
+          "id": "8a1ff87750da47c3d4234e62f366666aed0566187dee6fcd70272a469c11d862",
+          "date": "2026-12-17",
+          "revision": "documents-8a.json",
+          "kind": "document",
+          "fingerprint": "ca7700c86c922f236a2f5ff314479157e0c8eda1f026b78e9180d0951d25a1c7"
+        },
+        {
+          "id": "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
+          "date": "2026-12-16",
+          "revision": "documents-5e.json",
+          "kind": "document",
+          "fingerprint": "b6c1836fbe05005d1ab642ef738ae4dc7b6ea0b424853e3d90c80ae041aeab9c"
+        },
+        {
+          "id": "b40213564915fd879b57b7928183f9bce5386cc88089033c113298dd88969630",
+          "date": "2026-12-13",
+          "revision": "documents-b4.json",
+          "kind": "document",
+          "fingerprint": "a406ff46472397ac2295aaf7670bda56e1946386ddc6ec5c43a211619705f03e"
+        },
+        {
+          "id": "e4b9463c7fc4bb4881d9eb6c75e063b1f7d1f07b29aad300947552c4bb345cac",
+          "date": "2026-12-13",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "7bc1fd3046b2193f75752c1f4f2327240c9f440d8cece860f20f8c307adbb4ca"
+        },
+        {
+          "id": "5b8f2f4bf61ba446f436bbcef2f0162d1126031393a4b5e7551416d5663203ce",
+          "date": "2026-12-12",
+          "revision": "documents-5b.json",
+          "kind": "document",
+          "fingerprint": "a0a398bbe0d237eb74c5b43fea0981c3a263a6ba99d13112f6d55cc6c0d5d6f0"
+        },
+        {
+          "id": "84d4973024d59d7e28cb0816d09ca524bae8f213bd27494db5d53148a2163e8f",
+          "date": "2026-12-12",
+          "revision": "documents-84.json",
+          "kind": "document",
+          "fingerprint": "a4046df75b0900f8312749f525554a4931b88d500682567ad7276fe8eeebf7a3"
+        },
+        {
+          "id": "2c5f468f2ba0ff117152ef6b08ab08a535776629bc6841861a1957893f8ed29a",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "fe202c4de4d03d4702e074e24852d1b2a796c4f2778d5dda9b847c80fb756c9b"
+        },
+        {
+          "id": "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "4d0fd761a019c4202177f36083f48b1c13c7b6dce48bc3a6289a0f9dcdff08e4"
+        },
+        {
+          "id": "7af096117a56b452bba33b2548967bce89531a6e13eacacac4467e52523a8998",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "644923477e3d38c450f1cf21253d5dd6928039d6f2b8b2ec3d42d7ec10b245b3"
+        },
+        {
+          "id": "8316e57238d85ada7a34c850cffd70a7cbc7463860078af128cd02e938810d67",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "3db2d92815376fdc6b79135ee5ac0734e4383ceffd38462a602d37dada718f6f"
+        },
+        {
+          "id": "af903b5fe060003298b92d9f25525996faaaeaa3d6a84aaf753622ab6db8c3ee",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "90459c33996b63dd3d92e601afd2582331dd513b0a41b91fe9f540e13114046b"
+        },
+        {
+          "id": "b5181d8c83e185d179a506e0fdd5ebd1923ad0314b1f9320cdb9d1fcc2608a70",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "341f42fa48ed85202f6967d3ef8f5c6ab35f90c0f80b912c87dc917890d2d7b6"
+        },
+        {
+          "id": "e5b2727ae15fa7eb00b673a49ef363720d5e92259028eafb47d05628a35d0d12",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "09f67670d609d168d3af99baefd82ae1b5e00081afad58406da328e3ca03c8a6"
+        },
+        {
+          "id": "e8e51e190c329ebb9a6c6e031cb41beb884c558edbf98af5f8392ab0c5813971",
+          "date": "2026-12-11",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "f0d2bb9ac9f08f79620735bb9672e1bcd4da7f26667f58dec769cdb33ca159cb"
+        },
+        {
+          "id": "ee5876a8fcf6b8f9a44a76e559b53e9ede2c0f18ac965cf8fbed2aa796c52340",
+          "date": "2026-12-10",
+          "revision": "documents-ee.json",
+          "kind": "document",
+          "fingerprint": "7b0122b7730f9343a885f26d6a5c89be9e2e4da235301c3c0d880eba5da5fcc6"
+        },
+        {
+          "id": "f38379c79af9789cf1534a82701c893d700facf09b71eded3f044e09e8789320",
+          "date": "2026-12-08",
+          "revision": "documents-f3.json",
+          "kind": "document",
+          "fingerprint": "d89c2ba16a163028aca41646f8246c47cf023be3ddb6277630d5de625f9dad6d"
+        },
+        {
+          "id": "f90496bab5dd2248cc9677511ac71f03d7d7caf4a82966208ff9768ad8b4435c",
+          "date": "2026-12-08",
+          "revision": "documents-f9.json",
+          "kind": "document",
+          "fingerprint": "51a81a0cc6f70a3b0f9bf2ad839b992001fad25a602968f11905d05a9deb5807"
+        }
+      ]
+    },
+    {
       "risk_id": "nat-public-safety",
       "assessment_date": "2026-12-05",
       "assessment_fingerprint": "b7b644f608c604b93ea1182370c7b3d6f357f8aa957c722c5d7959522ea83764",
       "linked_analyses": 24,
-      "newer_analyses": 18,
+      "newer_analyses": 17,
       "candidates": [
-        {
-          "id": "2ea97eebd75831a0801df0ab4d522bfae85e7a175dc052fcf06d428fadce3ca6",
-          "date": "2026-12-17",
-          "revision": "documents-2e.json",
-          "kind": "document",
-          "fingerprint": "9eef48692582f9368ddf3d9eb2df98ebc2bb4f997408d339514cd2c73de610ad"
-        },
         {
           "id": "4a251a30949264a1f2b7d133012b68321f95356487ccef3e010265adaf4a78a3",
           "date": "2026-12-16",
@@ -11784,99 +11912,6 @@
           "revision": "documents-0e.json",
           "kind": "document",
           "fingerprint": "c49639586f1199ff777eb75516452a670c2266b5c41fad3a615cd7d8e4b02063"
-        }
-      ]
-    },
-    {
-      "risk_id": "bg-orientation",
-      "assessment_date": "2026-12-10",
-      "assessment_fingerprint": "9757fddfdb1925b9da469953853c1eec4aeaaa997db7bca897cc31fd8a36d091",
-      "linked_analyses": 19,
-      "newer_analyses": 12,
-      "candidates": [
-        {
-          "id": "17bc01b55e20b0e76a874ffd55153066df7c936d9c31b67d23d65ffef72c1273",
-          "date": "2026-12-17",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "c61c364cf15b7de38bf634cfdc2fa24b4fd6f1b14473d75c529a4de2d6c2b298"
-        },
-        {
-          "id": "4203380b885a517f0f2ec19cbf662d3b950e370d0d2ae4debb1f80790c819f57",
-          "date": "2026-12-17",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "4fcaf9326631546d14f44404079efc482b4a0a22371513d4beedfa6bdaef4bfe"
-        },
-        {
-          "id": "8a1ff87750da47c3d4234e62f366666aed0566187dee6fcd70272a469c11d862",
-          "date": "2026-12-17",
-          "revision": "documents-8a.json",
-          "kind": "document",
-          "fingerprint": "ca7700c86c922f236a2f5ff314479157e0c8eda1f026b78e9180d0951d25a1c7"
-        },
-        {
-          "id": "5ebc8fa60a7f44fa46dd7aa6ef94dee710067acc036806cad9a481fdf64821e6",
-          "date": "2026-12-16",
-          "revision": "documents-5e.json",
-          "kind": "document",
-          "fingerprint": "b6c1836fbe05005d1ab642ef738ae4dc7b6ea0b424853e3d90c80ae041aeab9c"
-        },
-        {
-          "id": "e4b9463c7fc4bb4881d9eb6c75e063b1f7d1f07b29aad300947552c4bb345cac",
-          "date": "2026-12-13",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "7bc1fd3046b2193f75752c1f4f2327240c9f440d8cece860f20f8c307adbb4ca"
-        },
-        {
-          "id": "56ec2a1ef696491317443a3ca8640f1e1c0a7bcda991b1ebb318dd55773b05f4",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "4d0fd761a019c4202177f36083f48b1c13c7b6dce48bc3a6289a0f9dcdff08e4"
-        },
-        {
-          "id": "7af096117a56b452bba33b2548967bce89531a6e13eacacac4467e52523a8998",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "644923477e3d38c450f1cf21253d5dd6928039d6f2b8b2ec3d42d7ec10b245b3"
-        },
-        {
-          "id": "8316e57238d85ada7a34c850cffd70a7cbc7463860078af128cd02e938810d67",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "3db2d92815376fdc6b79135ee5ac0734e4383ceffd38462a602d37dada718f6f"
-        },
-        {
-          "id": "af903b5fe060003298b92d9f25525996faaaeaa3d6a84aaf753622ab6db8c3ee",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "90459c33996b63dd3d92e601afd2582331dd513b0a41b91fe9f540e13114046b"
-        },
-        {
-          "id": "b5181d8c83e185d179a506e0fdd5ebd1923ad0314b1f9320cdb9d1fcc2608a70",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "341f42fa48ed85202f6967d3ef8f5c6ab35f90c0f80b912c87dc917890d2d7b6"
-        },
-        {
-          "id": "e5b2727ae15fa7eb00b673a49ef363720d5e92259028eafb47d05628a35d0d12",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "09f67670d609d168d3af99baefd82ae1b5e00081afad58406da328e3ca03c8a6"
-        },
-        {
-          "id": "e8e51e190c329ebb9a6c6e031cb41beb884c558edbf98af5f8392ab0c5813971",
-          "date": "2026-12-11",
-          "revision": "syntheses.json",
-          "kind": "synthesis",
-          "fingerprint": "f0d2bb9ac9f08f79620735bb9672e1bcd4da7f26667f58dec769cdb33ca159cb"
         }
       ]
     },
