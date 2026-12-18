@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-          fetch-depth: 11
+          fetch-depth: 3
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -29,38 +29,6 @@ jobs:
           if git cat-file -e 1a2227db8fcaae9a414d36348777f3462bbf7b3a^{commit} 2>/dev/null; then
             python release/audit.py . "$RUNNER_TEMP/initial.zip" 1a2227db8fcaae9a414d36348777f3462bbf7b3a
           fi
-      - name: Verify and seal the six missing public checkpoint commits
-        if: github.ref == 'refs/heads/work/strata-1-0-1a2227db'
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/receipt"
-          cat > "$RUNNER_TEMP/recipient.pem" <<'PEM'
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArHIgM+9hL+S2QKpV1SEN
-          d8kEaYI64ZM9e8Vizvp9VESwLmYhVShemxGqqR/qFW3HVII8Zp3c41Vg62Uh87J4
-          CUvTf+o+PhsGKUqhRuma6svqUyQXgUa4u6Nhp457LWzpNcw3ojh/EolLb2jq1RlO
-          qcQ6Uvvop6T9NNVJulmSEX376BJkfHbZZr9jm7kYsiUDxP2ACzwvLMMVbvL40rPz
-          EqgVJ/b7QveUuznArTGH60BDuIEfSwrizDwi+RywMGgyufw4cjvLJDZit/NB2tua
-          Bcet3X8HBgOne2EP/8vCuhC95tvUTAxZjf7Djh5DxtXL44Q/X9PdIkpDFxvkk4cB
-          buhu7bOty0jkqXgkrpuviRk3BCKFkraYor8MckghnysjHLAWPwoA8swaqivRN0Dk
-          wffo9lDoWzrqVsJ8GqpYbeWECf5LrOJLiL//mDtTxIvxaVt4yWBjz3EVgH3BZSX9
-          uxhnqvlht9E7yjXQSf9ic6aNBRd041qCNw0FYdIu1M6vAgMBAAE=
-          -----END PUBLIC KEY-----
-          PEM
-          git branch pinned 1a2227db8fcaae9a414d36348777f3462bbf7b3a
-          git merge-base --is-ancestor cecf15c6274dbc70d418e67abb54f3430697bc82 pinned
-          git bundle create "$RUNNER_TEMP/changes.bundle" pinned ^cecf15c6274dbc70d418e67abb54f3430697bc82
-          git bundle verify "$RUNNER_TEMP/changes.bundle"
-          openssl rand -hex 48 > "$RUNNER_TEMP/pass"
-          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 250000 -in "$RUNNER_TEMP/changes.bundle" -out "$RUNNER_TEMP/receipt/frozen.enc" -pass file:"$RUNNER_TEMP/pass"
-          openssl pkeyutl -encrypt -pubin -inkey "$RUNNER_TEMP/recipient.pem" -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/pass" -out "$RUNNER_TEMP/receipt/key.enc"
-          sha256sum "$RUNNER_TEMP/changes.bundle"
-      - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/work/strata-1-0-1a2227db'
-        with:
-          name: sealed-checkpoint
-          path: ${{ runner.temp }}/receipt/
-          retention-days: 1
       - name: Test release and check dependencies
         if: hashFiles('release/requirements.txt') != ''
         working-directory: release
