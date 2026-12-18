@@ -65,6 +65,8 @@ async function submit(label,values){
   await js(fs.readFileSync(path.join(cwd,'portal.js'),'utf8'));
   await submit('Sign in',{email:credentials.at(-2),password:credentials.at(-1)});
   assert.match(roots.main.textContent,/Latest assessments/);
+  await click('Search');await submit('Search all records',{search:'E-EDP'});
+  assert.match(roots.main.textContent,/E-EDP/);
   const names=js('Object.values(state.catalogue)');
   assert.equal(names.length,20);
   for(const name of names){

@@ -360,8 +360,9 @@ def dashboard(db):
         return db.execute('SELECT count(*) FROM an_objects WHERE '+condition,args).fetchone()[0]
     return {'Documents':n("kind='Document'"),'New documents today':n("kind='Document' AND status!='Pending review' AND json_extract(data,'$.created')=?",now),
             'Reviewed documents':n("kind='Document' AND status IN ('Reviewed','Analysed')"),
-            'Analysed documents':n("kind='Document' AND status='Analysed'"),
-            'Evidence in use':n("kind='Evidence' AND status='Used in assessment'"),
+            'Analysed source entries (including excerpts)':n("kind='Document' AND status='Analysed'"),
+            'Evidence in use':n("kind='Evidence' AND status IN ('Used in assessment','Corroborated','Disputed')"),
+            'Independent cross-checks recorded':n("kind='Evidence' AND status='Corroborated'"),
             'Unverified archive entries':n("kind='Archive'"),'References awaiting review':n("kind='Document' AND status='Pending review'"),
             'Private pilot dossiers':n("kind='Commitment' AND id LIKE 'BG-%'"),
             'Pending decisions':n("kind='Proposal' AND status='Pending review'"),
@@ -382,7 +383,7 @@ def forms(db,role):
     forms=[]
     def add(label,action,hint,**fields):
         forms.append(dict(label=label,action=action,hint=hint,fields=fields,defaults={}))
-    add('Register evidence','ingest','Paste a lawful source passage and a matching excerpt. Enter a reviewed English paraphrase. The proposal stays internal until editorial review.',
+    add('Register evidence','ingest','Paste a lawful source passage and a matching excerpt. Use the ID of an existing assessment, or NEW for an independent citation. Enter a reviewed English paraphrase. The proposal stays internal until editorial review.',
         publisher='text',title='text',url='url',publication_date='date',tier=TIERS,passage='textarea',
         excerpt='textarea',locator='text',finding='textarea',target_id='text',
         relevance='textarea',effect=['Review for change','No change','Contradiction'],optional_second_evidence_id='text')
@@ -399,9 +400,9 @@ def forms(db,role):
         optional_parent_id='text',confidence=CONFIDENCE)
     if role in ROLES[1:]:
         add('Release a file to subscribers','release','Review the full draft and its references first. This makes its contents visible to all subscribers.',record_id='text',reason='textarea')
-        add('Decide an evidence proposal','decide','Review the passage in the protected original. Apply changes only to published files. The English finding and source will be visible to subscribers if accepted. Amend details using one field=value per line.',
-            proposal_id='text',decision=['Keep assessment','Apply change','Reject'],
-            reason='textarea',optional_summary='textarea',optional_status='text',optional_confidence=['']+CONFIDENCE,
+        add('Decide an evidence proposal','decide','Check the original and the independence of any second source. An accepted English finding inherits the visibility of the target. For a change enter a revised summary. Amend details using one field=value per line.',
+            proposal_id='text',decision=['Keep assessment','Apply change','Approve citation','Reject'],
+            reason='textarea',optional_verification=['','Corroborated','Disputed'],optional_summary='textarea',optional_status='text',optional_confidence=['']+CONFIDENCE,
             optional_details='textarea',optional_next_review='date')
         add('Resolve a forecast','resolve','Use a new approved evidence ID documenting the observed outcome after the cut-off.',forecast_id='text',outcome=['Yes','No','Indeterminate'],evidence_ids='text',reason='textarea')
     return forms
@@ -477,7 +478,8 @@ def _action(db,p,role,email):
         _validate(update)
         _write(db,update,email,reason,previous=old)
     if a=='ingest':
-        target=_get(db,p['target_id'],True)
+        target=(_get(db,p['target_id'],True) if p['target_id']!='NEW' else
+                dict(id='NEW',kind='Evidence citation',title='a new citation',released=True,version=0))
         if not target['released'] and not target['id'].startswith(('BG-','PR-')):
             raise ValueError('Only released or private pilot files are eligible.')
         if target['kind'] in ('Forecast','Archive','Source','Document','Evidence','Proposal','Review'):
@@ -497,7 +499,7 @@ def _action(db,p,role,email):
         if not doc:
             source=add('Source',p['publisher'],p['tier'],'Registered',[],{'Tier':p['tier']},url=p['url'])
             doc=add('Document',p['title'],'Source passage held for inspection. Completeness unverified.',
-                    'Reviewed',[source],{'Publication date':p['publication_date'],'Passage fingerprint':fingerprint,
+                    'Retrieved',[source],{'Publication date':p['publication_date'],'Passage fingerprint':fingerprint,
                     'Text match':existing[0] if existing else 'No exact match'},url=p['url'],origin=p['publisher'])
             db.execute('INSERT INTO an_raw VALUES(?,?,?)',(doc,fingerprint,p['passage']))
         signature=_fingerprint(_json([doc,p['excerpt'],target['id']]))
@@ -513,10 +515,10 @@ def _action(db,p,role,email):
         if existing:
             check+=' · duplicate passage detected'
         affected=[i for i,t in enumerate(TOOLS,1) if target['kind'] in t[1].split('|')]
-        key=add('Proposal','Review '+target['title'],p['relevance'],'Pending review',[proof,target['id']]+other,
+        key=add('Proposal','Review '+target['title'],p['relevance'],'Pending review',[proof]+([target['id']] if target['id']!='NEW' else [])+other,
                 {'Target':target['id'],'Version':target['version'],'Evidence':proof,'Fingerprint':signature,
                  'Corroboration':check,'Other evidence':other,'Affected instruments':affected,
-                 'Impact screen':{dim:p['effect'] if dim in p['relevance'] or dim==target['kind']
+                 'Impact screen':{dim:p['effect'] if dim.lower() in p['relevance'].lower() or dim==target['kind']
                                   else 'Review required' for dim in DIMENSIONS},
                  'Proposed disposition':p['effect']},review=when,confidence='Insufficient evidence')
         return key,'Evidence queued for editorial review.'
@@ -528,9 +530,19 @@ def _action(db,p,role,email):
         reason=p['reason']
         choice=p['decision']
         if choice!='Reject':
-            target=_get(db,d['Target'],True)
+            if (choice=='Approve citation')!=(d['Target']=='NEW'):
+                raise ValueError('Approve citation applies only to stand-alone evidence.')
+            target=_get(db,d['Target'],True) if d['Target']!='NEW' else {'released':True,'links':[],'next_review':''}
             proof=_get(db,d['Evidence'],True)
             doc=_get(db,proof['links'][0],True)
+            supporting=[_get(db,k) for k in d['Other evidence']]
+            if p['optional_verification']=='Corroborated':
+                if not any(other['origin'].lower()!=proof['origin'].lower() and other['url']!=proof['url']
+                           and other['details'].get('Extract digest')!=proof['details']['Extract digest']
+                           for other in supporting):
+                    raise ValueError('Corroboration requires a distinct publication and publisher.')
+                if doc['details']['Text match']!='No exact match':
+                    raise ValueError('A duplicate passage cannot establish independent corroboration.')
             changes=dict(last_checked=when,last_evidence=when,links=target['links']+[proof['id']],
                          next_review=review or target['next_review'])
             if choice=='Apply change':
@@ -544,11 +556,14 @@ def _action(db,p,role,email):
                 if all(target[name]==value for name,value in revised.items()):
                     raise ValueError('No material change. Use Keep assessment.')
                 changes.update(revised,last_change=when)
-            revise(target,reason,**changes)
-            revise(proof,reason,released=target['released'],status='Used in assessment',last_checked=when)
+            if choice!='Approve citation':
+                revise(target,reason,**changes)
+            proof_status='Reviewed' if choice=='Approve citation' else 'Used in assessment'
+            revise(proof,reason,released=target['released'],status=p['optional_verification'] or proof_status,
+                   links=proof['links']+d['Other evidence'],last_checked=when)
             revise(doc,reason,status='Analysed',last_checked=when)
         revise(proposal,reason,status=choice,details={**d,'Rationale':reason},next_review='',last_checked=when)
-        return proposal['id'],'Decision recorded.'
+        return proposal['id'],'Decision recorded for evidence '+d['Evidence']+'.'
     if a=='release':
         old=_get(db,p['record_id'],True)
         if old['released'] or old['id'].startswith(('BG-','PR-')) or old['kind'] in ('Archive','Source','Document','Evidence','Proposal','Review'):

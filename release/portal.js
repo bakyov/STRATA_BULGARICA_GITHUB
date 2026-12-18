@@ -292,7 +292,7 @@ async function draw(){
     nav.append(kicker(name),...pages.map(s=>button(s,()=>{section=0;return go(s)},page===s?'current':'')));
   };
   if(state.active){
-    group('Reading room','Dashboard','Instruments','Publications','My briefings','Saved','Watchlist');
+    group('Reading room','Dashboard',...(state.institution?['Institution']:[]),'Search','Instruments','Publications','My briefings','Saved','Watchlist');
     if(state.staff)group('Editorial','Research desk','Operations');
     if(state.users)group('Administration','People',...(state.roles?['Subscriptions','Accounts','Enquiries']:[]));
   }
@@ -320,13 +320,34 @@ async function draw(){
     const result=await request('tool?n=1');
     if(ticket===cycle)main.append(h('Latest assessments'),...result.rows.slice(0,4).map(item),
       h('Download centre'),button('Browse publications',()=>go('Publications')));
-  }else if(page==='Instruments')await instrument(ticket);
+  }else if(page==='Institution'){
+    main.append(obj(state.institution),h('Shared reading room'),
+      p('Your institution shares access to released publications. Watchlists and saved assessments remain individual.'),
+      button('Browse publications',()=>go('Publications')),h('Commitments to review'));
+    const result=await request('tool?n=5');
+    if(ticket===cycle)main.append(...result.rows.filter(r=>r.next_review).sort((a,b)=>a.next_review.localeCompare(b.next_review)).slice(0,5).map(r=>box(kicker(r.next_review),h(r.title,3),button('Open dossier',()=>show(r.id)))));
+  }else if(page==='Search')search();
+  else if(page==='Instruments')await instrument(ticket);
   else if(['Publications','My briefings'].includes(page))library();
   else if(['Saved','Watchlist'].includes(page)){
     const records=state.bookmarks.filter(x=>x.category===page);
     if(!records.length)main.append(p('Save or watch a record from any instrument to add it here.'));
     for(const entry of records)main.append(box(h(entry.title,3),flex(button('Open record',()=>show(entry.item)),mark(page,entry.item))));
   }else administration();
+}
+function search(){
+  const output=el('section');
+  async function find(fields,start=0){
+    const params=new URLSearchParams({q:fields.search,offset:start,kind:fields.optional_kind,confidence:fields.optional_confidence});
+    const result=await request('search?'+params);
+    const words=fields.search.toLowerCase().trim().split(/\s+/);
+    const books=state.publications.filter(r=>words.every(w=>(r.title+' '+r.period+' '+r.product).toLowerCase().includes(w)));
+    output.replaceChildren(h('Records'),result.rows.length?small('From result '+(start+1)):p('No matching records.'),
+      ...result.rows.map(item),flex(start>0&&button('Previous',()=>find(fields,start-50)),result.more&&button('Next',()=>find(fields,start+50))));
+    if(!start&&books.length)output.append(h('Publications matching the text'),...books.map(publication));
+  }
+  main.append(form('',{search:'search',optional_kind:['',...state.kinds],optional_confidence:['','High','Moderate','Low','Insufficient evidence']},
+    'Search all records',d=>find(d),{},'Search across instruments and publication titles. Type and confidence filters apply to records.'),output);
 }
 function go(name){page=name;return draw()}
 request('me').then(data=>{state=data;return draw()}).catch(e=>{login();if(e.message!=='Please sign in.')warn(e)});

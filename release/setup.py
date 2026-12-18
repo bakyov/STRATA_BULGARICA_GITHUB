@@ -13,7 +13,14 @@ env=ROOT/'.venv'
 python=env/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
 if not python.exists() or mode=='install':
     venv.EnvBuilder(with_pip=True).create(env)
-    subprocess.run([python,'-m','pip','install','-r','requirements.txt'],check=True)
+    import platform
+    family={'Windows':'windows','Linux':'linux'}.get(platform.system())
+    extra=[]
+    if family and platform.machine().lower() in ('amd64','x86_64') and sys.version_info[:2]==(3,12):
+        packages=ROOT/'wheels'/family
+        if packages.is_dir():
+            extra=['--no-index','--find-links',str(packages)]
+    subprocess.run([python,'-m','pip','install',*extra,'-r','requirements.txt'],check=True)
     subprocess.run([python,'-m','pip','check'],check=True)
 def run(*args):
     subprocess.run([python,'app.py',*args],check=True)

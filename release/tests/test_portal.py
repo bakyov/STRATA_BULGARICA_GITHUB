@@ -70,6 +70,7 @@ class PortalTest(unittest.TestCase):
 
     def test_role_boundaries(self):
         result=self.login('manager')
+        self.assertEqual(result['institution']['enabled_accounts'],2)
         self.assertEqual({u['institution'] for u in result['users']},{'A'})
         self.post('toggle',403,email='other@example.invalid')
         self.post('role',403,email='member@example.invalid',role=app.ADMIN)
@@ -104,6 +105,8 @@ class PortalTest(unittest.TestCase):
             self.assertIn('chart',data)
             self.assertIn('limitations',data)
         self.assertGreater(self.get('tool?n=14&q=E-EDP').json()['total'],0)
+        self.assertTrue(self.get('search?q=E-EDP&kind=Evidence').json()['rows'])
+        self.assertFalse(self.get('search?q=Archive&kind=Archive').json()['rows'])
         self.get('record?id=E-EDP')
         self.post('bookmark',category='Saved',item='E-EDP')
         self.post('bookmark',category='Watchlist',item='E-EDP')
@@ -130,6 +133,7 @@ class PortalTest(unittest.TestCase):
     def test_billing_access_and_backup(self):
         self.login('owner')
         self.post('plan',name='Pilot',state='Enabled')
+        self.post('sync')
         self.post('budget',plan='Professional')
         self.assertEqual(self.get('me').json()['budget']['monthly_eur'],200)
         fields=dict(email='member@example.invalid',plan='Pilot',starts='2026-01-01',ends='2099-01-01')
@@ -176,6 +180,9 @@ class PortalTest(unittest.TestCase):
         self.assertTrue(self.get('file?id='+key+'&ext=pdf').content.startswith(b'%PDF'))
         self.assertIn('Georgi Bakyov, PhD',self.get('file?id='+key+'&ext=html').text)
         self.assertEqual(self.get('record?id=E-EDP').json()['editions'][0]['title'],data['title'])
+        path=next((self.root/'editions').glob('*/approved/*.pdf'))
+        path.write_bytes(b'changed test fixture')
+        self.get('file?id='+key+'&ext=pdf',409)
         self.login('owner')
         self.post('archive',id=key)
         self.login('member')

@@ -23,6 +23,7 @@ from starlette.staticfiles import StaticFiles
 import analytics
 import budget
 import bridge
+import editions
 
 ROOT = Path(__file__).resolve().parent
 DB = Path(os.environ.get("STRATA_DB", ROOT / "var/strata.sqlite3")).resolve()
@@ -107,7 +108,9 @@ def initialise(new_demo=False):
 
 def synchronise(db,actor):
     require(not demo(db))
+    private=editions.import_private(db,ROOT/"protected"/"sources")
     counts=bridge.run(db,ROOT/"protected"/"index")
+    counts["private_editions"]=private
     log(db,actor,"Intake",json.dumps(counts))
     return counts
 
@@ -261,7 +264,7 @@ def details(db, user, csrf):
     result = dict(user=user,csrf=csrf,term=term,active=bool(ok),demo=demo(db),staff=role in STAFF,owner=owner)
     if not ok:
         return result
-    result.update(catalogue=analytics.catalogue(),
+    result.update(catalogue=analytics.catalogue(),kinds=analytics.KINDS,
                   bookmarks=rows(db,"SELECT category,item,title FROM bookmarks WHERE email=?",email),
                   publications=rows(db,"""SELECT id,series,version,product,title,period,stage,created,folder IS NOT NULL AS folder
                       FROM publications WHERE stage='Published' OR ? ORDER BY id DESC""",role in STAFF))
@@ -282,6 +285,11 @@ def details(db, user, csrf):
             result["operations"]["New proposals at last intake"]=counts["proposals"]
         if result["demo"]:
             result["samples"] = []
+    if role in (MANAGER,MEMBER):
+        result["institution"]={
+            "institution":user["institution"], "subscription":term["plan"], "access_until":term["ends"],
+            "enabled_accounts":db.execute("""SELECT count(*) FROM accounts
+                WHERE institution=? AND role IN (?,?) AND enabled=1""",(user["institution"],MANAGER,MEMBER)).fetchone()[0]}
     if role in (MANAGER,ADMIN):
         result["users"] = rows(db,"""SELECT email,institution,role,enabled,created FROM accounts
             WHERE ? OR (institution=? AND role IN (?,?)) ORDER BY email""",role==ADMIN,user["institution"],MEMBER,MANAGER)
@@ -425,12 +433,11 @@ def publication(db,user,op,data):
         stage = prior["stage"]
         if op=="render":
             require(stage=="Draft" and not prior["folder"],"Render a fresh draft.",422)
-            import editions
             folder = secrets.token_hex(16)
             out = DB.parent/"editions"/folder
             out.mkdir(parents=True,mode=0o700)
             paths = editions.draft(prior["product"],prior["title"],prior["period"],prior["version"],
-                                  prior["body"],json.loads(prior["evidence"]),out)
+                                  prior["body"],json.loads(prior["evidence"]),out,cutoff=prior["created"][:10])
             require(all(Path(p).is_file() for p in paths),"Rendering failed.",500)
             remember_files(db,pid,paths,"Draft")
             db.execute("UPDATE publications SET folder=? WHERE id=?",(folder,pid))
@@ -446,11 +453,12 @@ def publication(db,user,op,data):
                 require(stage=="Approved" and data.get("consent")=="Release to subscribers","Approval required.",422)
                 db.execute("UPDATE publications SET stage='Archived' WHERE series=? AND stage='Published'",(prior["series"],))
                 if not demo(db):
-                    import editions
+                    for ext in ("html","pdf"):
+                        verified(db,prior,ext,"Draft")
                     out = DB.parent/"editions"/prior["folder"]/"approved"
                     out.mkdir(mode=0o700,exist_ok=True)
                     paths=editions.draft(prior["product"],prior["title"],prior["period"],prior["version"],
-                                   prior["body"],json.loads(prior["evidence"]),out,signed=True)
+                                   prior["body"],json.loads(prior["evidence"]),out,signed=True,cutoff=prior["created"][:10])
                     remember_files(db,pid,paths,"Approved")
                 stage="Published"
             else:
@@ -495,6 +503,22 @@ def handle(db,request,data):
         return result
     require(active(user,terms(db,user)),"Your access is inactive. Please contact the administrator.",403)
     if not post:
+        if route=="search":
+            terms_q = field(data,"q",180).lower().split()[:10]
+            parameters = [int(staff),*terms_q]
+            sql=" FROM an_objects WHERE (released=1 OR ?)"+" AND instr(lower(data),?)>0"*len(terms_q)
+            for column,key in (("kind","kind"),("json_extract(data,'$.confidence')","confidence")):
+                if data.get(key):
+                    sql += " AND "+column+"=?"
+                    parameters.append(field(data,key))
+            start=max(0,int(data.get("offset","0")))
+            found=db.execute("SELECT id"+sql+" ORDER BY at DESC,id LIMIT 51 OFFSET ?",(*parameters,start)).fetchall()
+            keys=("id","kind","title","status","summary","confidence","last_checked")
+            matches=[]
+            for row in found[:50]:
+                r=analytics.record(db,row[0],staff=staff)
+                matches.append({k:r.get(k) for k in keys})
+            return {"rows":matches,"more":len(found)>50}
         if route=="tool":
             number = int(field(data,"n",2))
             require(1<=number<=20,"Unknown instrument.",404)
