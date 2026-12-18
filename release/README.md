@@ -1,7 +1,9 @@
 # STRATA BULGARICA
 ## Bulgaria in International Affairs
 
-**1.0.0 · Release Candidate · 18 December 2026**
+**2.0.0 · Release Candidate · 19 December 2026**
+
+Open http://127.0.0.1:8000/ after startup for The Sofia Note. Research preserves the earlier reading room. The sign-in link requires a running server. See [the editorial review](docs/SOFIA_NOTE.md).
 
 An independent research initiative led by Georgi Bakyov, PhD. The reading room traces Bulgarian decisions, their implementation and their consequences for international partners. Its primary audience is the diplomatic community in Sofia.
 

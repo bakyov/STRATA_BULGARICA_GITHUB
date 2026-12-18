@@ -81,7 +81,7 @@ let connected = false;
 async function detectPortal(){
   try {
     if (!/^https?:$/.test(location.protocol) || location.hostname.endsWith('.chatgpt.site') ||
-        !['/','/index.html'].includes(location.pathname)) return;
+        !['/','/index.html','/research.html'].includes(location.pathname)) return;
     const response = await fetch('/health',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(3500)});
     if (!response.ok) return;
     const status = await response.json();

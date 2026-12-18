@@ -14,7 +14,7 @@ import app
 
 SITE = Path(__file__).resolve().parents[1] / 'public'
 MANIFEST = {
-    'index.html', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
+    'index.html','research.html','note.js','note.css','enquiry.txt', 'mark.svg', 'largo.svg', 'style.css', 'site.js',
     'sofia-brief.html', 'commitment-note.html', 'extract.css'
 }
 
@@ -88,7 +88,7 @@ class SiteTest(unittest.TestCase):
             'economy-finance.ec.europa.eu','ec.europa.eu','reforms-investments.ec.europa.eu'})
 
     def test_public_measurements(self):
-        doc = self.docs['index.html']
+        doc = self.docs['research.html']
         self.assertEqual([a["datetime"] for t,a in doc.tags if t == 'time'],
                          ['2026-12-16','2026-12-14','2026-12-11'])
         self.assertEqual([float(a["value"]) for t,a in doc.tags if t=='progress'],

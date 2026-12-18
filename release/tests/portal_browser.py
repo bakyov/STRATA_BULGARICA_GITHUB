@@ -32,6 +32,13 @@ def check(origin,credentials):
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.on('console',lambda msg:errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
         page.goto(origin)
+        expect(page.locator('h1')).to_have_text('The Sofia Note')
+        page.locator('#roles button').last.click()
+        page.locator('#replies button').nth(1).click()
+        expect(page.locator('#line')).to_contain_text('project authority')
+        with page.expect_download():
+            page.locator('#save').click()
+        page.locator('nav a').nth(1).click()
         expect(page.locator('#local-login')).to_be_visible()
         views(page,'public')
         page.locator('[data-chart=debt]').click()
