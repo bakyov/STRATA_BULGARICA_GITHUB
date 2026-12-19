@@ -1,18 +1,18 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "3cd923887481f5493437799496c1c5aaee016acc06c7bc57893f286bd68bfc1b",
+    "observatory": "38a874cf4d307fd70a32468422e592fed4e7996262aad40f089b5bf902c9f679",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "2cf00d5494b39cbfbda7376d56b952ee3ef9d41ae62a9fd9f5543c938e50f5c8"
+    "mass": "b90c765544cd156586d215e23a6714b950267646c14d10311379abba65aa7139"
   },
-  "analysis_snapshot": "2026-12-19T04:19:09.740590+00:00",
+  "analysis_snapshot": "2026-12-19T10:18:30.362101+00:00",
   "metrics": {
-    "eligible": 9277,
+    "eligible": 9282,
     "excluded": 13,
     "duplicates": 0,
-    "linked": 599,
-    "links": 1863
+    "linked": 600,
+    "links": 1866
   },
   "review_count": 34,
   "receipt_count": 547,
@@ -7945,9 +7945,16 @@
       "risk_id": "nat-multilateral",
       "assessment_date": "2026-12-18",
       "assessment_fingerprint": "e6694f87bfbce9dd6476fe37c8fcb35db5872e6a0761290188a22c83ee5642f7",
-      "linked_analyses": 76,
-      "newer_analyses": 76,
+      "linked_analyses": 77,
+      "newer_analyses": 77,
       "candidates": [
+        {
+          "id": "706e826c87fe889592e320ac7081d770f4b659e1f9e69777a3ae05c6db421d81",
+          "date": "2026-12-19",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "b5062c803226ffb8c490727d9382768fd9133dd7b728bf2f1a55d725b908bbea"
+        },
         {
           "id": "072d6c5a551aa35e19e9718bf6d461e09e2f6c41b645f7f65088db77e6746862",
           "date": "2026-12-18",
@@ -9484,9 +9491,16 @@
       "risk_id": "nat-global",
       "assessment_date": "2026-12-18",
       "assessment_fingerprint": "5d5cfd1a61f3bf3792ca48f7d1897da68ef359403fded68d7f5ba0bb0bd65c1a",
-      "linked_analyses": 64,
-      "newer_analyses": 64,
+      "linked_analyses": 65,
+      "newer_analyses": 65,
       "candidates": [
+        {
+          "id": "706e826c87fe889592e320ac7081d770f4b659e1f9e69777a3ae05c6db421d81",
+          "date": "2026-12-19",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "b5062c803226ffb8c490727d9382768fd9133dd7b728bf2f1a55d725b908bbea"
+        },
         {
           "id": "46004a3505a686ae535dfb56d909cfce79af0c02c693938f368b63f296e7ac8f",
           "date": "2026-12-17",
@@ -9941,9 +9955,16 @@
       "risk_id": "nat-governance",
       "assessment_date": "2026-12-16",
       "assessment_fingerprint": "0b9e4191d96961d3c62309eb3a51e92d7735422bad3ba7b753cf50010be6bb4a",
-      "linked_analyses": 63,
-      "newer_analyses": 63,
+      "linked_analyses": 64,
+      "newer_analyses": 64,
       "candidates": [
+        {
+          "id": "706e826c87fe889592e320ac7081d770f4b659e1f9e69777a3ae05c6db421d81",
+          "date": "2026-12-19",
+          "revision": "syntheses.json",
+          "kind": "synthesis",
+          "fingerprint": "b5062c803226ffb8c490727d9382768fd9133dd7b728bf2f1a55d725b908bbea"
+        },
         {
           "id": "072d6c5a551aa35e19e9718bf6d461e09e2f6c41b645f7f65088db77e6746862",
           "date": "2026-12-18",
