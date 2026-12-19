@@ -1,21 +1,21 @@
 {
   "schema": "strata.context-review/1",
   "source_revisions": {
-    "observatory": "63d6eec65f0ed913627c106719ed24c705482e92b0560bf863b43673c0656e03",
+    "observatory": "5f9a076c6a973bf559c42d2d2773baaa7e734147cf9e18167374568f002169e4",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "6409f7cfc5f11aaef7170058b172ba0e94929d49d98390892712bf84092f5e83"
+    "mass": "9e28039552bd627ba6112f647df53e80cebc4471562ae5c7f1d598877eb23459"
   },
-  "analysis_snapshot": "2026-12-18T17:05:52.640588+00:00",
+  "analysis_snapshot": "2026-12-19T00:17:50.727169+00:00",
   "metrics": {
-    "eligible": 9264,
+    "eligible": 9270,
     "excluded": 13,
     "duplicates": 0,
     "linked": 599,
     "links": 1863
   },
   "review_count": 34,
-  "receipt_count": 546,
+  "receipt_count": 547,
   "reviews": [
     {
       "risk_id": "nat-defense",
@@ -11869,7 +11869,7 @@
       "assessment_date": "2026-12-18",
       "assessment_fingerprint": "b62beea45f153f4f03b264cd6295afd2f91c163d176972d3860adb8f132e3b65",
       "linked_analyses": 18,
-      "newer_analyses": 18,
+      "newer_analyses": 17,
       "candidates": [
         {
           "id": "88d94893480e70654bdcefd5d3ec469ec26cf0e8b0659ed85eec1a5e5510fbdc",
@@ -11884,13 +11884,6 @@
           "revision": "syntheses.json",
           "kind": "synthesis",
           "fingerprint": "c97a546bc06a37a0b77d89522dd3ba4b8b699b711d080d9c68641f23d76f5b62"
-        },
-        {
-          "id": "765ea5c6cc8e8aeec14b5c84753804d44e77cf12139172b2feb46cb3969be969",
-          "date": "2026-12-13",
-          "revision": "documents-76.json",
-          "kind": "document",
-          "fingerprint": "9781d62d87328f515d1e17be0b628ea9a0919f9cb2cf6a1015b111f7e951e8a2"
         },
         {
           "id": "8ac29b5c11694ce24e46b079d3e6563b351a2c1c11ce61962f359197badcdafc",

@@ -1,6 +1,6 @@
 {
  "schema": "strata.observatory/1",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "asof": "2026-12-03",
  "scope": {
   "schema": "strata.scope/1",
@@ -807,7 +807,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-18",
@@ -2919,7 +2919,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -3686,7 +3686,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 2,
+    "age_days": 3,
     "signals": [
      {
       "date": "2026-12-18",
@@ -4570,7 +4570,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 2,
+    "age_days": 3,
     "signals": [
      {
       "date": "2026-12-13",
@@ -5729,7 +5729,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -6520,7 +6520,7 @@
     "impact_term": "значително",
     "score": 8,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -6809,7 +6809,7 @@
     "impact_term": "умерено",
     "score": 6,
     "stale": false,
-    "age_days": 8,
+    "age_days": 9,
     "signals": [
      {
       "date": "2026-12-15",
@@ -7173,7 +7173,7 @@
     "impact_term": "ограничено",
     "score": 4,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-10",
@@ -13551,7 +13551,7 @@
     ],
     "national_priority": false,
     "last_evidence_review": {
-     "date": "2026-12-17",
+     "date": "2026-12-19",
      "outcome": "retain"
     },
     "recent_24h_analysis_candidates": {
@@ -14735,7 +14735,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-18",
@@ -20307,7 +20307,7 @@
     "impact_term": "значително",
     "score": 16,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -22409,7 +22409,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 2,
+    "age_days": 3,
     "signals": [
      {
       "date": "2026-12-18",
@@ -25351,7 +25351,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 2,
+    "age_days": 3,
     "signals": [
      {
       "date": "2026-12-13",
@@ -27388,7 +27388,7 @@
     "impact_term": "умерено",
     "score": 12,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -30662,7 +30662,7 @@
     "impact_term": "значително",
     "score": 8,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-17",
@@ -31159,7 +31159,7 @@
     "impact_term": "умерено",
     "score": 6,
     "stale": false,
-    "age_days": 8,
+    "age_days": 9,
     "signals": [
      {
       "date": "2026-12-15",
@@ -31618,7 +31618,7 @@
     "impact_term": "ограничено",
     "score": 4,
     "stale": false,
-    "age_days": 0,
+    "age_days": 1,
     "signals": [
      {
       "date": "2026-12-10",
@@ -89486,17 +89486,17 @@
   },
   "recent_24h_assimilation": {
    "schema": "strata.recent-analytical-assimilation/1",
-   "generated_at": "2026-12-18T18:59:12.251826+00:00",
-   "window_start": "2026-12-17T18:59:12.251826+00:00",
-   "window_end": "2026-12-18T18:59:12.251826+00:00",
-   "entries_total": 32,
-   "exact_24h": 32,
+   "generated_at": "2026-12-19T00:26:47.006187+00:00",
+   "window_start": "2026-12-18T00:26:47.006187+00:00",
+   "window_end": "2026-12-19T00:26:47.006187+00:00",
+   "entries_total": 33,
+   "exact_24h": 33,
    "date_only_unconfirmed": 0,
-   "documents": 25,
+   "documents": 26,
    "syntheses": 7,
    "strategic": 0,
    "risk_linked": 3,
-   "unlinked": 29,
+   "unlinked": 30,
    "review_pending": 3,
    "candidate_links_by_forecast": {
     "event-ukraine-talks": 2,

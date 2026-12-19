@@ -1,14 +1,14 @@
 {
   "schema": "strata.assimilation/1",
   "source_revisions": {
-    "observatory": "63d6eec65f0ed913627c106719ed24c705482e92b0560bf863b43673c0656e03",
+    "observatory": "5f9a076c6a973bf559c42d2d2773baaa7e734147cf9e18167374568f002169e4",
     "topics": "6218ce992d7d9a3cc507f3a9b22e4f3badac55978b968ea3a0fba7ffa3e33a02",
     "strategic": "b427a24770a5dd0cf757d229ac8863013c43116288bfa0be09342ff0f52e1628",
-    "mass": "6409f7cfc5f11aaef7170058b172ba0e94929d49d98390892712bf84092f5e83"
+    "mass": "9e28039552bd627ba6112f647df53e80cebc4471562ae5c7f1d598877eb23459"
   },
-  "analysis_snapshot": "2026-12-18T17:05:52.640588+00:00",
-  "eligible": 9264,
-  "routed": 9238,
+  "analysis_snapshot": "2026-12-19T00:17:50.727169+00:00",
+  "eligible": 9270,
+  "routed": 9244,
   "no_context": [
     "7fcea5d5e05d99242a0e6343bd61cf50088ab800f146f6ec785ad0588e874891",
     "7a6fa93338d3ee0571d55fb14a02da25feb6b488d688f369ce577a7b3337cca8",
@@ -38,6 +38,8 @@
     "0154cef7e84d478598f53294207677ecfdc71e0656a4077c1e03c3c22de5128e"
   ],
   "no_topic": [
+    "45702c9065dc980975cd6c757dc1e5b96fe96e81b9cd2efe31e95bcf4b73bfbb",
+    "2343f90d86ba7ee8ba5616159469811d6d8a27e72c66a043faf3b07f63f45e3d",
     "e72c72345516976752d41eb49f425d1ca9390ceed99f2f41ef27eae1ef9b520c",
     "ba3e38864b0fa76539a74e26e36fa2556917d20344f966d1bff045ecec4cb5a1",
     "9ccc0fffc9048b2e5bcaaf80adc35a21766715ee1dd7196804e669b592d544a5",
@@ -2930,17 +2932,17 @@
     "00067cf4384ed56cbeae0a278cdc8d06f8f4d5a86626197ec66966539daa9548"
   ],
   "risk_pairs": 1863,
-  "verified_pairs": 75,
-  "pending_pairs": 1788,
-  "verified_share": 0.040257648953301126,
+  "verified_pairs": 76,
+  "pending_pairs": 1787,
+  "verified_share": 0.04079441760601181,
   "instruments": {
     "entities": {
-      "records": 9227,
-      "links": 25990
+      "records": 9233,
+      "links": 26015
     },
     "topics": {
-      "records": 6374,
-      "links": 14029
+      "records": 6378,
+      "links": 14041
     },
     "risks": {
       "records": 599,
@@ -2974,7 +2976,7 @@
       "verified": 18,
       "pending": 9,
       "undated": 0,
-      "deferred": 6,
+      "deferred": 4,
       "last_review": "2026-12-17T02:49:38.564444+00:00"
     },
     {
@@ -2983,7 +2985,7 @@
       "verified": 23,
       "pending": 25,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-18T06:27:29.510253+00:00"
     },
     {
@@ -2992,17 +2994,17 @@
       "verified": 7,
       "pending": 17,
       "undated": 0,
-      "deferred": 5,
+      "deferred": 4,
       "last_review": "2026-12-18T10:20:30.003884+00:00"
     },
     {
       "risk_id": "nat-education",
       "linked": 18,
-      "verified": 0,
-      "pending": 18,
+      "verified": 1,
+      "pending": 17,
       "undated": 0,
-      "deferred": 2,
-      "last_review": "2026-12-17T10:48:00.234908+00:00"
+      "deferred": 1,
+      "last_review": "2026-12-19T00:24:28.475447+00:00"
     },
     {
       "risk_id": "nat-welfare",
@@ -3010,7 +3012,7 @@
       "verified": 0,
       "pending": 20,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-11T14:12:58.865227+00:00"
     },
     {
@@ -3019,7 +3021,7 @@
       "verified": 0,
       "pending": 128,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:01:10.698891+00:00"
     },
     {
@@ -3028,7 +3030,7 @@
       "verified": 0,
       "pending": 71,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 2,
       "last_review": "2026-12-16T02:05:01.404014+00:00"
     },
     {
@@ -3037,7 +3039,7 @@
       "verified": 2,
       "pending": 69,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-18T05:34:57.714597+00:00"
     },
     {
@@ -3046,7 +3048,7 @@
       "verified": 2,
       "pending": 29,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 1,
       "last_review": "2026-12-18T15:48:17.328880+00:00"
     },
     {
@@ -3055,7 +3057,7 @@
       "verified": 1,
       "pending": 78,
       "undated": 0,
-      "deferred": 0,
+      "deferred": 1,
       "last_review": "2026-12-18T16:56:37.886391+00:00"
     },
     {
@@ -3073,7 +3075,7 @@
       "verified": 0,
       "pending": 19,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 0,
       "last_review": "2026-12-14T03:19:26.231178+00:00"
     },
     {
@@ -3109,7 +3111,7 @@
       "verified": 1,
       "pending": 5,
       "undated": 0,
-      "deferred": 5,
+      "deferred": 4,
       "last_review": "2026-12-11T14:41:09.420225+00:00"
     },
     {
@@ -3118,7 +3120,7 @@
       "verified": 5,
       "pending": 9,
       "undated": 0,
-      "deferred": 6,
+      "deferred": 3,
       "last_review": "2026-12-11T14:46:11.125014+00:00"
     },
     {
@@ -3136,7 +3138,7 @@
       "verified": 0,
       "pending": 64,
       "undated": 0,
-      "deferred": 1,
+      "deferred": 0,
       "last_review": "2026-12-14T03:18:48.529120+00:00"
     },
     {
@@ -3163,7 +3165,7 @@
       "verified": 0,
       "pending": 3,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 0,
       "last_review": null
     },
     {
@@ -3190,7 +3192,7 @@
       "verified": 0,
       "pending": 9,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 0,
       "last_review": "2026-12-14T09:45:36.824133+00:00"
     },
     {
@@ -3235,7 +3237,7 @@
       "verified": 1,
       "pending": 10,
       "undated": 0,
-      "deferred": 2,
+      "deferred": 0,
       "last_review": "2026-12-14T09:44:33.155392+00:00"
     },
     {
